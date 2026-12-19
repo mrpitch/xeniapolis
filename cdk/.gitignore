@@ -1,0 +1,13 @@
+node_modules
+
+# CDK synthesis output and asset staging
+cdk.out
+.cdk.staging
+
+# Compiled output
+*.js
+!jest.config.js
+*.d.ts
+
+# Local env config
+.env.cdk

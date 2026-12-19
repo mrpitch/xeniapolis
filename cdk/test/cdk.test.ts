@@ -1,0 +1,197 @@
+import * as cdk from 'aws-cdk-lib'
+import { Match, Template } from 'aws-cdk-lib/assertions'
+import { XeniapolisStack } from '../lib/cdk-stack'
+import { XeniapolisCertStack } from '../lib/cert-stack'
+
+const account = '890179951921'
+const domainName = 'atelier-fuer-innovationen.mrpitch.rocks'
+const hostedZoneId = 'Z101967436NINE8V1MY7N'
+const hostedZoneName = 'mrpitch.rocks'
+const certificateArn = `arn:aws:acm:us-east-1:${account}:certificate/81b451b4-1ea1-4251-87ad-837f33059e89`
+const repoRef = 'repo:mrpitch/xeniapolis:ref:refs/heads/main'
+
+function createStacks() {
+	const app = new cdk.App()
+	const certStack = new XeniapolisCertStack(app, 'XeniapolisCertStack', {
+		env: { account, region: 'us-east-1' },
+		crossRegionReferences: true,
+		certificateArn,
+	})
+	const mainStack = new XeniapolisStack(app, 'XeniapolisStack', {
+		env: { account, region: 'eu-central-1' },
+		crossRegionReferences: true,
+		certificate: certStack.certificate,
+		domainName,
+		hostedZoneId,
+		hostedZoneName,
+		bucketName: 'atelier-fuer-innovationen',
+		githubDeployRoleName: 'xeniapolis-github-deploy',
+		githubRepoRef: repoRef,
+		regionCert: 'us-east-1',
+		regionMain: 'eu-central-1',
+	})
+	return {
+		certStack,
+		mainStack,
+		certTemplate: Template.fromStack(certStack),
+		mainTemplate: Template.fromStack(mainStack),
+	}
+}
+
+describe('stacks', () => {
+	test('stack IDs are specific to this project', () => {
+		const { certStack, mainStack } = createStacks()
+		expect(certStack.node.id).toBe('XeniapolisCertStack')
+		expect(mainStack.node.id).toBe('XeniapolisStack')
+	})
+})
+
+describe('XeniapolisCertStack', () => {
+	test('references the existing certificate and declares none', () => {
+		const { certTemplate } = createStacks()
+		certTemplate.resourceCountIs('AWS::CertificateManager::Certificate', 0)
+		certTemplate.hasOutput('CertificateArn', { Value: certificateArn })
+	})
+})
+
+describe('XeniapolisStack', () => {
+	let main: Template
+
+	beforeAll(() => {
+		;({ mainTemplate: main } = createStacks())
+	})
+
+	test('bucket blocks all public access and is retained', () => {
+		main.hasResourceProperties('AWS::S3::Bucket', {
+			BucketName: 'atelier-fuer-innovationen',
+			PublicAccessBlockConfiguration: {
+				BlockPublicAcls: true,
+				BlockPublicPolicy: true,
+				IgnorePublicAcls: true,
+				RestrictPublicBuckets: true,
+			},
+		})
+		main.hasResource('AWS::S3::Bucket', { DeletionPolicy: 'Retain' })
+	})
+
+	test('bucket policy is scoped to the CloudFront service principal and the distribution', () => {
+		main.hasResourceProperties('AWS::S3::BucketPolicy', {
+			PolicyDocument: {
+				Statement: Match.arrayWith([
+					Match.objectLike({
+						Effect: 'Allow',
+						Principal: { Service: 'cloudfront.amazonaws.com' },
+						Action: 's3:GetObject',
+						Condition: {
+							StringEquals: {
+								'AWS:SourceArn': {
+									'Fn::Join': [
+										'',
+										[
+											'arn:',
+											{ Ref: 'AWS::Partition' },
+											':cloudfront::',
+											{ Ref: 'AWS::AccountId' },
+											':distribution/',
+											{ Ref: Match.stringLikeRegexp('^Distribution') },
+										],
+									],
+								},
+							},
+						},
+					}),
+				]),
+			},
+		})
+	})
+
+	test('distribution keeps the live alias, price class, TLS policy and no error responses', () => {
+		main.hasResourceProperties('AWS::CloudFront::Distribution', {
+			DistributionConfig: Match.objectLike({
+				Aliases: [domainName],
+				PriceClass: 'PriceClass_100',
+				ViewerCertificate: Match.objectLike({
+					AcmCertificateArn: certificateArn,
+					MinimumProtocolVersion: 'TLSv1.2_2021',
+				}),
+				DefaultRootObject: '',
+				HttpVersion: 'http2',
+				Origins: [Match.objectLike({ Id: Match.stringLikeRegexp('s3-website.eu-central-1') })],
+			}),
+		})
+		const distribution = Object.values(main.findResources('AWS::CloudFront::Distribution'))[0]
+		expect(distribution.Properties.DistributionConfig.CustomErrorResponses).toBeUndefined()
+	})
+
+	test('distribution uses an Origin Access Control that matches the live one', () => {
+		main.hasResourceProperties('AWS::CloudFront::OriginAccessControl', {
+			OriginAccessControlConfig: {
+				Name: 'atelier-fuer-innovationen.s3.eu-central-1.amazonaws.com',
+				OriginAccessControlOriginType: 's3',
+				SigningBehavior: 'always',
+				SigningProtocol: 'sigv4',
+			},
+		})
+	})
+
+	test('Function reproduces the live RewriteSPAUrls logic', () => {
+		const fn = Object.values(main.findResources('AWS::CloudFront::Function'))[0]
+		expect(fn.Properties.Name).toBe('RewriteSPAUrls')
+		expect(fn.Properties.FunctionConfig.Runtime).toBe('cloudfront-js-2.0')
+		const code: string = fn.Properties.FunctionCode
+		expect(code).toContain('uri.startsWith("/api/search")')
+		expect(code).toContain("request.uri += 'index.html'")
+		expect(code).toContain("!uri.includes('.')")
+		expect(code).toContain("request.uri += '/index.html'")
+	})
+
+	test('GitHub OIDC provider is referenced, not created', () => {
+		main.resourceCountIs('Custom::AWSCDKOpenIdConnectProvider', 0)
+		main.resourceCountIs('AWS::IAM::OIDCProvider', 0)
+		main.hasResourceProperties('AWS::IAM::Role', {
+			AssumeRolePolicyDocument: {
+				Statement: [
+					Match.objectLike({
+						Principal: {
+							Federated: `arn:aws:iam::${account}:oidc-provider/token.actions.githubusercontent.com`,
+						},
+					}),
+				],
+			},
+		})
+	})
+
+	test('deploy role trusts only this repository on main', () => {
+		main.hasResourceProperties('AWS::IAM::Role', {
+			RoleName: 'xeniapolis-github-deploy',
+			AssumeRolePolicyDocument: {
+				Statement: [
+					Match.objectLike({
+						Action: 'sts:AssumeRoleWithWebIdentity',
+						Condition: {
+							StringEquals: {
+								'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
+								'token.actions.githubusercontent.com:sub': repoRef,
+							},
+						},
+					}),
+				],
+			},
+		})
+	})
+
+	test.each(['A', 'AAAA'])('Route53 %s alias record points at the distribution', (type) => {
+		main.hasResourceProperties('AWS::Route53::RecordSet', {
+			Type: type,
+			Name: `${domainName}.`,
+			HostedZoneId: hostedZoneId,
+			AliasTarget: Match.objectLike({ DNSName: Match.anyValue() }),
+		})
+	})
+
+	test('outputs bucket name, distribution id, domain and deploy role ARN', () => {
+		for (const name of ['BucketName', 'DistributionId', 'DistributionDomain', 'DeployRoleArn']) {
+			main.hasOutput(name, {})
+		}
+	})
+})

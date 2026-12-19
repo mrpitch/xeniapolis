@@ -169,6 +169,8 @@ const eslintConfig = defineConfig([
 		'out/**',
 		'build/**',
 		'next-env.d.ts',
+		// The CDK subproject is its own package with its own tsc and Jest (issue #4).
+		'cdk/**',
 		// Source texts copied verbatim from the old repo (issue #241), never edited here.
 		'docs/reference/xeniapolis-source/**',
 	]),
