@@ -181,7 +181,6 @@ export class XeniapolisStack extends cdk.Stack {
 		})
 
 		bucket.grantReadWrite(deployRole)
-		bucket.grantDelete(deployRole)
 
 		deployRole.addToPolicy(
 			new iam.PolicyStatement({

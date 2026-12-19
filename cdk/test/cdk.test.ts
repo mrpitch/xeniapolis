@@ -116,7 +116,11 @@ describe('XeniapolisStack', () => {
 				}),
 				DefaultRootObject: '',
 				HttpVersion: 'http2',
-				Origins: [Match.objectLike({ Id: Match.stringLikeRegexp('s3-website.eu-central-1') })],
+				Origins: [
+					Match.objectLike({
+						Id: 'atelier-fuer-innovationen.s3-website.eu-central-1.amazonaws.com',
+					}),
+				],
 			}),
 		})
 		const distribution = Object.values(main.findResources('AWS::CloudFront::Distribution'))[0]
