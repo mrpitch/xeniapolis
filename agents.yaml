@@ -3,7 +3,7 @@
 version: 1
 
 project:
-  name: atelier-fuer-innovationen-new
+  name: xeniapolis
   description: Next.js static site; rebuild of atelier-fuer-innovationen
   locale: de
   type: single-package
