@@ -1,0 +1,4 @@
+# Marks cdk/ as its own pnpm project root, so it never joins the Next.js app's install.
+packages: []
+allowBuilds:
+  '@parcel/watcher': false
