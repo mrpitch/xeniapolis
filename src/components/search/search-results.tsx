@@ -90,7 +90,7 @@ function SearchResults({
 					<div
 						key={index}
 						aria-hidden="true"
-						className="m-1 h-16 animate-pulse rounded-lg bg-muted"
+						className="m-1 h-16 rounded-lg bg-muted motion-safe:animate-pulse"
 					/>
 				))}
 
