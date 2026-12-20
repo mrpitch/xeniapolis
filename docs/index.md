@@ -71,3 +71,4 @@ re-run `docs index` after adding or moving files.
 - [ADR-0003: URLs come from per-type rules in the content graph](adr/adr-0003-urls-from-content-graph-rules.md)
 - [ADR-0004: Hugeicons replaces Lucide](adr/adr-0004-hugeicons-replaces-lucide.md)
 - [ADR-0005: Bibliothek and Chronik URL rules](adr/adr-0005-bibliothek-chronik-url-rules.md)
+- [ADR-0006: Search with Pagefind over the built HTML and our own UI](adr/adr-0006-search-with-pagefind-and-own-ui.md)
