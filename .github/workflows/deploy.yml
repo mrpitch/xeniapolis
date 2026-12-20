@@ -1,0 +1,242 @@
+name: Deploy
+
+# Publishes the static export and, when the CDK subproject changed, its stacks. Pushes to
+# main decide what to do from the changed files. A manual run picks a mode instead:
+# next (site only), cdk (stacks only) or full (both).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'What to deploy'
+        type: choice
+        options: [next, cdk, full]
+        default: next
+
+# One deploy at a time; a second waits instead of cancelling a publish halfway.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  HUSKY: '0'
+  # Above this many invalidation paths one wildcard replaces the list.
+  INVALIDATION_PATH_THRESHOLD: '30'
+
+jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      cdk: ${{ steps.detect.outputs.cdk }}
+      site: ${{ steps.detect.outputs.site }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: detect
+        env:
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          cdk=false
+          site=false
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            case "$MODE" in
+              next) site=true ;;
+              cdk) cdk=true ;;
+              full) cdk=true; site=true ;;
+              *) echo "::error::Unknown mode: $MODE"; exit 1 ;;
+            esac
+          else
+            # A new branch or a force push leaves no usable base: treat everything as changed.
+            if git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+              files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA")
+            else
+              files=$(git ls-files)
+            fi
+            # The site is everything the export is built from: not the CDK subproject,
+            # the docs, the workflows or Markdown at the repo root.
+            if grep -q '^cdk/' <<<"$files"; then cdk=true; fi
+            if grep -qvE '^(cdk/|docs/|\.github/|\.epic-notes/|[^/]+\.md$)' <<<"$files"; then site=true; fi
+          fi
+          echo "cdk=$cdk" >> "$GITHUB_OUTPUT"
+          echo "site=$site" >> "$GITHUB_OUTPUT"
+          echo "cdk=$cdk site=$site" >> "$GITHUB_STEP_SUMMARY"
+
+  cdk:
+    name: Deploy CDK stacks
+    needs: changes
+    if: needs.changes.outputs.cdk == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: cdk
+    env:
+      # cdk/lib/config.ts reads these; they are repository variables.
+      DOMAIN_NAME: ${{ vars.DOMAIN_NAME }}
+      HOSTED_ZONE_ID: ${{ vars.HOSTED_ZONE_ID }}
+      HOSTED_ZONE_NAME: ${{ vars.HOSTED_ZONE_NAME }}
+      AWS_REGION_CERT: ${{ vars.AWS_REGION_CERT }}
+      AWS_REGION_MAIN: ${{ vars.AWS_REGION_MAIN }}
+      BUCKET_NAME: ${{ vars.BUCKET_NAME }}
+      DEPLOY_ROLE_NAME: ${{ vars.DEPLOY_ROLE_NAME }}
+      DEPLOY_REPO_REF: ${{ vars.DEPLOY_REPO_REF }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: cdk/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: cdk/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/${{ vars.DEPLOY_ROLE_NAME }}
+          aws-region: ${{ vars.AWS_REGION_MAIN }}
+      - run: pnpm cdk deploy --all --require-approval never
+
+  build:
+    name: Build the static export
+    needs: changes
+    if: needs.changes.outputs.site == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # pnpm build ends in pages:check and export:flat-check, which fails on foo/index.html.
+      - run: pnpm build
+      # Explicit once more, so the gate stays visible in this job's log.
+      - run: pnpm export:flat-check
+      - uses: actions/upload-artifact@v7
+        with:
+          name: out
+          path: out/
+          retention-days: 1
+          if-no-files-found: error
+
+  stack-outputs:
+    name: Read bucket and distribution
+    needs: [build, cdk]
+    # The CDK job is skipped when the stacks did not change; a failed one stops the publish.
+    if: ${{ !cancelled() && needs.build.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.cdk.result) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      bucket: ${{ steps.read.outputs.bucket }}
+      distribution: ${{ steps.read.outputs.distribution }}
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/${{ vars.DEPLOY_ROLE_NAME }}
+          aws-region: ${{ vars.AWS_REGION_MAIN }}
+      - id: read
+        run: |
+          set -euo pipefail
+          output() {
+            aws cloudformation describe-stacks --stack-name XeniapolisStack \
+              --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue | [0]" --output text
+          }
+          bucket=$(output BucketName)
+          distribution=$(output DistributionId)
+          for value in "$bucket" "$distribution"; do
+            if [ -z "$value" ] || [ "$value" = "None" ]; then
+              echo "::error::XeniapolisStack is missing the BucketName or DistributionId output"
+              exit 1
+            fi
+          done
+          echo "bucket=$bucket" >> "$GITHUB_OUTPUT"
+          echo "distribution=$distribution" >> "$GITHUB_OUTPUT"
+
+  publish:
+    name: Publish to S3 and CloudFront
+    needs: [build, stack-outputs]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      BUCKET: ${{ needs.stack-outputs.outputs.bucket }}
+      DISTRIBUTION: ${{ needs.stack-outputs.outputs.distribution }}
+    steps:
+      # The script that picks invalidation paths lives in the repo.
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v8
+        with:
+          name: out
+          path: out/
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/${{ vars.DEPLOY_ROLE_NAME }}
+          aws-region: ${{ vars.AWS_REGION_MAIN }}
+      # Taken before the sync, while the bucket still holds the previous publish.
+      - name: Work out the invalidation paths
+        run: |
+          set -euo pipefail
+          aws s3api list-objects-v2 --bucket "$BUCKET" \
+            --query 'Contents[].{Key:Key,ETag:ETag}' --output json > remote.json
+          node scripts/invalidation-paths.mts out remote.json "$INVALIDATION_PATH_THRESHOLD" > paths.txt
+          echo "Paths to invalidate:"
+          cat paths.txt
+      # Hashed assets never change under one name: cache them for a year. No --delete, so
+      # a page still cached at the edge keeps finding the assets it references.
+      - name: Sync _next/static with immutable caching
+        run: |
+          aws s3 sync out/_next/static "s3://$BUCKET/_next/static" \
+            --cache-control "public, max-age=31536000, immutable"
+      # Everything else can change under the same URL: always revalidate.
+      - name: Sync HTML and other mutable files
+        run: |
+          aws s3 sync out "s3://$BUCKET" --delete \
+            --exclude "_next/static/*" \
+            --cache-control "no-cache, must-revalidate"
+      - name: Invalidate CloudFront
+        run: |
+          set -euo pipefail
+          if [ ! -s paths.txt ]; then
+            echo "No HTML changed; nothing to invalidate."
+            exit 0
+          fi
+          mapfile -t paths < paths.txt
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths "${paths[@]}"
+
+  failure:
+    name: File an issue for a failed deploy
+    needs: [changes, cdk, build, stack-outputs, publish]
+    if: ${{ failure() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Deploy failed for ${SHA::7}" \
+            --body "The deploy workflow failed for $SHA: $RUN_URL"

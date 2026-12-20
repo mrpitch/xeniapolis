@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest'
+
+import { changedHtmlPaths, flatExportProblems, invalidationPaths } from './deploy-rules'
+
+describe('flatExportProblems', () => {
+	it('accepts flat files and the root index.html', () => {
+		expect(flatExportProblems(['index.html', 'stadt.html', 'stadt/ein-viertel.html'])).toEqual([])
+	})
+
+	it('names every nested index.html', () => {
+		expect(flatExportProblems(['index.html', 'stadt/index.html', 'a/b/index.html'])).toEqual([
+			'stadt/index.html is nested; the export must be flat (stadt.html)',
+			'a/b/index.html is nested; the export must be flat (a/b.html)',
+		])
+	})
+})
+
+describe('changedHtmlPaths', () => {
+	it('lists new and changed pages, not unchanged ones', () => {
+		const local = new Map([
+			['stadt.html', 'a'],
+			['neu.html', 'b'],
+			['gleich.html', 'c'],
+		])
+		const remote = new Map([
+			['stadt.html', 'x'],
+			['gleich.html', 'c'],
+		])
+		expect(changedHtmlPaths(local, remote).sort()).toEqual(['neu.html', 'stadt.html'])
+	})
+
+	it('includes pages that are only in the bucket, since the sync deletes them', () => {
+		expect(changedHtmlPaths(new Map(), new Map([['weg.html', 'a']]))).toEqual(['weg.html'])
+	})
+
+	it('ignores files that are not HTML', () => {
+		expect(changedHtmlPaths(new Map([['a.js', '1']]), new Map())).toEqual([])
+	})
+})
+
+describe('invalidationPaths', () => {
+	it('maps pages to their clean URL and their file URL', () => {
+		expect(invalidationPaths(['stadt.html', 'a/b.html', 'index.html'], 50)).toEqual([
+			'/stadt',
+			'/stadt.html',
+			'/a/b',
+			'/a/b.html',
+			'/',
+			'/index.html',
+		])
+	})
+
+	it('falls back to a wildcard above the threshold', () => {
+		expect(invalidationPaths(['a.html', 'b.html', 'c.html'], 5)).toEqual(['/*'])
+	})
+
+	it('invalidates nothing when no page changed', () => {
+		expect(invalidationPaths([], 50)).toEqual([])
+	})
+})
