@@ -1,7 +1,7 @@
 name: CI
 
-# Pull requests against main and pushes to main only. No path filters, because a required
-# check that never starts leaves the PR pending forever.
+# Pull requests against main, pushes to main and manual runs. No path filters, because a
+# required check that never starts leaves the PR pending forever.
 on:
   pull_request:
     branches: [main]
