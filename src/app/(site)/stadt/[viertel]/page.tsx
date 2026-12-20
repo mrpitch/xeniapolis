@@ -29,7 +29,7 @@ export default async function ViertelPage({ params }: PageProps<'/stadt/[viertel
 	const viertel = findDocument('viertel', 'stadt', slug) ?? notFound()
 
 	return (
-		<main data-pagefind-meta={pagefindMeta(t('search.resultType.viertel'), viertel.title)}>
+		<main data-pagefind-meta={pagefindMeta(t('search.resultType.viertel'))}>
 			<ViertelDetail viertel={viertel} />
 		</main>
 	)
