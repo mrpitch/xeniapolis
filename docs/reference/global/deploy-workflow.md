@@ -33,7 +33,7 @@ The role to assume is the secret `AWS_DEPLOY_ROLE_ARN`. The repository variables
 
 - `_next/static/` is synced first with `public, max-age=31536000, immutable` and without `--delete`.
 - Everything else is synced with `no-cache, must-revalidate` and `--delete`, excluding `_next/static/`. There is no `_optimized/` output, so no rule for it.
-- Before the sync, `scripts/invalidation-paths.mts` compares the MD5 of each built HTML file with the bucket's ETag. A changed `foo.html` invalidates `/foo` and `/foo.html`; `index.html` invalidates `/` and `/index.html`. Above `INVALIDATION_PATH_THRESHOLD` paths (30) it invalidates `/*` instead. The rules live in `scripts/deploy-rules.ts`.
+- Before the sync, `scripts/invalidation-paths.mts` compares the MD5 of each built HTML file with the bucket's ETag. A changed `foo.html` invalidates `/foo` and `/foo.html`; `index.html` invalidates `/` and `/index.html`. Above `INVALIDATION_PATH_THRESHOLD` paths (30) it invalidates `/*` instead. Every publish also invalidates `/pagefind/*`, because `pagefind.js` and `pagefind-entry.json` keep fixed names (ADR-0006); the folder is not counted against the threshold. The rules live in `scripts/deploy-rules.ts`.
 
 ## Flat export
 
