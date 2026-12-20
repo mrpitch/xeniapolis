@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="robots" content="noindex" />
+		<title>PROTOTYPE: Pagefind vs MiniSearch</title>
+		<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+		<style>
+			body {
+				font:
+					16px/1.5 system-ui,
+					sans-serif;
+				margin: 0 auto;
+				max-width: 56rem;
+				padding: 1rem 1rem 6rem;
+			}
+			.banner {
+				background: #fde68a;
+				border: 1px solid #b45309;
+				padding: 0.5rem 0.75rem;
+				border-radius: 0.4rem;
+				font-size: 0.9rem;
+			}
+			#bar {
+				position: fixed;
+				bottom: 1rem;
+				left: 50%;
+				transform: translateX(-50%);
+				background: #111;
+				color: #fff;
+				border-radius: 2rem;
+				padding: 0.4rem 0.6rem;
+				display: flex;
+				gap: 0.4rem;
+				align-items: center;
+				box-shadow: 0 4px 18px #0006;
+			}
+			#bar a {
+				color: #fff;
+				text-decoration: none;
+				padding: 0.25rem 0.8rem;
+				border-radius: 1rem;
+			}
+			#bar a[aria-current='true'] {
+				background: #fff;
+				color: #111;
+			}
+			.chips {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.3rem;
+				margin: 0.6rem 0;
+			}
+			.chips button {
+				border: 1px solid #888;
+				background: #fff;
+				border-radius: 1rem;
+				padding: 0.15rem 0.7rem;
+				cursor: pointer;
+			}
+			textarea {
+				width: 100%;
+				height: 7rem;
+				font: inherit;
+			}
+			.hit {
+				border-top: 1px solid #ddd;
+				padding: 0.6rem 0;
+			}
+			.hit small {
+				color: #666;
+			}
+			mark {
+				background: #fde047;
+			}
+			.metrics {
+				font:
+					13px/1.4 ui-monospace,
+					monospace;
+				background: #f3f4f6;
+				padding: 0.5rem 0.75rem;
+				border-radius: 0.4rem;
+				margin: 0.6rem 0;
+				white-space: pre-wrap;
+			}
+			table {
+				border-collapse: collapse;
+				width: 100%;
+				font-size: 0.85rem;
+			}
+			td,
+			th {
+				border: 1px solid #ccc;
+				padding: 0.25rem 0.4rem;
+				text-align: left;
+				vertical-align: top;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="banner">
+			<b>PROTOTYPE, throwaway.</b> Issue #272: Pagefind vs MiniSearch on the real Xeniapolis
+			content. Queries below are my draft list; replace them in the box.
+		</div>
+		<h1>Suche</h1>
+		<div id="view"></div>
+		<details open>
+			<summary>Queries (one per line)</summary>
+			<textarea id="queries">
+Teil
+Theil
+Tür
+Thür
+Gesellschaft
+Wissensgesellschaft
+Wisensstadt
+Zaesur
+Zäsur
+Straße
+Strasse
+daß
+dass
+Wissensstadt</textarea>
+			<div class="chips" id="chips"></div>
+			<button id="runall">Run all queries on both engines</button>
+			<div id="table"></div>
+		</details>
+		<div id="bar"></div>
+		<script type="module">
+			const params = new URLSearchParams(location.search)
+			const engine = params.get('engine') === 'minisearch' ? 'minisearch' : 'pagefind'
+			const bar = document.getElementById('bar')
+			for (const e of ['pagefind', 'minisearch']) {
+				const a = document.createElement('a')
+				a.href = `?engine=${e}`
+				a.textContent = e
+				if (e === engine) a.setAttribute('aria-current', 'true')
+				bar.append(a)
+			}
+			const view = document.getElementById('view')
+			const bytes = (filter) =>
+				performance
+					.getEntriesByType('resource')
+					.filter((r) => r.name.includes(filter))
+					.reduce((n, r) => n + (r.transferSize || r.encodedBodySize || 0), 0)
+			const kb = (n) => (n / 1024).toFixed(0) + ' KB'
+
+			// Pagefind: API for the table, default UI for the view.
+			let pf
+			async function pagefind() {
+				if (!pf) {
+					pf = await import('/pagefind/pagefind.js')
+					await pf.init()
+				}
+				return pf
+			}
+			async function pagefindSearch(q) {
+				const t0 = performance.now()
+				const p = await pagefind()
+				const s = await p.search(q)
+				const top = await Promise.all(s.results.slice(0, 3).map((r) => r.data()))
+				return {
+					count: s.results.length,
+					top: top.map((d) => d.meta.title),
+					ms: performance.now() - t0,
+				}
+			}
+
+			await import('/prototype-search/client.js')
+			const mini = window.mini
+			let miniReady
+			const ensureMini = () => (miniReady ??= mini.loadMini().then(() => mini.loadDocs()))
+			async function miniSearch(q) {
+				await ensureMini()
+				const { hits, ms } = mini.searchMini(q)
+				return { count: hits.length, top: hits.slice(0, 3).map((h) => h.title), ms, hits }
+			}
+
+			const metrics = document.createElement('div')
+			metrics.className = 'metrics'
+			function updateMetrics(extra = '') {
+				const pfB = bytes('/pagefind/'),
+					msB = bytes('/prototype-search/minisearch')
+				metrics.textContent = `Loaded so far (this page view)\n  pagefind:   ${kb(pfB)}\n  minisearch: ${kb(msB)} (index + docs store for snippets)${extra}`
+			}
+
+			if (engine === 'pagefind') {
+				await import('/pagefind/pagefind-ui.js')
+				const el = document.createElement('div')
+				el.id = 'pf'
+				view.append(el, metrics)
+				new PagefindUI({ element: '#pf', showSubResults: true, showImages: false })
+				el.addEventListener('input', () => setTimeout(updateMetrics, 600))
+				el.addEventListener('click', () => setTimeout(updateMetrics, 600))
+				window.__pfSet = (q) => {
+					const i = el.querySelector('input')
+					i.value = q
+					i.dispatchEvent(new Event('input', { bubbles: true }))
+					i.focus()
+				}
+			} else {
+				const form = document.createElement('div')
+				form.innerHTML =
+					'<input id="q" type="search" placeholder="Suche …" style="width:100%;font-size:1.1rem;padding:.5rem" aria-label="Suche"><div id="res" aria-live="polite"></div>'
+				view.append(form, metrics)
+				const input = form.querySelector('#q'),
+					res = form.querySelector('#res')
+				const run = async () => {
+					const q = input.value.trim()
+					if (!q) {
+						res.innerHTML = ''
+						return
+					}
+					const { hits, ms, count } = await miniSearch(q)
+					res.innerHTML =
+						`<p><small>${count} Treffer, ${ms.toFixed(1)} ms</small></p>` +
+						hits
+							.slice(0, 10)
+							.map(
+								(h) =>
+									`<div class="hit"><a href="${h.url}">${h.title}</a> <small>${h.kind} · ${h.url}</small><div>${mini.snippet(h.url, q)}</div></div>`,
+							)
+							.join('')
+					updateMetrics()
+				}
+				input.addEventListener('input', run)
+				window.__pfSet = (q) => {
+					input.value = q
+					run()
+					input.focus()
+				}
+			}
+			updateMetrics()
+
+			const ta = document.getElementById('queries'),
+				chips = document.getElementById('chips')
+			const list = () =>
+				ta.value
+					.split('\n')
+					.map((s) => s.trim())
+					.filter(Boolean)
+			const drawChips = () => {
+				chips.replaceChildren(
+					...list().map((q) => {
+						const b = document.createElement('button')
+						b.textContent = q
+						b.onclick = () => window.__pfSet(q)
+						return b
+					}),
+				)
+			}
+			ta.addEventListener('input', drawChips)
+			drawChips()
+
+			document.getElementById('runall').onclick = async () => {
+				const rows = []
+				for (const q of list()) {
+					const [a, b] = [await pagefindSearch(q), await miniSearch(q)]
+					rows.push(
+						`<tr><td>${q}</td><td>${a.count}</td><td>${a.top.join('<br>')}</td><td>${b.count}</td><td>${b.top.join('<br>')}</td></tr>`,
+					)
+				}
+				document.getElementById('table').innerHTML =
+					`<table><tr><th>query</th><th>pagefind</th><th>top 3</th><th>minisearch</th><th>top 3</th></tr>${rows.join('')}</table>`
+				updateMetrics()
+			}
+		</script>
+	</body>
+</html>
