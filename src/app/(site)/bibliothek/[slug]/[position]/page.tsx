@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { DossierEintragDetail } from '@/components/dossier-eintrag/dossier-eintrag-detail'
-import { contentGraph, findDocument, urlSegments } from '@/lib/content'
+import { contentGraph, findDocument, placeOf, urlSegments } from '@/lib/content'
+import { t } from '@/lib/dictionary'
+import { pagefindMeta } from '@/lib/search'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 export function generateStaticParams() {
@@ -31,10 +33,12 @@ export default async function DossierEintragPage({
 	params,
 }: PageProps<'/bibliothek/[slug]/[position]'>) {
 	const { slug, position } = await params
+	const eintrag = eintragOf(slug, position)
+	const place = placeOf(contentGraph(), { kind: 'dossierEintrag', document: eintrag })
 
 	return (
-		<main>
-			<DossierEintragDetail eintrag={eintragOf(slug, position)} />
+		<main data-pagefind-meta={pagefindMeta(t('search.resultType.dossierEintrag'), place)}>
+			<DossierEintragDetail eintrag={eintrag} />
 		</main>
 	)
 }

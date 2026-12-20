@@ -8,6 +8,7 @@ import {
 	GithubIcon,
 	Menu01Icon,
 	Moon02Icon,
+	Search01Icon,
 	Sun02Icon,
 	Tick02Icon,
 } from '@hugeicons/core-free-icons'
@@ -25,6 +26,7 @@ const icons = {
 	github: GithubIcon,
 	menu: Menu01Icon,
 	moon: Moon02Icon,
+	search: Search01Icon,
 	sun: Sun02Icon,
 	x: Cancel01Icon,
 } satisfies Record<string, IconSvgElement>

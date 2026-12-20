@@ -34,6 +34,10 @@
 	--color-sidebar-border: var(--sidebar-border);
 	--color-sidebar-ring: var(--sidebar-ring);
 
+	/* Dialog backdrop: black at 50% in light and dark alike (Figma T18 · Suche), not a
+	   theme-dependent wash. */
+	--color-scrim: oklch(0 0 0 / 0.5);
+
 	/* Koralle: the "Sie sind hier" mark only, never text or a fill (Kartei design system). */
 	--color-signal: var(--signal);
 

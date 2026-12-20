@@ -13,6 +13,7 @@ const iconNames: IconType[] = [
 	'github',
 	'menu',
 	'moon',
+	'search',
 	'sun',
 	'x',
 ]
