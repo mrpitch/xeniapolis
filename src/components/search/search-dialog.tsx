@@ -34,6 +34,17 @@ function isEditableElement(target: EventTarget | null): boolean {
 	return target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable
 }
 
+// Desktop and mobile Header each mount their own Suche button for this one
+// dialog (search-dialog-handle.ts); only one is ever visible at a time via
+// CSS. Returning focus to "the opener" (issue #282) means whichever of the
+// two is on screen when the dialog closes, not necessarily the one that was
+// focused before a keyboard shortcut opened it.
+function visibleSearchTrigger(): HTMLElement | undefined {
+	return Array.from(document.querySelectorAll<HTMLElement>('[data-search-trigger]')).find(
+		(trigger) => trigger.offsetParent !== null,
+	)
+}
+
 interface SearchDialogProps {
 	fallbackLinks: SearchFallbackLinks
 }
@@ -185,14 +196,16 @@ function SearchDialog({ fallbackLinks }: SearchDialogProps) {
 				<DialogPopup
 					aria-label={t('search.dialogTitle')}
 					initialFocus={inputRef}
+					finalFocus={visibleSearchTrigger}
 					className={popupClassName}
 				>
-					<div className="flex items-center gap-2 border-b border-border px-4 py-3">
+					<div className="flex items-center gap-2 border-b border-border px-4 py-3 focus-within:border-b-2 focus-within:border-b-ring">
 						<Icon iconName="search" className="shrink-0 text-muted-foreground" />
 						<input
 							ref={inputRef}
 							role="combobox"
 							aria-autocomplete="list"
+							aria-label={t('search.inputLabel')}
 							aria-expanded={results.phase === 'results' || results.phase === 'empty'}
 							aria-controls={listboxId}
 							aria-activedescendant={

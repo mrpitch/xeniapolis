@@ -43,6 +43,7 @@ function SearchResultItem({
 				id={hitDomId}
 				href={hit.url}
 				role="option"
+				tabIndex={-1}
 				aria-selected={hitActive}
 				data-active={hitActive || undefined}
 				onClick={handleSelect}
@@ -67,6 +68,7 @@ function SearchResultItem({
 								id={subResultDomIds[index]}
 								href={subResult.url}
 								role="option"
+								tabIndex={-1}
 								aria-selected={index === activeSubResultIndex}
 								data-active={index === activeSubResultIndex || undefined}
 								onClick={handleSelect}
