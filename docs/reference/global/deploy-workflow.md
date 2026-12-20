@@ -14,14 +14,14 @@ authoritative: true
 
 ## Jobs
 
-| Job             | Runs when                        | Does                                                                                                    |
-| --------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `changes`       | always                           | Sets `cdk` and `site`. A push diffs `github.event.before..sha`; a dispatch maps the mode.               |
-| `cdk`           | `cdk` is true                    | Runs the CDK tests, then `cdk deploy --all`.                                                            |
-| `build`         | `site` is true                   | `pnpm build` (which ends in `pages:check` and `export:flat-check`), then uploads `out/` as an artifact. |
-| `stack-outputs` | build passed, cdk passed/skipped | Reads `BucketName` and `DistributionId` from the `XeniapolisStack` outputs. Nothing is hardcoded.       |
-| `publish`       | after `stack-outputs`            | Syncs to S3 and invalidates CloudFront.                                                                 |
-| `failure`       | any job failed                   | Files a GitHub issue linking to the run.                                                                |
+| Job             | Runs when                        | Does                                                                                                                                    |
+| --------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `changes`       | always                           | Sets `cdk` and `site`. A push diffs `github.event.before..sha`; a dispatch maps the mode.                                               |
+| `cdk`           | `cdk` is true                    | Runs the CDK tests, then `cdk deploy --all`.                                                                                            |
+| `build`         | `site` is true                   | `pnpm build` (which ends in `pages:check`, `search:index`, `search:check` and `export:flat-check`), then uploads `out/` as an artifact. |
+| `stack-outputs` | build passed, cdk passed/skipped | Reads `BucketName` and `DistributionId` from the `XeniapolisStack` outputs. Nothing is hardcoded.                                       |
+| `publish`       | after `stack-outputs`            | Syncs to S3 and invalidates CloudFront.                                                                                                 |
+| `failure`       | any job failed                   | Files a GitHub issue linking to the run.                                                                                                |
 
 `site` is true when a push touches anything outside `cdk/`, `docs/`, `.github/`, `.epic-notes/` and root Markdown files. `cdk` is true when it touches `cdk/`. A push that touches neither deploys nothing.
 

@@ -85,14 +85,14 @@ function Ortsleiste({
 			<BreadcrumbTrail breadcrumbs={breadcrumbs} />
 			{actions !== undefined
 				? actions.length > 0 && (
-						<div className="flex flex-wrap items-center gap-6">
+						<div data-pagefind-ignore="" className="flex flex-wrap items-center gap-6">
 							{actions.map((action) => (
 								<ActionLink key={action.url} action={action} />
 							))}
 						</div>
 					)
 				: (previous !== undefined || next !== undefined) && (
-						<div className="flex items-center gap-2">
+						<div data-pagefind-ignore="" className="flex items-center gap-2">
 							{previous && <NeighbourLink link={previous} direction="previous" />}
 							{next && <NeighbourLink link={next} direction="next" />}
 						</div>
