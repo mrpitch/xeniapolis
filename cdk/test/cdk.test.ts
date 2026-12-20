@@ -267,6 +267,14 @@ describe('XeniapolisStack (converged phase: the target configuration)', () => {
 		})
 	})
 
+	test('the CSP allows Pagefind WebAssembly', () => {
+		const policy = Object.values(main.findResources('AWS::CloudFront::ResponseHeadersPolicy'))[0]
+		const csp: string =
+			policy.Properties.ResponseHeadersPolicyConfig.SecurityHeadersConfig.ContentSecurityPolicy
+				.ContentSecurityPolicy
+		expect(csp).toMatch(/script-src [^;]*'wasm-unsafe-eval'/)
+	})
+
 	test('the Function serves flat files: /foo becomes /foo.html, / becomes /index.html', () => {
 		const fn = Object.values(main.findResources('AWS::CloudFront::Function'))[0]
 		expect(fn.Properties.Name).toBe('RewriteSPAUrls')

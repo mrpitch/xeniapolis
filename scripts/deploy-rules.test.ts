@@ -47,6 +47,7 @@ describe('invalidationPaths', () => {
 			'/a/b.html',
 			'/',
 			'/index.html',
+			'/pagefind/*',
 		])
 	})
 
@@ -54,7 +55,17 @@ describe('invalidationPaths', () => {
 		expect(invalidationPaths(['a.html', 'b.html', 'c.html'], 5)).toEqual(['/*'])
 	})
 
-	it('invalidates nothing when no page changed', () => {
-		expect(invalidationPaths([], 50)).toEqual([])
+	it('counts only page paths against the threshold, not the pagefind path', () => {
+		expect(invalidationPaths(['a.html', 'b.html'], 4)).toEqual([
+			'/a',
+			'/a.html',
+			'/b',
+			'/b.html',
+			'/pagefind/*',
+		])
+	})
+
+	it('invalidates the search index even when no page changed', () => {
+		expect(invalidationPaths([], 50)).toEqual(['/pagefind/*'])
 	})
 })
