@@ -172,6 +172,9 @@ jobs:
   publish:
     name: Publish to S3 and CloudFront
     needs: [build, stack-outputs]
+    # The default success() also checks the skipped cdk job upstream of stack-outputs, so a
+    # site-only deploy would never publish.
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.stack-outputs.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
