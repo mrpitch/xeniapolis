@@ -32,6 +32,7 @@ import {
 	CHRONIK_SEITE_ID,
 	contentGraph,
 	MITWIRKENDE_SEITE_ID,
+	placeOf,
 	RUNDGAENGE_SEITE_ID,
 	SITEMAP_SEITE_ID,
 	STADT_SEITE_ID,
@@ -39,6 +40,8 @@ import {
 	urlFromSegments,
 	urlSegments,
 } from '@/lib/content'
+import { t } from '@/lib/dictionary'
+import { pagefindMeta } from '@/lib/search'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 import { bodyImageComponents } from '@/mdx-components'
 
@@ -96,7 +99,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	if (seite.id === START_SEITE_ID) {
 		return (
 			<SiteShell>
-				<main>
+				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
 					<StartHub seite={seite} />
 				</main>
 			</SiteShell>
@@ -109,7 +112,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	if (seite.id === STADT_SEITE_ID) {
 		return (
 			<SiteShell>
-				<main>
+				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
 					<StadtplanHub seite={seite} locale={locale} />
 				</main>
 			</SiteShell>
@@ -122,7 +125,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	if (seite.id === RUNDGAENGE_SEITE_ID) {
 		return (
 			<SiteShell>
-				<main>
+				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
 					<RundgaengeHub seite={seite} locale={locale} />
 				</main>
 			</SiteShell>
@@ -136,7 +139,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	if (seite.id === THEMEN_SEITE_ID) {
 		return (
 			<SiteShell>
-				<main>
+				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
 					<ThemenHub seite={seite} locale={locale} />
 				</main>
 			</SiteShell>
@@ -150,7 +153,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	if (seite.id === BIBLIOTHEK_SEITE_ID) {
 		return (
 			<SiteShell>
-				<main>
+				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
 					<BibliothekListe seite={seite} locale={locale} />
 				</main>
 			</SiteShell>
@@ -164,7 +167,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	if (seite.id === CHRONIK_SEITE_ID) {
 		return (
 			<SiteShell>
-				<main>
+				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
 					<ChronikDetail seite={seite} locale={locale} />
 				</main>
 			</SiteShell>
@@ -177,7 +180,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	if (seite.id === MITWIRKENDE_SEITE_ID) {
 		return (
 			<SiteShell>
-				<main>
+				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
 					<MitwirkendeDetail seite={seite} locale={locale} />
 				</main>
 			</SiteShell>
@@ -191,7 +194,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	if (seite.id === SITEMAP_SEITE_ID) {
 		return (
 			<SiteShell>
-				<main>
+				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
 					<SitemapHub seite={seite} />
 				</main>
 			</SiteShell>
@@ -203,7 +206,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	if (seite.id === IMPRESSUM_SEITE_ID || seite.id === DATENSCHUTZ_SEITE_ID) {
 		return (
 			<SiteShell>
-				<main>
+				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
 					<LegalDetail seite={seite} locale={locale} />
 				</main>
 			</SiteShell>
@@ -215,7 +218,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 
 	return (
 		<SiteShell>
-			<main>
+			<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
 				<Breadcrumbs items={graph.getBreadcrumbs(seite.id)} />
 				<h1>{seite.title}</h1>
 				<Body components={bodyImageComponents(seite.id)} />
@@ -234,7 +237,7 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'viertel':
 			return (
 				<SiteShell>
-					<main>
+					<main data-pagefind-meta={`type:${t('search.resultType.viertel')}`}>
 						<ViertelDetail viertel={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -242,7 +245,7 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'zentrum':
 			return (
 				<SiteShell>
-					<main>
+					<main data-pagefind-meta={`type:${t('search.resultType.zentrum')}`}>
 						<ZentrumDetail zentrum={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -250,7 +253,9 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'aufsatz':
 			return (
 				<SiteShell>
-					<main>
+					<main
+						data-pagefind-meta={pagefindMeta(t('aufsatz.type'), placeOf(contentGraph(), resolved))}
+					>
 						<AufsatzDetail aufsatz={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -258,7 +263,12 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'dossier':
 			return (
 				<SiteShell>
-					<main>
+					<main
+						data-pagefind-meta={pagefindMeta(
+							t('search.resultType.dossier'),
+							placeOf(contentGraph(), resolved),
+						)}
+					>
 						<DossierDetail dossier={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -266,7 +276,12 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'dossierEintrag':
 			return (
 				<SiteShell>
-					<main>
+					<main
+						data-pagefind-meta={pagefindMeta(
+							t('search.resultType.dossierEintrag'),
+							placeOf(contentGraph(), resolved),
+						)}
+					>
 						<DossierEintragDetail eintrag={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -274,7 +289,7 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'ereignis':
 			return (
 				<SiteShell>
-					<main>
+					<main data-pagefind-meta={`type:${t('search.resultType.ereignis')}`}>
 						<EreignisDetail ereignis={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -282,7 +297,7 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'person':
 			return (
 				<SiteShell>
-					<main>
+					<main data-pagefind-meta={`type:${t('search.resultType.person')}`}>
 						<PersonDetail person={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -290,7 +305,12 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'mosaikBaustein':
 			return (
 				<SiteShell>
-					<main>
+					<main
+						data-pagefind-meta={pagefindMeta(
+							t('search.resultType.mosaikBaustein'),
+							placeOf(contentGraph(), resolved),
+						)}
+					>
 						<MosaikBausteinDetail mosaikBaustein={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -298,7 +318,12 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'kapitel':
 			return (
 				<SiteShell>
-					<main>
+					<main
+						data-pagefind-meta={pagefindMeta(
+							t('search.resultType.kapitel'),
+							placeOf(contentGraph(), resolved),
+						)}
+					>
 						<KapitelDetail kapitel={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -306,7 +331,12 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'abschnitt':
 			return (
 				<SiteShell>
-					<main>
+					<main
+						data-pagefind-meta={pagefindMeta(
+							t('search.resultType.abschnitt'),
+							placeOf(contentGraph(), resolved),
+						)}
+					>
 						<AbschnittDetail abschnitt={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -314,7 +344,7 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'thema':
 			return (
 				<SiteShell>
-					<main>
+					<main data-pagefind-meta={`type:${t('search.resultType.thema')}`}>
 						<ThemaDetail thema={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -322,7 +352,7 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'rundgang':
 			return (
 				<SiteShell>
-					<main>
+					<main data-pagefind-meta={`type:${t('search.resultType.rundgang')}`}>
 						<RundgangDetail rundgang={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -331,7 +361,7 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 			// A Station page (issue #120) has its own Rundgang-Leiste in place of
 			// the site Header and Footer, so this is the one case SiteShell skips.
 			return (
-				<main>
+				<main data-pagefind-meta={`type:${t('search.resultType.station')}`}>
 					<StationDetail station={resolved.document} locale={locale} />
 				</main>
 			)
