@@ -41,6 +41,16 @@ describe('SearchResults', () => {
 		expect(render({})).toContain('role="listbox"')
 	})
 
+	it('has an accessible name (issue #282)', () => {
+		expect(render({})).toContain('aria-label="Suchergebnisse"')
+	})
+
+	it('keeps result rows out of the tab order, so arrow keys stay in charge (issue #282)', () => {
+		const html = render({ phase: 'results', hits: [hit('a')], total: 1, hasMore: false })
+
+		expect(html).toContain('tabindex="-1"')
+	})
+
 	it('offers example queries in the hint phase', () => {
 		expect(render({})).toContain('data-example="Netzwerk"')
 	})

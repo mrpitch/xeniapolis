@@ -1,0 +1,248 @@
+import type { Locator } from 'playwright/test'
+import { expect, test } from 'playwright/test'
+
+// Playwright check for the Suche dialog's accessibility pattern (issue #282, on top of #281's
+// open/query/results): the shortcut, Escape and focus return, the focus trap, arrow keys and
+// Enter without a pointer, the live region, roles and accessible names, reduced motion, the 390
+// layout with the on-screen keyboard, and contrast. Source of truth: Figma T18 · Suche ·
+// Entscheidung und Verhalten (ADR-0006). Against the static export served by `pnpm serve:out`
+// (playwright.config.ts starts it); `pnpm test:e2e` runs `pnpm build` first.
+
+test('Escape closes the dialog and returns focus to the Suche button that opened it', async ({
+	page,
+}) => {
+	await page.goto('/')
+	const trigger = page.getByRole('button', { name: 'Suche öffnen' })
+	await trigger.click()
+	const dialog = page.getByRole('dialog', { name: 'Suche' })
+	await expect(dialog).toBeVisible()
+
+	await page.keyboard.press('Escape')
+
+	await expect(dialog).not.toBeVisible()
+	await expect(trigger).toBeFocused()
+})
+
+test('Escape returns focus to the Suche button even when the Ctrl/Cmd+K shortcut opened it', async ({
+	page,
+}) => {
+	await page.goto('/')
+	await page.keyboard.press('ControlOrMeta+k')
+	const dialog = page.getByRole('dialog', { name: 'Suche' })
+	await expect(dialog).toBeVisible()
+
+	await page.keyboard.press('Escape')
+
+	await expect(dialog).not.toBeVisible()
+	// Nothing had focus before the shortcut fired, so this proves the dialog returns focus to
+	// its own opener button rather than to whatever (if anything) was previously focused.
+	await expect(page.getByRole('button', { name: 'Suche öffnen' })).toBeFocused()
+})
+
+test('traps Tab inside the dialog: input, Leeren, Mehr anzeigen, then back to the input', async ({
+	page,
+}) => {
+	await page.goto('/')
+	await page.getByRole('button', { name: 'Suche öffnen' }).click()
+	const dialog = page.getByRole('dialog', { name: 'Suche' })
+	const input = dialog.getByRole('combobox')
+	await expect(input).toBeFocused()
+
+	await input.fill('Begegnung')
+	await expect(dialog.getByRole('button', { name: 'Mehr anzeigen' })).toBeVisible()
+
+	await page.keyboard.press('Tab')
+	await expect(dialog.getByRole('button', { name: 'Suche leeren' })).toBeFocused()
+
+	await page.keyboard.press('Tab')
+	await expect(dialog.getByRole('button', { name: 'Mehr anzeigen' })).toBeFocused()
+
+	await page.keyboard.press('Tab')
+	await expect(input).toBeFocused()
+})
+
+test('arrow keys move the active option and Enter opens it, with no pointer involved', async ({
+	page,
+}) => {
+	await page.goto('/')
+	await page.keyboard.press('ControlOrMeta+k')
+	const dialog = page.getByRole('dialog', { name: 'Suche' })
+	const input = dialog.getByRole('combobox')
+
+	await input.fill('Begegnung')
+	await expect(dialog.getByRole('option').first()).toBeVisible()
+
+	await page.keyboard.press('ArrowDown')
+	const activeId = await input.getAttribute('aria-activedescendant')
+	expect(activeId).toBeTruthy()
+	const activeOption = page.locator(`#${activeId}`)
+	const href = await activeOption.getAttribute('href')
+	expect(href).toBeTruthy()
+
+	await page.keyboard.press('Enter')
+
+	await expect(page).toHaveURL(href ?? '')
+	await expect(dialog).not.toBeVisible()
+})
+
+test('result rows are not tab stops: arrow keys move aria-activedescendant while focus stays in the field', async ({
+	page,
+}) => {
+	await page.goto('/')
+	await page.getByRole('button', { name: 'Suche öffnen' }).click()
+	const dialog = page.getByRole('dialog', { name: 'Suche' })
+	const input = dialog.getByRole('combobox')
+
+	await input.fill('Begegnung')
+	await expect(dialog.getByRole('option').first()).toBeVisible()
+
+	await page.keyboard.press('ArrowDown')
+	await page.keyboard.press('ArrowDown')
+
+	await expect(input).toBeFocused()
+	for (const option of await dialog.getByRole('option').all()) {
+		await expect(option).not.toBeFocused()
+	}
+})
+
+test('exposes roles and accessible names for the field, the list and the live region', async ({
+	page,
+}) => {
+	await page.goto('/')
+	await page.getByRole('button', { name: 'Suche öffnen' }).click()
+	const dialog = page.getByRole('dialog', { name: 'Suche' })
+
+	const input = dialog.getByRole('combobox', { name: 'Suchbegriff' })
+	await expect(input).toBeVisible()
+
+	await input.fill('Begegnung')
+	const listbox = dialog.getByRole('listbox', { name: 'Suchergebnisse' })
+	await expect(listbox).toBeVisible()
+	await expect(listbox.getByRole('option').first()).toBeVisible()
+
+	await expect(dialog.getByRole('status')).toHaveAttribute('aria-live', 'polite')
+})
+
+test('announces the result count and the empty state through the live region', async ({ page }) => {
+	await page.goto('/')
+	await page.getByRole('button', { name: 'Suche öffnen' }).click()
+	const dialog = page.getByRole('dialog', { name: 'Suche' })
+	const status = dialog.getByRole('status')
+	await expect(status).toHaveAttribute('aria-live', 'polite')
+
+	await dialog.getByRole('combobox').fill('Begegnung')
+	await expect(status).toHaveText('95 Treffer für „Begegnung“')
+
+	await dialog.getByRole('combobox').fill('qqzzxxnonexistentgibberish')
+	await expect(status).toHaveText('Keine Treffer für „qqzzxxnonexistentgibberish“')
+})
+
+test('opens and closes with no animation under prefers-reduced-motion', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' })
+	await page.goto('/')
+
+	await page.getByRole('button', { name: 'Suche öffnen' }).click()
+	const dialog = page.getByRole('dialog', { name: 'Suche' })
+	await expect(dialog).toBeVisible()
+
+	const popupTransition = await dialog.evaluate((el) => getComputedStyle(el).transitionDuration)
+	expect(popupTransition).toBe('0s')
+})
+
+test('holds its layout at 390 with the on-screen keyboard open', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 })
+	await page.goto('/')
+	await page.getByRole('button', { name: 'Suche öffnen' }).click()
+	const dialog = page.getByRole('dialog', { name: 'Suche' })
+	await expect(dialog).toBeVisible()
+
+	// The on-screen keyboard takes about 290px of the visual viewport (Figma T18 · Suche ·
+	// Entscheidung und Verhalten, "Layout and tokens"). Shrinking the viewport the same way
+	// exercises the dialog's `h-dvh` sizing without a real device.
+	await page.setViewportSize({ width: 390, height: 844 - 290 })
+
+	const box = await dialog.boundingBox()
+	expect(box?.height).toBeLessThanOrEqual(844 - 290)
+	await expect(dialog.getByRole('combobox')).toBeInViewport()
+})
+
+// WCAG 2.1 relative luminance and contrast ratio (no axe-core: see notes), used to check the two
+// text colours the dialog actually renders (Graphit/foreground, Bleigrau/muted-foreground) against
+// its own background in each mode, and the Petrol focus/active-option colour as a UI component.
+function relativeLuminance([r, g, b]: readonly [number, number, number]): number {
+	const [rs, gs, bs] = [r, g, b].map((channel) => {
+		const s = channel / 255
+		return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+	})
+	return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs
+}
+
+function contrastRatio(a: readonly [number, number, number], b: readonly [number, number, number]) {
+	const [lighter, darker] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x)
+	return (lighter + 0.05) / (darker + 0.05)
+}
+
+// Tailwind v4's tokens compute to `lab()`/`oklch()`, not `rgb()`; a 1x1 canvas asks the browser
+// itself to resolve whatever colour function to sRGB, instead of parsing the CSS string by hand.
+type ColorProperty = 'color' | 'backgroundColor' | 'borderLeftColor'
+
+async function srgbOf(
+	locator: Locator,
+	property: ColorProperty,
+): Promise<[number, number, number]> {
+	const [r, g, b] = await locator.evaluate((el, cssProperty: ColorProperty) => {
+		const canvas = document.createElement('canvas')
+		canvas.width = 1
+		canvas.height = 1
+		const ctx = canvas.getContext('2d')
+		if (!ctx) throw new Error('2D canvas context unavailable')
+		ctx.fillStyle = getComputedStyle(el)[cssProperty]
+		ctx.fillRect(0, 0, 1, 1)
+		return Array.from(ctx.getImageData(0, 0, 1, 1).data)
+	}, property)
+	return [r, g, b]
+}
+
+function colorOf(locator: Locator) {
+	return srgbOf(locator, 'color')
+}
+
+function backgroundOf(locator: Locator) {
+	return srgbOf(locator, 'backgroundColor')
+}
+
+function borderLeftColorOf(locator: Locator) {
+	return srgbOf(locator, 'borderLeftColor')
+}
+
+for (const colorScheme of ['light', 'dark'] as const) {
+	test(`meets WCAG AA text contrast in ${colorScheme} mode`, async ({ page }) => {
+		await page.emulateMedia({ colorScheme })
+		await page.goto('/')
+		await page.getByRole('button', { name: 'Suche öffnen' }).click()
+		const dialog = page.getByRole('dialog', { name: 'Suche' })
+		await dialog.getByRole('combobox').fill('Begegnung')
+
+		const firstOption = dialog.getByRole('option').first()
+		await expect(firstOption).toBeVisible()
+
+		const popoverBackground = await backgroundOf(dialog)
+
+		// Graphit (foreground): the result title.
+		const titleColor = await colorOf(
+			firstOption.locator('span.font-heading, span.font-serif').first(),
+		)
+		expect(contrastRatio(titleColor, popoverBackground)).toBeGreaterThanOrEqual(4.5)
+
+		// Bleigrau (muted-foreground): the live status row.
+		const statusColor = await colorOf(dialog.getByRole('status'))
+		expect(contrastRatio(statusColor, popoverBackground)).toBeGreaterThanOrEqual(4.5)
+
+		// Petrol (primary): the active option's left bar, a UI component against its own
+		// (Pappe/muted) background rather than body text, so the 3:1 non-text threshold applies.
+		// The first result is already the active option once results load (search-dialog.tsx).
+		const activeBackground = await backgroundOf(firstOption)
+		const activeBarColor = await borderLeftColorOf(firstOption)
+		expect(contrastRatio(activeBarColor, activeBackground)).toBeGreaterThanOrEqual(3)
+	})
+}

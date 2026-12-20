@@ -52,7 +52,12 @@ function SearchResults({
 	}
 
 	return (
-		<div id={id} role="listbox" className="min-h-0 flex-1 overflow-y-auto p-2">
+		<div
+			id={id}
+			role="listbox"
+			aria-label={t('search.resultsLabel')}
+			className="min-h-0 flex-1 overflow-y-auto p-2"
+		>
 			{phase === 'hint' && (
 				<div className="flex flex-col gap-3 p-3 text-sm text-muted-foreground">
 					<p>{t('search.hint.intro')}</p>
