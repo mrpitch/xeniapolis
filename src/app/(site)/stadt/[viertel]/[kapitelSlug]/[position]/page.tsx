@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { AbschnittDetail } from '@/components/abschnitt/abschnitt-detail'
-import { contentGraph, findDocument, urlSegments } from '@/lib/content'
+import { contentGraph, findDocument, placeOf, urlSegments } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { pagefindMeta } from '@/lib/search'
 import { documentMetadata } from '@/lib/utils/document-metadata'
@@ -33,9 +33,7 @@ export default async function AbschnittPage({
 }: PageProps<'/stadt/[viertel]/[kapitelSlug]/[position]'>) {
 	const { viertel, kapitelSlug, position } = await params
 	const abschnitt = findDocument('abschnitt', 'stadt', viertel, kapitelSlug, position) ?? notFound()
-	const graph = contentGraph()
-	const kapitel = graph.getKapitel(abschnitt.kapitelId) ?? notFound()
-	const place = graph.getViertelOfKapitel(kapitel).title
+	const place = placeOf(contentGraph(), { kind: 'abschnitt', document: abschnitt })
 
 	return (
 		<main data-pagefind-meta={pagefindMeta(t('search.resultType.abschnitt'), place)}>

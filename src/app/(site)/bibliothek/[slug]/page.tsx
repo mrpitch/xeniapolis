@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { AufsatzDetail } from '@/components/aufsatz/aufsatz-detail'
 import { DossierDetail } from '@/components/dossier/dossier-detail'
 import { MosaikBausteinDetail } from '@/components/mosaik-baustein/mosaik-baustein-detail'
-import { contentGraph, urlFromSegments, urlSegments } from '@/lib/content'
+import { contentGraph, placeOf, urlFromSegments, urlSegments } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { pagefindMeta } from '@/lib/search'
 import { documentMetadata } from '@/lib/utils/document-metadata'
@@ -49,8 +49,7 @@ export default async function BibliothekSlugPage({ params }: PageProps<'/bibliot
 				? t('search.resultType.dossier')
 				: t('search.resultType.mosaikBaustein')
 
-	const viertelId = resolved.kind === 'mosaikBaustein' ? undefined : resolved.document.viertelId
-	const place = viertelId ? contentGraph().getViertel(viertelId)?.title : undefined
+	const place = placeOf(contentGraph(), resolved)
 
 	return (
 		<main data-pagefind-meta={pagefindMeta(type, place)}>
