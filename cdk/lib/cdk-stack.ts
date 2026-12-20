@@ -9,7 +9,9 @@ import * as s3 from 'aws-cdk-lib/aws-s3'
 import { Construct } from 'constructs'
 
 export interface XeniapolisStackProps extends cdk.StackProps {
-	certificate: acm.ICertificate
+	// ARN of the live us-east-1 certificate. Referenced directly: a cross-region reference
+	// would put a not-yet-existing custom resource in the distribution and block the import.
+	certificateArn: string
 	domainName: string
 	hostedZoneId: string
 	hostedZoneName: string
@@ -164,7 +166,7 @@ export class XeniapolisStack extends cdk.Stack {
 				],
 			},
 			domainNames: [props.domainName],
-			certificate: props.certificate,
+			certificate: acm.Certificate.fromCertificateArn(this, 'Certificate', props.certificateArn),
 			defaultRootObject: converged ? 'index.html' : '',
 			// Unknown paths: S3 answers 403 or 404 depending on list permission.
 			errorResponses: converged

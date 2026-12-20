@@ -7,19 +7,18 @@ const account = '890179951921'
 const domainName = 'atelier-fuer-innovationen.mrpitch.rocks'
 const hostedZoneId = 'Z101967436NINE8V1MY7N'
 const hostedZoneName = 'mrpitch.rocks'
+const certificateArn = `arn:aws:acm:us-east-1:${account}:certificate/81b451b4-1ea1-4251-87ad-837f33059e89`
 const repoRef = 'repo:mrpitch/xeniapolis:ref:refs/heads/main'
 
 function createStacks(phase?: 'import' | 'converged') {
 	const app = new cdk.App()
 	const certStack = new XeniapolisCertStack(app, 'XeniapolisCertStack', {
 		env: { account, region: 'us-east-1' },
-		crossRegionReferences: true,
 		domainName,
 	})
 	const mainStack = new XeniapolisStack(app, 'XeniapolisStack', {
 		env: { account, region: 'eu-central-1' },
-		crossRegionReferences: true,
-		certificate: certStack.certificate,
+		certificateArn,
 		domainName,
 		hostedZoneId,
 		hostedZoneName,
@@ -122,7 +121,7 @@ describe('XeniapolisStack (import phase: the live configuration)', () => {
 				Aliases: [domainName],
 				PriceClass: 'PriceClass_100',
 				ViewerCertificate: Match.objectLike({
-					AcmCertificateArn: Match.anyValue(), // cross-region reference to the cert stack
+					AcmCertificateArn: certificateArn,
 					MinimumProtocolVersion: 'TLSv1.2_2021',
 				}),
 				DefaultRootObject: '',
