@@ -48,13 +48,22 @@ function ReadingLayout({
 			<ThemenWegSheet kapitelCount={graph.kapitel.length} className="lg:col-span-2 xl:hidden">
 				{themenWeg}
 			</ThemenWegSheet>
-			<aside data-slot="themen-weg-column" className="hidden xl:block">
+			<aside
+				data-slot="themen-weg-column"
+				// Sticky while the text scrolls; max-h + overflow keep a tall rail scrollable.
+				// eslint-disable-next-line restrictions/arbitrary-size-classes
+				className="hidden xl:sticky xl:top-6 xl:block xl:max-h-[calc(100dvh-3rem)] xl:overflow-y-auto"
+			>
 				{themenWeg}
 			</aside>
 			<div data-slot="reading-content" className="min-w-0">
 				{children}
 			</div>
-			<aside data-slot="randspalte" className="min-w-0">
+			<aside
+				data-slot="randspalte"
+				// eslint-disable-next-line restrictions/arbitrary-size-classes
+				className="min-w-0 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto"
+			>
 				{randspalte}
 			</aside>
 		</div>

@@ -94,7 +94,7 @@ async function ThemenOrtDetail({ thema, locale, ...props }: ThemenOrtDetailProps
 					data-slot="thema-ort-randspalte"
 					// 260px at lg, 320px at xl: the Randspalte column (Figma Body 36603:14570).
 					// eslint-disable-next-line restrictions/arbitrary-size-classes
-					className="flex min-w-0 flex-col gap-6 lg:w-[260px] xl:w-[320px]"
+					className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:w-[260px] lg:overflow-y-auto xl:w-[320px]"
 				>
 					{leitthema && (
 						<GangartBox
