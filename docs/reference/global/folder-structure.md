@@ -28,6 +28,17 @@ src/
     └── <domain>/        a concern with internals of its own, such as content/ for the content graph
 ```
 
+## cdk/
+
+`cdk/` holds the AWS CDK app that defines the hosting (issue #4). It is a separate pnpm package with its own `package.json`, lockfile and `pnpm-workspace.yaml`, independent of the Next.js app's dependency tree. The root ESLint config, `tsconfig.json` and `vitest.config.mts` exclude it, so `pnpm check` does not cover it. Its own `pnpm typecheck` and `pnpm test` run in the `cdk` job of the CI workflow. See `cdk/README.md`.
+
+| Path                   | Contents                                                      |
+| ---------------------- | ------------------------------------------------------------- |
+| `cdk/bin/cdk.ts`       | App entry point, instantiates both stacks                     |
+| `cdk/lib/`             | `cert-stack.ts`, `cdk-stack.ts` (the main stack), `config.ts` |
+| `cdk/test/`            | Jest tests against the synthesized templates                  |
+| `cdk/.env.cdk.example` | Every environment variable; the real `.env.cdk` is gitignored |
+
 ## Files
 
 | Rule                 | Detail                                                                                            |

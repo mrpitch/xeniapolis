@@ -1,12 +1,14 @@
 name: CI
 
-# Pull requests against main and pushes to main only. No path filters, because a required
-# check that never starts leaves the PR pending forever.
+# Pull requests against main, pushes to main and manual runs. No path filters, because a
+# required check that never starts leaves the PR pending forever.
 on:
   pull_request:
     branches: [main]
   push:
     branches: [main]
+  # Manual run from the Actions tab or `gh workflow run CI --ref <branch>`.
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -37,3 +39,24 @@ jobs:
       # The same link check the Sandcastle sandbox runs; see docs/reference/content/content-layer.md#links.
       - run: scripts/install-lychee.sh "$HOME/.local/bin"
       - run: pnpm links:check
+
+  cdk:
+    name: CDK tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cdk
+    steps:
+      - uses: actions/checkout@v7
+      # Reads the pnpm version from packageManager in cdk/package.json.
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: cdk/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: cdk/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
