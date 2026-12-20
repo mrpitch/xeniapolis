@@ -18,10 +18,16 @@ export interface XeniapolisStackProps extends cdk.StackProps {
 	githubRepoRef: string
 	regionCert: string
 	regionMain: string
+	// 'import' reproduces the live configuration so `cdk import` sees no drift.
+	// 'converged' (the default) is the target: flat-file Function, index.html root,
+	// 404 page and the response-headers policy attached.
+	phase?: StackPhase
 }
 
-// The live CloudFront Function, character for character. A later change converges it
-// to the flat-file form; until the import has succeeded this must stay identical.
+export type StackPhase = 'import' | 'converged'
+
+// The live CloudFront Function, character for character. The import phase must stay
+// identical to it.
 const LIVE_REWRITE_FUNCTION = `function handler(event) {
     var request = event.request;
     var uri = request.uri;
@@ -38,6 +44,22 @@ const LIVE_REWRITE_FUNCTION = `function handler(event) {
         request.uri += '/index.html';
     }
 
+    return request;
+}`
+
+// The target Function: the export is flat (`foo.html`, never `foo/index.html`), so
+// `/` serves index.html and every extension-less path gets `.html`. A trailing slash
+// is dropped first. Paths with a dot (assets, sitemap.xml) pass through.
+const FLAT_REWRITE_FUNCTION = `function handler(event) {
+    var request = event.request;
+    var uri = request.uri;
+    if (uri === '/') {
+        request.uri = '/index.html';
+    } else if (uri.endsWith('/')) {
+        request.uri = uri.slice(0, -1) + '.html';
+    } else if (!uri.includes('.')) {
+        request.uri = uri + '.html';
+    }
     return request;
 }`
 
@@ -62,14 +84,18 @@ export class XeniapolisStack extends cdk.Stack {
 			removalPolicy: cdk.RemovalPolicy.RETAIN,
 		})
 
+		const converged = (props.phase ?? 'converged') === 'converged'
+
 		const urlRewriteFunction = new cloudfront.Function(this, 'UrlRewriteFunction', {
 			functionName: 'RewriteSPAUrls',
-			code: cloudfront.FunctionCode.fromInline(LIVE_REWRITE_FUNCTION),
+			code: cloudfront.FunctionCode.fromInline(
+				converged ? FLAT_REWRITE_FUNCTION : LIVE_REWRITE_FUNCTION,
+			),
 			runtime: cloudfront.FunctionRuntime.JS_2_0,
 		})
 
-		// Declared but not attached: the live distribution has no response-headers policy.
-		// Attaching it belongs to the convergence step after the import.
+		// The live distribution has no response-headers policy: only the converged phase
+		// attaches it.
 		const contentSecurityPolicy = [
 			"default-src 'self'",
 			"base-uri 'self'",
@@ -84,33 +110,37 @@ export class XeniapolisStack extends cdk.Stack {
 			'upgrade-insecure-requests',
 		].join('; ')
 
-		new cloudfront.ResponseHeadersPolicy(this, 'SecurityHeadersPolicy', {
-			securityHeadersBehavior: {
-				contentSecurityPolicy: { contentSecurityPolicy, override: true },
-				strictTransportSecurity: {
-					accessControlMaxAge: cdk.Duration.seconds(63072000),
-					includeSubdomains: true,
-					preload: true,
-					override: true,
-				},
-				contentTypeOptions: { override: true },
-				referrerPolicy: {
-					referrerPolicy: cloudfront.HeadersReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN,
-					override: true,
-				},
-				frameOptions: { frameOption: cloudfront.HeadersFrameOption.DENY, override: true },
-			},
-			customHeadersBehavior: {
-				customHeaders: [
-					{
-						header: 'Permissions-Policy',
-						value:
-							'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()',
+		const securityHeadersPolicy = new cloudfront.ResponseHeadersPolicy(
+			this,
+			'SecurityHeadersPolicy',
+			{
+				securityHeadersBehavior: {
+					contentSecurityPolicy: { contentSecurityPolicy, override: true },
+					strictTransportSecurity: {
+						accessControlMaxAge: cdk.Duration.seconds(63072000),
+						includeSubdomains: true,
+						preload: true,
 						override: true,
 					},
-				],
+					contentTypeOptions: { override: true },
+					referrerPolicy: {
+						referrerPolicy: cloudfront.HeadersReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN,
+						override: true,
+					},
+					frameOptions: { frameOption: cloudfront.HeadersFrameOption.DENY, override: true },
+				},
+				customHeadersBehavior: {
+					customHeaders: [
+						{
+							header: 'Permissions-Policy',
+							value:
+								'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()',
+							override: true,
+						},
+					],
+				},
 			},
-		})
+		)
 
 		// Live Origin Access Control E3P78CGNTZTXYG: sigv4, always, s3.
 		const originAccessControl = new cloudfront.S3OriginAccessControl(this, 'OriginAccessControl', {
@@ -125,6 +155,7 @@ export class XeniapolisStack extends cdk.Stack {
 				allowedMethods: cloudfront.AllowedMethods.ALLOW_ALL,
 				cachePolicy: cloudfront.CachePolicy.CACHING_OPTIMIZED,
 				originRequestPolicy: cloudfront.OriginRequestPolicy.CORS_S3_ORIGIN,
+				responseHeadersPolicy: converged ? securityHeadersPolicy : undefined,
 				functionAssociations: [
 					{
 						function: urlRewriteFunction,
@@ -134,7 +165,15 @@ export class XeniapolisStack extends cdk.Stack {
 			},
 			domainNames: [props.domainName],
 			certificate: props.certificate,
-			defaultRootObject: '',
+			defaultRootObject: converged ? 'index.html' : '',
+			// Unknown paths: S3 answers 403 or 404 depending on list permission.
+			errorResponses: converged
+				? [403, 404].map((httpStatus) => ({
+						httpStatus,
+						responseHttpStatus: 404,
+						responsePagePath: '/404.html',
+					}))
+				: undefined,
 			priceClass: cloudfront.PriceClass.PRICE_CLASS_100,
 			minimumProtocolVersion: cloudfront.SecurityPolicyProtocol.TLS_V1_2_2021,
 			httpVersion: cloudfront.HttpVersion.HTTP2,
