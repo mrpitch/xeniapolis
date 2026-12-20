@@ -32,7 +32,8 @@ function urlsForPage(file: string): string[] {
 // and fragment names carry hashes (ADR-0006), so every publish invalidates the folder.
 const PAGEFIND_PATH = '/pagefind/*'
 
-// Above `threshold` page paths a single wildcard is cheaper and safer than a long list.
+// Above `threshold` page paths a single wildcard is cheaper and safer than a long list; it
+// also covers /pagefind/*.
 export function invalidationPaths(changedPages: string[], threshold: number): string[] {
 	const paths = changedPages.flatMap(urlsForPage)
 	return paths.length > threshold ? ['/*'] : [...paths, PAGEFIND_PATH]

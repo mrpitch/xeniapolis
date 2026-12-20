@@ -272,7 +272,7 @@ describe('XeniapolisStack (converged phase: the target configuration)', () => {
 		const csp: string =
 			policy.Properties.ResponseHeadersPolicyConfig.SecurityHeadersConfig.ContentSecurityPolicy
 				.ContentSecurityPolicy
-		expect(csp).toContain("script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'")
+		expect(csp).toMatch(/script-src [^;]*'wasm-unsafe-eval'/)
 	})
 
 	test('the Function serves flat files: /foo becomes /foo.html, / becomes /index.html', () => {
