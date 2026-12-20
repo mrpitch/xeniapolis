@@ -29,27 +29,28 @@ last_reviewed: 2026-12-20
 
 3. The single `destroy` job then:
    1. Compares the input to `DESTROY` in the shell, case-sensitively. Any other value fails the job here, before checkout, so nothing is touched.
-   2. Checks out the repository and installs the CDK subproject.
-   3. Assumes the deploy role through OIDC. There are no static AWS keys.
-   4. Runs `pnpm cdk destroy XeniapolisStack XeniapolisCertStack --force` in `cdk/`.
+   2. Checks out the repository and sets up pnpm and Node.
+   3. Assumes the deploy role through OIDC.
+   4. Installs the CDK subproject.
+   5. Runs `pnpm cdk destroy XeniapolisStack XeniapolisCertStack --force` in `cdk/`.
 
 The guard is a shell comparison on purpose. A GitHub Actions `==` expression ignores case and would accept `destroy`. Runs queue in the `destroy-aws` concurrency group and are never cancelled midway.
 
 ## What is removed and what stays
 
-| Stack                 | Region         | Removed                                                              |
-| --------------------- | -------------- | -------------------------------------------------------------------- |
-| `XeniapolisStack`     | `eu-central-1` | CloudFront distribution, Route53 A and AAAA records, the deploy role |
-| `XeniapolisCertStack` | `us-east-1`    | Nothing: the certificate is retained                                 |
+| Stack                 | Region         | Removed                                                                                      |
+| --------------------- | -------------- | -------------------------------------------------------------------------------------------- |
+| `XeniapolisStack`     | `eu-central-1` | CloudFront distribution, Route53 A and AAAA records, the deploy role; the bucket is retained |
+| `XeniapolisCertStack` | `us-east-1`    | Nothing: the certificate is retained                                                         |
 
-The S3 bucket and the ACM certificate have a `RETAIN` removal policy. They survive the stack deletion and keep costing or blocking the names until you delete them by hand. The deploy role is deleted by the same run that assumed it, so the next deploy has to start from a manual `cdk deploy`.
+The S3 bucket and the ACM certificate have a `RETAIN` removal policy. They survive the stack deletion and keep costing or blocking the names until you delete them by hand. The run deletes the deploy role it assumed. The next deploy has to start from a manual `cdk deploy`.
 
 ## Verify
 
 1. The run is green: `gh run list --workflow destroy-aws.yml --limit 1`.
 2. In the AWS console, `XeniapolisStack` and `XeniapolisCertStack` are gone from CloudFormation.
 3. The CloudFront distribution and the Route53 records for `DOMAIN_NAME` no longer exist.
-4. Empty and delete the retained bucket (`BUCKET_NAME`) and the certificate in `us-east-1` if you want them gone.
+4. The retained bucket (`BUCKET_NAME`) and the certificate in `us-east-1` are still there.
 
 ## Troubleshooting
 

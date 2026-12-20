@@ -59,16 +59,6 @@ re-run `docs index` after adding or moving files.
 
 - [Testing conventions](reference/testing/testing-conventions.md)
 
-### Xeniapolis Source
-
-#### Archiv
-
-##### Telepolis
-
-###### Netzwerk Fuer Innovatoren
-
-#### Potenziale
-
 ## Explanation
 
 - [About the architecture](explanation/about-architecture.md)
