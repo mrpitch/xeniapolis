@@ -19,6 +19,7 @@ The Next.js app reads no environment variables at runtime. Everything below belo
 | Variable           | Required | Used for                                                          | Example                                       |
 | ------------------ | -------- | ----------------------------------------------------------------- | --------------------------------------------- |
 | `DOMAIN_NAME`      | yes      | Domain of the certificate, the distribution and the alias records | `atelier-fuer-innovationen.mrpitch.rocks`     |
+| `CERTIFICATE_ARN`  | yes      | ARN of the live ACM certificate in `us-east-1`, referenced by the stacks | `arn:aws:acm:us-east-1:123456789012:certificate/00000000-0000-0000-0000-000000000000` |
 | `HOSTED_ZONE_ID`   | yes      | Route53 hosted zone that holds the records                        | `Z0123456789EXAMPLE`                       |
 | `HOSTED_ZONE_NAME` | yes      | Name of that zone                                                 | `mrpitch.rocks`                               |
 | `AWS_REGION_CERT`  | yes      | Region of `XeniapolisCertStack`; CloudFront needs `us-east-1`     | `us-east-1`                                   |
