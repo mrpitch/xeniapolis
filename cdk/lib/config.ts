@@ -18,7 +18,6 @@ export function loadConfig() {
 		hostedZoneName: requireEnv('HOSTED_ZONE_NAME'),
 		regionCert: requireEnv('AWS_REGION_CERT'),
 		regionMain: requireEnv('AWS_REGION_MAIN'),
-		certificateArn: requireEnv('CERTIFICATE_ARN'),
 		bucketName: requireEnv('BUCKET_NAME'),
 		githubDeployRoleName: requireEnv('DEPLOY_ROLE_NAME'),
 		githubRepoRef: requireEnv('DEPLOY_REPO_REF'),
