@@ -51,8 +51,10 @@ function SiteShell({ children }: { children: React.ReactNode }) {
 			    Bibliothek and Stadtplan URLs from the content graph (ADR-0003),
 			    which the Client Component below can't read itself. */}
 			<SearchDialog
-				bibliothekUrl={graph.getSeite(BIBLIOTHEK_SEITE_ID)?.url}
-				stadtplanUrl={graph.getSeite(STADT_SEITE_ID)?.url}
+				fallbackLinks={{
+					bibliothek: graph.getSeite(BIBLIOTHEK_SEITE_ID)?.url,
+					stadtplan: graph.getSeite(STADT_SEITE_ID)?.url,
+				}}
 			/>
 		</>
 	)

@@ -1,6 +1,8 @@
+import { cn } from 'cn'
 import Link from 'next/link'
 
 import { searchDialogHandle } from '@/components/search/search-dialog-handle'
+import { SearchExcerpt } from '@/components/search/search-excerpt'
 import { Badge } from '@/components/ui/badge'
 import { t } from '@/lib/dictionary'
 import type { SearchHit } from '@/lib/search'
@@ -13,10 +15,14 @@ interface SearchResultItemProps {
 	activeSubResultIndex: number
 }
 
+// A hit row and a heading-hit row differ only in padding; both mark the
+// active option with a Primary bar and a Muted wash.
+const ROW_CLASS_NAME =
+	'flex flex-col gap-1 rounded-lg border-l-2 border-l-transparent data-active:border-l-primary data-active:bg-muted'
+
 // One Treffer (Figma T18 · Suche · Treffer): the type Badge and place meta,
-// the title, the excerpt with Pagefind's own <mark> highlighting (SemiBold
-// Graphit, no highlight colour — styled by the [&_mark] classes on each excerpt
-// span below), and its heading hits as their own options, indented
+// the title, the excerpt with Pagefind's own <mark> highlighting
+// (SearchExcerpt), and its heading hits as their own options, indented
 // under a Haarlinie. Every row is an option of the dialog's listbox
 // (role="option"), not a tab stop: arrow keys move `aria-activedescendant`
 // on the input instead.
@@ -40,7 +46,7 @@ function SearchResultItem({
 				aria-selected={hitActive}
 				data-active={hitActive || undefined}
 				onClick={handleSelect}
-				className="flex flex-col gap-1 rounded-lg border-l-2 border-l-transparent px-3 py-2.5 data-active:border-l-primary data-active:bg-muted"
+				className={cn(ROW_CLASS_NAME, 'px-3 py-2.5')}
 			>
 				{(hit.type || hit.place) && (
 					<span className="flex items-center gap-2">
@@ -51,13 +57,7 @@ function SearchResultItem({
 					</span>
 				)}
 				<span className="font-heading text-xl text-foreground sm:text-2xl">{hit.title}</span>
-				{/* Pagefind's own excerpt HTML: text it already indexed from this site's own
-				    build, with <mark> around the matched words. 17px is the Source Text Rule's
-				    teaser minimum for Literata (kartei-design-system.md), not on the text-* scale. */}
-				<span
-					className="font-serif text-[17px] text-muted-foreground [&_mark]:bg-transparent [&_mark]:font-semibold [&_mark]:text-foreground"
-					dangerouslySetInnerHTML={{ __html: hit.excerpt }}
-				/>
+				<SearchExcerpt html={hit.excerpt} />
 			</Link>
 			{hit.subResults.length > 0 && (
 				<ul className="ml-3 flex flex-col gap-1 border-l border-border pl-3">
@@ -70,15 +70,12 @@ function SearchResultItem({
 								aria-selected={index === activeSubResultIndex}
 								data-active={index === activeSubResultIndex || undefined}
 								onClick={handleSelect}
-								className="flex flex-col gap-1 rounded-lg border-l-2 border-l-transparent px-3 py-2 data-active:border-l-primary data-active:bg-muted"
+								className={cn(ROW_CLASS_NAME, 'px-3 py-2')}
 							>
 								<span className="font-sans text-sm font-medium text-foreground">
 									{t('search.headingHit', { title: subResult.title })}
 								</span>
-								<span
-									className="font-serif text-[17px] text-muted-foreground [&_mark]:bg-transparent [&_mark]:font-semibold [&_mark]:text-foreground"
-									dangerouslySetInnerHTML={{ __html: subResult.excerpt }}
-								/>
+								<SearchExcerpt html={subResult.excerpt} />
 							</Link>
 						</li>
 					))}
