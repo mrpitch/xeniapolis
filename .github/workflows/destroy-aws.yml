@@ -62,7 +62,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
           cache-dependency-path: cdk/pnpm-lock.yaml
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION_MAIN }}
