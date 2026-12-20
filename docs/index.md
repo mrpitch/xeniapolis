@@ -11,6 +11,8 @@ re-run `docs index` after adding or moving files.
 
 - [How to add a shadcn component or Pro Block](how-to/how-to-add-a-shadcn-component.md)
 - [How to check Figma against the design specs](how-to/how-to-check-figma-against-the-design-specs.md)
+- [How to deploy to AWS](how-to/how-to-deploy-to-aws.md)
+- [How to destroy the AWS infrastructure](how-to/how-to-destroy-the-aws-infrastructure.md)
 
 ## Reference
 
@@ -41,6 +43,7 @@ re-run `docs index` after adding or moving files.
 
 - [Deploy workflow](reference/global/deploy-workflow.md)
 - [Docs tooling](reference/global/docs-tooling.md)
+- [Environment variables](reference/global/environment-variables.md)
 - [Folder structure](reference/global/folder-structure.md)
 
 ### I18n
