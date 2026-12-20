@@ -1,6 +1,5 @@
 'use client'
 
-import { Dialog } from '@base-ui/react/dialog'
 import { usePathname, useRouter } from 'next/navigation'
 import type * as React from 'react'
 import { useEffect, useId, useRef, useState } from 'react'
@@ -8,6 +7,13 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { searchDialogHandle } from '@/components/search/search-dialog-handle'
 import { flattenSearchOptions, searchOptionDomId } from '@/components/search/search-options'
 import { type SearchPhase, SearchResults } from '@/components/search/search-results'
+import {
+	Dialog,
+	DialogBackdrop,
+	DialogClose,
+	DialogPopup,
+	DialogPortal,
+} from '@/components/ui/dialog'
 import { Icon } from '@/components/ui/icons'
 import { t } from '@/lib/dictionary'
 import { preloadSearch, search, type SearchHit, type SearchPage } from '@/lib/search'
@@ -20,6 +26,25 @@ const DEBOUNCE_MS = 150
 function isEditableElement(target: EventTarget | null): boolean {
 	if (!(target instanceof HTMLElement)) return false
 	return target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable
+}
+
+// The Ergebnisse region's own fields (Figma T18 · Suche): always one phase,
+// one set of hits and one active option, so one state change moves them
+// together instead of risking a torn update across five separate setters.
+interface ResultsState {
+	phase: SearchPhase
+	hits: readonly SearchHit[]
+	total: number
+	hasMore: boolean
+	activeIndex: number
+}
+
+const HINT_STATE: ResultsState = {
+	phase: 'hint',
+	hits: [],
+	total: 0,
+	hasMore: false,
+	activeIndex: -1,
 }
 
 interface SearchDialogProps {
@@ -48,21 +73,13 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 	const previousPathnameRef = useRef(pathname)
 
 	const [query, setQuery] = useState('')
-	const [phase, setPhase] = useState<SearchPhase>('hint')
-	const [hits, setHits] = useState<readonly SearchHit[]>([])
-	const [total, setTotal] = useState(0)
-	const [hasMore, setHasMore] = useState(false)
-	const [activeIndex, setActiveIndex] = useState(-1)
+	const [results, setResults] = useState<ResultsState>(HINT_STATE)
 
 	useEffect(() => {
 		function clearOnNavigate() {
 			requestIdRef.current += 1
 			setQuery('')
-			setPhase('hint')
-			setHits([])
-			setTotal(0)
-			setHasMore(false)
-			setActiveIndex(-1)
+			setResults(HINT_STATE)
 		}
 		if (previousPathnameRef.current === pathname) return
 		previousPathnameRef.current = pathname
@@ -84,16 +101,12 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 	useEffect(() => {
 		function resetToHint() {
 			requestIdRef.current += 1
-			setPhase('hint')
-			setHits([])
-			setTotal(0)
-			setHasMore(false)
-			setActiveIndex(-1)
+			setResults(HINT_STATE)
 		}
 
 		function startLoading() {
 			requestIdRef.current += 1
-			setPhase('loading')
+			setResults((previous) => ({ ...previous, phase: 'loading' }))
 			return requestIdRef.current
 		}
 
@@ -109,15 +122,17 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 				(response) => {
 					if (requestIdRef.current !== requestId) return
 					loadMoreRef.current = response.loadMore
-					setHits(response.hits)
-					setTotal(response.total)
-					setHasMore(response.hasMore)
-					setActiveIndex(response.hits.length > 0 ? 0 : -1)
-					setPhase(response.total === 0 ? 'empty' : 'results')
+					setResults({
+						phase: response.total === 0 ? 'empty' : 'results',
+						hits: response.hits,
+						total: response.total,
+						hasMore: response.hasMore,
+						activeIndex: response.hits.length > 0 ? 0 : -1,
+					})
 				},
 				() => {
 					if (requestIdRef.current !== requestId) return
-					setPhase('error')
+					setResults((previous) => ({ ...previous, phase: 'error' }))
 				},
 			)
 		}, DEBOUNCE_MS)
@@ -148,23 +163,32 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 		const loadMore = loadMoreRef.current
 		if (!loadMore) return
 		const page = await loadMore()
-		setHits((previous) => [...previous, ...page.hits])
-		setHasMore(page.hasMore)
+		setResults((previous) => ({
+			...previous,
+			hits: [...previous.hits, ...page.hits],
+			hasMore: page.hasMore,
+		}))
 	}
 
 	function handleInputKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-		if (phase !== 'results') return
-		const options = flattenSearchOptions(hits)
+		if (results.phase !== 'results') return
+		const options = flattenSearchOptions(results.hits)
 
 		if (event.key === 'ArrowDown') {
 			event.preventDefault()
-			setActiveIndex((index) => Math.min(index + 1, options.length - 1))
+			setResults((previous) => ({
+				...previous,
+				activeIndex: Math.min(previous.activeIndex + 1, options.length - 1),
+			}))
 		} else if (event.key === 'ArrowUp') {
 			event.preventDefault()
-			setActiveIndex((index) => (index <= 0 ? -1 : index - 1))
+			setResults((previous) => ({
+				...previous,
+				activeIndex: previous.activeIndex <= 0 ? -1 : previous.activeIndex - 1,
+			}))
 		} else if (event.key === 'Enter') {
 			event.preventDefault()
-			const target = options[activeIndex] ?? options[0]
+			const target = options[results.activeIndex] ?? options[0]
 			if (!target) return
 			searchDialogHandle.close()
 			router.push(target.url)
@@ -172,27 +196,28 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 	}
 
 	// 640px and the 720px max height are the dialog's own measurements (Figma
-	// T18 · Suche · Entscheidung und Verhalten, "Layout and tokens").
-
+	// T18 · Suche · Entscheidung und Verhalten, "Layout and tokens"); the rest
+	// of DialogPopup's own default className covers position, colour and
+	// transition.
 	const popupClassName =
-		'fixed inset-0 z-50 flex h-dvh w-full flex-col bg-popover text-popover-foreground transition duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 sm:inset-x-0 sm:inset-y-auto sm:top-24 sm:bottom-auto sm:mx-auto sm:h-auto sm:max-h-[min(720px,calc(100dvh-9rem))] sm:w-[640px] sm:rounded-xl sm:border sm:border-border'
+		'inset-0 flex h-dvh w-full flex-col sm:inset-x-0 sm:inset-y-auto sm:top-24 sm:bottom-auto sm:mx-auto sm:h-auto sm:max-h-[min(720px,calc(100dvh-9rem))] sm:w-[640px] sm:rounded-xl sm:border sm:border-border'
 
 	const statusText =
-		phase === 'hint'
+		results.phase === 'hint'
 			? t('search.status.minLength')
-			: phase === 'loading'
+			: results.phase === 'loading'
 				? t('search.status.loading')
-				: phase === 'error'
+				: results.phase === 'error'
 					? t('search.status.error')
-					: total === 0
+					: results.total === 0
 						? t('search.status.noResults', { query })
-						: t('search.status.results', { count: total, query })
+						: t('search.status.results', { count: results.total, query })
 
 	return (
-		<Dialog.Root handle={searchDialogHandle} onOpenChange={handleOpenChange}>
-			<Dialog.Portal>
-				<Dialog.Backdrop className="fixed inset-0 z-50 bg-foreground/50 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-				<Dialog.Popup
+		<Dialog handle={searchDialogHandle} onOpenChange={handleOpenChange}>
+			<DialogPortal>
+				<DialogBackdrop />
+				<DialogPopup
 					aria-label={t('search.dialogTitle')}
 					initialFocus={inputRef}
 					className={popupClassName}
@@ -203,9 +228,11 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 							ref={inputRef}
 							role="combobox"
 							aria-autocomplete="list"
-							aria-expanded={phase === 'results' || phase === 'empty'}
+							aria-expanded={results.phase === 'results' || results.phase === 'empty'}
 							aria-controls={listboxId}
-							aria-activedescendant={activeIndex >= 0 ? searchOptionDomId(activeIndex) : undefined}
+							aria-activedescendant={
+								results.activeIndex >= 0 ? searchOptionDomId(results.activeIndex) : undefined
+							}
 							value={query}
 							onChange={handleQueryChange}
 							onKeyDown={handleInputKeyDown}
@@ -228,12 +255,12 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 						>
 							{t('search.hints.escKey')}
 						</kbd>
-						<Dialog.Close
+						<DialogClose
 							aria-label={t('search.close')}
 							className="shrink-0 text-muted-foreground hover:text-foreground sm:hidden"
 						>
 							<Icon iconName="x" className="size-5" />
-						</Dialog.Close>
+						</DialogClose>
 					</div>
 
 					<div
@@ -246,12 +273,12 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 
 					<SearchResults
 						id={listboxId}
-						phase={phase}
-						hits={hits}
-						hasMore={hasMore}
-						shownCount={hits.length}
-						total={total}
-						activeIndex={activeIndex}
+						phase={results.phase}
+						hits={results.hits}
+						hasMore={results.hasMore}
+						shownCount={results.hits.length}
+						total={results.total}
+						activeIndex={results.activeIndex}
 						bibliothekUrl={bibliothekUrl}
 						stadtplanUrl={stadtplanUrl}
 						onExampleSelect={handleExampleSelect}
@@ -275,9 +302,9 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 							{t('search.hints.close')}
 						</span>
 					</div>
-				</Dialog.Popup>
-			</Dialog.Portal>
-		</Dialog.Root>
+				</DialogPopup>
+			</DialogPortal>
+		</Dialog>
 	)
 }
 
