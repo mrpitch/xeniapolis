@@ -16,17 +16,17 @@ The Next.js app reads no environment variables at runtime. Everything below belo
 
 `cdk/lib/config.ts` reads these through `loadConfig()` and throws `Missing env: <NAME>` for any that is unset or empty. Locally they come from the gitignored `cdk/.env.cdk` (copy `cdk/.env.cdk.example`). In CI they are GitHub Actions repository variables of the same name; `dotenv` does not override values already in the environment.
 
-| Variable           | Required | Used for                                                          | Example                                       |
-| ------------------ | -------- | ----------------------------------------------------------------- | --------------------------------------------- |
-| `DOMAIN_NAME`      | yes      | Domain of the certificate, the distribution and the alias records | `atelier-fuer-innovationen.mrpitch.rocks`     |
+| Variable           | Required | Used for                                                                 | Example                                                                               |
+| ------------------ | -------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `DOMAIN_NAME`      | yes      | Domain of the certificate, the distribution and the alias records        | `atelier-fuer-innovationen.mrpitch.rocks`                                             |
 | `CERTIFICATE_ARN`  | yes      | ARN of the live ACM certificate in `us-east-1`, referenced by the stacks | `arn:aws:acm:us-east-1:123456789012:certificate/00000000-0000-0000-0000-000000000000` |
-| `HOSTED_ZONE_ID`   | yes      | Route53 hosted zone that holds the records                        | `Z0123456789EXAMPLE`                       |
-| `HOSTED_ZONE_NAME` | yes      | Name of that zone                                                 | `mrpitch.rocks`                               |
-| `AWS_REGION_CERT`  | yes      | Region of `XeniapolisCertStack`; CloudFront needs `us-east-1`     | `us-east-1`                                   |
-| `AWS_REGION_MAIN`  | yes      | Region of `XeniapolisStack`; also the region the workflows use    | `eu-central-1`                                |
-| `BUCKET_NAME`      | yes      | Name of the S3 bucket                                             | `atelier-fuer-innovationen`                   |
-| `DEPLOY_ROLE_NAME` | yes      | Name of the IAM role the stack creates for GitHub Actions         | `xeniapolis-github-deploy`                    |
-| `DEPLOY_REPO_REF`  | yes      | OIDC `sub` the role trusts, which fixes the ref a run must use    | `repo:mrpitch/xeniapolis:ref:refs/heads/main` |
+| `HOSTED_ZONE_ID`   | yes      | Route53 hosted zone that holds the records                               | `Z0123456789EXAMPLE`                                                               |
+| `HOSTED_ZONE_NAME` | yes      | Name of that zone                                                        | `mrpitch.rocks`                                                                       |
+| `AWS_REGION_CERT`  | yes      | Region of `XeniapolisCertStack`; CloudFront needs `us-east-1`            | `us-east-1`                                                                           |
+| `AWS_REGION_MAIN`  | yes      | Region of `XeniapolisStack`; also the region the workflows use           | `eu-central-1`                                                                        |
+| `BUCKET_NAME`      | yes      | Name of the S3 bucket                                                    | `atelier-fuer-innovationen`                                                           |
+| `DEPLOY_ROLE_NAME` | yes      | Name of the IAM role the stack creates for GitHub Actions                | `xeniapolis-github-deploy`                                                            |
+| `DEPLOY_REPO_REF`  | yes      | OIDC `sub` the role trusts, which fixes the ref a run must use           | `repo:mrpitch/xeniapolis:ref:refs/heads/main`                                         |
 
 `cdk/bin/cdk.ts` also reads `CDK_DEFAULT_ACCOUNT` for the stack account. The CDK CLI takes it from your credentials; `cdk bootstrap` and the first manual deploy pass it explicitly ([How to deploy to AWS](../../how-to/how-to-deploy-to-aws.md#one-time-setup)).
 
