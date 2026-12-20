@@ -1,11 +1,11 @@
 'use client'
 
-import { Dialog } from '@base-ui/react/dialog'
 import { cn } from 'cn'
 import type * as React from 'react'
 
 import { searchDialogHandle } from '@/components/search/search-dialog-handle'
 import { Button } from '@/components/ui/button'
+import { DialogTrigger } from '@/components/ui/dialog'
 import { Icon } from '@/components/ui/icons'
 import { t } from '@/lib/dictionary'
 import { useHydrated } from '@/lib/hooks/use-hydrated'
@@ -21,7 +21,7 @@ function SearchTrigger({ className, ...props }: React.ComponentProps<'button'>) 
 
 	return (
 		<>
-			<Dialog.Trigger
+			<DialogTrigger
 				handle={searchDialogHandle}
 				render={
 					<Button
@@ -35,7 +35,7 @@ function SearchTrigger({ className, ...props }: React.ComponentProps<'button'>) 
 				}
 			>
 				<Icon iconName="search" />
-			</Dialog.Trigger>
+			</DialogTrigger>
 			{!hydrated && <noscript>{t('search.needsJavaScript')}</noscript>}
 		</>
 	)

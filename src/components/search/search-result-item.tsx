@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { searchDialogHandle } from '@/components/search/search-dialog-handle'
 import { Badge } from '@/components/ui/badge'
+import { t } from '@/lib/dictionary'
 import type { SearchHit } from '@/lib/search'
 
 interface SearchResultItemProps {
@@ -69,7 +70,7 @@ function SearchResultItem({
 								className="flex flex-col gap-1 rounded-lg border-l-2 border-l-transparent px-3 py-2 data-active:border-l-primary data-active:bg-muted"
 							>
 								<span className="font-sans text-sm font-medium text-foreground">
-									# {subResult.title}
+									{t('search.headingHit', { title: subResult.title })}
 								</span>
 								<span
 									className="font-serif text-[17px] text-muted-foreground [&_mark]:bg-transparent [&_mark]:font-semibold [&_mark]:text-foreground"

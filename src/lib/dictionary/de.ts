@@ -397,6 +397,7 @@ export const de = {
 	'search.hints.open': 'Öffnen',
 	'search.hints.close': 'Schließen',
 	'search.hints.escKey': 'Esc',
+	'search.headingHit': '# {title}',
 	'search.resultType.kapitel': 'Kapitel',
 	'search.resultType.abschnitt': 'Abschnitt',
 	'search.resultType.dossier': 'Dossier',
