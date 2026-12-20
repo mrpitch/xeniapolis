@@ -163,10 +163,13 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 		const loadMore = loadMoreRef.current
 		if (!loadMore) return
 		const page = await loadMore()
+		// The first new result becomes the active option, so the arrow keys and
+		// Enter carry on from where the new page starts.
 		setResults((previous) => ({
 			...previous,
 			hits: [...previous.hits, ...page.hits],
 			hasMore: page.hasMore,
+			activeIndex: flattenSearchOptions(previous.hits).length,
 		}))
 	}
 

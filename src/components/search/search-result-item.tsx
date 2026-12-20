@@ -15,8 +15,8 @@ interface SearchResultItemProps {
 
 // One Treffer (Figma T18 · Suche · Treffer): the type Badge and place meta,
 // the title, the excerpt with Pagefind's own <mark> highlighting (SemiBold
-// Graphit, no highlight colour — styled in globals.css, `mark` inside this
-// component only), and its heading hits as their own options, indented
+// Graphit, no highlight colour — styled by the [&_mark] classes on each excerpt
+// span below), and its heading hits as their own options, indented
 // under a Haarlinie. Every row is an option of the dialog's listbox
 // (role="option"), not a tab stop: arrow keys move `aria-activedescendant`
 // on the input instead.
