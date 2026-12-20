@@ -206,7 +206,7 @@ function SearchDialog({ fallbackLinks }: SearchDialogProps) {
 							role="combobox"
 							aria-autocomplete="list"
 							aria-label={t('search.inputLabel')}
-							aria-expanded={results.phase === 'results' || results.phase === 'empty'}
+							aria-expanded={results.phase === 'results'}
 							aria-controls={listboxId}
 							aria-activedescendant={
 								results.activeIndex >= 0 ? searchOptionDomId(results.activeIndex) : undefined

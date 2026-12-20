@@ -9,3 +9,18 @@ function cleanValue(value: string): string {
 export function pagefindMeta(type: string, place?: string): string {
 	return place ? `type:${cleanValue(type)}, place:${cleanValue(place)}` : `type:${cleanValue(type)}`
 }
+
+// Pagefind's JS API hands a page that sets both keys back as one string in
+// `meta.type` (`Abschnitt, place:Wertschöpfung`) with `meta.place` undefined.
+// Splits it again so the badge and meta line (and the option's accessible
+// name) read the type and the place apart.
+export function parsePagefindMeta(
+	type: string | undefined,
+	place: string | undefined,
+): { type: string | undefined; place: string | undefined } {
+	if (place !== undefined || type === undefined) return { type, place }
+	const separator = ', place:'
+	const at = type.indexOf(separator)
+	if (at === -1) return { type, place }
+	return { type: type.slice(0, at), place: type.slice(at + separator.length) }
+}

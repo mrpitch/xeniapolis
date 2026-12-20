@@ -4,6 +4,7 @@ import {
 	type PagefindResultRef,
 	type PagefindSearchResponse,
 } from './pagefind-client'
+import { parsePagefindMeta } from './pagefind-meta'
 import { rewriteQuery } from './rewrite-query'
 import type { SearchHit, SearchPage, SearchResponse, SearchSubResult } from './types'
 
@@ -21,12 +22,13 @@ function toSubResult(raw: PagefindResultData['sub_results'][number]): SearchSubR
 }
 
 function toHit(id: string, data: PagefindResultData): SearchHit {
+	const { type, place } = parsePagefindMeta(data.meta.type, data.meta.place)
 	return {
 		id,
 		url: toSiteUrl(data.url),
 		title: data.meta.title ?? '',
-		type: data.meta.type,
-		place: data.meta.place,
+		type,
+		place,
 		excerpt: data.excerpt,
 		subResults: data.sub_results.map(toSubResult),
 	}
