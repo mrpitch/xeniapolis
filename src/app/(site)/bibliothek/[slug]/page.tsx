@@ -6,6 +6,7 @@ import { DossierDetail } from '@/components/dossier/dossier-detail'
 import { MosaikBausteinDetail } from '@/components/mosaik-baustein/mosaik-baustein-detail'
 import { contentGraph, urlFromSegments, urlSegments } from '@/lib/content'
 import { t } from '@/lib/dictionary'
+import { pagefindMeta } from '@/lib/search'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 // Aufsatz, Dossier and Mosaik-Baustein all resolve to `/bibliothek/{slug}`
@@ -48,8 +49,11 @@ export default async function BibliothekSlugPage({ params }: PageProps<'/bibliot
 				? t('search.resultType.dossier')
 				: t('search.resultType.mosaikBaustein')
 
+	const viertelId = resolved.kind === 'mosaikBaustein' ? undefined : resolved.document.viertelId
+	const place = viertelId ? contentGraph().getViertel(viertelId)?.title : undefined
+
 	return (
-		<main data-pagefind-meta={`type:${type}`}>
+		<main data-pagefind-meta={pagefindMeta(type, place)}>
 			{resolved.kind === 'aufsatz' ? (
 				<AufsatzDetail aufsatz={resolved.document} />
 			) : resolved.kind === 'dossier' ? (

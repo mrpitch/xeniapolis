@@ -20,6 +20,7 @@ function toHit(id: string, data: PagefindResultData): SearchHit {
 		url: toSiteUrl(data.url),
 		title: data.meta.title ?? '',
 		type: data.meta.type ?? '',
+		place: data.meta.place ?? '',
 		excerpt: data.excerpt,
 		subResults: data.sub_results.map(toSubResult),
 	}
