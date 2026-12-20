@@ -39,6 +39,7 @@ re-run `docs index` after adding or moving files.
 
 ### Global
 
+- [Deploy workflow](reference/global/deploy-workflow.md)
 - [Docs tooling](reference/global/docs-tooling.md)
 - [Folder structure](reference/global/folder-structure.md)
 
