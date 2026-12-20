@@ -97,7 +97,12 @@ function InhaltsseiteLayout({
 				</details>
 			)}
 			{leftRail && (
-				<aside data-slot="inhaltsseite-left-rail" className="hidden min-w-0 lg:block">
+				<aside
+					data-slot="inhaltsseite-left-rail"
+					// Sticky while the text scrolls; max-h + overflow keep a tall rail scrollable.
+					// eslint-disable-next-line restrictions/arbitrary-size-classes
+					className="hidden min-w-0 lg:sticky lg:top-6 lg:block lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto"
+				>
 					<RailHeading>{leftRailLabel}</RailHeading>
 					{leftRail}
 				</aside>
@@ -114,7 +119,12 @@ function InhaltsseiteLayout({
 			{rightRail && (
 				<aside
 					data-slot="inhaltsseite-right-rail"
-					className={cn('min-w-0', leftRail ? 'lg:col-start-2 xl:col-start-3' : 'xl:col-start-2')}
+					// Below xl the rail sits under the text, so it only sticks beside it.
+					className={cn(
+						// eslint-disable-next-line restrictions/arbitrary-size-classes
+						'min-w-0 xl:sticky xl:top-6 xl:max-h-[calc(100dvh-3rem)] xl:overflow-y-auto',
+						leftRail ? 'lg:col-start-2 xl:col-start-3' : 'xl:col-start-2',
+					)}
 				>
 					<RailHeading>{rightRailLabel}</RailHeading>
 					{rightRail}
