@@ -10,7 +10,7 @@ authoritative: true
 
 # Search index
 
-`pnpm build` ends with a German [Pagefind](https://pagefind.app) index in `out/pagefind/`. The decision is [ADR-0006](../../adr/adr-0006-search-with-pagefind-and-own-ui.md). The search UI that queries the index is a separate piece of work.
+`pnpm build` ends with a German [Pagefind](https://pagefind.app) index in `out/pagefind/`. The decision is [ADR-0006](../../adr/adr-0006-search-with-pagefind-and-own-ui.md). The search UI that queries the index is a separate piece of work; the query-rewrite layer it uses to work around Pagefind's literal matching is documented in [Search query-rewrite vocabulary](search-vocabulary.md).
 
 ## Build steps
 

@@ -1,4 +1,10 @@
-import { loadPagefind, type PagefindResultData, type PagefindResultRef } from './pagefind-client'
+import {
+	loadPagefind,
+	type PagefindResultData,
+	type PagefindResultRef,
+	type PagefindSearchResponse,
+} from './pagefind-client'
+import { rewriteQuery } from './rewrite-query'
 import type { SearchHit, SearchPage, SearchResponse, SearchSubResult } from './types'
 
 // Figma T18 · Suche · Treffer: "5 per page, Mehr anzeigen".
@@ -26,6 +32,22 @@ function toHit(id: string, data: PagefindResultData): SearchHit {
 	}
 }
 
+// De-duplicates by id, keeping each hit's first occurrence: the rewritten
+// query it came from (`queries`' order, original query first) decides whose
+// excerpt wins when more than one query matches the same page.
+function mergeResults(resultSets: readonly PagefindSearchResponse[]): readonly PagefindResultRef[] {
+	const seen = new Set<string>()
+	const merged: PagefindResultRef[] = []
+	for (const { results } of resultSets) {
+		for (const ref of results) {
+			if (seen.has(ref.id)) continue
+			seen.add(ref.id)
+			merged.push(ref)
+		}
+	}
+	return merged
+}
+
 async function resolvePage(
 	refs: readonly PagefindResultRef[],
 	offset: number,
@@ -35,14 +57,24 @@ async function resolvePage(
 	return { hits, hasMore: offset + slice.length < refs.length }
 }
 
-// The one function every caller uses to query the index (ADR-0006), so a
-// query-rewrite layer can slot in here later without the UI changing. Pages
-// come 5 at a time: `loadMore` resolves the next slice of the same result
-// set Pagefind already returned, not a new query — the ids are already
-// known, only their fragments (`.data()`) still have to load.
+// The one function every caller uses to query the index (ADR-0006). The
+// query-rewrite layer (#283) lives here: `rewriteQuery` expands the typed
+// query to its vocabulary variants, every variant goes to Pagefind, and the
+// results merge back into one list the UI never sees as separate queries.
+// A query that still has no results after every variant is logged to the
+// console in dev builds, so the vocabulary can be calibrated on real misses
+// — never in production, where nobody reads it. Pages come 5 at a time:
+// `loadMore` resolves the next slice of the same result set Pagefind already
+// returned, not a new query — the ids are already known, only their
+// fragments (`.data()`) still have to load.
 export async function search(query: string): Promise<SearchResponse> {
 	const pagefind = await loadPagefind()
-	const { results } = await pagefind.search(query)
+	const queries = rewriteQuery(query)
+	const resultSets = await Promise.all(queries.map((q) => pagefind.search(q)))
+	const results = mergeResults(resultSets)
+	if (results.length === 0 && process.env.NODE_ENV === 'development') {
+		console.log(`search: no results for "${query}" (tried: ${queries.join(', ')})`)
+	}
 	let loaded = 0
 
 	async function nextPage(): Promise<SearchPage> {
