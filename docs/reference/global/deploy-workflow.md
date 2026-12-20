@@ -25,9 +25,9 @@ authoritative: true
 
 `site` is true when a push touches anything outside `cdk/`, `docs/`, `.github/`, `.epic-notes/` and root Markdown files. `cdk` is true when it touches `cdk/`. A push that touches neither deploys nothing.
 
-## Repository variables
+## Repository variables and secret
 
-`AWS_ACCOUNT_ID` plus the names `cdk/lib/config.ts` reads: `DOMAIN_NAME`, `HOSTED_ZONE_ID`, `HOSTED_ZONE_NAME`, `AWS_REGION_CERT`, `AWS_REGION_MAIN`, `BUCKET_NAME`, `DEPLOY_ROLE_NAME`, `DEPLOY_REPO_REF`. See `cdk/.env.cdk.example`.
+The role to assume is the secret `AWS_DEPLOY_ROLE_ARN`. The repository variables are the names `cdk/lib/config.ts` reads: `DOMAIN_NAME`, `HOSTED_ZONE_ID`, `HOSTED_ZONE_NAME`, `AWS_REGION_CERT`, `AWS_REGION_MAIN`, `BUCKET_NAME`, `DEPLOY_ROLE_NAME`, `DEPLOY_REPO_REF`. See `cdk/.env.cdk.example`. The role trusts only `DEPLOY_REPO_REF`, so a manual run has to start from `main`.
 
 ## Caching and invalidation
 
