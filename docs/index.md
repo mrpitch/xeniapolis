@@ -11,6 +11,7 @@ re-run `docs index` after adding or moving files.
 
 - [How to add a shadcn component or Pro Block](how-to/how-to-add-a-shadcn-component.md)
 - [How to check Figma against the design specs](how-to/how-to-check-figma-against-the-design-specs.md)
+- [How to run the production cutover](how-to/how-to-run-the-production-cutover.md)
 
 ## Reference
 

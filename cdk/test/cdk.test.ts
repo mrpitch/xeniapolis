@@ -9,7 +9,7 @@ const hostedZoneId = 'Z101967436NINE8V1MY7N'
 const hostedZoneName = 'mrpitch.rocks'
 const repoRef = 'repo:mrpitch/xeniapolis:ref:refs/heads/main'
 
-function createStacks() {
+function createStacks(phase?: 'import' | 'converged') {
 	const app = new cdk.App()
 	const certStack = new XeniapolisCertStack(app, 'XeniapolisCertStack', {
 		env: { account, region: 'us-east-1' },
@@ -28,6 +28,7 @@ function createStacks() {
 		githubRepoRef: repoRef,
 		regionCert: 'us-east-1',
 		regionMain: 'eu-central-1',
+		phase,
 	})
 	return {
 		certStack,
@@ -64,11 +65,11 @@ describe('XeniapolisCertStack', () => {
 	})
 })
 
-describe('XeniapolisStack', () => {
+describe('XeniapolisStack (import phase: the live configuration)', () => {
 	let main: Template
 
 	beforeAll(() => {
-		;({ mainTemplate: main } = createStacks())
+		;({ mainTemplate: main } = createStacks('import'))
 	})
 
 	test('bucket blocks all public access and is retained', () => {
@@ -207,5 +208,84 @@ describe('XeniapolisStack', () => {
 		for (const name of ['BucketName', 'DistributionId', 'DistributionDomain', 'DeployRoleArn']) {
 			main.hasOutput(name, {})
 		}
+	})
+})
+
+describe('XeniapolisStack (converged phase: the target configuration)', () => {
+	let main: Template
+
+	beforeAll(() => {
+		;({ mainTemplate: main } = createStacks())
+	})
+
+	test('converged is the default phase', () => {
+		const explicit = createStacks('converged').mainTemplate.toJSON()
+		expect(createStacks().mainTemplate.toJSON()).toEqual(explicit)
+	})
+
+	test('default root object is index.html', () => {
+		main.hasResourceProperties('AWS::CloudFront::Distribution', {
+			DistributionConfig: Match.objectLike({ DefaultRootObject: 'index.html' }),
+		})
+	})
+
+	test('403 and 404 map to the 404 page with status 404', () => {
+		main.hasResourceProperties('AWS::CloudFront::Distribution', {
+			DistributionConfig: Match.objectLike({
+				CustomErrorResponses: Match.arrayWith([
+					Match.objectLike({
+						ErrorCode: 403,
+						ResponseCode: 404,
+						ResponsePagePath: '/404.html',
+					}),
+					Match.objectLike({
+						ErrorCode: 404,
+						ResponseCode: 404,
+						ResponsePagePath: '/404.html',
+					}),
+				]),
+			}),
+		})
+	})
+
+	test('the response-headers policy is attached to the default behavior', () => {
+		main.hasResourceProperties('AWS::CloudFront::Distribution', {
+			DistributionConfig: Match.objectLike({
+				DefaultCacheBehavior: Match.objectLike({
+					ResponseHeadersPolicyId: { Ref: Match.stringLikeRegexp('^SecurityHeadersPolicy') },
+				}),
+			}),
+		})
+	})
+
+	test('the Function serves flat files: /foo becomes /foo.html, / becomes /index.html', () => {
+		const fn = Object.values(main.findResources('AWS::CloudFront::Function'))[0]
+		expect(fn.Properties.Name).toBe('RewriteSPAUrls')
+		const code: string = fn.Properties.FunctionCode
+		const handler = new Function(`${code}; return handler;`)() as (event: {
+			request: { uri: string }
+		}) => { uri: string }
+		const rewrite = (uri: string) => handler({ request: { uri } }).uri
+		expect(rewrite('/')).toBe('/index.html')
+		expect(rewrite('/viertel')).toBe('/viertel.html')
+		expect(rewrite('/viertel/kapitel')).toBe('/viertel/kapitel.html')
+		expect(rewrite('/viertel/')).toBe('/viertel.html')
+		expect(rewrite('/_next/static/chunk.js')).toBe('/_next/static/chunk.js')
+		expect(rewrite('/sitemap.xml')).toBe('/sitemap.xml')
+		expect(rewrite('/index.html')).toBe('/index.html')
+	})
+
+	test('keeps what the import fixed: origin ID, alias, bucket, OAC', () => {
+		main.hasResourceProperties('AWS::CloudFront::Distribution', {
+			DistributionConfig: Match.objectLike({
+				Aliases: [domainName],
+				Origins: [
+					Match.objectLike({
+						Id: 'atelier-fuer-innovationen.s3-website.eu-central-1.amazonaws.com',
+					}),
+				],
+			}),
+		})
+		main.hasResource('AWS::S3::Bucket', { DeletionPolicy: 'Retain' })
 	})
 })
