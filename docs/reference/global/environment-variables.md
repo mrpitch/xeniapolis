@@ -32,7 +32,7 @@ The Next.js app reads no environment variables at runtime. Everything below belo
 
 ## GitHub Actions variables
 
-Repository variables. The `cdk` job of `deploy.yml` and the `destroy` job of `destroy-aws.yml` pass all eight CDK variables above to the CDK. Every job that assumes the role also reads `AWS_REGION_MAIN` as its region.
+Repository variables. The `cdk` job of `deploy.yml` and the `destroy` job of `destroy-aws.yml` pass all nine CDK variables above to the CDK. Every job that assumes the role also reads `AWS_REGION_MAIN` as its region.
 
 ## GitHub Actions secret
 
