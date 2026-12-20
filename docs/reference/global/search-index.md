@@ -1,7 +1,7 @@
 ---
 type: reference
 title: Search index
-description: How pnpm build produces the German Pagefind index in out/, what it leaves out and why, the search:check backstop, and how to try search on a served build because next dev has none.
+description: How pnpm build produces the German Pagefind index in out/, what it leaves out and why, the search:check and search:budget backstops, and how to try search on a served build because next dev has none.
 tags: [search, pagefind, static-export, build]
 status: stable
 last_reviewed: 2026-12-20
@@ -14,12 +14,13 @@ authoritative: true
 
 ## Build steps
 
-The `build` script runs `pages:check`, then `search:index`, then `search:check`, then `export:flat-check`.
+The `build` script runs `pages:check`, then `search:index`, then `search:budget`, then `search:check`, then `export:flat-check`.
 
-| Script              | Does                                                                                                   |
-| ------------------- | ------------------------------------------------------------------------------------------------------ |
-| `pnpm search:index` | Runs the Pagefind CLI over `out/`, with the settings in `pagefind.yml`. Needs a finished `next build`. |
-| `pnpm search:check` | Reads the fragments in `out/pagefind/` and checks them against the built HTML (see below).             |
+| Script               | Does                                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------------ |
+| `pnpm search:index`  | Runs the Pagefind CLI over `out/`, with the settings in `pagefind.yml`. Needs a finished `next build`. |
+| `pnpm search:budget` | Sums the bytes under `out/pagefind/` and fails once the total passes a fixed limit (see below).        |
+| `pnpm search:check`  | Reads the fragments in `out/pagefind/` and checks them against the built HTML (see below).             |
 
 Pagefind is a pinned dev dependency (exact version in `package.json`). `search:index` takes no list of pages: it indexes every `.html` file in `out/`, so a new page is in the index on the next build.
 
@@ -55,6 +56,19 @@ A new block that repeats links or titles from other pages (a related list, a nei
 - the index holds a URL that is not a built page.
 
 `scripts/search-check.test.ts` covers each failure on small fixtures in `scripts/__fixtures__/search-check/`.
+
+## The size budget
+
+`search:budget` sums the bytes of every file under `out/pagefind/` (chunks, fragments, metadata and the Pagefind JS/CSS assets) and fails the build once that total passes a fixed limit, reporting both the total size and the chunk count (the `*.pf_index` files under `out/pagefind/index/`) so a regression can be traced to a cause: more chunks points at more or larger content, the same chunk count with a bigger total points at the fixed Pagefind assets (a version bump).
+
+The limit, `DEFAULT_LIMIT_BYTES` in `scripts/search-budget-check.mts`, is fixed from a real measurement, not recomputed per build:
+
+- Measured 2026-12-20 on the full site build (276 pages): 1,706,318 bytes total, 16 index chunks.
+- The limit is 7 MiB (7,340,032 bytes), about 4.3x that measurement. ADR-0006 already uses 4x corpus growth to size other engines in its "Considered Options", so the budget reuses that headroom here.
+
+Raising the limit is a deliberate change: measure the new built index (`du -sh out/pagefind` or sum `out/pagefind/**` with `find -printf '%s\n'`), update this section with the new measurement and date, and move `DEFAULT_LIMIT_BYTES` with the same reasoning.
+
+`scripts/search-budget-check.test.ts` covers under, at and over the limit on fabricated fixture directories, passing a limit as the script's second CLI argument (`node search-budget-check.mts <outDir> <limitBytes>`) so the tests stay independent of the real measurement above.
 
 ## Try search on a served build
 
