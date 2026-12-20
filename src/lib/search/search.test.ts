@@ -129,6 +129,58 @@ describe('search', () => {
 	})
 })
 
+describe('search: query-rewrite merge (#283)', () => {
+	it('queries Pagefind once per rewritten variant and merges distinct hits, original query first', async () => {
+		const searchFn = vi.fn((term: string) =>
+			Promise.resolve({
+				results:
+					term === 'Tür'
+						? [fakeResult('tür-hit', fakeData({ slug: 'tuer-seite' }))]
+						: term === 'thür'
+							? [fakeResult('thür-hit', fakeData({ slug: 'thuer-seite' }))]
+							: [],
+			}),
+		)
+		stubPagefind({ search: searchFn })
+
+		const response = await search('Tür')
+
+		expect(searchFn).toHaveBeenCalledWith('Tür')
+		expect(searchFn).toHaveBeenCalledWith('thür')
+		expect(searchFn).toHaveBeenCalledTimes(2)
+		expect(response.hits.map((hit) => hit.id)).toEqual(['tür-hit', 'thür-hit'])
+	})
+
+	it('de-duplicates a hit both the original query and a variant find, keeping one copy', async () => {
+		const searchFn = vi.fn().mockResolvedValue({
+			results: [fakeResult('shared-hit', fakeData())],
+		})
+		stubPagefind({ search: searchFn })
+
+		const response = await search('Tür')
+
+		expect(response.total).toBe(1)
+		expect(response.hits).toHaveLength(1)
+	})
+
+	it('logs an exhausted query with no results to the console in dev builds only', async () => {
+		stubPagefind({ search: vi.fn().mockResolvedValue({ results: [] }) })
+		const log = vi.spyOn(console, 'log').mockImplementation(() => undefined)
+
+		vi.stubEnv('NODE_ENV', 'development')
+		await search('qqzzxxnonexistentgibberish')
+		expect(log).toHaveBeenCalledWith(expect.stringContaining('qqzzxxnonexistentgibberish'))
+
+		log.mockClear()
+		vi.stubEnv('NODE_ENV', 'production')
+		await search('qqzzxxnonexistentgibberish')
+		expect(log).not.toHaveBeenCalled()
+
+		log.mockRestore()
+		vi.unstubAllEnvs()
+	})
+})
+
 describe('preloadSearch', () => {
 	it('loads Pagefind and asks it to preload, without running a search', async () => {
 		const preload = vi.fn().mockResolvedValue(undefined)

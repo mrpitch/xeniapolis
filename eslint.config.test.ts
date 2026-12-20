@@ -11,13 +11,17 @@ async function ruleIdsFor(code: string, filePath: string): Promise<(string | nul
 }
 
 describe('content-graph boundaries', () => {
+	// This is the first `lintText` call in the file, so it pays ESLint's
+	// one-time project setup cost (building the TypeScript program over the
+	// whole repo) — a cost the default 5s test timeout doesn't leave enough
+	// room for once the full suite is running under load.
 	it('fails fs access outside src/lib/content', async () => {
 		const ruleIds = await ruleIdsFor(
 			`import fs from 'node:fs'\nconsole.log(fs)\n`,
 			'src/app/foo.ts',
 		)
 		expect(ruleIds).toContain('restrictions/content-fs-imports')
-	})
+	}, 20000)
 
 	it('passes fs access inside src/lib/content', async () => {
 		const ruleIds = await ruleIdsFor(
