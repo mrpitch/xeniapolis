@@ -32,6 +32,7 @@ import {
 	CHRONIK_SEITE_ID,
 	contentGraph,
 	MITWIRKENDE_SEITE_ID,
+	placeOf,
 	RUNDGAENGE_SEITE_ID,
 	SITEMAP_SEITE_ID,
 	STADT_SEITE_ID,
@@ -40,6 +41,7 @@ import {
 	urlSegments,
 } from '@/lib/content'
 import { t } from '@/lib/dictionary'
+import { pagefindMeta } from '@/lib/search'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 import { bodyImageComponents } from '@/mdx-components'
 
@@ -251,7 +253,9 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'aufsatz':
 			return (
 				<SiteShell>
-					<main data-pagefind-meta={`type:${t('aufsatz.type')}`}>
+					<main
+						data-pagefind-meta={pagefindMeta(t('aufsatz.type'), placeOf(contentGraph(), resolved))}
+					>
 						<AufsatzDetail aufsatz={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -259,7 +263,12 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'dossier':
 			return (
 				<SiteShell>
-					<main data-pagefind-meta={`type:${t('search.resultType.dossier')}`}>
+					<main
+						data-pagefind-meta={pagefindMeta(
+							t('search.resultType.dossier'),
+							placeOf(contentGraph(), resolved),
+						)}
+					>
 						<DossierDetail dossier={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -267,7 +276,12 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'dossierEintrag':
 			return (
 				<SiteShell>
-					<main data-pagefind-meta={`type:${t('search.resultType.dossierEintrag')}`}>
+					<main
+						data-pagefind-meta={pagefindMeta(
+							t('search.resultType.dossierEintrag'),
+							placeOf(contentGraph(), resolved),
+						)}
+					>
 						<DossierEintragDetail eintrag={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -291,7 +305,12 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'mosaikBaustein':
 			return (
 				<SiteShell>
-					<main data-pagefind-meta={`type:${t('search.resultType.mosaikBaustein')}`}>
+					<main
+						data-pagefind-meta={pagefindMeta(
+							t('search.resultType.mosaikBaustein'),
+							placeOf(contentGraph(), resolved),
+						)}
+					>
 						<MosaikBausteinDetail mosaikBaustein={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -299,7 +318,12 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'kapitel':
 			return (
 				<SiteShell>
-					<main data-pagefind-meta={`type:${t('search.resultType.kapitel')}`}>
+					<main
+						data-pagefind-meta={pagefindMeta(
+							t('search.resultType.kapitel'),
+							placeOf(contentGraph(), resolved),
+						)}
+					>
 						<KapitelDetail kapitel={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
@@ -307,7 +331,12 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 		case 'abschnitt':
 			return (
 				<SiteShell>
-					<main data-pagefind-meta={`type:${t('search.resultType.abschnitt')}`}>
+					<main
+						data-pagefind-meta={pagefindMeta(
+							t('search.resultType.abschnitt'),
+							placeOf(contentGraph(), resolved),
+						)}
+					>
 						<AbschnittDetail abschnitt={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>

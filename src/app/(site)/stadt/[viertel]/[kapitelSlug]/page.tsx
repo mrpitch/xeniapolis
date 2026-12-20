@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { KapitelDetail } from '@/components/kapitel/kapitel-detail'
-import { contentGraph, findDocument, urlSegments } from '@/lib/content'
+import { contentGraph, findDocument, placeOf, urlSegments } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { pagefindMeta } from '@/lib/search'
 import { documentMetadata } from '@/lib/utils/document-metadata'
@@ -27,7 +27,7 @@ export async function generateMetadata({
 export default async function KapitelPage({ params }: PageProps<'/stadt/[viertel]/[kapitelSlug]'>) {
 	const { viertel, kapitelSlug } = await params
 	const kapitel = findDocument('kapitel', 'stadt', viertel, kapitelSlug) ?? notFound()
-	const place = contentGraph().getViertelOfKapitel(kapitel).title
+	const place = placeOf(contentGraph(), { kind: 'kapitel', document: kapitel })
 
 	return (
 		<main data-pagefind-meta={pagefindMeta(t('search.resultType.kapitel'), place)}>
