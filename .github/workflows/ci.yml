@@ -37,3 +37,24 @@ jobs:
       # The same link check the Sandcastle sandbox runs; see docs/reference/content/content-layer.md#links.
       - run: scripts/install-lychee.sh "$HOME/.local/bin"
       - run: pnpm links:check
+
+  cdk:
+    name: CDK tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cdk
+    steps:
+      - uses: actions/checkout@v7
+      # Reads the pnpm version from packageManager in cdk/package.json.
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: cdk/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: cdk/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test

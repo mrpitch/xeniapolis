@@ -51,3 +51,6 @@ next-env.d.ts
 
 # review screenshots (kept out of git, attach to the issue or PR)
 review-evidence
+
+# CDK subproject: the example env file is committed, the real one stays local
+!/cdk/.env.cdk.example
