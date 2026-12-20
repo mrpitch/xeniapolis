@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { RundgangDetail } from '@/components/rundgang/rundgang-detail'
 import { contentGraph, findDocument, urlSegments } from '@/lib/content'
+import { t } from '@/lib/dictionary'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 export function generateStaticParams() {
@@ -26,7 +27,7 @@ export default async function RundgangPage({ params }: PageProps<'/rundgaenge/[r
 	const { rundgang } = await params
 
 	return (
-		<main>
+		<main data-pagefind-meta={`type:${t('search.resultType.rundgang')}`}>
 			<RundgangDetail rundgang={findDocument('rundgang', 'rundgaenge', rundgang) ?? notFound()} />
 		</main>
 	)

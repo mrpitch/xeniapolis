@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { ViertelDetail } from '@/components/viertel/viertel-detail'
 import { contentGraph, findDocument, urlSegments } from '@/lib/content'
+import { t } from '@/lib/dictionary'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 export function generateStaticParams() {
@@ -26,7 +27,7 @@ export default async function ViertelPage({ params }: PageProps<'/stadt/[viertel
 	const { viertel: slug } = await params
 
 	return (
-		<main>
+		<main data-pagefind-meta={`type:${t('search.resultType.viertel')}`}>
 			<ViertelDetail viertel={findDocument('viertel', 'stadt', slug) ?? notFound()} />
 		</main>
 	)

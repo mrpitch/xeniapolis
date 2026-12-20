@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { DossierEintragDetail } from '@/components/dossier-eintrag/dossier-eintrag-detail'
 import { contentGraph, findDocument, urlSegments } from '@/lib/content'
+import { t } from '@/lib/dictionary'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 export function generateStaticParams() {
@@ -33,7 +34,7 @@ export default async function DossierEintragPage({
 	const { slug, position } = await params
 
 	return (
-		<main>
+		<main data-pagefind-meta={`type:${t('search.resultType.dossierEintrag')}`}>
 			<DossierEintragDetail eintrag={eintragOf(slug, position)} />
 		</main>
 	)

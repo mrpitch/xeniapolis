@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { ThemaDetail } from '@/components/thema/thema-detail'
 import { contentGraph, findDocument, urlSegments } from '@/lib/content'
+import { t } from '@/lib/dictionary'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 export function generateStaticParams() {
@@ -26,7 +27,7 @@ export default async function ThemaPage({ params }: PageProps<'/themen/[thema]'>
 	const { thema } = await params
 
 	return (
-		<main>
+		<main data-pagefind-meta={`type:${t('search.resultType.thema')}`}>
 			<ThemaDetail thema={findDocument('thema', 'themen', thema) ?? notFound()} />
 		</main>
 	)

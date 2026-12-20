@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { StationDetail } from '@/components/rundgang/station-detail'
 import { contentGraph, findDocument, urlSegments } from '@/lib/content'
+import { t } from '@/lib/dictionary'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 export function generateStaticParams() {
@@ -32,7 +33,7 @@ export default async function StationPage({
 	const { rundgang, position } = await params
 
 	return (
-		<main>
+		<main data-pagefind-meta={`type:${t('search.resultType.station')}`}>
 			<StationDetail
 				station={findDocument('station', 'rundgaenge', rundgang, position) ?? notFound()}
 			/>
