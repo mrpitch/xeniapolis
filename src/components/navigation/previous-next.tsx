@@ -13,7 +13,7 @@ function PreviousNext({ previous, next, ...props }: PreviousNextProps) {
 	if (!previous && !next) return null
 
 	return (
-		<nav data-slot="previous-next" {...props}>
+		<nav data-slot="previous-next" data-pagefind-ignore="" {...props}>
 			{previous && (
 				<Link href={previous.url}>{t('navigation.previousLink', { title: previous.title })}</Link>
 			)}
