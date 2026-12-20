@@ -5,7 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "pnpm content:images && next dev",
-		"build": "pnpm content:images && next build && pnpm pages:check && pnpm search:index && pnpm search:check && pnpm export:flat-check",
+		"build": "pnpm content:images && next build && pnpm pages:check && pnpm search:index && pnpm search:budget && pnpm search:check && pnpm export:flat-check",
 		"start": "next start",
 		"serve:out": "node scripts/serve-out.mts",
 		"lint": "eslint --max-warnings 0",
@@ -23,6 +23,7 @@
 		"xeniapolis:check": "node scripts/xeniapolis-gate.mts",
 		"pages:check": "node scripts/pages-check.mts",
 		"search:check": "node scripts/search-check.mts",
+		"search:budget": "node scripts/search-budget-check.mts",
 		"export:flat-check": "node scripts/export-flat-check.mts",
 		"search:index": "pagefind",
 		"links:check": "lychee --offline --no-progress --root-dir \"$PWD/out\" 'out/**/*.html'",
