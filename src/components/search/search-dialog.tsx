@@ -187,7 +187,7 @@ function SearchDialog({ fallbackLinks }: SearchDialogProps) {
 	// of DialogPopup's own default className covers position, colour and
 	// transition.
 	const popupClassName =
-		'inset-0 flex h-dvh w-full flex-col sm:inset-x-0 sm:inset-y-auto sm:top-24 sm:bottom-auto sm:mx-auto sm:h-auto sm:max-h-[min(720px,calc(100dvh-9rem))] sm:w-[640px] sm:rounded-xl sm:border sm:border-border'
+		'relative inset-0 flex h-dvh w-full flex-col sm:inset-x-0 sm:inset-y-auto sm:top-24 sm:bottom-auto sm:mx-auto sm:h-auto sm:max-h-[min(720px,calc(100dvh-9rem))] sm:w-[640px] sm:rounded-xl sm:border sm:border-border'
 
 	return (
 		<Dialog handle={searchDialogHandle} onOpenChange={handleOpenChange}>
@@ -233,12 +233,6 @@ function SearchDialog({ fallbackLinks }: SearchDialogProps) {
 						>
 							{t('search.hints.escKey')}
 						</kbd>
-						<DialogClose
-							aria-label={t('search.close')}
-							className="shrink-0 text-muted-foreground hover:text-foreground sm:hidden"
-						>
-							<Icon iconName="x" className="size-5" />
-						</DialogClose>
 					</div>
 
 					<div className="border-b border-border px-4 py-2 text-sm text-muted-foreground">
@@ -275,6 +269,19 @@ function SearchDialog({ fallbackLinks }: SearchDialogProps) {
 							{t('search.hints.close')}
 						</span>
 					</div>
+
+					{/* Last in the markup, not in the input row with Leeren, so Tab reaches it
+					    after Mehr anzeigen (Figma T18 · Suche · Entscheidung und Verhalten,
+					    Focus: "Tab order: input, Leeren, Mehr anzeigen, Schließen, back to the
+					    input"); absolutely positioned back into the input row's own spot
+					    (sm:hidden — it only ever shows below 640, where the row's height and
+					    padding are fixed). */}
+					<DialogClose
+						aria-label={t('search.close')}
+						className="absolute top-3 right-4 flex size-9 items-center justify-center text-muted-foreground hover:text-foreground sm:hidden"
+					>
+						<Icon iconName="x" className="size-5" />
+					</DialogClose>
 				</DialogPopup>
 			</DialogPortal>
 		</Dialog>

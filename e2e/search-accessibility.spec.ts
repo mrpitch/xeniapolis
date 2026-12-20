@@ -61,6 +61,43 @@ test('traps Tab inside the dialog: input, Leeren, Mehr anzeigen, then back to th
 	await expect(input).toBeFocused()
 })
 
+test('below 640, traps Tab through Schließen too: input, Leeren, Mehr anzeigen, Schließen, then back', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 })
+	await page.goto('/')
+	await page.getByRole('button', { name: 'Suche öffnen' }).click()
+	const dialog = page.getByRole('dialog', { name: 'Suche' })
+	const input = dialog.getByRole('combobox')
+	await expect(input).toBeFocused()
+
+	await input.fill('Begegnung')
+	await expect(dialog.getByRole('button', { name: 'Mehr anzeigen' })).toBeVisible()
+
+	await page.keyboard.press('Tab')
+	await expect(dialog.getByRole('button', { name: 'Suche leeren' })).toBeFocused()
+
+	await page.keyboard.press('Tab')
+	await expect(dialog.getByRole('button', { name: 'Mehr anzeigen' })).toBeFocused()
+
+	await page.keyboard.press('Tab')
+	await expect(dialog.getByRole('button', { name: 'Suche schließen' })).toBeFocused()
+
+	await page.keyboard.press('Tab')
+	await expect(input).toBeFocused()
+})
+
+test('opens from the "/" shortcut when no field has focus', async ({ page }) => {
+	await page.goto('/')
+	const dialog = page.getByRole('dialog', { name: 'Suche' })
+	await expect(dialog).not.toBeVisible()
+
+	await page.keyboard.press('/')
+
+	await expect(dialog).toBeVisible()
+	await expect(dialog.getByRole('combobox')).toBeFocused()
+})
+
 test('arrow keys move the active option and Enter opens it, with no pointer involved', async ({
 	page,
 }) => {
@@ -118,7 +155,12 @@ test('exposes roles and accessible names for the field, the list and the live re
 	await input.fill('Begegnung')
 	const listbox = dialog.getByRole('listbox', { name: 'Suchergebnisse' })
 	await expect(listbox).toBeVisible()
-	await expect(listbox.getByRole('option').first()).toBeVisible()
+
+	// Every option gets its accessible name from its own content (type, place, title and
+	// excerpt), not an explicit aria-label, so a non-empty name proves that content resolved.
+	const firstOption = listbox.getByRole('option').first()
+	await expect(firstOption).toBeVisible()
+	expect((await firstOption.textContent())?.trim()).toBeTruthy()
 
 	await expect(dialog.getByRole('status')).toHaveAttribute('aria-live', 'polite')
 })
@@ -147,6 +189,11 @@ test('opens and closes with no animation under prefers-reduced-motion', async ({
 
 	const popupTransition = await dialog.evaluate((el) => getComputedStyle(el).transitionDuration)
 	expect(popupTransition).toBe('0s')
+
+	const backdropTransition = await page
+		.locator('[data-slot="dialog-backdrop"]')
+		.evaluate((el) => getComputedStyle(el).transitionDuration)
+	expect(backdropTransition).toBe('0s')
 })
 
 test('holds its layout at 390 with the on-screen keyboard open', async ({ page }) => {
@@ -184,7 +231,7 @@ function contrastRatio(a: readonly [number, number, number], b: readonly [number
 
 // Tailwind v4's tokens compute to `lab()`/`oklch()`, not `rgb()`; a 1x1 canvas asks the browser
 // itself to resolve whatever colour function to sRGB, instead of parsing the CSS string by hand.
-type ColorProperty = 'color' | 'backgroundColor' | 'borderLeftColor'
+type ColorProperty = 'color' | 'backgroundColor' | 'borderLeftColor' | 'borderBottomColor'
 
 async function srgbOf(
 	locator: Locator,
@@ -213,6 +260,10 @@ function backgroundOf(locator: Locator) {
 
 function borderLeftColorOf(locator: Locator) {
 	return srgbOf(locator, 'borderLeftColor')
+}
+
+function borderBottomColorOf(locator: Locator) {
+	return srgbOf(locator, 'borderBottomColor')
 }
 
 for (const colorScheme of ['light', 'dark'] as const) {
@@ -244,5 +295,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		const activeBackground = await backgroundOf(firstOption)
 		const activeBarColor = await borderLeftColorOf(firstOption)
 		expect(contrastRatio(activeBarColor, activeBackground)).toBeGreaterThanOrEqual(3)
+
+		// Petrol again: the input row's own focus ring line (Figma: "Focus indicator: 2px ring
+		// line under the input row"), a UI component against the dialog's background.
+		const inputRow = dialog.locator('div:has(> [role="combobox"])')
+		const focusRingColor = await borderBottomColorOf(inputRow)
+		expect(contrastRatio(focusRingColor, popoverBackground)).toBeGreaterThanOrEqual(3)
 	})
 }
