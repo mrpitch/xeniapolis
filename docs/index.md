@@ -46,6 +46,7 @@ re-run `docs index` after adding or moving files.
 - [Docs tooling](reference/global/docs-tooling.md)
 - [Environment variables](reference/global/environment-variables.md)
 - [Folder structure](reference/global/folder-structure.md)
+- [Search index](reference/global/search-index.md)
 
 ### I18n
 
