@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+
 import type { Locator } from 'playwright/test'
 import { expect, test } from 'playwright/test'
 
@@ -213,7 +216,7 @@ test('holds its layout at 390 with the on-screen keyboard open', async ({ page }
 	await expect(dialog.getByRole('combobox')).toBeInViewport()
 })
 
-// WCAG 2.1 relative luminance and contrast ratio (no axe-core: see notes), used to check the two
+// WCAG 2.1 relative luminance and contrast ratio (the axe scan below covers the rest), used to check the two
 // text colours the dialog actually renders (Graphit/foreground, Bleigrau/muted-foreground) against
 // its own background in each mode, and the Petrol focus/active-option colour as a UI component.
 function relativeLuminance([r, g, b]: readonly [number, number, number]): number {
@@ -303,3 +306,104 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		expect(contrastRatio(focusRingColor, popoverBackground)).toBeGreaterThanOrEqual(3)
 	})
 }
+
+test('result option names carry type, place and title without leaking Pagefind meta syntax', async ({
+	page,
+}) => {
+	await page.goto('/')
+	await page.getByRole('button', { name: 'Suche öffnen' }).click()
+	const dialog = page.getByRole('dialog', { name: 'Suche' })
+	await dialog.getByRole('combobox').fill('Inszenierung')
+	await expect(dialog.getByRole('option').first()).toBeVisible()
+
+	for (const option of await dialog.getByRole('option').all()) {
+		expect(await option.innerText()).not.toMatch(/place:|type:/)
+	}
+	await expect(dialog.getByRole('option').first()).toContainText('Abschnitt')
+	await expect(dialog.getByRole('option').first()).toContainText('Wertschöpfung')
+})
+
+// Automated axe scan of the open layer (dialog with results, plus the empty state) in both modes.
+// axe-core is injected as a script so it needs no Playwright wrapper package. The page behind the
+// modal dialog is inert, so the scan is scoped to the dialog; WCAG 2.x A/AA and best-practice tags.
+const axeSource = readFileSync(
+	createRequire(import.meta.url).resolve('axe-core/axe.min.js'),
+	'utf8',
+)
+
+type AxeViolation = {
+	id: string
+	impact: string | null
+	help: string
+	nodes: { target: unknown }[]
+}
+
+for (const colorScheme of ['light', 'dark'] as const) {
+	for (const state of ['results', 'empty'] as const) {
+		test(`axe finds no violations in the open dialog, ${state}, ${colorScheme} mode`, async ({
+			page,
+		}) => {
+			await page.emulateMedia({ colorScheme })
+			await page.goto('/')
+			await page.getByRole('button', { name: 'Suche öffnen' }).click()
+			const dialog = page.getByRole('dialog', { name: 'Suche' })
+			const input = dialog.getByRole('combobox')
+			if (state === 'results') {
+				await input.fill('Begegnung')
+				await expect(dialog.getByRole('option').first()).toBeVisible()
+			} else {
+				await input.fill('qqzzxxnonexistentgibberish')
+				await expect(dialog.getByRole('status')).toHaveText(/Keine Treffer/)
+			}
+
+			await page.evaluate(axeSource)
+			const violations = await page.evaluate(async (): Promise<AxeViolation[]> => {
+				const axe = (
+					window as unknown as {
+						axe: { run: (ctx: unknown, opts: unknown) => Promise<{ violations: AxeViolation[] }> }
+					}
+				).axe
+				const result = await axe.run(
+					{ include: [['[role="dialog"]']] },
+					{
+						runOnly: {
+							type: 'tag',
+							values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
+						},
+					},
+				)
+				return result.violations.map(({ id, impact, help, nodes }) => ({
+					id,
+					impact,
+					help,
+					nodes: nodes.map(({ target }) => ({ target })),
+				}))
+			})
+
+			expect(violations, JSON.stringify(violations, null, 2)).toEqual([])
+		})
+	}
+}
+
+// Chromium's accessibility tree for the open dialog: the automated stand-in for what a screen
+// reader is handed (roles, names, states). Not a replacement for the manual checklist in
+// .epic-notes/282.md.
+test('the accessibility tree of the open dialog matches the intended structure', async ({
+	page,
+}) => {
+	await page.goto('/')
+	await page.getByRole('button', { name: 'Suche öffnen' }).click()
+	const dialog = page.getByRole('dialog', { name: 'Suche' })
+	await dialog.getByRole('combobox').fill('Inszenierung')
+	await expect(dialog.getByRole('option').first()).toBeVisible()
+
+	await expect(dialog).toMatchAriaSnapshot(`
+		- dialog "Suche":
+		  - combobox "Suchbegriff" [expanded]
+		  - button "Suche leeren"
+		  - status
+		  - listbox "Suchergebnisse":
+		    - option /Abschnitt.*Wertschöpfung/
+		  - button "Mehr anzeigen"
+	`)
+})

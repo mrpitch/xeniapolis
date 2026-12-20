@@ -37,12 +37,22 @@ function render(state: Partial<ResultsState>, fallbackLinks = links) {
 }
 
 describe('SearchResults', () => {
-	it('is always a listbox, so aria-controls keeps resolving', () => {
-		expect(render({})).toContain('role="listbox"')
+	it('always renders the region under the id aria-controls points at', () => {
+		expect(render({})).toContain('id="listbox"')
 	})
 
-	it('has an accessible name (issue #282)', () => {
-		expect(render({})).toContain('aria-label="Suchergebnisse"')
+	it('is a listbox only while it holds options, since a listbox may own nothing else (issue #282)', () => {
+		expect(render({})).not.toContain('role="listbox"')
+		expect(render({ phase: 'empty' })).not.toContain('role="listbox"')
+		expect(render({ phase: 'results', hits: [hit('a')], total: 1, hasMore: false })).toContain(
+			'role="listbox"',
+		)
+	})
+
+	it('names the listbox (issue #282)', () => {
+		const html = render({ phase: 'results', hits: [hit('a')], total: 1, hasMore: false })
+
+		expect(html).toContain('aria-label="Suchergebnisse"')
 	})
 
 	it('keeps result rows out of the tab order, so arrow keys stay in charge (issue #282)', () => {
