@@ -28,8 +28,12 @@ function urlsForPage(file: string): string[] {
 	return [`/${file.slice(0, -'.html'.length)}`, `/${file}`]
 }
 
-// Above `threshold` paths a single wildcard is cheaper and safer than a long list.
+// Pagefind keeps fixed names for pagefind.js and pagefind-entry.json while only its chunk
+// and fragment names carry hashes (ADR-0006), so every publish invalidates the folder.
+const PAGEFIND_PATH = '/pagefind/*'
+
+// Above `threshold` page paths a single wildcard is cheaper and safer than a long list.
 export function invalidationPaths(changedPages: string[], threshold: number): string[] {
 	const paths = changedPages.flatMap(urlsForPage)
-	return paths.length > threshold ? ['/*'] : paths
+	return paths.length > threshold ? ['/*'] : [...paths, PAGEFIND_PATH]
 }

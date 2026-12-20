@@ -98,7 +98,7 @@ A mode of `cdk` runs no `build`, so `stack-outputs` and `publish` are skipped. D
 ## Verify
 
 1. Watch the run: `gh run watch`. Every job is green or skipped.
-2. The `publish` log lists the paths it invalidated. "No HTML changed; nothing to invalidate." is normal for an asset-only change.
+2. The `publish` log lists the paths it invalidated. An asset-only change still invalidates `/pagefind/*`.
 3. Open `https://atelier-fuer-innovationen.mrpitch.rocks/` and one inner page without a trailing slash. Both load.
 
 ## Troubleshooting
