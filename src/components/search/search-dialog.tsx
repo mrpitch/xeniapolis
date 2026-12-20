@@ -202,11 +202,13 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 	const popupClassName =
 		'inset-0 flex h-dvh w-full flex-col sm:inset-x-0 sm:inset-y-auto sm:top-24 sm:bottom-auto sm:mx-auto sm:h-auto sm:max-h-[min(720px,calc(100dvh-9rem))] sm:w-[640px] sm:rounded-xl sm:border sm:border-border'
 
-	const statusText =
+	// "Suche läuft …" is shown but never announced (Figma T18 · Suche): the
+	// live region stays empty while loading and only the outcome is read out.
+	const announcedText =
 		results.phase === 'hint'
 			? t('search.status.minLength')
 			: results.phase === 'loading'
-				? t('search.status.loading')
+				? ''
 				: results.phase === 'error'
 					? t('search.status.error')
 					: results.total === 0
@@ -263,12 +265,13 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 						</DialogClose>
 					</div>
 
-					<div
-						role="status"
-						aria-live="polite"
-						className="border-b border-border px-4 py-2 text-sm text-muted-foreground"
-					>
-						{statusText}
+					<div className="border-b border-border px-4 py-2 text-sm text-muted-foreground">
+						<span role="status" aria-live="polite">
+							{announcedText}
+						</span>
+						{results.phase === 'loading' && (
+							<span aria-hidden="true">{t('search.status.loading')}</span>
+						)}
 					</div>
 
 					<SearchResults
