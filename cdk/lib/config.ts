@@ -14,6 +14,7 @@ function requireEnv(name: string): string {
 export function loadConfig() {
 	return {
 		domainName: requireEnv('DOMAIN_NAME'),
+		certificateArn: requireEnv('CERTIFICATE_ARN'),
 		hostedZoneId: requireEnv('HOSTED_ZONE_ID'),
 		hostedZoneName: requireEnv('HOSTED_ZONE_NAME'),
 		regionCert: requireEnv('AWS_REGION_CERT'),

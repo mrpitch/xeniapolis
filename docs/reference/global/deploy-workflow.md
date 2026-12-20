@@ -27,7 +27,7 @@ authoritative: true
 
 ## Repository variables and secret
 
-The role to assume is the secret `AWS_DEPLOY_ROLE_ARN`. The repository variables are the names `cdk/lib/config.ts` reads: `DOMAIN_NAME`, `HOSTED_ZONE_ID`, `HOSTED_ZONE_NAME`, `AWS_REGION_CERT`, `AWS_REGION_MAIN`, `BUCKET_NAME`, `DEPLOY_ROLE_NAME`, `DEPLOY_REPO_REF`. See `cdk/.env.cdk.example`. The role trusts only `DEPLOY_REPO_REF`, so a manual run has to start from `main`.
+The role to assume is the secret `AWS_DEPLOY_ROLE_ARN`. The repository variables are the names `cdk/lib/config.ts` reads: `DOMAIN_NAME`, `CERTIFICATE_ARN`, `HOSTED_ZONE_ID`, `HOSTED_ZONE_NAME`, `AWS_REGION_CERT`, `AWS_REGION_MAIN`, `BUCKET_NAME`, `DEPLOY_ROLE_NAME`, `DEPLOY_REPO_REF`. See `cdk/.env.cdk.example`. The role trusts only `DEPLOY_REPO_REF`, so a manual run has to start from `main`.
 
 ## Caching and invalidation
 
