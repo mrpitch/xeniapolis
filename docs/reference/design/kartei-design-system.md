@@ -18,7 +18,7 @@ This doc holds only what Figma and the code don't say: which colour does which j
 | Colour, radius and shadow values                          | Kartei mode of the `Style` collection in the Figma file `ms4MqN4CJhsLTMTKqTSC8p`; in code `src/lib/styles/variables-kartei.css`         |
 | Utility mapping and radius scale                          | `src/lib/styles/theme.css` ([Theme system](./theme-system.md))                                                                          |
 | Font families and weights                                 | Figma `font/family/*`; in code `src/lib/styles/fonts/kartei.ts` ([Font system](./font-system.md))                                       |
-| Sizes, spacing and measurements of screens and components | The Figma screens (pages 1–6) and the Components page. Measure there with the Figma MCP; a ticket spec quotes the node ID, not this doc |
+| Sizes, spacing and measurements of screens and components | The Figma screens (pages 1–7) and the Components page. Measure there with the Figma MCP; a ticket spec quotes the node ID, not this doc |
 
 ## Overview
 
@@ -113,7 +113,7 @@ Sizes per screen are in Figma; the roles decide which face a text gets.
 
 ### Breakpoints
 
-Every screen on the Figma pages 1–6 is drawn at 1440, 1024, 768 and 390px, with a `Breakpoint` variant on each component. The code switches at Tailwind's `sm` (640), `md` (768), `lg` (1024) and `xl` (1280), or at a container width. The table maps one to the other; a ticket spec names the row it relies on instead of restating "Desktop at 768".
+Every screen on the Figma pages 1–7 is drawn at 1440, 1024, 768 and 390px, with a `Breakpoint` variant on each component. The code switches at Tailwind's `sm` (640), `md` (768), `lg` (1024) and `xl` (1280), or at a container width. The table maps one to the other; a ticket spec names the row it relies on instead of restating "Desktop at 768".
 
 | Component                         | 390             | 768                               | 1024                     | 1440          | Switch           |
 | --------------------------------- | --------------- | --------------------------------- | ------------------------ | ------------- | ---------------- |
@@ -159,8 +159,8 @@ The Ortsleiste and the Bild-Hero switch at `xl` because their desktop rows don't
 - **Übersicht** (`/bibliothek`, `/bibliothek/[typ]`): the Seitenkopf, a filter row with tabs and search, then the Bibliothek entries across the full content column.
 - **Chronik** (`/chronik`): the Seitenkopf, the Zeitleiste of milestones (year, line with dot, entry), then the Arbeitsschwerpunkte list.
 - **Mitwirkende** (`/mitwirkende`, Figma page 5, section D `37023:14694`, frames at 1440, 1024, 768 and 390): the film credits of the project. An Ortsleiste ("Projekt › Mitwirkende"), a Seitenkopf (eyebrow "STAND 1996", title, one introduction line), then two blocks, "Das Team" and "Mit Partnern", each under a centred mono label on a Haarlinie. A credit is a row of two equal columns sharing a baseline: the task on the left, right-aligned in DM Mono 12px Bleigrau, and the name on the right as a link in Instrument Serif at heading-sm size (24px, 20px on mobile). The task is a mono meta line, not prose (the Legend Rule), and stays the verbatim source text. Below `md` the row stacks and centres, name above task. The rows are the Personen documents (`mitwirkende/<slug>/`, `gruppe` team or partner), sorted by name; no list is kept by hand. The name links to the Person's own page, `/mitwirkende/<slug>`.
-
-**The Text Leads Rule.** On a reading page the text column is the widest thing on screen. When navigation competes with it, collapse the navigation.
+- **Search** (Figma page 7 `37087:10392`, spec frame `37096:11631`, frames at 1440, 1024, 768 and 390 in Hell and Dunkel; decision in [ADR-0006](../../adr/adr-0006-search-with-pagefind-and-own-ui.md)): a modal dialog that holds a combobox, opened from the Suche icon button, the first item of the Werkzeugleiste in both Header variants. It has no route of its own. The spec frame holds the focus, keyboard, live-region and state rules; the frames hold the measurements. Result excerpts are source text, so they follow the Source Text Rule at its 17px teaser minimum; hit words are SemiBold in Graphit, with no extra highlight colour.
+  **The Text Leads Rule.** On a reading page the text column is the widest thing on screen. When navigation competes with it, collapse the navigation.
 
 ## Elevation & Depth
 
@@ -220,7 +220,7 @@ Feldlinie on Archivstein is 1.5:1, below the 3:1 that WCAG 2.2 AA asks for the b
 
 ### Icons
 
-Icons are Hugeicons in both Figma and code ([Icon registry](../components/icon-registry.md)). In the app file, every `IconPlaceholder` and `Lucide Icon` instance on the Components page, the numbered pages 1–6, Flow, Redesign Updates and Redesign Spike is a `HugeIcon` instance from the kit library, so no Lucide icon is left there. Figma names are the Hugeicons names in kebab-case:
+Icons are Hugeicons in both Figma and code ([Icon registry](../components/icon-registry.md)). In the app file, every `IconPlaceholder` and `Lucide Icon` instance on the Components page, the numbered pages 1–7, Flow, Redesign Updates and Redesign Spike is a `HugeIcon` instance from the kit library, so no Lucide icon is left there. Figma names are the Hugeicons names in kebab-case:
 
 | Registry key   | Hugeicons (code)   | Figma component                   |
 | -------------- | ------------------ | --------------------------------- |
