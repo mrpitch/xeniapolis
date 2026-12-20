@@ -45,6 +45,9 @@ const LIVE_REWRITE_FUNCTION = `function handler(event) {
 // would then report as drift.
 const LIVE_ORIGIN_ID = 'atelier-fuer-innovationen.s3-website.eu-central-1.amazonaws.com'
 
+// Default CDK bootstrap qualifier
+const BOOTSTRAP_QUALIFIER = 'hnb659fds'
+
 export class XeniapolisStack extends cdk.Stack {
 	constructor(scope: Construct, id: string, props: XeniapolisStackProps) {
 		super(scope, id, props)
@@ -151,16 +154,18 @@ export class XeniapolisStack extends cdk.Stack {
 			zoneName: props.hostedZoneName,
 		})
 
+		const aliasTarget = route53.RecordTarget.fromAlias(
+			new route53Targets.CloudFrontTarget(distribution),
+		)
 		new route53.ARecord(this, 'AliasRecord', {
 			zone: hostedZone,
 			recordName: props.domainName,
-			target: route53.RecordTarget.fromAlias(new route53Targets.CloudFrontTarget(distribution)),
+			target: aliasTarget,
 		})
-
 		new route53.AaaaRecord(this, 'AliasRecordAAAA', {
 			zone: hostedZone,
 			recordName: props.domainName,
-			target: route53.RecordTarget.fromAlias(new route53Targets.CloudFrontTarget(distribution)),
+			target: aliasTarget,
 		})
 
 		// The account's GitHub OIDC provider already exists: reference it by ARN, never declare it.
@@ -169,6 +174,8 @@ export class XeniapolisStack extends cdk.Stack {
 			'GitHubOidcProvider',
 			`arn:aws:iam::${this.account}:oidc-provider/token.actions.githubusercontent.com`,
 		)
+
+		const regions = [props.regionCert, props.regionMain]
 
 		const deployRole = new iam.Role(this, 'GitHubDeployRole', {
 			roleName: props.githubDeployRoleName,
@@ -195,10 +202,10 @@ export class XeniapolisStack extends cdk.Stack {
 		deployRole.addToPolicy(
 			new iam.PolicyStatement({
 				actions: ['ssm:GetParameter'],
-				resources: [
-					`arn:aws:ssm:${props.regionCert}:${this.account}:parameter/cdk-bootstrap/hnb659fds/version`,
-					`arn:aws:ssm:${props.regionMain}:${this.account}:parameter/cdk-bootstrap/hnb659fds/version`,
-				],
+				resources: regions.map(
+					(region) =>
+						`arn:aws:ssm:${region}:${this.account}:parameter/cdk-bootstrap/${BOOTSTRAP_QUALIFIER}/version`,
+				),
 			}),
 		)
 
@@ -223,17 +230,19 @@ export class XeniapolisStack extends cdk.Stack {
 		deployRole.addToPolicy(
 			new iam.PolicyStatement({
 				actions: ['sts:AssumeRole'],
-				resources: [`arn:aws:iam::${this.account}:role/cdk-hnb659fds-*-role-${this.account}-*`],
+				resources: [
+					`arn:aws:iam::${this.account}:role/cdk-${BOOTSTRAP_QUALIFIER}-*-role-${this.account}-*`,
+				],
 			}),
 		)
 
 		deployRole.addToPolicy(
 			new iam.PolicyStatement({
 				actions: ['iam:PassRole'],
-				resources: [
-					`arn:aws:iam::${this.account}:role/cdk-hnb659fds-cfn-exec-role-${this.account}-${props.regionMain}`,
-					`arn:aws:iam::${this.account}:role/cdk-hnb659fds-cfn-exec-role-${this.account}-${props.regionCert}`,
-				],
+				resources: regions.map(
+					(region) =>
+						`arn:aws:iam::${this.account}:role/cdk-${BOOTSTRAP_QUALIFIER}-cfn-exec-role-${this.account}-${region}`,
+				),
 				conditions: {
 					StringEquals: { 'iam:PassedToService': 'cloudformation.amazonaws.com' },
 				},
