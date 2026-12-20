@@ -39,6 +39,7 @@ re-run `docs index` after adding or moving files.
 
 ### Global
 
+- [Deploy workflow](reference/global/deploy-workflow.md)
 - [Docs tooling](reference/global/docs-tooling.md)
 - [Folder structure](reference/global/folder-structure.md)
 
@@ -54,6 +55,16 @@ re-run `docs index` after adding or moving files.
 ### Testing
 
 - [Testing conventions](reference/testing/testing-conventions.md)
+
+### Xeniapolis Source
+
+#### Archiv
+
+##### Telepolis
+
+###### Netzwerk Fuer Innovatoren
+
+#### Potenziale
 
 ## Explanation
 

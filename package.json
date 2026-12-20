@@ -5,7 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "pnpm content:images && next dev",
-		"build": "pnpm content:images && next build && pnpm pages:check",
+		"build": "pnpm content:images && next build && pnpm pages:check && pnpm export:flat-check",
 		"start": "next start",
 		"serve:out": "node scripts/serve-out.mts",
 		"lint": "eslint --max-warnings 0",
@@ -22,6 +22,7 @@
 		"import:xeniapolis": "node scripts/import-xeniapolis.mts",
 		"xeniapolis:check": "node scripts/xeniapolis-gate.mts",
 		"pages:check": "node scripts/pages-check.mts",
+		"export:flat-check": "node scripts/export-flat-check.mts",
 		"links:check": "lychee --offline --no-progress --root-dir \"$PWD/out\" 'out/**/*.html'",
 		"docs:lint": "markdownlint-cli2",
 		"docs:index": "npx tsx \"$HOME/.claude/skills/docs/scripts/generate-index.ts\" docs",
