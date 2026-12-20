@@ -5,6 +5,7 @@ import * as path from 'path'
 // environment as GitHub Actions repository variables, and dotenv does not override them.
 dotenv.config({ path: path.join(__dirname, '../.env.cdk'), quiet: true })
 
+// Every variable is required; the list lives in docs/reference/global/environment-variables.md.
 function requireEnv(name: string): string {
 	const value = process.env[name]
 	if (!value) throw new Error(`Missing env: ${name} (see cdk/.env.cdk.example)`)
