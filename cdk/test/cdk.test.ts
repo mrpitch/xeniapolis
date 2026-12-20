@@ -194,13 +194,23 @@ describe('XeniapolisStack (import phase: the live configuration)', () => {
 		})
 	})
 
-	test.each(['A', 'AAAA'])('Route53 %s alias record points at the distribution', (type) => {
+	test('Route53 AAAA alias record points at the distribution; the live A record stays unmanaged', () => {
+		main.resourceCountIs('AWS::Route53::RecordSet', 1)
 		main.hasResourceProperties('AWS::Route53::RecordSet', {
-			Type: type,
+			Type: 'AAAA',
 			Name: `${domainName}.`,
 			HostedZoneId: hostedZoneId,
 			AliasTarget: Match.objectLike({ DNSName: Match.anyValue() }),
 		})
+	})
+
+	test.each([
+		'AWS::CloudFront::Distribution',
+		'AWS::CloudFront::Function',
+		'AWS::CloudFront::OriginAccessControl',
+		'AWS::S3::BucketPolicy',
+	])('imported %s is retained', (type) => {
+		main.hasResource(type, { DeletionPolicy: 'Retain' })
 	})
 
 	test('outputs bucket name, distribution id, domain and deploy role ARN', () => {
