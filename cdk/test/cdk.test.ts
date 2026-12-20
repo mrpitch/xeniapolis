@@ -7,7 +7,6 @@ const account = '890179951921'
 const domainName = 'atelier-fuer-innovationen.mrpitch.rocks'
 const hostedZoneId = 'Z101967436NINE8V1MY7N'
 const hostedZoneName = 'mrpitch.rocks'
-const certificateArn = `arn:aws:acm:us-east-1:${account}:certificate/81b451b4-1ea1-4251-87ad-837f33059e89`
 const repoRef = 'repo:mrpitch/xeniapolis:ref:refs/heads/main'
 
 function createStacks() {
@@ -15,7 +14,7 @@ function createStacks() {
 	const certStack = new XeniapolisCertStack(app, 'XeniapolisCertStack', {
 		env: { account, region: 'us-east-1' },
 		crossRegionReferences: true,
-		certificateArn,
+		domainName,
 	})
 	const mainStack = new XeniapolisStack(app, 'XeniapolisStack', {
 		env: { account, region: 'eu-central-1' },
@@ -47,10 +46,21 @@ describe('stacks', () => {
 })
 
 describe('XeniapolisCertStack', () => {
-	test('references the existing certificate and declares none', () => {
+	test('declares the live certificate: one domain, DNS validation, retained', () => {
 		const { certTemplate } = createStacks()
-		certTemplate.resourceCountIs('AWS::CertificateManager::Certificate', 0)
-		certTemplate.hasOutput('CertificateArn', { Value: certificateArn })
+		certTemplate.resourceCountIs('AWS::CertificateManager::Certificate', 1)
+		certTemplate.hasResourceProperties('AWS::CertificateManager::Certificate', {
+			DomainName: domainName,
+			ValidationMethod: 'DNS',
+		})
+		certTemplate.hasResource('AWS::CertificateManager::Certificate', {
+			DeletionPolicy: 'Retain',
+		})
+		const cert = Object.values(
+			certTemplate.findResources('AWS::CertificateManager::Certificate'),
+		)[0]
+		expect(cert.Properties.SubjectAlternativeNames).toBeUndefined()
+		expect(cert.Properties.DomainValidationOptions).toBeUndefined()
 	})
 })
 
@@ -111,7 +121,7 @@ describe('XeniapolisStack', () => {
 				Aliases: [domainName],
 				PriceClass: 'PriceClass_100',
 				ViewerCertificate: Match.objectLike({
-					AcmCertificateArn: certificateArn,
+					AcmCertificateArn: Match.anyValue(), // cross-region reference to the cert stack
 					MinimumProtocolVersion: 'TLSv1.2_2021',
 				}),
 				DefaultRootObject: '',

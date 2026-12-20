@@ -11,7 +11,7 @@ const account = process.env.CDK_DEFAULT_ACCOUNT
 const certStack = new XeniapolisCertStack(app, 'XeniapolisCertStack', {
 	env: { account, region: config.regionCert },
 	crossRegionReferences: true,
-	certificateArn: config.certificateArn,
+	domainName: config.domainName,
 })
 
 new XeniapolisStack(app, 'XeniapolisStack', {
