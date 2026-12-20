@@ -18,7 +18,7 @@ function fakeData(
 	return {
 		url: `/${slug}.html`,
 		excerpt: 'Ein <mark>Treffer</mark>.',
-		meta: { title: 'Seite', type: 'Aufsatz' },
+		meta: { title: 'Seite', type: 'Aufsatz', place: 'Bibliothek' },
 		sub_results: [],
 		...rest,
 	}
@@ -41,7 +41,7 @@ describe('search', () => {
 						'1',
 						fakeData({
 							slug: 'der-grosse-basar',
-							meta: { title: 'Der große Basar', type: 'Aufsatz' },
+							meta: { title: 'Der große Basar', type: 'Aufsatz', place: 'Basar' },
 						}),
 					),
 				],
@@ -59,6 +59,7 @@ describe('search', () => {
 				url: '/der-grosse-basar',
 				title: 'Der große Basar',
 				type: 'Aufsatz',
+				place: 'Basar',
 				excerpt: 'Ein <mark>Treffer</mark>.',
 				subResults: [],
 			},

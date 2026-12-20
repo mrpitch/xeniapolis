@@ -42,10 +42,13 @@ function SearchResultItem({
 				onClick={handleSelect}
 				className="flex flex-col gap-1 rounded-lg border-l-2 border-l-transparent px-3 py-2.5 data-active:border-l-primary data-active:bg-muted"
 			>
-				{hit.type && (
-					<Badge variant="outline" className="self-start">
-						{hit.type}
-					</Badge>
+				{(hit.type || hit.place) && (
+					<span className="flex items-center gap-2">
+						{hit.type && <Badge variant="outline">{hit.type}</Badge>}
+						{hit.place && (
+							<span className="font-mono text-xs text-muted-foreground">{hit.place}</span>
+						)}
+					</span>
 				)}
 				<span className="font-heading text-xl text-foreground sm:text-2xl">{hit.title}</span>
 				{/* Pagefind's own excerpt HTML: text it already indexed from this site's own

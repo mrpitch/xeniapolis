@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { AbschnittDetail } from '@/components/abschnitt/abschnitt-detail'
 import { contentGraph, findDocument, urlSegments } from '@/lib/content'
 import { t } from '@/lib/dictionary'
+import { pagefindMeta } from '@/lib/search'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 export function generateStaticParams() {
@@ -31,12 +32,14 @@ export default async function AbschnittPage({
 	params,
 }: PageProps<'/stadt/[viertel]/[kapitelSlug]/[position]'>) {
 	const { viertel, kapitelSlug, position } = await params
+	const abschnitt = findDocument('abschnitt', 'stadt', viertel, kapitelSlug, position) ?? notFound()
+	const graph = contentGraph()
+	const kapitel = graph.getKapitel(abschnitt.kapitelId) ?? notFound()
+	const place = graph.getViertelOfKapitel(kapitel).title
 
 	return (
-		<main data-pagefind-meta={`type:${t('search.resultType.abschnitt')}`}>
-			<AbschnittDetail
-				abschnitt={findDocument('abschnitt', 'stadt', viertel, kapitelSlug, position) ?? notFound()}
-			/>
+		<main data-pagefind-meta={pagefindMeta(t('search.resultType.abschnitt'), place)}>
+			<AbschnittDetail abschnitt={abschnitt} />
 		</main>
 	)
 }
