@@ -36,7 +36,7 @@ The site is an S3 bucket behind CloudFront. `.github/workflows/deploy.yml` publi
    CDK_DEFAULT_ACCOUNT=<account-id> pnpm cdk bootstrap aws://<account-id>/us-east-1
    ```
 
-3. Deploy both stacks by hand once, so the deploy role exists:
+3. Deploy both stacks by hand once, so the deploy role exists. The bucket, the distribution `E30I3F0BZELYRM`, the certificate and the A record already exist outside CDK, so a plain deploy fails on name and record conflicts. Do this step only after the live resources have been imported into the stacks, following the runbook in [#7](https://github.com/mrpitch/xeniapolis/issues/7). Until then `XeniapolisStack` and the deploy role do not exist, and the Deploy workflow cannot assume a role.
 
    ```bash
    CDK_DEFAULT_ACCOUNT=<account-id> pnpm cdk deploy --all
