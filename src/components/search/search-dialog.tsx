@@ -4,9 +4,15 @@ import { usePathname, useRouter } from 'next/navigation'
 import type * as React from 'react'
 import { useEffect, useId, useRef, useState } from 'react'
 
+import {
+	announcedStatus,
+	appendPage,
+	HINT_STATE,
+	type ResultsState,
+} from '@/components/search/results-state'
 import { searchDialogHandle } from '@/components/search/search-dialog-handle'
-import { flattenSearchOptions, searchOptionDomId } from '@/components/search/search-options'
-import { type SearchPhase, SearchResults } from '@/components/search/search-results'
+import { layoutSearchOptions, searchOptionDomId } from '@/components/search/search-options'
+import { type SearchFallbackLinks, SearchResults } from '@/components/search/search-results'
 import {
 	Dialog,
 	DialogBackdrop,
@@ -16,7 +22,7 @@ import {
 } from '@/components/ui/dialog'
 import { Icon } from '@/components/ui/icons'
 import { t } from '@/lib/dictionary'
-import { preloadSearch, search, type SearchHit, type SearchPage } from '@/lib/search'
+import { preloadSearch, search, type SearchPage } from '@/lib/search'
 
 // Figma T18 · Suche · Entscheidung und Verhalten: "the search starts at 2
 // letters, 150 ms after the last key".
@@ -28,31 +34,8 @@ function isEditableElement(target: EventTarget | null): boolean {
 	return target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable
 }
 
-// The Ergebnisse region's own fields (Figma T18 · Suche): always one phase,
-// one set of hits and one active option, so one state change moves them
-// together instead of risking a torn update across five separate setters.
-interface ResultsState {
-	phase: SearchPhase
-	hits: readonly SearchHit[]
-	total: number
-	hasMore: boolean
-	activeIndex: number
-}
-
-const HINT_STATE: ResultsState = {
-	phase: 'hint',
-	hits: [],
-	total: 0,
-	hasMore: false,
-	activeIndex: -1,
-}
-
 interface SearchDialogProps {
-	// For the Keine Treffer actions (ADR-0003: a Client Component can't read
-	// the content graph itself); undefined only if the Seite were ever
-	// removed, in which case SearchResults just omits that action.
-	bibliothekUrl: string | undefined
-	stadtplanUrl: string | undefined
+	fallbackLinks: SearchFallbackLinks
 }
 
 // The one Suche dialog, mounted once in SiteShell: query, hits and loadMore
@@ -62,7 +45,7 @@ interface SearchDialogProps {
 // navigating to a result clears them"). SiteShell itself doesn't remount on
 // every navigation — most routes share one layout.tsx — so the pathname
 // effect below is what actually clears them on navigating to a result.
-function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
+function SearchDialog({ fallbackLinks }: SearchDialogProps) {
 	const router = useRouter()
 	const pathname = usePathname()
 	const listboxId = useId()
@@ -76,14 +59,11 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 	const [results, setResults] = useState<ResultsState>(HINT_STATE)
 
 	useEffect(() => {
-		function clearOnNavigate() {
-			requestIdRef.current += 1
-			setQuery('')
-			setResults(HINT_STATE)
-		}
 		if (previousPathnameRef.current === pathname) return
 		previousPathnameRef.current = pathname
-		clearOnNavigate()
+		requestIdRef.current += 1
+		setQuery('')
+		setResults(HINT_STATE)
 	}, [pathname])
 
 	useEffect(() => {
@@ -163,25 +143,18 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 		const loadMore = loadMoreRef.current
 		if (!loadMore) return
 		const page = await loadMore()
-		// The first new result becomes the active option, so the arrow keys and
-		// Enter carry on from where the new page starts.
-		setResults((previous) => ({
-			...previous,
-			hits: [...previous.hits, ...page.hits],
-			hasMore: page.hasMore,
-			activeIndex: flattenSearchOptions(previous.hits).length,
-		}))
+		setResults((previous) => appendPage(previous, page))
 	}
 
 	function handleInputKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
 		if (results.phase !== 'results') return
-		const options = flattenSearchOptions(results.hits)
+		const { urls } = layoutSearchOptions(results.hits)
 
 		if (event.key === 'ArrowDown') {
 			event.preventDefault()
 			setResults((previous) => ({
 				...previous,
-				activeIndex: Math.min(previous.activeIndex + 1, options.length - 1),
+				activeIndex: Math.min(previous.activeIndex + 1, urls.length - 1),
 			}))
 		} else if (event.key === 'ArrowUp') {
 			event.preventDefault()
@@ -191,10 +164,10 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 			}))
 		} else if (event.key === 'Enter') {
 			event.preventDefault()
-			const target = options[results.activeIndex] ?? options[0]
+			const target = urls[results.activeIndex] ?? urls[0]
 			if (!target) return
 			searchDialogHandle.close()
-			router.push(target.url)
+			router.push(target)
 		}
 	}
 
@@ -204,19 +177,6 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 	// transition.
 	const popupClassName =
 		'inset-0 flex h-dvh w-full flex-col sm:inset-x-0 sm:inset-y-auto sm:top-24 sm:bottom-auto sm:mx-auto sm:h-auto sm:max-h-[min(720px,calc(100dvh-9rem))] sm:w-[640px] sm:rounded-xl sm:border sm:border-border'
-
-	// "Suche läuft …" is shown but never announced (Figma T18 · Suche): the
-	// live region stays empty while loading and only the outcome is read out.
-	const announcedText =
-		results.phase === 'hint'
-			? t('search.status.minLength')
-			: results.phase === 'loading'
-				? ''
-				: results.phase === 'error'
-					? t('search.status.error')
-					: results.total === 0
-						? t('search.status.noResults', { query })
-						: t('search.status.results', { count: results.total, query })
 
 	return (
 		<Dialog handle={searchDialogHandle} onOpenChange={handleOpenChange}>
@@ -270,7 +230,7 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 
 					<div className="border-b border-border px-4 py-2 text-sm text-muted-foreground">
 						<span role="status" aria-live="polite">
-							{announcedText}
+							{announcedStatus(results, query)}
 						</span>
 						{results.phase === 'loading' && (
 							<span aria-hidden="true">{t('search.status.loading')}</span>
@@ -279,14 +239,8 @@ function SearchDialog({ bibliothekUrl, stadtplanUrl }: SearchDialogProps) {
 
 					<SearchResults
 						id={listboxId}
-						phase={results.phase}
-						hits={results.hits}
-						hasMore={results.hasMore}
-						shownCount={results.hits.length}
-						total={results.total}
-						activeIndex={results.activeIndex}
-						bibliothekUrl={bibliothekUrl}
-						stadtplanUrl={stadtplanUrl}
+						results={results}
+						fallbackLinks={fallbackLinks}
 						onExampleSelect={handleExampleSelect}
 						onLoadMore={handleLoadMore}
 					/>

@@ -10,9 +10,10 @@ export interface SearchHit {
 	id: string
 	url: string
 	title: string
-	type: string
-	// The Viertel's title, empty for a page that belongs to no place.
-	place: string
+	// Both come from the page's `data-pagefind-meta`; a page without one has none.
+	type: string | undefined
+	// The Viertel's title; absent for a page that belongs to no place.
+	place: string | undefined
 	excerpt: string
 	subResults: readonly SearchSubResult[]
 }
