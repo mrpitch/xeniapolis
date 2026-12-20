@@ -29,7 +29,7 @@ function urlsForPage(file: string): string[] {
 }
 
 // Above `threshold` paths a single wildcard is cheaper and safer than a long list.
-export function invalidationPaths(files: string[], threshold: number): string[] {
-	const paths = files.flatMap(urlsForPage)
+export function invalidationPaths(changedPages: string[], threshold: number): string[] {
+	const paths = changedPages.flatMap(urlsForPage)
 	return paths.length > threshold ? ['/*'] : paths
 }

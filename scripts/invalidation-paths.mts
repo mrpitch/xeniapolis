@@ -8,18 +8,18 @@ register('./ts-extension-loader.mjs', import.meta.url)
 const { changedHtmlPaths, invalidationPaths } = await import('./deploy-rules')
 
 // Prints the CloudFront paths to invalidate, one per line: usage
-//   invalidation-paths.mts <outDir> <remote.json> [threshold]
+//   invalidation-paths.mts <outDir> <remote.json> <threshold>
 // remote.json is `aws s3api list-objects-v2 --query 'Contents[].{Key:Key,ETag:ETag}'`
 // (null for an empty bucket). Run it before the sync, while the bucket still holds the
 // previous publish.
 
 const [outArg, remoteArg, thresholdArg] = process.argv.slice(2)
-if (!outArg || !remoteArg) {
-	console.error('usage: invalidation-paths.mts <outDir> <remote.json> [threshold]')
+if (!outArg || !remoteArg || !thresholdArg) {
+	console.error('usage: invalidation-paths.mts <outDir> <remote.json> <threshold>')
 	process.exit(2)
 }
 const outDir = path.resolve(outArg)
-const threshold = Number(thresholdArg ?? 30)
+const threshold = Number(thresholdArg)
 
 const remoteList: { Key: string; ETag: string }[] =
 	JSON.parse(fs.readFileSync(remoteArg, 'utf8') || 'null') ?? []
