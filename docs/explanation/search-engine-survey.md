@@ -85,7 +85,7 @@ Query behaviour, hit counts (pages) with default or documented German settings. 
 Reading the table:
 
 - No engine splits compounds. "Gesellschaft" does not find "Wissensgesellschaft" anywhere; the single hit is the page where the compound occurs as its own word. Prefix search (Pagefind, MiniSearch) finds compounds that start with the query ("Wissen" finds "Wissensstadt"), not compounds that end with it.
-- Lunr and FlexSearch return 0 for `daß` and `dass`: both are in their German stop-word lists (Lunr de, FlexSearch `lang/de`), so the words are dropped. Searching for them is rarely useful, but it matters for exact-phrase work.
+- Lunr and FlexSearch return 0 for `daß` and `dass`. Both ship German stop-word lists (`lunr.de.js` lists `daß`, `lang/de` lists `dass`), which probably explains it; I did not trace the other spelling in each.
 - The "hits" for the old spellings are mixed: fuzzy engines match `Thür` and `Theil`, but they also match unrelated words (Orama at tolerance 1: 28 for `Theil`, against 40 for `Teil` in Pagefind). Whether old spellings need a synonym list is for the ADR.
 - Pagefind's "Wisensstadt: 2" is not the 92 pages for the correctly spelled word. It has no typo tolerance.
 - MiniSearch hit counts here use a hand-written fold (ß to ss, umlauts stripped, NFD marks removed) and no stemmer.
