@@ -18,6 +18,7 @@ export default defineConfig({
 	},
 	test: {
 		// e2e/ holds Playwright specs (issue #195), run by `pnpm test:e2e`, not Vitest.
-		exclude: [...configDefaults.exclude, 'e2e/**'],
+		// cdk/ is its own package with Jest tests (issue #4), run by `pnpm test` inside it.
+		exclude: [...configDefaults.exclude, 'e2e/**', 'cdk/**'],
 	},
 })
