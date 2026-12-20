@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { AbschnittDetail } from '@/components/abschnitt/abschnitt-detail'
 import { contentGraph, findDocument, urlSegments } from '@/lib/content'
+import { t } from '@/lib/dictionary'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 export function generateStaticParams() {
@@ -32,7 +33,7 @@ export default async function AbschnittPage({
 	const { viertel, kapitelSlug, position } = await params
 
 	return (
-		<main>
+		<main data-pagefind-meta={`type:${t('search.resultType.abschnitt')}`}>
 			<AbschnittDetail
 				abschnitt={findDocument('abschnitt', 'stadt', viertel, kapitelSlug, position) ?? notFound()}
 			/>

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { EreignisDetail } from '@/components/ereignis/ereignis-detail'
 import { contentGraph, findDocument, urlSegments } from '@/lib/content'
+import { t } from '@/lib/dictionary'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 export function generateStaticParams() {
@@ -26,7 +27,7 @@ export default async function EreignisPage({ params }: PageProps<'/chronik/[slug
 	const { slug } = await params
 
 	return (
-		<main>
+		<main data-pagefind-meta={`type:${t('search.resultType.ereignis')}`}>
 			<EreignisDetail ereignis={findDocument('ereignis', 'chronik', slug) ?? notFound()} />
 		</main>
 	)

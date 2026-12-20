@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { KapitelDetail } from '@/components/kapitel/kapitel-detail'
 import { contentGraph, findDocument, urlSegments } from '@/lib/content'
+import { t } from '@/lib/dictionary'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 export function generateStaticParams() {
@@ -26,7 +27,7 @@ export default async function KapitelPage({ params }: PageProps<'/stadt/[viertel
 	const { viertel, kapitelSlug } = await params
 
 	return (
-		<main>
+		<main data-pagefind-meta={`type:${t('search.resultType.kapitel')}`}>
 			<KapitelDetail
 				kapitel={findDocument('kapitel', 'stadt', viertel, kapitelSlug) ?? notFound()}
 			/>

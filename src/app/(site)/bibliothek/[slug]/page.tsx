@@ -5,6 +5,7 @@ import { AufsatzDetail } from '@/components/aufsatz/aufsatz-detail'
 import { DossierDetail } from '@/components/dossier/dossier-detail'
 import { MosaikBausteinDetail } from '@/components/mosaik-baustein/mosaik-baustein-detail'
 import { contentGraph, urlFromSegments, urlSegments } from '@/lib/content'
+import { t } from '@/lib/dictionary'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 // Aufsatz, Dossier and Mosaik-Baustein all resolve to `/bibliothek/{slug}`
@@ -40,8 +41,15 @@ export default async function BibliothekSlugPage({ params }: PageProps<'/bibliot
 	const { slug } = await params
 	const resolved = resolveBibliothekSlug(slug) ?? notFound()
 
+	const type =
+		resolved.kind === 'aufsatz'
+			? t('aufsatz.type')
+			: resolved.kind === 'dossier'
+				? t('search.resultType.dossier')
+				: t('search.resultType.mosaikBaustein')
+
 	return (
-		<main>
+		<main data-pagefind-meta={`type:${type}`}>
 			{resolved.kind === 'aufsatz' ? (
 				<AufsatzDetail aufsatz={resolved.document} />
 			) : resolved.kind === 'dossier' ? (
