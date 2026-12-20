@@ -122,11 +122,13 @@ test('sends the real index a Wissensgesellschaft query when searching the root G
 	const dialog = await openSearch(page)
 
 	await dialog.getByRole('combobox').fill('Gesellschaft')
-	await hitCount(dialog.getByRole('status'))
+	const option = await revealOption(dialog, 'Gefragt sind Visionen, keine Ideologien')
+	await expect(option).toBeVisible()
 
 	// `wissensgesellschaft` only reaches Pagefind because rewriteQuery adds it
 	// (vocabulary.ts's compound-root group); its result, from the real index,
-	// is the one page in the corpus with that compound word.
+	// is the one page in the corpus with that compound word — the same page
+	// `revealOption` above just confirmed actually renders in the dialog.
 	const calls = await pagefindCalls(page)
 	expect(calls).toContainEqual({ term: 'Gesellschaft', total: 89 })
 	expect(calls).toContainEqual({ term: 'wissensgesellschaft', total: 1 })
@@ -140,6 +142,7 @@ test('sends the real index an umlaut variant query when searching its ASCII fall
 
 	await dialog.getByRole('combobox').fill('strasse')
 	await hitCount(dialog.getByRole('status'))
+	await expect(dialog.getByRole('option').first()).toBeVisible()
 
 	// `straße` only reaches Pagefind because rewrite-query.ts's ASCII-umlaut/ß
 	// rule adds it; it finds real matches in the real index (Pagefind's own
