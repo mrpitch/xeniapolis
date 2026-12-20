@@ -1,27 +1,71 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
 import { expect, type Locator, type Page, test } from 'playwright/test'
+
+declare global {
+	interface Window {
+		__pagefindCalls?: { term: string; total: number }[]
+	}
+}
 
 // Playwright check for the query-rewrite layer (issue #283) against the real
 // built index, the same way e2e/search.spec.ts (#281) checks the dialog
 // mechanics: served by `pnpm serve:out` (playwright.config.ts's webServer),
-// after `pnpm build` has run `search:index`. `pnpm test:e2e` does both.
+// after `pnpm build` has run `search:index`.
 //
-// Each case below was checked against the real index (`out/pagefind/`) before
-// writing the assertion, because Pagefind's own `force_language: de` already
-// folds ASCII ue/oe/ae/ss to ü/ö/ä/ß for matching — `für`/`fuer`, `müssen`/
-// `muessen` and `Straße`/`strasse` already return identical result sets with
-// no rewrite involved. So "umlaut and ß variants" below uses the vocabulary's
-// own letter-insertion pair instead, where Pagefind does not fold: `Tür`
-// alone (16 hits) never includes the one page Pagefind fuzzy-matches for the
-// literal string `thür`, so the dialog only shows it once the rewrite's
-// `thür` variant is in play.
+// A result-count or ranking difference alone is not reliable evidence that
+// the rewrite ran it: checked directly against the real index, Pagefind's
+// own `force_language: de` already folds ASCII ue/oe/ae/ss to ü/ö/ä/ß for
+// matching (`für`/`fuer`, `Straße`/`strasse` return the identical result set
+// with no rewrite involved), and the one page with `Wissensgesellschaft`
+// also contains the bare word `Gesellschaft` several times over, so plain
+// `Gesellschaft` alone already ranks it without any rewrite. A test that
+// only compares final result counts or rankings for those two cases would
+// pass identically with `rewriteQuery` deleted.
 //
-// `Gesellschaft` → `Wissensgesellschaft` is the issue's own compound-root
-// example; the one page in the corpus with `Wissensgesellschaft` also has
-// the bare root `Gesellschaft` several times over, so it already ranks for
-// "Gesellschaft" alone (rank 7 of 89) — the rewrite adds no further page
-// here. It is still a real, real-content check of the pairing the issue
-// names; a page with only the compound would make a stronger one, once the
-// vocabulary is calibrated on one.
+// So instead, each test below intercepts the real `pagefind.js` the browser
+// loads and records every term `search()` (src/lib/search/search.ts) sends
+// on to Pagefind — the real wasm index still does the real search, nothing
+// is stubbed, only observed. A term that reaches Pagefind only because
+// `rewriteQuery` added it (`wissensgesellschaft`, `straße`) is then asserted
+// directly: that term, run for real against `out/pagefind/`, finds the page
+// the issue names. Delete `rewriteQuery` and that term is never sent, so
+// these assertions fail where a result-count check alone would not.
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const PAGEFIND_JS = readFileSync(path.join(repoRoot, 'out/pagefind/pagefind.js'), 'utf8')
+
+async function interceptPagefindCalls(page: Page): Promise<void> {
+	// Served under a different name so the wrapper below can import the real
+	// module's exports under aliases; `options({ basePath })` below replaces
+	// the base-path detection the real module would otherwise do from its own
+	// script URL (which would resolve wrongly once it is not served as
+	// `pagefind.js` itself).
+	await page.route('**/pagefind/_original/pagefind.js', (route) =>
+		route.fulfill({ body: PAGEFIND_JS, contentType: 'text/javascript' }),
+	)
+	await page.route('**/pagefind/pagefind.js', (route) =>
+		route.fulfill({
+			contentType: 'text/javascript',
+			body: `
+				import { options as realOptions, search as realSearch, preload as realPreload } from '/pagefind/_original/pagefind.js'
+				await realOptions({ basePath: '/pagefind/' })
+				window.__pagefindCalls = []
+				export async function search(term, opts) {
+					const result = await realSearch(term, opts)
+					window.__pagefindCalls.push({ term, total: result.results.length })
+					return result
+				}
+				export const preload = realPreload
+			`,
+		}),
+	)
+}
+
+async function pagefindCalls(page: Page): Promise<readonly { term: string; total: number }[]> {
+	return page.evaluate(() => window.__pagefindCalls ?? [])
+}
 
 // The status text is "{count} Treffer für „{query}“" (src/lib/dictionary/de.ts)
 // — it names the query typed, so two different queries never produce equal
@@ -60,37 +104,50 @@ async function revealOption(dialog: Locator, name: string, maxClicks = 10) {
 test('finds the old-spelling-only page for "Tür" that plain "Tür" alone does not rank', async ({
 	page,
 }) => {
+	await interceptPagefindCalls(page)
 	const dialog = await openSearch(page)
 
 	await dialog.getByRole('combobox').fill('Tür')
 	const option = await revealOption(dialog, 'Halb voll oder halb leer')
 	await expect(option).toBeVisible()
+
+	const calls = await pagefindCalls(page)
+	expect(calls).toContainEqual({ term: 'thür', total: 1 })
 })
 
-test('finds the compound Wissensgesellschaft when searching its root Gesellschaft', async ({
+test('sends the real index a Wissensgesellschaft query when searching the root Gesellschaft', async ({
 	page,
 }) => {
+	await interceptPagefindCalls(page)
 	const dialog = await openSearch(page)
 
 	await dialog.getByRole('combobox').fill('Gesellschaft')
-	const option = await revealOption(dialog, 'Gefragt sind Visionen, keine Ideologien')
+	await hitCount(dialog.getByRole('status'))
 
-	await expect(option).toBeVisible()
+	// `wissensgesellschaft` only reaches Pagefind because rewriteQuery adds it
+	// (vocabulary.ts's compound-root group); its result, from the real index,
+	// is the one page in the corpus with that compound word.
+	const calls = await pagefindCalls(page)
+	expect(calls).toContainEqual({ term: 'Gesellschaft', total: 89 })
+	expect(calls).toContainEqual({ term: 'wissensgesellschaft', total: 1 })
 })
 
-test('finds the umlaut spelling ("Straße") when searching its ASCII fallback ("strasse")', async ({
+test('sends the real index an umlaut variant query when searching its ASCII fallback', async ({
 	page,
 }) => {
+	await interceptPagefindCalls(page)
 	const dialog = await openSearch(page)
 
-	await dialog.getByRole('combobox').fill('Straße')
-	const directCount = await hitCount(dialog.getByRole('status'))
-	expect(directCount).toBeGreaterThan(0)
-
-	// Pagefind's own German folding already unifies these (see the file
-	// comment); the rewrite's ASCII-umlaut/ß rule reinforces the same result
-	// rather than depending on that folding staying in place.
 	await dialog.getByRole('combobox').fill('strasse')
-	expect(await hitCount(dialog.getByRole('status'))).toBe(directCount)
-	await expect(dialog.getByRole('option').first()).toBeVisible()
+	await hitCount(dialog.getByRole('status'))
+
+	// `straße` only reaches Pagefind because rewrite-query.ts's ASCII-umlaut/ß
+	// rule adds it; it finds real matches in the real index (Pagefind's own
+	// `force_language: de` folding happens to unify the two result sets here,
+	// which is why a result-count comparison alone would not prove this).
+	const calls = await pagefindCalls(page)
+	const strasse = calls.find((call) => call.term === 'strasse')
+	const straße = calls.find((call) => call.term === 'straße')
+	expect(strasse?.total).toBeGreaterThan(0)
+	expect(straße?.total).toBeGreaterThan(0)
 })
