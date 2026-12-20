@@ -1,0 +1,68 @@
+name: Destroy AWS Infrastructure
+
+# Manual dispatch only. Tears down XeniapolisCertStack and XeniapolisStack. Irreversible.
+# Every step carries the same `confirm == 'DESTROY'` condition, so nothing runs for any
+# other input. Never trigger this to test it.
+#
+# Authentication is OIDC through the deploy role (secret AWS_DEPLOY_ROLE_ARN); there are no
+# static AWS keys. The role trusts only DEPLOY_REPO_REF, so the run must start from main.
+# Retained resources (bucket, certificate) survive the stack deletion and need manual cleanup.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type DESTROY to confirm full teardown (irreversible)'
+        required: true
+        type: string
+
+concurrency:
+  group: destroy-aws
+  cancel-in-progress: false
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  HUSKY: '0'
+
+jobs:
+  destroy:
+    name: Destroy all CDK stacks
+    if: inputs.confirm == 'DESTROY'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cdk
+    env:
+      DOMAIN_NAME: ${{ vars.DOMAIN_NAME }}
+      HOSTED_ZONE_ID: ${{ vars.HOSTED_ZONE_ID }}
+      HOSTED_ZONE_NAME: ${{ vars.HOSTED_ZONE_NAME }}
+      AWS_REGION_CERT: ${{ vars.AWS_REGION_CERT }}
+      AWS_REGION_MAIN: ${{ vars.AWS_REGION_MAIN }}
+      BUCKET_NAME: ${{ vars.BUCKET_NAME }}
+      DEPLOY_ROLE_NAME: ${{ vars.DEPLOY_ROLE_NAME }}
+      DEPLOY_REPO_REF: ${{ vars.DEPLOY_REPO_REF }}
+    steps:
+      - uses: actions/checkout@v7
+        if: inputs.confirm == 'DESTROY'
+      - uses: pnpm/action-setup@v6
+        if: inputs.confirm == 'DESTROY'
+        with:
+          package_json_file: cdk/package.json
+      - uses: actions/setup-node@v7
+        if: inputs.confirm == 'DESTROY'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: cdk/pnpm-lock.yaml
+      - uses: aws-actions/configure-aws-credentials@v4
+        if: inputs.confirm == 'DESTROY'
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION_MAIN }}
+      - run: pnpm install --frozen-lockfile
+        if: inputs.confirm == 'DESTROY'
+      - name: Destroy XeniapolisStack and XeniapolisCertStack
+        if: inputs.confirm == 'DESTROY'
+        run: pnpm cdk destroy XeniapolisStack XeniapolisCertStack --force
