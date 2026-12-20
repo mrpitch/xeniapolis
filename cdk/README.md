@@ -3,7 +3,7 @@
 Hosting for `atelier-fuer-innovationen.mrpitch.rocks` as two stacks. An own pnpm package, independent of the Next.js app.
 
 - `XeniapolisCertStack` (`us-east-1`): the existing ACM certificate, declared to match the live one (single domain, DNS validation, retained).
-- `XeniapolisStack` (`eu-central-1`): S3 bucket, CloudFront distribution with the `RewriteSPAUrls` Function and Origin Access Control, a response-headers policy (attached in the converged phase only), Route53 A and AAAA alias records, and the `xeniapolis-github-deploy` role. The GitHub OIDC provider is referenced by ARN, never declared.
+- `XeniapolisStack` (`eu-central-1`): S3 bucket, CloudFront distribution with the `RewriteSPAUrls` Function and Origin Access Control, a response-headers policy (attached in the converged phase only), a Route53 AAAA alias record (the live A record stays outside the stack), and the `xeniapolis-github-deploy` role. The GitHub OIDC provider is referenced by ARN, never declared.
 
 The stack has two phases, picked with the CDK context `phase`:
 

@@ -183,13 +183,20 @@ export class XeniapolisStack extends cdk.Stack {
 		})
 
 		const cfnDistribution = distribution.node.defaultChild as cloudfront.CfnDistribution
+
+		// `cdk import` marks the imported resources Retain; keep that, so deleting the stack
+		// never deletes the live site.
+		for (const imported of [distribution, urlRewriteFunction, originAccessControl, bucket.policy]) {
+			imported?.applyRemovalPolicy(cdk.RemovalPolicy.RETAIN)
+		}
 		cfnDistribution.addPropertyOverride('DistributionConfig.Origins.0.Id', LIVE_ORIGIN_ID)
 		cfnDistribution.addPropertyOverride(
 			'DistributionConfig.DefaultCacheBehavior.TargetOriginId',
 			LIVE_ORIGIN_ID,
 		)
 
-		// Route53 alias records in the shared mrpitch.rocks zone
+		// Route53 alias record in the shared mrpitch.rocks zone. The live A record predates
+		// the stack and stays outside it: only the AAAA record is managed here.
 		const hostedZone = route53.HostedZone.fromHostedZoneAttributes(this, 'HostedZone', {
 			hostedZoneId: props.hostedZoneId,
 			zoneName: props.hostedZoneName,
@@ -198,11 +205,6 @@ export class XeniapolisStack extends cdk.Stack {
 		const aliasTarget = route53.RecordTarget.fromAlias(
 			new route53Targets.CloudFrontTarget(distribution),
 		)
-		new route53.ARecord(this, 'AliasRecord', {
-			zone: hostedZone,
-			recordName: props.domainName,
-			target: aliasTarget,
-		})
 		new route53.AaaaRecord(this, 'AliasRecordAAAA', {
 			zone: hostedZone,
 			recordName: props.domainName,
