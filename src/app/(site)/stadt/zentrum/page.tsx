@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { ZentrumDetail } from '@/components/zentrum/zentrum-detail'
 import { contentGraph } from '@/lib/content'
+import { t } from '@/lib/dictionary'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 // A production graph has no Zentrum while it is a Draft (issue #33).
@@ -17,7 +18,7 @@ export default function ZentrumPage() {
 	if (!zentrum) notFound()
 
 	return (
-		<main>
+		<main data-pagefind-meta={`type:${t('search.resultType.zentrum')}`}>
 			<ZentrumDetail zentrum={zentrum} />
 		</main>
 	)

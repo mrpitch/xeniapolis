@@ -7,7 +7,10 @@ import { describe, expect, it, vi } from 'vitest'
 import { buildContentGraph } from '@/lib/content'
 
 const pathname = vi.hoisted(() => ({ current: '/' }))
-vi.mock('next/navigation', () => ({ usePathname: () => pathname.current }))
+vi.mock('next/navigation', () => ({
+	usePathname: () => pathname.current,
+	useRouter: () => ({ push: () => {} }),
+}))
 
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
 const fixtureGraph = buildContentGraph(path.join(fixturesDir, 'footer-valid'))

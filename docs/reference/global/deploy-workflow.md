@@ -14,14 +14,14 @@ authoritative: true
 
 ## Jobs
 
-| Job             | Runs when                        | Does                                                                                                    |
-| --------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `changes`       | always                           | Sets `cdk` and `site`. A push diffs `github.event.before..sha`; a dispatch maps the mode.               |
-| `cdk`           | `cdk` is true                    | Runs the CDK tests, then `cdk deploy --all`.                                                            |
-| `build`         | `site` is true                   | `pnpm build` (which ends in `pages:check` and `export:flat-check`), then uploads `out/` as an artifact. |
-| `stack-outputs` | build passed, cdk passed/skipped | Reads `BucketName` and `DistributionId` from the `XeniapolisStack` outputs. Nothing is hardcoded.       |
-| `publish`       | after `stack-outputs`            | Syncs to S3 and invalidates CloudFront.                                                                 |
-| `failure`       | any job failed                   | Files a GitHub issue linking to the run.                                                                |
+| Job             | Runs when                        | Does                                                                                                                                                     |
+| --------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `changes`       | always                           | Sets `cdk` and `site`. A push diffs `github.event.before..sha`; a dispatch maps the mode.                                                                |
+| `cdk`           | `cdk` is true                    | Runs the CDK tests, then `cdk deploy --all`.                                                                                                             |
+| `build`         | `site` is true                   | `pnpm build` (which ends in `pages:check`, `search:index`, `search:budget`, `search:check` and `export:flat-check`), then uploads `out/` as an artifact. |
+| `stack-outputs` | build passed, cdk passed/skipped | Reads `BucketName` and `DistributionId` from the `XeniapolisStack` outputs. Nothing is hardcoded.                                                        |
+| `publish`       | after `stack-outputs`            | Syncs to S3 and invalidates CloudFront.                                                                                                                  |
+| `failure`       | any job failed                   | Files a GitHub issue linking to the run.                                                                                                                 |
 
 `site` is true when a push touches anything outside `cdk/`, `docs/`, `.github/`, `.epic-notes/` and root Markdown files. `cdk` is true when it touches `cdk/`. A push that touches neither deploys nothing.
 
@@ -33,7 +33,7 @@ The role to assume is the secret `AWS_DEPLOY_ROLE_ARN`. The repository variables
 
 - `_next/static/` is synced first with `public, max-age=31536000, immutable` and without `--delete`.
 - Everything else is synced with `no-cache, must-revalidate` and `--delete`, excluding `_next/static/`. There is no `_optimized/` output, so no rule for it.
-- Before the sync, `scripts/invalidation-paths.mts` compares the MD5 of each built HTML file with the bucket's ETag. A changed `foo.html` invalidates `/foo` and `/foo.html`; `index.html` invalidates `/` and `/index.html`. Above `INVALIDATION_PATH_THRESHOLD` paths (30) it invalidates `/*` instead. The rules live in `scripts/deploy-rules.ts`.
+- Before the sync, `scripts/invalidation-paths.mts` compares the MD5 of each built HTML file with the bucket's ETag. A changed `foo.html` invalidates `/foo` and `/foo.html`; `index.html` invalidates `/` and `/index.html`. Above `INVALIDATION_PATH_THRESHOLD` paths (30) it invalidates `/*` instead. Every publish also invalidates `/pagefind/*`, because `pagefind.js` and `pagefind-entry.json` keep fixed names (ADR-0006); the folder is not counted against the threshold. The rules live in `scripts/deploy-rules.ts`.
 
 ## Flat export
 

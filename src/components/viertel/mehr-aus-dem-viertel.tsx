@@ -68,6 +68,7 @@ function MehrAusDemViertel({
 		<PageSection
 			render={<nav />}
 			data-slot="mehr-aus-dem-viertel"
+			data-pagefind-ignore=""
 			aria-label={t('viertel.mehrAusDemViertelHeading')}
 			className={className}
 			{...props}

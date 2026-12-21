@@ -1,0 +1,8 @@
+# Pagefind config for `pnpm search:index` (ADR-0006). The index covers the built
+# HTML in out/; docs/reference/global/search-index.md explains what stays out.
+site: out
+force_language: de
+exclude_selectors:
+  - header
+  - footer
+  - nav

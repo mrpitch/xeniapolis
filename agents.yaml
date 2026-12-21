@@ -56,7 +56,7 @@ docs:
   adrDir: docs/adr
   conventions:
     - 'PRODUCT.md (from /impeccable) lives at the repo root. There is no DESIGN.md: the Kartei tokens come from the Kartei mode of the Figma file (`figma.brandStyleMode`) and are implemented in src/lib/styles/variables-kartei.css and fonts/kartei.ts; the design rules no token carries (colour roles, type hierarchy, layout, illustrations, components, open deviations) live in docs/reference/design/kartei-design-system.md.'
-    - 'Figma app file with all designs: https://www.figma.com/design/ms4MqN4CJhsLTMTKqTSC8p/Atelier-f%C3%BCr-Innovationen (`figma.app`). The screens are defined on the numbered pages 1–6 (1 · Startseite to 6 · Impressum, Datenschutz, Sitemap; `figma.app.templatesPage`). Project components are on the Components page (`figma.app.componentsPage`). The Illustrationen page holds the illustration catalogue and its design principles (see docs/reference/design/kartei-design-system.md, Shapes). The Redesign Spike page is the source for design analysis.'
+    - 'Figma app file with all designs: https://www.figma.com/design/ms4MqN4CJhsLTMTKqTSC8p/Atelier-f%C3%BCr-Innovationen (`figma.app`). The screens are defined on the numbered pages 1–7 (1 · Startseite to 7 · Suche; `figma.app.templatesPage`). Project components are on the Components page (`figma.app.componentsPage`). The Illustrationen page holds the illustration catalogue and its design principles (see docs/reference/design/kartei-design-system.md, Shapes). The Redesign Spike page is the source for design analysis.'
 
 figma:
   kit:
@@ -73,6 +73,7 @@ figma:
       - '36617:15029' # 4 · Thema
       - '36617:15030' # 5 · Bibliothek, Dossier, Aufsatz, Mosaik, Chronik, Ereignis, Inhaltsseite
       - '36617:15037' # 6 · Impressum, Datenschutz, Sitemap
+      - '37087:10392' # 7 · Suche (dialog with combobox, behaviour spec; ADR-0006)
   brandStyleMode: Kartei
 
 icons:

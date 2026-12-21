@@ -220,10 +220,6 @@ jobs:
       - name: Invalidate CloudFront
         run: |
           set -euo pipefail
-          if [ ! -s paths.txt ]; then
-            echo "No HTML changed; nothing to invalidate."
-            exit 0
-          fi
           mapfile -t paths < paths.txt
           aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths "${paths[@]}"
 

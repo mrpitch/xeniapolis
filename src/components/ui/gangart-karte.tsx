@@ -82,7 +82,7 @@ function GangartKarte({
 					</Link>
 				</div>
 				{(previous !== undefined || next !== undefined) && (
-					<div className="flex flex-wrap items-center gap-3">
+					<div data-pagefind-ignore="" className="flex flex-wrap items-center gap-3">
 						{previous && (
 							<Link
 								href={previous.href}

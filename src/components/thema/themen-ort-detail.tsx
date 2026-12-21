@@ -126,7 +126,7 @@ async function ThemenOrtDetail({ thema, locale, ...props }: ThemenOrtDetailProps
 						/>
 					)}
 					{weiterfuehrend.length > 0 && (
-						<nav aria-label={t('thema.weiterfuehrendHeading')}>
+						<nav aria-label={t('thema.weiterfuehrendHeading')} data-pagefind-ignore="">
 							{/* The heading's text is MonoLabel's own children, not a literal child of
 							    this <h2>; jsx-a11y can't see past the render-prop merge. */}
 							{/* eslint-disable-next-line jsx-a11y/heading-has-content */}

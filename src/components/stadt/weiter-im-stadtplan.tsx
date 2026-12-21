@@ -55,7 +55,7 @@ function WeiterImStadtplan({
 	next,
 }: WeiterImStadtplanProps) {
 	return (
-		<PageSection data-slot="weiter-im-stadtplan-section">
+		<PageSection data-slot="weiter-im-stadtplan-section" data-pagefind-ignore="">
 			<div className="mb-10 flex flex-wrap items-center gap-6">
 				<MiniStadtplan viertel={viertel} zentrum={zentrum} aktuellId={aktuellId} />
 				<SectionTitle tagline={t('weiterImStadtplan.tagline')} title={title} />

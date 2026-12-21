@@ -107,7 +107,12 @@ export class XeniapolisStack extends cdk.Stack {
 			"img-src 'self' data:",
 			"font-src 'self' data:",
 			"style-src 'self' 'unsafe-inline'",
-			"script-src 'self' 'unsafe-inline'",
+			// 'wasm-unsafe-eval': Pagefind compiles its WebAssembly search module (ADR-0006).
+			// worker-src stays unset: the search UI (issue #281) confirmed Pagefind's
+			// own worker is a same-origin script (`new Worker('pagefind-worker.js')`,
+			// no `Blob`/`blob:`), so script-src's fallback already covers it — see
+			// `out/pagefind/pagefind.js` after `pnpm search:index`.
+			"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
 			"connect-src 'self'",
 			'upgrade-insecure-requests',
 		].join('; ')

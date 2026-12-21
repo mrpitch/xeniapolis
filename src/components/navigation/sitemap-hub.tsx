@@ -30,7 +30,7 @@ function SitemapHub({ seite, className, ...props }: SitemapHubProps) {
 	const actions = graph.getMenu('footer-legal').filter((link) => link.url !== seite.url)
 
 	return (
-		<div data-slot="sitemap-hub" className={cn(className)} {...props}>
+		<div data-slot="sitemap-hub" data-pagefind-ignore="" className={cn(className)} {...props}>
 			<Ortsleiste breadcrumbs={graph.getBreadcrumbs(seite.id)} actions={actions} />
 			<PageSection data-slot="sitemap-hub-section" className="flex flex-col gap-14">
 				<SectionTitle
