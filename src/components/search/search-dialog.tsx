@@ -187,7 +187,7 @@ function SearchDialog({ fallbackLinks }: SearchDialogProps) {
 	// of DialogPopup's own default className covers position, colour and
 	// transition.
 	const popupClassName =
-		'relative inset-0 flex h-dvh w-full flex-col sm:inset-x-0 sm:inset-y-auto sm:top-24 sm:bottom-auto sm:mx-auto sm:h-auto sm:max-h-[min(720px,calc(100dvh-9rem))] sm:w-[640px] sm:rounded-xl sm:border sm:border-border'
+		'fixed inset-0 flex h-dvh w-full flex-col sm:inset-x-0 sm:inset-y-auto sm:top-24 sm:bottom-auto sm:mx-auto sm:h-auto sm:max-h-[min(720px,calc(100dvh-9rem))] sm:w-[640px] sm:rounded-xl sm:border sm:border-border'
 
 	return (
 		<Dialog handle={searchDialogHandle} onOpenChange={handleOpenChange}>
@@ -199,7 +199,7 @@ function SearchDialog({ fallbackLinks }: SearchDialogProps) {
 					finalFocus={visibleSearchTrigger}
 					className={popupClassName}
 				>
-					<div className="flex items-center gap-2 border-b border-border px-4 py-3 focus-within:border-b-2 focus-within:border-b-ring">
+					<div className="flex items-center gap-2 border-b border-border py-3 pr-14 pl-4 focus-within:border-b-2 focus-within:border-b-ring sm:pr-4">
 						<Icon iconName="search" className="shrink-0 text-muted-foreground" />
 						<input
 							ref={inputRef}
