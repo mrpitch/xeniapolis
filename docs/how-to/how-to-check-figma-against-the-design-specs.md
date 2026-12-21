@@ -15,7 +15,7 @@ Prerequisites: a session with the Figma MCP (`create_session` on `ms4MqN4CJhsLTM
 
 ## Steps
 
-Every check below is one read-only `use_figma` call per screen page (pages 1–6, `figma.app.templatesPage` in `agents.yaml`), sent in parallel. Each script starts with:
+Every check below is one read-only `use_figma` call per screen page (pages 1–7, `figma.app.templatesPage` in `agents.yaml`), sent in parallel. Each script starts with:
 
 ```js
 const page = await figma.getNodeByIdAsync(PAGE_ID)

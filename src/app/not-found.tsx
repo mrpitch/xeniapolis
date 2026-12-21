@@ -14,7 +14,7 @@ import { t } from '@/lib/dictionary'
 export default function NotFound() {
 	return (
 		<SiteShell>
-			<main>
+			<main data-pagefind-ignore="">
 				<PageSection className="flex flex-col items-start gap-6">
 					<h1 className="heading-lg text-foreground">{t('notFound.heading')}</h1>
 					<p className="text-muted-foreground">{t('notFound.text')}</p>

@@ -8,7 +8,8 @@ import {
 	resolveRundgaengeMitStationen,
 } from '@/components/reading-state/rundgaenge-mit-stationen'
 import { WegeMenuStatus } from '@/components/reading-state/wege-menu-status'
-import { contentGraph } from '@/lib/content'
+import { SearchDialog } from '@/components/search/search-dialog'
+import { BIBLIOTHEK_SEITE_ID, contentGraph, STADT_SEITE_ID } from '@/lib/content'
 
 // The site Header and Footer (Kartei design system, Navigation), around
 // every page's own content, capped to the 1280px the Header and Footer share
@@ -44,6 +45,17 @@ function SiteShell({ children }: { children: React.ReactNode }) {
 				{children}
 			</div>
 			<SiteFooter />
+			{/* One dialog for both Werkzeugleiste triggers (desktop and mobile
+			    Header): issue #281, Dialog.createHandle() connects them without a
+			    shared ancestor closer than this. The empty-state links need the
+			    Bibliothek and Stadtplan URLs from the content graph (ADR-0003),
+			    which the Client Component below can't read itself. */}
+			<SearchDialog
+				fallbackLinks={{
+					bibliothek: graph.getSeite(BIBLIOTHEK_SEITE_ID)?.url,
+					stadtplan: graph.getSeite(STADT_SEITE_ID)?.url,
+				}}
+			/>
 		</>
 	)
 }

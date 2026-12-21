@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { PersonDetail } from '@/components/person/person-detail'
 import { contentGraph, findDocument, urlSegments } from '@/lib/content'
+import { t } from '@/lib/dictionary'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 export function generateStaticParams() {
@@ -26,7 +27,7 @@ export default async function PersonPage({ params }: PageProps<'/mitwirkende/[sl
 	const { slug } = await params
 
 	return (
-		<main>
+		<main data-pagefind-meta={`type:${t('search.resultType.person')}`}>
 			<PersonDetail person={findDocument('person', 'mitwirkende', slug) ?? notFound()} />
 		</main>
 	)

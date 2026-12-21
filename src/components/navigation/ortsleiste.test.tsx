@@ -35,6 +35,16 @@ describe('Ortsleiste', () => {
 		expect(html).toContain('href="/stadt/drittes-viertel"')
 	})
 
+	it('keeps the neighbour links out of the search index', () => {
+		const html = renderFor('stadt/zweites-viertel')
+
+		const neighbours = html.slice(html.indexOf('data-pagefind-ignore=""'))
+
+		expect(html).toContain('data-pagefind-ignore=""')
+		expect(neighbours).toContain('← 01 Erstes')
+		expect(html.slice(0, html.indexOf('data-pagefind-ignore=""'))).not.toContain('← 01 Erstes')
+	})
+
 	it('renders only the next neighbour for the first place, named by number and Short title', () => {
 		const html = renderFor('stadt/erstes-viertel')
 
