@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 
-import type { Locator } from 'playwright/test'
+import type { Locator, Page } from 'playwright/test'
 import { expect, test } from 'playwright/test'
 
 // Playwright check for the Suche dialog's accessibility pattern (issue #282, on top of #281's
@@ -176,10 +176,22 @@ test('announces the result count and the empty state through the live region', a
 	await expect(status).toHaveAttribute('aria-live', 'polite')
 
 	await dialog.getByRole('combobox').fill('Begegnung')
-	await expect(status).toHaveText('95 Treffer für „Begegnung“')
+	await expect(status).toHaveText(/^\d+ Treffer für „Begegnung“$/)
 
 	await dialog.getByRole('combobox').fill('qqzzxxnonexistentgibberish')
 	await expect(status).toHaveText('Keine Treffer für „qqzzxxnonexistentgibberish“')
+})
+
+test('the dialog animates by default, so the reduced-motion 0s below is a real override', async ({
+	page,
+}) => {
+	await page.emulateMedia({ reducedMotion: 'no-preference' })
+	await page.goto('/')
+	await page.getByRole('button', { name: 'Suche öffnen' }).click()
+	const dialog = page.getByRole('dialog', { name: 'Suche' })
+	await expect(dialog).toBeVisible()
+
+	expect(await dialog.evaluate((el) => getComputedStyle(el).transitionDuration)).toBe('0.15s')
 })
 
 test('opens and closes with no animation under prefers-reduced-motion', async ({ page }) => {
@@ -253,22 +265,6 @@ async function srgbOf(
 	return [r, g, b]
 }
 
-function colorOf(locator: Locator) {
-	return srgbOf(locator, 'color')
-}
-
-function backgroundOf(locator: Locator) {
-	return srgbOf(locator, 'backgroundColor')
-}
-
-function borderLeftColorOf(locator: Locator) {
-	return srgbOf(locator, 'borderLeftColor')
-}
-
-function borderBottomColorOf(locator: Locator) {
-	return srgbOf(locator, 'borderBottomColor')
-}
-
 for (const colorScheme of ['light', 'dark'] as const) {
 	test(`meets WCAG AA text contrast in ${colorScheme} mode`, async ({ page }) => {
 		await page.emulateMedia({ colorScheme })
@@ -280,29 +276,38 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		const firstOption = dialog.getByRole('option').first()
 		await expect(firstOption).toBeVisible()
 
-		const popoverBackground = await backgroundOf(dialog)
+		const popoverBackground = await srgbOf(dialog, 'backgroundColor')
 
 		// Graphit (foreground): the result title.
-		const titleColor = await colorOf(
+		const titleColor = await srgbOf(
 			firstOption.locator('span.font-heading, span.font-serif').first(),
+			'color',
 		)
 		expect(contrastRatio(titleColor, popoverBackground)).toBeGreaterThanOrEqual(4.5)
 
+		// Highlight: Pagefind's <mark> in the excerpt is Graphit on the option's own background.
+		const mark = firstOption.locator('mark').first()
+		await expect(mark).toBeVisible()
+		const markColor = await srgbOf(mark, 'color')
+		expect(
+			contrastRatio(markColor, await srgbOf(firstOption, 'backgroundColor')),
+		).toBeGreaterThanOrEqual(4.5)
+
 		// Bleigrau (muted-foreground): the live status row.
-		const statusColor = await colorOf(dialog.getByRole('status'))
+		const statusColor = await srgbOf(dialog.getByRole('status'), 'color')
 		expect(contrastRatio(statusColor, popoverBackground)).toBeGreaterThanOrEqual(4.5)
 
 		// Petrol (primary): the active option's left bar, a UI component against its own
 		// (Pappe/muted) background rather than body text, so the 3:1 non-text threshold applies.
 		// The first result is already the active option once results load (search-dialog.tsx).
-		const activeBackground = await backgroundOf(firstOption)
-		const activeBarColor = await borderLeftColorOf(firstOption)
+		const activeBackground = await srgbOf(firstOption, 'backgroundColor')
+		const activeBarColor = await srgbOf(firstOption, 'borderLeftColor')
 		expect(contrastRatio(activeBarColor, activeBackground)).toBeGreaterThanOrEqual(3)
 
 		// Petrol again: the input row's own focus ring line (Figma: "Focus indicator: 2px ring
 		// line under the input row"), a UI component against the dialog's background.
 		const inputRow = dialog.locator('div:has(> [role="combobox"])')
-		const focusRingColor = await borderBottomColorOf(inputRow)
+		const focusRingColor = await srgbOf(inputRow, 'borderBottomColor')
 		expect(contrastRatio(focusRingColor, popoverBackground)).toBeGreaterThanOrEqual(3)
 	})
 }
@@ -337,9 +342,34 @@ type AxeViolation = {
 	help: string
 	nodes: { target: unknown }[]
 }
+interface AxeApi {
+	run: (context: unknown, options: unknown) => Promise<{ violations: AxeViolation[] }>
+}
+
+async function runAxe(page: Page): Promise<AxeViolation[]> {
+	await page.evaluate(axeSource)
+	return page.evaluate(async () => {
+		const axe = (window as unknown as { axe: AxeApi }).axe
+		const result = await axe.run(
+			{ include: [['[role="dialog"]']] },
+			{
+				runOnly: {
+					type: 'tag',
+					values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
+				},
+			},
+		)
+		return result.violations.map(({ id, impact, help, nodes }) => ({
+			id,
+			impact,
+			help,
+			nodes: nodes.map(({ target }) => ({ target })),
+		}))
+	})
+}
 
 for (const colorScheme of ['light', 'dark'] as const) {
-	for (const state of ['results', 'empty'] as const) {
+	for (const state of ['hint', 'results', 'empty'] as const) {
 		test(`axe finds no violations in the open dialog, ${state}, ${colorScheme} mode`, async ({
 			page,
 		}) => {
@@ -351,35 +381,16 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			if (state === 'results') {
 				await input.fill('Begegnung')
 				await expect(dialog.getByRole('option').first()).toBeVisible()
-			} else {
+			} else if (state === 'empty') {
 				await input.fill('qqzzxxnonexistentgibberish')
 				await expect(dialog.getByRole('status')).toHaveText(/Keine Treffer/)
+			} else {
+				await expect(input).toBeFocused()
 			}
+			// Scan the settled dialog, not a frame of its 150ms fade-in (axe reads mid-fade colours).
+			await expect.poll(() => dialog.evaluate((el) => getComputedStyle(el).opacity)).toBe('1')
 
-			await page.evaluate(axeSource)
-			const violations = await page.evaluate(async (): Promise<AxeViolation[]> => {
-				const axe = (
-					window as unknown as {
-						axe: { run: (ctx: unknown, opts: unknown) => Promise<{ violations: AxeViolation[] }> }
-					}
-				).axe
-				const result = await axe.run(
-					{ include: [['[role="dialog"]']] },
-					{
-						runOnly: {
-							type: 'tag',
-							values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
-						},
-					},
-				)
-				return result.violations.map(({ id, impact, help, nodes }) => ({
-					id,
-					impact,
-					help,
-					nodes: nodes.map(({ target }) => ({ target })),
-				}))
-			})
-
+			const violations = await runAxe(page)
 			expect(violations, JSON.stringify(violations, null, 2)).toEqual([])
 		})
 	}

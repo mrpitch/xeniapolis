@@ -2,12 +2,16 @@
 // Treffer shows as its Badge, plus the optional place (the Viertel's title)
 // shown as its meta line. Pagefind splits the value on commas and has no
 // escape, so a comma inside a value becomes a space instead of cutting it off.
+const PLACE_SEPARATOR = ', place:'
+
 function cleanValue(value: string): string {
 	return value.replace(/\s*,\s*/g, ' ')
 }
 
 export function pagefindMeta(type: string, place?: string): string {
-	return place ? `type:${cleanValue(type)}, place:${cleanValue(place)}` : `type:${cleanValue(type)}`
+	return place
+		? `type:${cleanValue(type)}${PLACE_SEPARATOR}${cleanValue(place)}`
+		: `type:${cleanValue(type)}`
 }
 
 // Pagefind's JS API hands a page that sets both keys back as one string in
@@ -19,8 +23,7 @@ export function parsePagefindMeta(
 	place: string | undefined,
 ): { type: string | undefined; place: string | undefined } {
 	if (place !== undefined || type === undefined) return { type, place }
-	const separator = ', place:'
-	const at = type.indexOf(separator)
+	const at = type.indexOf(PLACE_SEPARATOR)
 	if (at === -1) return { type, place }
-	return { type: type.slice(0, at), place: type.slice(at + separator.length) }
+	return { type: type.slice(0, at), place: type.slice(at + PLACE_SEPARATOR.length) }
 }
