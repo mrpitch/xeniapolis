@@ -23,9 +23,9 @@ const ROW_CLASS_NAME =
 // One Treffer (Figma T18 · Suche · Treffer): the type Badge and place meta,
 // the title, the excerpt with Pagefind's own <mark> highlighting
 // (SearchExcerpt), and its heading hits as their own options, indented
-// under a Haarlinie. Every row is an option of the dialog's listbox
-// (role="option"), not a tab stop: arrow keys move `aria-activedescendant`
-// on the input instead.
+// under a Haarlinie. Every row is an option of the results listbox (the
+// lists and items around them are role="none"), not a tab stop: arrow keys
+// move `aria-activedescendant` on the input instead.
 function SearchResultItem({
 	hit,
 	hitDomId,
@@ -38,11 +38,12 @@ function SearchResultItem({
 	}
 
 	return (
-		<li>
+		<li role="none">
 			<Link
 				id={hitDomId}
 				href={hit.url}
 				role="option"
+				tabIndex={-1}
 				aria-selected={hitActive}
 				data-active={hitActive || undefined}
 				onClick={handleSelect}
@@ -60,13 +61,14 @@ function SearchResultItem({
 				<SearchExcerpt html={hit.excerpt} />
 			</Link>
 			{hit.subResults.length > 0 && (
-				<ul className="ml-3 flex flex-col gap-1 border-l border-border pl-3">
+				<ul role="none" className="ml-3 flex flex-col gap-1 border-l border-border pl-3">
 					{hit.subResults.map((subResult, index) => (
-						<li key={subResult.url}>
+						<li key={subResult.url} role="none">
 							<Link
 								id={subResultDomIds[index]}
 								href={subResult.url}
 								role="option"
+								tabIndex={-1}
 								aria-selected={index === activeSubResultIndex}
 								data-active={index === activeSubResultIndex || undefined}
 								onClick={handleSelect}

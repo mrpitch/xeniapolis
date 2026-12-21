@@ -34,6 +34,17 @@ function isEditableElement(target: EventTarget | null): boolean {
 	return target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable
 }
 
+// Desktop and mobile Header each mount their own Suche button for this one
+// dialog (search-dialog-handle.ts); only one is ever visible at a time via
+// CSS. Returning focus to "the opener" (issue #282) means whichever of the
+// two is on screen when the dialog closes, not necessarily the one that was
+// focused before a keyboard shortcut opened it.
+function visibleSearchTrigger(): HTMLElement | undefined {
+	return Array.from(document.querySelectorAll<HTMLElement>('[data-search-trigger]')).find(
+		(trigger) => trigger.offsetParent !== null,
+	)
+}
+
 interface SearchDialogProps {
 	fallbackLinks: SearchFallbackLinks
 }
@@ -176,7 +187,7 @@ function SearchDialog({ fallbackLinks }: SearchDialogProps) {
 	// of DialogPopup's own default className covers position, colour and
 	// transition.
 	const popupClassName =
-		'inset-0 flex h-dvh w-full flex-col sm:inset-x-0 sm:inset-y-auto sm:top-24 sm:bottom-auto sm:mx-auto sm:h-auto sm:max-h-[min(720px,calc(100dvh-9rem))] sm:w-[640px] sm:rounded-xl sm:border sm:border-border'
+		'relative inset-0 flex h-dvh w-full flex-col sm:inset-x-0 sm:inset-y-auto sm:top-24 sm:bottom-auto sm:mx-auto sm:h-auto sm:max-h-[min(720px,calc(100dvh-9rem))] sm:w-[640px] sm:rounded-xl sm:border sm:border-border'
 
 	return (
 		<Dialog handle={searchDialogHandle} onOpenChange={handleOpenChange}>
@@ -185,15 +196,17 @@ function SearchDialog({ fallbackLinks }: SearchDialogProps) {
 				<DialogPopup
 					aria-label={t('search.dialogTitle')}
 					initialFocus={inputRef}
+					finalFocus={visibleSearchTrigger}
 					className={popupClassName}
 				>
-					<div className="flex items-center gap-2 border-b border-border px-4 py-3">
+					<div className="flex items-center gap-2 border-b border-border px-4 py-3 focus-within:border-b-2 focus-within:border-b-ring">
 						<Icon iconName="search" className="shrink-0 text-muted-foreground" />
 						<input
 							ref={inputRef}
 							role="combobox"
 							aria-autocomplete="list"
-							aria-expanded={results.phase === 'results' || results.phase === 'empty'}
+							aria-label={t('search.inputLabel')}
+							aria-expanded={results.phase === 'results'}
 							aria-controls={listboxId}
 							aria-activedescendant={
 								results.activeIndex >= 0 ? searchOptionDomId(results.activeIndex) : undefined
@@ -220,12 +233,6 @@ function SearchDialog({ fallbackLinks }: SearchDialogProps) {
 						>
 							{t('search.hints.escKey')}
 						</kbd>
-						<DialogClose
-							aria-label={t('search.close')}
-							className="shrink-0 text-muted-foreground hover:text-foreground sm:hidden"
-						>
-							<Icon iconName="x" className="size-5" />
-						</DialogClose>
 					</div>
 
 					<div className="border-b border-border px-4 py-2 text-sm text-muted-foreground">
@@ -262,6 +269,19 @@ function SearchDialog({ fallbackLinks }: SearchDialogProps) {
 							{t('search.hints.close')}
 						</span>
 					</div>
+
+					{/* Last in the markup, not in the input row with Leeren, so Tab reaches it
+					    after Mehr anzeigen (Figma T18 · Suche · Entscheidung und Verhalten,
+					    Focus: "Tab order: input, Leeren, Mehr anzeigen, Schließen, back to the
+					    input"); absolutely positioned back into the input row's own spot
+					    (sm:hidden — it only ever shows below 640, where the row's height and
+					    padding are fixed). */}
+					<DialogClose
+						aria-label={t('search.close')}
+						className="absolute top-3 right-4 flex size-9 items-center justify-center text-muted-foreground hover:text-foreground sm:hidden"
+					>
+						<Icon iconName="x" className="size-5" />
+					</DialogClose>
 				</DialogPopup>
 			</DialogPortal>
 		</Dialog>
