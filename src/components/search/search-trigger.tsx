@@ -27,6 +27,7 @@ function SearchTrigger({ className, ...props }: React.ComponentProps<'button'>) 
 					<Button
 						variant="ghost"
 						size="icon"
+						data-search-trigger=""
 						aria-label={t('search.openSearch')}
 						aria-keyshortcuts="Control+K Meta+K"
 						className={cn(!hydrated && 'hidden', className)}

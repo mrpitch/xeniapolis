@@ -52,7 +52,7 @@ function SearchResults({
 	}
 
 	return (
-		<div id={id} role="listbox" className="min-h-0 flex-1 overflow-y-auto p-2">
+		<div id={id} className="min-h-0 flex-1 overflow-y-auto p-2">
 			{phase === 'hint' && (
 				<div className="flex flex-col gap-3 p-3 text-sm text-muted-foreground">
 					<p>{t('search.hint.intro')}</p>
@@ -90,7 +90,7 @@ function SearchResults({
 
 			{phase === 'results' && (
 				<>
-					<ul className="flex flex-col gap-1">
+					<ul role="listbox" aria-label={t('search.resultsLabel')} className="flex flex-col gap-1">
 						{hits.map((hit, index) => {
 							const hitIndex = hitStarts[index] ?? 0
 							const subResultDomIds = hit.subResults.map((_, i) =>

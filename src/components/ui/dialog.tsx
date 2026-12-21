@@ -24,7 +24,7 @@ function DialogBackdrop({ className, ...props }: DialogPrimitive.Backdrop.Props)
 		<DialogPrimitive.Backdrop
 			data-slot="dialog-backdrop"
 			className={cn(
-				'fixed inset-0 z-50 bg-scrim transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0',
+				'fixed inset-0 z-50 bg-scrim data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:transition-opacity motion-safe:duration-150',
 				className,
 			)}
 			{...props}
@@ -37,7 +37,7 @@ function DialogPopup({ className, ...props }: DialogPrimitive.Popup.Props) {
 		<DialogPrimitive.Popup
 			data-slot="dialog-popup"
 			className={cn(
-				'fixed z-50 bg-popover text-popover-foreground transition duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0',
+				'fixed z-50 bg-popover text-popover-foreground data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:transition motion-safe:duration-150',
 				className,
 			)}
 			{...props}
