@@ -23,9 +23,9 @@ const ROW_CLASS_NAME =
 // One Treffer (Figma T18 · Suche · Treffer): the type Badge and place meta,
 // the title, the excerpt with Pagefind's own <mark> highlighting
 // (SearchExcerpt), and its heading hits as their own options, indented
-// under a Haarlinie. Every row is an option of the results listbox (the lists and items around them are role=none)
-// (role="option"), not a tab stop: arrow keys move `aria-activedescendant`
-// on the input instead.
+// under a Haarlinie. Every row is an option of the results listbox (the
+// lists and items around them are role="none"), not a tab stop: arrow keys
+// move `aria-activedescendant` on the input instead.
 function SearchResultItem({
 	hit,
 	hitDomId,
