@@ -351,13 +351,15 @@ export interface Station extends BaseDocument {
 }
 
 // A Werk (ADR-0008): a book of the Atelier. `gapCount` is the sum of its
-// published Teile's. The four texts stand in the head of its page (schemas.ts).
+// published Teile's. The four texts stand in the head of its page (schemas.ts);
+// `vorstufen` says that the Werkgeschichte tells its earlier versions.
 export interface Werk extends BaseDocument {
 	readonly zaehlung: WerkZaehlung
 	readonly untertitel: string
 	readonly autor: string
 	readonly entstehung: string
 	readonly stand: string
+	readonly vorstufen?: boolean
 	readonly gapCount: number
 }
 
@@ -382,11 +384,13 @@ export interface TeilText {
 
 // A Teil (ADR-0008): one part of a Werk on one page. `werkId` is its folder's
 // ID. `number` is written in the Werk's style ("2", "II") and undefined for a
-// Prolog and an Anhang. `vermerk` is the note under its title on the Werk's page.
+// Prolog and an Anhang. `vermerk` is the note under its title on the Werk's page,
+// `stand` the date of its text, as display text.
 export interface Teil extends BaseDocument, TeilText {
 	readonly rolle: TeilRolle
 	readonly zustand: TeilZustand
 	readonly vermerk?: string
+	readonly stand?: string
 	readonly werkId: string
 	readonly number?: string
 }

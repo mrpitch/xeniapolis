@@ -40,7 +40,7 @@
 	--destructive: oklch(0.5466 0.1775 33.52);
 	--destructive-foreground: oklch(1 0 0);
 	--border: oklch(0.8613 0.0172 88.01);
-	--input: oklch(0.8182 0.0204 87.53);
+	--input: oklch(0.6 0.0204 87.53);
 	--ring: oklch(0.4668 0.0794 199.47);
 	--chart-1: oklch(0.4668 0.0794 199.47);
 	--chart-2: oklch(0.6214 0.1984 32.66);
@@ -99,7 +99,7 @@
 	--destructive: oklch(0.7561 0.1482 34.52);
 	--destructive-foreground: oklch(0.1955 0.0065 178.89);
 	--border: oklch(0.3164 0.0121 170.92);
-	--input: oklch(0.3736 0.0129 173.55);
+	--input: oklch(0.54 0.0129 173.55);
 	--ring: oklch(0.7681 0.0997 190.37);
 	--chart-1: oklch(0.7681 0.0997 190.37);
 	--chart-2: oklch(0.7561 0.1482 34.52);
