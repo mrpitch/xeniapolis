@@ -28,12 +28,13 @@ describe('SitemapList', () => {
 	})
 
 	it.each(['sitemap-list-with-root', 'sitemap-list-without-root'])(
-		'lists the front page of the Wissensstadt first and no other front page: %s',
+		'lists the front page of the Wissensstadt first, and only once: %s',
 		(fixture) => {
 			currentGraph = buildContentGraph(path.join(fixturesDir, fixture))
 			const hrefs = [...render().matchAll(/href="([^"]*)"/g)].map((match) => match[1])
 
-			expect(hrefs).toEqual(['/wissensstadt', '/wissensstadt/eine-seite', '/impressum'])
+			expect(hrefs.slice(0, 2)).toEqual(['/wissensstadt', '/wissensstadt/eine-seite'])
+			expect(hrefs.filter((href) => href === '/wissensstadt')).toHaveLength(1)
 		},
 	)
 
@@ -43,13 +44,35 @@ describe('SitemapList', () => {
 		expect(html).toMatch(/<nav[^>]*aria-label="Sitemap"/)
 	})
 
-	it('lays out one column per `sitemap` Menu group, headed by the group label in menu order', () => {
-		const html = render()
+	it('has one column per Strang, headed by its tagline, then one for the shared pages', () => {
+		currentGraph = buildContentGraph(path.join(fixturesDir, 'sitemap-list-with-root'))
+		const columns = render()
+			.split('data-slot="sitemap-column"')
+			.slice(1)
+			.map((column) => ({
+				heading: /<h2[^>]*>([^<]*)</.exec(column)?.[1],
+				hrefs: [...column.matchAll(/href="([^"]*)"/g)].map((match) => match[1]),
+			}))
 
-		const headings = (html.match(/<h2[^>]*>[\s\S]*?<\/h2>/g) ?? []).map((heading) =>
-			heading.replace(/<[^>]*>/g, ''),
-		)
-		expect(headings).toEqual(['Entdecken', 'Projekt'])
+		expect(columns).toEqual([
+			{
+				heading: 'Test-Tagline',
+				hrefs: ['/wissensstadt', '/wissensstadt/eine-seite', currentGraph.zentrum?.url],
+			},
+			{
+				heading: 'Atelier-Tagline',
+				hrefs: [
+					'/atelier-fuer-innovationen',
+					'/atelier-fuer-innovationen/ein-werk',
+					'/atelier-fuer-innovationen/ein-werk/ein-teil',
+				],
+			},
+			{ heading: 'Service', hrefs: ['/', '/impressum'] },
+		])
+	})
+
+	it('has no column for a Strang without published pages', () => {
+		expect(render()).not.toContain('Atelier-Tagline')
 	})
 
 	it('nests an entry’s own pages under it, as the Sitemap tree nests them', () => {
@@ -60,23 +83,19 @@ describe('SitemapList', () => {
 		expect(stadtEntry).toContain('>Ein Viertel<')
 	})
 
-	it('lists the Startseite first in the first column, without its children', () => {
+	it('lists the Startseite first, without nesting the other pages under it', () => {
 		const html = render()
-		const entdecken = html.slice(html.indexOf('>Entdecken<'), html.indexOf('>Projekt<'))
 
-		expect(entdecken.indexOf('href="/wissensstadt"')).toBeGreaterThan(-1)
-		expect(entdecken.indexOf('href="/wissensstadt"')).toBeLessThan(entdecken.indexOf('>Stadtplan<'))
+		expect(html.indexOf('href="/wissensstadt"')).toBeLessThan(html.indexOf('>Stadtplan<'))
+		expect(html).toMatch(/href="\/wissensstadt"[^>]*>[^<]*<\/a><\/li>/)
 		expect(html.match(/href="\/wissensstadt\/idee"/g)).toHaveLength(1)
 	})
 
-	it('places a Kapitel by its own Menu entry, since the Leitthema has no Seite', () => {
-		const html = render()
-		const entdecken = html.slice(html.indexOf('>Entdecken<'), html.indexOf('>Projekt<'))
-
-		expect(entdecken).toContain('>Ein Kapitel<')
+	it('lists a Kapitel, although the Leitthema has no Seite', () => {
+		expect(render()).toContain('>Ein Kapitel<')
 	})
 
-	it('nests a deeper branch — a Kapitel’s own Abschnitt — under that Kapitel, not flattened into its column', () => {
+	it('nests a deeper branch — a Kapitel’s own Abschnitt — under that Kapitel, not flattened into the column', () => {
 		const html = render()
 
 		const kapitelIndex = html.indexOf('>Ein Kapitel<')
@@ -96,7 +115,7 @@ describe('SitemapList', () => {
 		expect(html).not.toContain(' — /')
 	})
 
-	it('links every Menu-listed page once', () => {
+	it('links every page once', () => {
 		const html = render()
 		const kapitel = graph.getKapitel('wissensstadt/leitthema/ein-kapitel')
 		const abschnitt = graph.getAbschnitt('wissensstadt/leitthema/ein-kapitel/ein-abschnitt')

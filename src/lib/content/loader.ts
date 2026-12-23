@@ -32,7 +32,7 @@ import {
 	WERKGESCHICHTE_ID,
 } from './locations'
 import type { Meta } from './order'
-import type { MenuItem, Site, TranslationFrontmatter } from './schemas'
+import type { MenuEntry, Site, TranslationFrontmatter } from './schemas'
 import {
 	abschnittFrontmatterSchema,
 	abschnittTranslationFrontmatterSchema,
@@ -362,7 +362,7 @@ const MENUS_DIR_NAME = 'menus'
 export interface RawMenu {
 	// The Menu file's path relative to the content directory, for error messages.
 	readonly file: string
-	readonly items: readonly MenuItem[]
+	readonly entries: readonly MenuEntry[]
 }
 
 function listMenuFiles(contentDir: string): string[] {
@@ -376,7 +376,7 @@ function listMenuFiles(contentDir: string): string[] {
 		.sort()
 }
 
-// One JSON file per Menu (issue #27), named after the Menu (footer.json,
+// One JSON file per Menu (issue #27), named after the Menu (footer-legal.json,
 // header-wissensstadt.json). Keyed by that name; ID resolution against the
 // documents happens in menu.ts, which stays pure like navigation.ts.
 export function loadMenus(contentDir: string): ReadonlyMap<string, RawMenu> {
@@ -392,7 +392,7 @@ export function loadMenus(contentDir: string): ReadonlyMap<string, RawMenu> {
 		}
 
 		const name = path.basename(relativePath, '.json')
-		result.set(name, { file: relativePath, items: parsed.data })
+		result.set(name, { file: relativePath, entries: parsed.data })
 	}
 
 	return result
