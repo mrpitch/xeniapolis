@@ -25,7 +25,7 @@ export { splitDocument } from './frontmatter'
 export type { ContentGraph, ContentGraphOptions, LesenGangart, SchauenGangart } from './graph'
 export { buildContentGraph, contentGraph } from './graph'
 export { FRONTMATTER_SCHEMAS } from './loader'
-export { deriveId, kindOfPath } from './locations'
+export { deriveId, kindOfPath, WERKGESCHICHTE_ID } from './locations'
 export type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
 export { sortPersonen } from './mitwirkende'
 export { placeOf } from './place'
@@ -45,6 +45,7 @@ export type {
 	Dossier,
 	DossierEintrag,
 	Ereignis,
+	Fassung,
 	Hinweis,
 	Kapitel,
 	MosaikBaustein,

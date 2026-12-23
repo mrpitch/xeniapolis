@@ -49,6 +49,7 @@ for (const [address, title] of [
 	['/atelier-fuer-innovationen', 'Atelier aus Testtexten'],
 	['/atelier-fuer-innovationen/haus-am-hang', 'Das Haus am Hang'],
 	['/atelier-fuer-innovationen/haus-am-hang/prolog', 'Vor dem Bau'],
+	['/atelier-fuer-innovationen/werkgeschichte', 'Werkgeschichte'],
 	['/impressum', 'Impressum'],
 ]) {
 	test(`builds ${address}`, async ({ page }) => {

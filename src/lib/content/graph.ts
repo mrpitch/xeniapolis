@@ -54,6 +54,7 @@ import {
 	parentId,
 	ROOT_STRANG,
 	strangOfId,
+	WERKGESCHICHTE_ID,
 } from './locations'
 import type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
 import { headerMenuName, resolveMenus } from './menu'
@@ -81,6 +82,7 @@ import type {
 	Dossier,
 	DossierEintrag,
 	Ereignis,
+	Fassung,
 	Kapitel,
 	KindMap,
 	MosaikBaustein,
@@ -103,6 +105,7 @@ import type {
 import { bibliothekUrl, pathUrl } from './urls'
 import { orderViertel, resolveHinweise, resolveZentrum } from './viertel'
 import { resolveWerke } from './werk'
+import { listWerkAnchors, resolveFassungen } from './werkgeschichte'
 
 // Compiles a document's MDX body through Next's MDX pipeline (ADR-0002) — the
 // one place in the module that imports `@/content` dynamically, so pages
@@ -362,6 +365,12 @@ export interface ContentGraph {
 	readonly teile: readonly Teil[]
 	getTeileByWerk(werkId: string): readonly Teil[]
 	getTeil(id: string, locale?: string): Teil | undefined
+	// The timeline of the Werkgeschichte (issue #321), by date, and one Werk's own
+	// part of it. Empty without a published Werkgeschichte.
+	readonly fassungen: readonly Fassung[]
+	getFassungenByWerk(werkId: string): readonly Fassung[]
+	// The Werk's place in the Werkgeschichte, undefined for a Werk it doesn't name.
+	getWerkgeschichteUrl(werkId: string, locale?: string): string | undefined
 
 	// Every relative image a published document's body references (translations
 	// included), resolved to its path under the content directory (body.ts) —
@@ -494,6 +503,7 @@ export function buildContentGraph(
 		isVisible,
 	)
 	const teile = werke.flatMap((werk) => teileByWerk.get(werk.id) ?? [])
+	const fassungen = resolveFassungen(loaded.seite, loaded.werk, werke, isVisible)
 
 	// Dossier and Dossier-Eintrag (issue #230): the same two-step split
 	// Rundgang/Station make below — a Dossier's own Dossier-Einträge need its
@@ -718,19 +728,21 @@ export function buildContentGraph(
 	// their bodies, not just a Seite's. A translation's body is checked like
 	// the German one; only a published document's images are exposed.
 	const bodyImages = new Set<string>()
+	const werkAnchors = listWerkAnchors(loaded.seite.find(({ id }) => id === WERKGESCHICHTE_ID))
+	function anchorsOf(id: string, file: string, body: string): readonly string[] {
+		if (id === WERKGESCHICHTE_ID) return werkAnchors
+		if (kindById.get(id) !== 'teil') return []
+		return extractOutline(file, body).map((heading) => heading.id)
+	}
 	const atelierLinkTargets = new Map(
 		everyLoaded
 			.filter(({ id }) => strangOfId(id) === ATELIER_ID)
-			.map(({ id, kind, file, body, draft }) => [
-				id,
-				{ id, draft, outline: kind === 'teil' ? extractOutline(file, body) : [] },
-			]),
+			.map(({ id, file, body, draft }) => [id, { id, draft, anchors: anchorsOf(id, file, body) }]),
 	)
 	function checkBody(id: string, file: string, body: string, draft: boolean) {
-		const isTeil = kindById.get(id) === 'teil'
-		if (isTeil) validateTeilMarkup(file, body)
+		if (kindById.get(id) === 'teil') validateTeilMarkup(file, body)
 		validateAtelierLinks(
-			{ id, file, draft, body, outline: isTeil ? extractOutline(file, body) : [] },
+			{ id, file, draft, body, anchors: anchorsOf(id, file, body) },
 			atelierLinkTargets,
 			isVisible,
 		)
@@ -889,6 +901,13 @@ export function buildContentGraph(
 		teile,
 		getTeileByWerk: (werkId) => teileByWerk.get(werkId) ?? [],
 		getTeil: (id, locale) => find('teil', id, locale),
+		fassungen,
+		getFassungenByWerk: (werkId) => fassungen.filter(({ werk }) => werk.id === werkId),
+		getWerkgeschichteUrl: (werkId, locale) => {
+			const anchor = fassungen.find(({ werk }) => werk.id === werkId)?.anchor
+			const seite = find('seite', WERKGESCHICHTE_ID, locale)
+			return anchor && seite && `${seite.url}#${anchor}`
+		},
 		bodyImages: [...bodyImages],
 	}
 }
