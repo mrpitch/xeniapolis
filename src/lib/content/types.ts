@@ -1,4 +1,5 @@
 import type {
+	FassungFrontmatter,
 	TeilRolle,
 	TeilZustand,
 	ViertelSteckbrief,
@@ -358,6 +359,14 @@ export interface Werk extends BaseDocument {
 	readonly entstehung: string
 	readonly stand: string
 	readonly gapCount: number
+}
+
+// One version of a Werk in the timeline of the Werkgeschichte (werkgeschichte.ts).
+// `anchor` is set on the first Fassung of each Werk only: the Werk's place there.
+export interface Fassung extends Omit<FassungFrontmatter, 'werkId'> {
+	readonly werk: Werk
+	readonly jahr: number
+	readonly anchor?: string
 }
 
 // What is computed from a Teil's text (teil-text.ts): its length in words, the

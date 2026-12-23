@@ -3,19 +3,19 @@ import { describe, expect, it } from 'vitest'
 import { validateAtelierLinks } from './atelier-links'
 
 const WERK = 'atelier-fuer-innovationen/ein-werk'
-const outline = [{ id: 'anfang', title: 'Anfang', level: 2, hasGap: false }] as const
+const anchors = ['anfang']
 const targets = new Map(
 	[
-		{ id: WERK, draft: false, outline: [] },
-		{ id: `${WERK}/eins`, draft: false, outline },
-		{ id: `${WERK}/zwei`, draft: false, outline },
-		{ id: `${WERK}/entwurf`, draft: true, outline },
+		{ id: WERK, draft: false, anchors: [] },
+		{ id: `${WERK}/eins`, draft: false, anchors },
+		{ id: `${WERK}/zwei`, draft: false, anchors },
+		{ id: `${WERK}/entwurf`, draft: true, anchors },
 	].map((target) => [target.id, target]),
 )
 
 function check(body: string, id = `${WERK}/eins`) {
 	validateAtelierLinks(
-		{ id, file: `${id}/index.mdx`, draft: false, body, outline: targets.get(id)?.outline ?? [] },
+		{ id, file: `${id}/index.mdx`, draft: false, body, anchors: targets.get(id)?.anchors ?? [] },
 		targets,
 		({ draft }) => !draft,
 	)

@@ -204,6 +204,10 @@ _Avoid_: number format
 The one page that tells how all the Werke came to be, as a timeline of their published and earlier versions. It gives no text of an earlier version. Not the Chronik, which tells the history of the Wissensstadt project.
 _Avoid_: Chronik (for the Werke), Versionsgeschichte, changelog
 
+**Fassung**
+One version of a Werk, an entry in the Werkgeschichte with a date as precise as it is known. The current one is the version published here. An earlier one is not a document, and its text is not published. One whose outline is shown is also called a Vorstufe.
+_Avoid_: Version, Ausgabe, Stand (the date of a text)
+
 ## Bibliothek and Chronik
 
 **Bibliothek**

@@ -176,7 +176,7 @@ const PERSON_CHILD_PATTERN = below(AREA_IDS.mitwirkende)
 
 // Werk and Teil (ADR-0008): a Werk directly inside src/content/atelier-fuer-innovationen/,
 // its Teile one level deeper. `werkgeschichte` is reserved: that folder is the
-// Werkgeschichte, a plain Seite so far, and never a Werk.
+// Werkgeschichte, a Seite with its own `fassungen` (issue #321), and never a Werk.
 const WERK_CHILD_PATTERN = below(ATELIER_ID)
 const TEIL_CHILD_PATTERN = below(ATELIER_ID, 2)
 export const WERKGESCHICHTE_ID = `${ATELIER_ID}/werkgeschichte`
