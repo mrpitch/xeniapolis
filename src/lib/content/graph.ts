@@ -42,13 +42,15 @@ import {
 	AREA_IDS,
 	BIBLIOTHEK_DOSSIERS_DIR,
 	BIBLIOTHEK_MOSAIK_DIR,
+	canBeRoot,
+	documentFile,
 	parentId,
 	strangOfId,
 } from './locations'
 import type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
 import { resolveMenus } from './menu'
 import { resolveMosaikBausteine } from './mosaik-baustein'
-import { buildNavigation } from './navigation'
+import { buildNavigation, orderSeiten } from './navigation'
 import { resolvePersonen } from './person'
 import { shortTitleOrTitle } from './presentation'
 import { orderRundgaenge, summarizeRundgang } from './rundgang'
@@ -91,18 +93,14 @@ import { orderViertel, resolveHinweise, resolveZentrum } from './viertel'
 // Compiles a document's MDX body through Next's MDX pipeline (ADR-0002) — the
 // one place in the module that imports `@/content` dynamically, so pages
 // never do (issue #55). With a locale, the body is its translation file's
-// (issue #36); the caller only passes one that has such a file. Each template
-// covers the German file and every translation: `index.mdx` or
-// `index.<locale>.mdx`. The dynamic extension part is never empty, because
-// Turbopack's pattern for an empty-able part leaves files out at runtime, and
-// a pattern for translations alone matches no file (none ship) and fails the
-// build. The root Seite (`id === ''`) needs its own template, because
-// `@/content//index.mdx` has no matching file (issue #25).
+// (issue #36); the caller only passes one that has such a file. One template
+// covers every file, German or translated, at the root (issue #25) or in a
+// folder: Turbopack fails the build for a template that matches no file, which
+// one for the root alone does in a tree without a document at `/` (issue #331)
+// and one for translations alone does while none ship.
 async function importBody(id: string, locale?: string) {
-	const extension = locale === undefined ? 'mdx' : `${locale}.mdx`
-	return id === ''
-		? (await import(`@/content/index.${extension}`)).default
-		: (await import(`@/content/${id}/index.${extension}`)).default
+	const name = documentFile(id, locale).replace(/\.mdx$/, '')
+	return (await import(`@/content/${name}.mdx`)).default
 }
 
 // An Ort's Station and the Rundgang it stands on, together (issue #248):
@@ -161,20 +159,27 @@ export interface ContentGraph {
 	// document once a locale is configured. Empty for an unconfigured locale.
 	getLocalizedDocuments(locale: string): readonly ResolvedDocument[]
 
-	// The Seite hierarchy (glossary: Navigation).
+	// The Seite hierarchy (glossary: Navigation), rooted at the root Seite: the
+	// one at `/`, or the front page of the Wissensstadt in a tree without one
+	// (issue #331). `navigation.url` is where the logo and the 404 page link.
 	readonly navigation: NavigationNode
 	// The Sitemap page and sitemap.xml both read this instead of re-deriving
-	// it: every published document of every type as a tree rooted at the start
+	// it: every published document of every type as a tree rooted at the root
 	// Seite, each type nested under its area's Seite (issue #34, #60);
 	// `flattenNavigation` turns it into the depth-first list sitemap.xml needs.
 	// Published only, in or out of development.
 	readonly sitemap: NavigationNode
-	// For a document of any type: its trail from the root, Seite ancestors and
-	// type ancestors alike (Start › Stadt › Viertel › Kapitel › Abschnitt;
-	// Start › Rundgänge › Rundgang › Station), the document itself last.
-	// Empty for an unknown or hidden ID.
+	// The front page of a Strang: the Seite at its top folder, or the root Seite
+	// for a Strang without a published one and for `'shared'`.
+	getFrontPage(strang: StrangOrShared): NavigationLink
+	// For a document of any type: its trail from the front page of its Strang (a
+	// shared document's from the root Seite), Seite ancestors and type ancestors
+	// alike (Start › Stadt › Viertel › Kapitel › Abschnitt; Start › Rundgänge ›
+	// Rundgang › Station), the document itself last. Empty for an unknown or
+	// hidden ID.
 	getBreadcrumbs(id: string): readonly NavigationLink[]
-	// Seiten walk Navigation; Viertel their stadt/meta.json number order (with
+	// Seiten walk Navigation, within their Strang or among the shared Seiten, a
+	// front page excluded; Viertel their stadt/meta.json number order (with
 	// a neighbour's `number` set, issue #82); Abschnitte all Abschnitte in
 	// Kapitel number order, across Kapitel; Kapitel all Kapitel in number
 	// order; Stationen their own Rundgang's; Rundgänge and Themen their own
@@ -387,7 +392,7 @@ export function buildContentGraph(
 		return { ...document, url: pathUrl(document.id) }
 	})
 	const seiten = allSeiten.filter(isVisible)
-	const navigation = buildNavigation(allSeiten, loadMeta(contentDir), isVisible)
+	const orderedSeiten = orderSeiten(allSeiten, loadMeta(contentDir))
 	const site = loadSite(contentDir)
 
 	const viertel = orderViertel(
@@ -646,7 +651,6 @@ export function buildContentGraph(
 		known: new Set(kindById.keys()),
 		visible: new Map(entries.map((entry) => [entry.document.id, entry])),
 	})
-	const trail = buildTrail(set, entries, navigation.getSiblings)
 
 	// Every body of every document, Draft included, is checked for
 	// content-referencing components and relative images (issue #35) — after
@@ -666,6 +670,19 @@ export function buildContentGraph(
 			if (translation) checkBody(document.id, translation.file, translation.body, document.draft)
 		}
 	}
+
+	// After every document is validated, so a problem in one is reported before
+	// a missing root Seite.
+	const navigation = buildNavigation(allSeiten, orderedSeiten, isVisible)
+	// The Sitemap stays published-only in development. Its root may still be a
+	// Draft there, when no published Seite can be the root.
+	const hasPublishedRoot = allSeiten.some((seite) => !seite.draft && canBeRoot(seite.id))
+	const publishedNavigation = buildNavigation(
+		allSeiten,
+		orderedSeiten,
+		(seite) => !seite.draft || (!hasPublishedRoot && seite.id === navigation.tree.id),
+	)
+	const trail = buildTrail(set, entries, navigation)
 
 	function find<K extends ContentKind>(
 		kind: K,
@@ -694,8 +711,7 @@ export function buildContentGraph(
 		getLocalizedDocuments: (locale) => localized.get(locale)?.documents ?? [],
 		navigation: navigation.tree,
 		sitemap: listSitemap({
-			tree: navigation.tree,
-			draftSeitenIds: new Set(seiten.filter((seite) => seite.draft).map((seite) => seite.id)),
+			tree: publishedNavigation.tree,
 			zentrum: zentrum?.draft ? undefined : zentrum,
 			viertel: published(viertel),
 			aufsaetze: published(aufsaetze),
@@ -710,6 +726,7 @@ export function buildContentGraph(
 			ereignisse: published(ereignisse),
 			personen: published(personen),
 		}),
+		getFrontPage: navigation.getFrontPage,
 		getBreadcrumbs: trail.getBreadcrumbs,
 		getPrevious: trail.getPrevious,
 		getNext: trail.getNext,

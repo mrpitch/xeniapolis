@@ -2,17 +2,18 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { buildContentGraph } from '@/lib/content'
 
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
 
 const graph = buildContentGraph(path.join(fixturesDir, 'sitemap-list-valid'))
+let currentGraph = graph
 
 vi.mock('@/lib/content', async (importOriginal) => ({
 	...(await importOriginal<typeof import('@/lib/content')>()),
-	contentGraph: () => graph,
+	contentGraph: () => currentGraph,
 }))
 
 const { SitemapList } = await import('./sitemap-list')
@@ -22,6 +23,20 @@ function render() {
 }
 
 describe('SitemapList', () => {
+	afterEach(() => {
+		currentGraph = graph
+	})
+
+	it.each(['sitemap-list-with-root', 'sitemap-list-without-root'])(
+		'lists the front page of the Wissensstadt first and no other front page: %s',
+		(fixture) => {
+			currentGraph = buildContentGraph(path.join(fixturesDir, fixture))
+			const hrefs = [...render().matchAll(/href="([^"]*)"/g)].map((match) => match[1])
+
+			expect(hrefs).toEqual(['/wissensstadt', '/wissensstadt/eine-seite', '/impressum'])
+		},
+	)
+
 	it('names the whole nav "Sitemap"', () => {
 		const html = render()
 

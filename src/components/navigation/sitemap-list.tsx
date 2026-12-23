@@ -78,14 +78,16 @@ function indexByUrl(
 // The columns come from the `sitemap` Menu (a curated grouping, since the
 // Figma columns don't follow the Navigation's top level); each entry's
 // subtree and URL come from `graph.sitemap`, never restated (ADR-0003). The
-// Startseite is the first bullet of the first column: it's the Sitemap
-// tree's root, which a Menu entry can't name (an empty ID), and it is listed
-// without its children, since those are the columns' own entries.
+// Startseite, the front page of the Wissensstadt, is the first bullet of the
+// first column. It is listed without its children, since those are the columns'
+// own entries.
 function SitemapList({ className, ...props }: React.ComponentProps<'nav'>) {
 	const graph = contentGraph()
-	const root = graph.sitemap
-	const nodesByUrl = indexByUrl(root)
-	const startseite: NavigationNode = { ...root, children: [] }
+	const nodesByUrl = indexByUrl(graph.sitemap)
+	const startseite: NavigationNode = {
+		...(nodesByUrl.get(graph.getFrontPage('wissensstadt').url) ?? graph.sitemap),
+		children: [],
+	}
 	const columns = graph.getMenu('sitemap').map((group, index) => {
 		const nodes = group.links.flatMap((link) => nodesByUrl.get(link.url) ?? [])
 		return { label: group.label, nodes: index === 0 ? [startseite, ...nodes] : nodes }
