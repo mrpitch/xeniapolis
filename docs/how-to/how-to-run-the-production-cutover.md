@@ -57,4 +57,4 @@ for p in / /<a-nested-page> /no-such-page; do curl -sI "https://atelier-fuer-inn
 
 - **`cdk diff` after import shows changes:** the stack's import phase no longer matches the live resource. Fix the code in `cdk/lib/cdk-stack.ts`, not the live resource.
 - **Old pages 404 after converge:** the publish step did not run or the invalidation is pending.
-- **Roll back:** `pnpm cdk deploy --all -c phase=import`, then re-sync the old site's build.
+- **Roll back:** `pnpm cdk deploy --all -c phase=import`, then re-sync the old site's build. Browsers that already received one of the new 301 redirects (old addresses to `/wissensstadt/…`) remember it and keep following it without asking the server. If the old site has no page at the target, those visitors get a 404 until they clear their browser cache.
