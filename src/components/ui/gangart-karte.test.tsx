@@ -25,7 +25,7 @@ describe('GangartKarte', () => {
 			<GangartKarte
 				badge="Lesen · Themen-Weg „Testthema“"
 				title="Kapitel 1 · Testviertel"
-				primary={{ label: 'Kapitel 1 lesen', href: '/wissensstadt/leitthema/kapitel-1' }}
+				primary={{ label: 'Kapitel 1 lesen', href: '/test-thema/1' }}
 				secondary={{ label: 'Alle 8 Kapitel', href: '/test-thema' }}
 			/>,
 		)

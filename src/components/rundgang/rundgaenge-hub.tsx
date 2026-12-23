@@ -25,8 +25,8 @@ interface RundgaengeHubProps extends React.ComponentProps<'div'> {
 	locale?: string
 }
 
-// /rundgaenge, the Rundgänge-Hub (Figma T07 "Rundgänge-Hub", issue #119;
-// reading state issue #201): the Bild-Hero, a "Sie waren zuletzt hier" note
+// /wissensstadt/rundgaenge, the Rundgänge-Hub (Figma T07 "Rundgänge-Hub",
+// issue #119; reading state issue #201): the Bild-Hero, a "Sie waren zuletzt hier" note
 // and "Die Rundgänge des Stadtführers" (one Rundgang-Eintrag per Rundgang,
 // each with its own reading state) and "So funktioniert ein Rundgang" — the
 // Rundgänge area's landing Seite. The Lesezeichen note and the Rundgänge's

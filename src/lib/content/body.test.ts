@@ -14,7 +14,7 @@ describe('validateViertelTeaserReferences', () => {
 		{ id: 'wissensstadt/stadt/zukunft', draft: false },
 		{ id: 'wissensstadt/stadt/entwurf', draft: true },
 	]
-	const idee = { file: 'idee/index.mdx', draft: false }
+	const idee = { file: 'wissensstadt/idee/index.mdx', draft: false }
 	function production(document: { readonly draft: boolean }) {
 		return !document.draft
 	}
@@ -38,9 +38,9 @@ describe('validateViertelTeaserReferences', () => {
 		} catch (error) {
 			expect(error).toBeInstanceOf(ContentValidationError)
 			const validationError = error as ContentValidationError
-			expect(validationError.file).toBe('idee/index.mdx')
+			expect(validationError.file).toBe('wissensstadt/idee/index.mdx')
 			expect(validationError.field).toBe('ViertelTeaser.id')
-			expect(validationError.reason).toMatch(/unknown ID: stadt\/nichtvorhanden/)
+			expect(validationError.reason).toMatch(/unknown ID: wissensstadt\/stadt\/nichtvorhanden/)
 		}
 	})
 })
@@ -53,14 +53,14 @@ describe('validateViertelTeaserReferences and Drafts', () => {
 		expect.assertions(3)
 		try {
 			validateViertelTeaserReferences(
-				{ file: 'idee/index.mdx', draft: false },
+				{ file: 'wissensstadt/idee/index.mdx', draft: false },
 				body,
 				viertel,
 				(document) => !document.draft,
 			)
 		} catch (error) {
 			const validationError = error as ContentValidationError
-			expect(validationError.file).toBe('idee/index.mdx')
+			expect(validationError.file).toBe('wissensstadt/idee/index.mdx')
 			expect(validationError.field).toBe('ViertelTeaser.id')
 			expect(validationError.reason).toContain('wissensstadt/stadt/entwurf/index.mdx')
 		}
@@ -69,7 +69,7 @@ describe('validateViertelTeaserReferences and Drafts', () => {
 	it('allows a Draft body to name a Draft Viertel', () => {
 		expect(() =>
 			validateViertelTeaserReferences(
-				{ file: 'idee/index.mdx', draft: true },
+				{ file: 'wissensstadt/idee/index.mdx', draft: true },
 				body,
 				viertel,
 				(document) => !document.draft,
@@ -80,7 +80,7 @@ describe('validateViertelTeaserReferences and Drafts', () => {
 	it('allows any body to name a Draft Viertel when Drafts are visible', () => {
 		expect(() =>
 			validateViertelTeaserReferences(
-				{ file: 'idee/index.mdx', draft: false },
+				{ file: 'wissensstadt/idee/index.mdx', draft: false },
 				body,
 				viertel,
 				() => true,
@@ -126,7 +126,9 @@ describe('extractBodyImages', () => {
 
 describe('resolveBodyAssetPath', () => {
 	it("resolves against the document's own folder", () => {
-		expect(resolveBodyAssetPath('idee', './foto.jpg')).toBe('idee/foto.jpg')
+		expect(resolveBodyAssetPath('wissensstadt/idee', './foto.jpg')).toBe(
+			'wissensstadt/idee/foto.jpg',
+		)
 		expect(resolveBodyAssetPath('wissensstadt/stadt/annaeherung', 'unterordner/foto.jpg')).toBe(
 			'wissensstadt/stadt/annaeherung/unterordner/foto.jpg',
 		)

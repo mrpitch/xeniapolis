@@ -89,7 +89,7 @@ describe('transformIllustrationSvg', () => {
 
 	it('throws naming the content ID when it does not end in a kebab-case slug', () => {
 		expect(() => transformIllustrationSvg(FIXTURE_SVG, 'wissensstadt/stadt/Märkte')).toThrow(
-			/stadt\/Märkte/,
+			/wissensstadt\/stadt\/Märkte/,
 		)
 	})
 

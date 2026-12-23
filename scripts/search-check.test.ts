@@ -74,12 +74,12 @@ describe('search:check', () => {
 
 	it('exits non-zero, naming the page and element, when header and footer text is indexed', () => {
 		const site = indexedFixture('valid')
-		appendToFragment(site, '/stadt.html', 'Zur Startseite Zum Stadtplan')
-		appendToFragment(site, '/stadt.html', 'Rechtliche Hinweise lesen')
+		appendToFragment(site, '/wissensstadt/stadt.html', 'Zur Startseite Zum Stadtplan')
+		appendToFragment(site, '/wissensstadt/stadt.html', 'Rechtliche Hinweise lesen')
 		const stderr = stderrOfFailingRun(site)
 
-		expect(stderr).toContain('/stadt.html has its header text in the search index')
-		expect(stderr).toContain('/stadt.html has its footer text in the search index')
+		expect(stderr).toContain('/wissensstadt/stadt.html has its header text in the search index')
+		expect(stderr).toContain('/wissensstadt/stadt.html has its footer text in the search index')
 	})
 
 	it('exits non-zero when a content page is missing from the index', () => {

@@ -21,7 +21,7 @@ const { StartHub } = await import('./start-hub')
 // whatever an earlier test left `graph` set to.
 function renderFixture(name: string) {
 	graph = buildContentGraph(path.join(fixturesDir, name))
-	const seite = graph.getSeite('')
+	const seite = graph.getSeite('wissensstadt')
 	if (!seite) throw new Error('fixture missing the root Seite')
 	return renderToStaticMarkup(<StartHub seite={seite} />)
 }

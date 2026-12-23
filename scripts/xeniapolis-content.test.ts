@@ -89,7 +89,7 @@ describe('written Xeniapolis bodies against the source pages', () => {
 	// wissensstadt/chronik/erlangen-1997 takes its metadata from its mapped source
 	// (fuehrung/netzwerk-der-innovatoren.mdx, the event notice) but its body
 	// from the Führung start page, so its mapped source doesn't hold its words.
-	// mitwirkende is the credits Seite written in #221: its body is this repo's own
+	// wissensstadt/mitwirkende is the credits Seite written in #221: its body is this repo's own
 	// sentence, the list comes from the Aufsätze.
 	// The Telepolis Dossier's own index.mdx (issue #234): its mapped source,
 	// telepolis/index.mdx, is the old repo's own migration note about its
@@ -98,7 +98,7 @@ describe('written Xeniapolis bodies against the source pages', () => {
 	// facts in its own words rather than transcribing it.
 	const BODY_FROM_ANOTHER_SOURCE = new Set([
 		'wissensstadt/chronik/erlangen-1997',
-		'mitwirkende',
+		'wissensstadt/mitwirkende',
 		'wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95',
 	])
 	// atelier-fuer-innovatoren's own source file (issue #234) carries a pair of

@@ -128,7 +128,9 @@ describe('xeniapolis:check', () => {
 		)
 
 		expect(result.status).not.toBe(0)
-		expect(result.stderr).toContain('beispiel: migrated target still holds Platzhalter text')
+		expect(result.stderr).toContain(
+			'wissensstadt/beispiel: migrated target still holds Platzhalter text',
+		)
 	})
 
 	it('exits non-zero when the source-text gate reports a gap with no unclear exception (issue #239)', () => {
@@ -165,7 +167,9 @@ describe('xeniapolis:check', () => {
 		)
 
 		expect(result.status).not.toBe(0)
-		expect(result.stderr).toContain('/q/beispiel.html → beispiel: source-text gate reports a gap')
+		expect(result.stderr).toContain(
+			'/q/beispiel.html → wissensstadt/beispiel: source-text gate reports a gap',
+		)
 		const report = fs.readFileSync(sourceReportFile, 'utf8')
 		// The Treffer lists the sentence no note names, the Ausnahme list stays empty.
 		expect(report).toMatch(/## Treffer\n\n- `\/q\/beispiel.html`[^\n]*1 ohne Ausnahme/)
@@ -184,7 +188,7 @@ describe('xeniapolis:check', () => {
 
 		expect(result.status, result.stderr).toBe(0)
 		const report = fs.readFileSync(reportFile, 'utf8')
-		expect(report).toContain('entwurf-seite')
+		expect(report).toContain('wissensstadt/entwurf-seite')
 		expect(report).toContain('steckbrief.prozessansatz')
 		expect(report).toContain('description')
 		expect(report).toContain('./bild.gif')
@@ -202,7 +206,9 @@ describe('xeniapolis:check', () => {
 
 		expect(result.status, result.stderr).toBe(0)
 		const report = fs.readFileSync(reportFile, 'utf8')
-		expect(report).toMatch(/^- `leere-felder` \(seite\)\n {2}- missing field: `description`/m)
+		expect(report).toMatch(
+			/^- `wissensstadt\/leere-felder` \(seite\)\n {2}- missing field: `description`/m,
+		)
 		expect(report).toContain('- Platzhalter field: `description`')
 	})
 

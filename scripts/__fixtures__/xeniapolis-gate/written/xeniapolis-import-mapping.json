@@ -7,7 +7,7 @@
 			"sourceFile": null,
 			"target": { "kind": "aufsatz", "id": "wissensstadt/bibliothek/aufsaetze/beispiel" },
 			"viertel": "wissensstadt/stadt/wertschoepfung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/beispiel.",
+			"note": "Zielvorschlag: aufsatz wissensstadt/bibliothek/aufsaetze/beispiel.",
 			"unclear": null
 		}
 	]

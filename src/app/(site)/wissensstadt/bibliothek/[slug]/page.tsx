@@ -10,7 +10,7 @@ import { pagefindMeta } from '@/lib/search'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 // Aufsatz, Dossier and Mosaik-Baustein all resolve to `/wissensstadt/bibliothek/{slug}`
-// (ADR-0005), so this dedicated route takes any of the three kinds in the area an
+// (ADR-0007), so this dedicated route takes any of the three kinds in the area an
 // Aufsatz is addressed in, instead of one `findDocument` kind the way every
 // other dedicated route does (epic #180 issue #185).
 function resolveBibliothekSlug(slug: string) {

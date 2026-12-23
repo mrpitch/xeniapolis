@@ -60,10 +60,10 @@ const VIERTEL = [
 	{ code: 'fue', slug: 'fuehrung' },
 ]
 
-const LEITTHEMA_DIR = 'leitthema'
-const RUNDGAENGE_DIR = 'rundgaenge'
+const LEITTHEMA_DIR = 'wissensstadt/leitthema'
+const RUNDGAENGE_DIR = 'wissensstadt/rundgaenge'
 const AUFSATZ_DIR = 'wissensstadt/bibliothek/aufsaetze'
-const PERSON_DIR = 'mitwirkende'
+const PERSON_DIR = 'wissensstadt/mitwirkende'
 const DOSSIER_DIR = 'wissensstadt/bibliothek/dossiers'
 const MOSAIK_DIR = 'wissensstadt/bibliothek/mosaik-bausteine'
 

@@ -37,7 +37,7 @@ describe('pages:check', () => {
 	it('exits non-zero, naming the page and tag, when a built page has no Open Graph tags', () => {
 		const stderr = stderrOfFailingRun(path.join(fixturesDir, 'missing-og'))
 
-		expect(stderr).toContain('/stadt has no og:url')
+		expect(stderr).toContain('/wissensstadt/stadt has no og:url')
 		expect(stderr).not.toContain('pages:check: / has')
 	})
 })

@@ -48,6 +48,6 @@ describe('Illustration registry', () => {
 			renderToStaticMarkup(
 				<Illustration id="wissensstadt/stadt/nichtvorhanden" label="Nichtvorhanden" />,
 			),
-		).toThrow(/stadt\/nichtvorhanden/)
+		).toThrow(/wissensstadt\/stadt\/nichtvorhanden/)
 	})
 })

@@ -77,11 +77,10 @@ function node(document: Parameters<typeof toLink>[0], children: MutableNode[] = 
 //     Chronik     → Ereignisse (issue #190)
 //     Mitwirkende → Personen
 //
-// An area is the folder its type's documents sit in (stadt, bibliothek,
-// leitthema, themen, rundgaenge, chronik). With no published Seite at that
-// folder — real content has none for Bibliothek or Leitthema — the documents
-// attach to the nearest published ancestor folder's Seite, the root at
-// worst.
+// An area is the folder its type's documents sit in (AREA_IDS, locations.ts).
+// With no published Seite at that folder — real content has none for the
+// Leitthema — the documents attach to the nearest published ancestor folder's
+// Seite, the root at worst.
 export function listSitemap(input: SitemapInput): NavigationNode {
 	const nodesById = new Map<string, MutableNode>()
 

@@ -132,8 +132,8 @@ describe('ThemenHub', () => {
 	it('shows the Ortsleiste with the Themen breadcrumb and its Seite neighbours', async () => {
 		const html = await render()
 
-		const vorherige = graph.getSeite('vorherige-seite')
-		const naechste = graph.getSeite('naechste-seite')
+		const vorherige = graph.getSeite('wissensstadt/vorherige-seite')
+		const naechste = graph.getSeite('wissensstadt/naechste-seite')
 		if (!vorherige || !naechste) throw new Error('fixture missing a sibling Seite')
 
 		expect(html).toContain('data-slot="ortsleiste"')
