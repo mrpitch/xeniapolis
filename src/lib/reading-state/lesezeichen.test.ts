@@ -11,6 +11,7 @@ import {
 	themenWegFortsetzenKapitel,
 	themenWegLesezeichen,
 } from './lesezeichen'
+import { STORAGE_KEY, VERSION } from './store'
 import { recordVisit } from './visits'
 
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
@@ -51,6 +52,32 @@ describe('rundgangLesezeichen', () => {
 
 		vi.advanceTimersByTime(1000)
 		recordVisit(storage, ersteStation.id)
+		expect(rundgangLesezeichen(storage, stationen)?.id).toBe(ersteStation.id)
+	})
+})
+
+describe('with unknown document IDs or broken data stored', () => {
+	it('stays on the last known page when an unknown one was opened later', () => {
+		const storage = createFakeStorage()
+		recordVisit(storage, ersteStation.id)
+		recordVisit(storage, kapitel.id)
+		vi.advanceTimersByTime(1000)
+		recordVisit(storage, 'wissensstadt/rundgaenge/besuch-im-zentrum/entfernte-station')
+		recordVisit(storage, 'wissensstadt/leitthema/entferntes-kapitel')
+
+		expect(rundgangLesezeichen(storage, stationen)?.id).toBe(ersteStation.id)
+		expect(themenWegLesezeichen(storage, graph.kapitel)?.id).toBe(kapitel.id)
+	})
+
+	it('moves on with the next visit when a stored time lies in the future', () => {
+		const storage = createFakeStorage({
+			[STORAGE_KEY]: JSON.stringify({
+				version: VERSION,
+				visits: { [zweiteStation.id]: Date.now() + 1000 },
+			}),
+		})
+		recordVisit(storage, ersteStation.id)
+
 		expect(rundgangLesezeichen(storage, stationen)?.id).toBe(ersteStation.id)
 	})
 })

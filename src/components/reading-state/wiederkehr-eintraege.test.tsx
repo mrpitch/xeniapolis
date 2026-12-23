@@ -45,6 +45,14 @@ describe('buildWiederkehrEintraege', () => {
 		expect(buildWiederkehrEintraege(createFakeStorage(), daten)).toEqual([])
 	})
 
+	it('is empty when every visited document ID is unknown', () => {
+		const storage = createFakeStorage()
+		recordVisit(storage, `${rundgang.id}/entfernte-station`)
+		recordVisit(storage, 'wissensstadt/leitthema/entferntes-kapitel')
+
+		expect(buildWiederkehrEintraege(storage, daten)).toEqual([])
+	})
+
 	it('builds an Eintrag for a started Rundgang, resuming at the next unread Station', () => {
 		const storage = createFakeStorage()
 		recordVisit(storage, stationA.id)

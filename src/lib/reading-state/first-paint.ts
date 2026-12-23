@@ -16,8 +16,8 @@ interface FirstPaintAreas {
 // (next-themes does the same for its own no-flash script) rather than written
 // out by hand — it must stay self-contained, since toString() captures only its
 // own source, never this module's closure. That also means it can't call
-// store.ts's isStoredState/readVisits, so it mirrors their shape check (version
-// match, finite-number visit time) by hand; keep the two in sync if the stored
+// store.ts's isStoredState/isVisitTime, so it mirrors their checks (version
+// match, a visit time between the epoch and now) by hand; keep the two in sync if the stored
 // shape ever changes. The one difference is the older version below, which only
 // this script accepts.
 //
@@ -58,7 +58,10 @@ function applyStoredVisits(
 		const kapitel = new RegExp(`^${leitthema}/[^/]+$`)
 		const hasLesezeichen = visits.some(
 			([id, time]) =>
-				typeof time === 'number' && Number.isFinite(time) && (station.test(id) || kapitel.test(id)),
+				typeof time === 'number' &&
+				time >= 0 &&
+				time <= Date.now() &&
+				(station.test(id) || kapitel.test(id)),
 		)
 		if (!hasLesezeichen) return
 

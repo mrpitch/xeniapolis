@@ -29,10 +29,19 @@ function isStoredState(value: unknown): value is StoredState {
 	)
 }
 
+// A time a visit can have: a number between the epoch and now. One in the future
+// would stay the newest visit and hold the Lesezeichen in place until then.
+// Mirrored by hand in the first-paint script, like isStoredState.
+function isVisitTime(value: unknown): value is number {
+	return typeof value === 'number' && value >= 0 && value <= Date.now()
+}
+
 // Reads every recorded visit (page ID to the time it was opened, in epoch
 // milliseconds). Missing, empty, unparsable, wrong-version or blocked
 // storage all read as the same thing: no visits — the read never throws,
-// since a reading page can't let a storage problem break rendering.
+// since a reading page can't let a storage problem break rendering. A visit
+// with a broken time is left out. An ID no document has stays in: only a caller
+// with the documents can tell, and each asks for its own pages' IDs.
 export function readVisits(storage: ReadingStorage): ReadonlyMap<string, number> {
 	try {
 		const raw = storage.getItem(STORAGE_KEY)
@@ -42,9 +51,8 @@ export function readVisits(storage: ReadingStorage): ReadonlyMap<string, number>
 		if (!isStoredState(parsed)) return new Map()
 
 		return new Map(
-			Object.entries(parsed.visits).filter(
-				(entry): entry is [string, number] =>
-					typeof entry[1] === 'number' && Number.isFinite(entry[1]),
+			Object.entries(parsed.visits).filter((entry): entry is [string, number] =>
+				isVisitTime(entry[1]),
 			),
 		)
 	} catch {

@@ -87,6 +87,24 @@ test('is the plain Erstbesuch, with no "Ihre Wege" and no layout shift, without 
 	expect(secondHeight).toBe(firstHeight)
 })
 
+test('stays Erstbesuch, without an error, for unknown document IDs and broken visit times', async ({
+	page,
+}) => {
+	const errors: Error[] = []
+	page.on('pageerror', (error) => errors.push(error))
+	await seedVisits(page, {
+		'wissensstadt/rundgaenge/besuch-im-zentrum/entfernte-station': Date.now(),
+		'rundgaenge/besuch-im-zentrum/am-zentrum': Date.now(),
+		'wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung': Date.now() + DAY,
+	})
+
+	await page.goto('/wissensstadt', { waitUntil: 'networkidle' })
+
+	await expect(startHero(page).getByRole('link', { name: 'Rundgang starten' })).toBeVisible()
+	await expect(page.getByRole('button', { name: /Ihre Wege/ })).not.toBeVisible()
+	expect(errors).toEqual([])
+})
+
 test('stays Erstbesuch for a Viertel-only visitor: no Lesezeichen, no "Ihre Wege"', async ({
 	page,
 }) => {
