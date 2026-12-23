@@ -18,7 +18,7 @@ tags:
     seo,
   ]
 status: stable
-last_reviewed: 2026-12-19
+last_reviewed: 2026-12-23
 authoritative: true
 ---
 
@@ -79,6 +79,10 @@ A document's type is decided by where its file sits under `src/content`, not by 
 A document's ID is its path under `src/content` without extension or locale suffix. `index.mdx` stands for its folder: `src/content/impressum/index.mdx` is `impressum`, and the root `src/content/index.mdx` is `''`. A translation (`index.<locale>.mdx`) shares its German document's ID. IDs are unique across types because paths are, and an ID is also the document's folder, which is what relative body image paths resolve against.
 
 Where each area of the Wissensstadt lives is written down once, in `AREA_IDS` (`src/lib/content/locations.ts`); the location rules, the area-based URL rules and the Sitemap are built from it. An area's folder is also the ID of its landing Seite, if it has one (`leitthema` doesn't). Code outside `src/lib/content/` never writes an area folder or the ID of a document of the Wissensstadt: it reads `graph.areaIds`, e.g. `graph.getSeite(graph.areaIds.stadt)`.
+
+## Strang
+
+A document's top folder decides its Strang (glossary, [ADR-0007](../../adr/adr-0007-two-straenge-under-one-brand.md)): `wissensstadt` is Städte des Wissens, `atelier-fuer-innovationen` is Atelier für Innovationen, and a document in any other folder is shared. `graph.getStrang(id)` answers for a document of every type with the folder name or `'shared'`, and with `undefined` for an unknown or hidden ID. No frontmatter field names the Strang, and no component reads it off an ID or a URL. A document in the `atelier-fuer-innovationen` folder is a plain Seite.
 
 ## URLs
 

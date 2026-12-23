@@ -51,6 +51,19 @@ function relativeDir(relativePath: string): string {
 	return path.dirname(relativePath).split(path.sep).join('/')
 }
 
+// The top folder of each Strang (ADR-0007), which is also its name in code.
+const STRANG_FOLDERS = ['wissensstadt', 'atelier-fuer-innovationen'] as const
+
+export type StrangOrShared = (typeof STRANG_FOLDERS)[number] | 'shared'
+
+// The Strang a document belongs to, by the top folder of its ID; a document in
+// neither folder is shared. Everything outside src/lib/content/ asks
+// `graph.getStrang`.
+export function strangOfId(id: string): StrangOrShared {
+	const [topFolder] = id.split('/')
+	return STRANG_FOLDERS.find((folder) => folder === topFolder) ?? 'shared'
+}
+
 // Where each area of the Wissensstadt lives: the one place that knows its
 // folder. An area's folder is also the ID of its landing Seite (ADR-0003: a
 // Seite's URL is its folder path); `start` is the Startseite, the folder every
