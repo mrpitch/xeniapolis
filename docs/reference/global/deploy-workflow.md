@@ -4,7 +4,7 @@ title: Deploy workflow
 description: The job graph of .github/workflows/deploy.yml, its triggers, the repository variables it reads, the cache and invalidation rules, and the flat-export check.
 tags: [deploy, github-actions, aws, cloudfront, static-export]
 status: stable
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-23
 authoritative: true
 ---
 
@@ -38,6 +38,12 @@ The role to assume is the secret `AWS_DEPLOY_ROLE_ARN`. The repository variables
 ## Flat export
 
 The CloudFront Function serves clean URLs from flat files (`foo.html`). `pnpm export:flat-check` fails the build when `out/` holds a `foo/index.html`; only the root `index.html` may be called that.
+
+## Redirects
+
+The same Function (`cdk/lib/url-function.ts`) redirects old addresses, following the table in [ADR-0007](../../adr/adr-0007-two-straenge-under-one-brand.md). One exception to that table: a path with a dot counts as a file and is never redirected, even below an old address. `cdk/test/url-function.test.ts` holds the requests and their expected answers.
+
+When one push changes both the Function and the pages, the stacks deploy first. An address that moved in that push can answer 404 until `publish` ends.
 
 ## Linting
 

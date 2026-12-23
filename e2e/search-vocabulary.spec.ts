@@ -77,7 +77,7 @@ async function hitCount(status: Locator): Promise<number> {
 }
 
 async function openSearch(page: Page) {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	return page.getByRole('dialog', { name: 'Suche' })
 }

@@ -4,12 +4,20 @@ import { changedHtmlPaths, flatExportProblems, invalidationPaths } from './deplo
 
 describe('flatExportProblems', () => {
 	it('accepts flat files and the root index.html', () => {
-		expect(flatExportProblems(['index.html', 'stadt.html', 'stadt/ein-viertel.html'])).toEqual([])
+		expect(
+			flatExportProblems([
+				'index.html',
+				'wissensstadt/stadt.html',
+				'wissensstadt/stadt/ein-viertel.html',
+			]),
+		).toEqual([])
 	})
 
 	it('names every nested index.html', () => {
-		expect(flatExportProblems(['index.html', 'stadt/index.html', 'a/b/index.html'])).toEqual([
-			'stadt/index.html is nested; the export must be flat (stadt.html)',
+		expect(
+			flatExportProblems(['index.html', 'wissensstadt/stadt/index.html', 'a/b/index.html']),
+		).toEqual([
+			'wissensstadt/stadt/index.html is nested; the export must be flat (wissensstadt/stadt.html)',
 			'a/b/index.html is nested; the export must be flat (a/b.html)',
 		])
 	})
@@ -18,15 +26,15 @@ describe('flatExportProblems', () => {
 describe('changedHtmlPaths', () => {
 	it('lists new and changed pages, not unchanged ones', () => {
 		const local = new Map([
-			['stadt.html', 'a'],
+			['wissensstadt/stadt.html', 'a'],
 			['neu.html', 'b'],
 			['gleich.html', 'c'],
 		])
 		const remote = new Map([
-			['stadt.html', 'x'],
+			['wissensstadt/stadt.html', 'x'],
 			['gleich.html', 'c'],
 		])
-		expect(changedHtmlPaths(local, remote).sort()).toEqual(['neu.html', 'stadt.html'])
+		expect(changedHtmlPaths(local, remote).sort()).toEqual(['neu.html', 'wissensstadt/stadt.html'])
 	})
 
 	it('includes pages that are only in the bucket, since the sync deletes them', () => {
@@ -40,9 +48,9 @@ describe('changedHtmlPaths', () => {
 
 describe('invalidationPaths', () => {
 	it('maps pages to their clean URL and their file URL', () => {
-		expect(invalidationPaths(['stadt.html', 'a/b.html', 'index.html'], 50)).toEqual([
-			'/stadt',
-			'/stadt.html',
+		expect(invalidationPaths(['wissensstadt/stadt.html', 'a/b.html', 'index.html'], 50)).toEqual([
+			'/wissensstadt/stadt',
+			'/wissensstadt/stadt.html',
 			'/a/b',
 			'/a/b.html',
 			'/',

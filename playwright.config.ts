@@ -5,9 +5,11 @@ import { defineConfig } from 'playwright/test'
 // `output: 'export'` build) and runs the e2e/ specs against it.
 export default defineConfig({
 	testDir: 'e2e',
+	// A stray `test.only` would skip every other spec and still pass in CI.
+	forbidOnly: Boolean(process.env.CI),
 	webServer: {
 		command: 'pnpm serve:out',
-		url: 'http://127.0.0.1:3000',
+		url: 'http://127.0.0.1:3000/wissensstadt',
 		reuseExistingServer: !process.env.CI,
 	},
 	use: {

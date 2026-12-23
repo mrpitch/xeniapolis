@@ -20,10 +20,10 @@ function render(rundgangId: string) {
 
 describe('RundgangKarte', () => {
 	it('shows the number, title, Stationen count, duration, description and route', () => {
-		const rundgang = graph.getRundgang('rundgaenge/mit-route')
-		if (!rundgang) throw new Error('fixture missing rundgaenge/mit-route')
+		const rundgang = graph.getRundgang('wissensstadt/rundgaenge/mit-route')
+		if (!rundgang) throw new Error('fixture missing wissensstadt/rundgaenge/mit-route')
 
-		const html = render('rundgaenge/mit-route')
+		const html = render('wissensstadt/rundgaenge/mit-route')
 
 		expect(html).toContain('data-slot="rundgang-karte"')
 		expect(html).toContain('01')
@@ -35,25 +35,25 @@ describe('RundgangKarte', () => {
 	})
 
 	it('reads "1 Station", not "1 Stationen", for a Rundgang with a single Station', () => {
-		const html = render('rundgaenge/einzelne-station')
+		const html = render('wissensstadt/rundgaenge/einzelne-station')
 
 		expect(html).toContain('1 Station')
 		expect(html).not.toContain('1 Stationen')
 	})
 
 	it('omits the route line for a Rundgang whose Stationen stand at no Ort at all', () => {
-		const html = render('rundgaenge/einzelne-station')
+		const html = render('wissensstadt/rundgaenge/einzelne-station')
 
 		expect(html).not.toContain('→')
 	})
 
 	it('opens the Rundgang\'s first Station with "Rundgang starten"', () => {
-		const rundgang = graph.getRundgang('rundgaenge/mit-route')
-		if (!rundgang) throw new Error('fixture missing rundgaenge/mit-route')
+		const rundgang = graph.getRundgang('wissensstadt/rundgaenge/mit-route')
+		if (!rundgang) throw new Error('fixture missing wissensstadt/rundgaenge/mit-route')
 		const [firstStation] = graph.getStationenByRundgang(rundgang.id)
 		if (!firstStation) throw new Error('fixture missing a Station')
 
-		const html = render('rundgaenge/mit-route')
+		const html = render('wissensstadt/rundgaenge/mit-route')
 
 		expect(html).toContain(`href="${firstStation.url}"`)
 		expect(html).toContain('Rundgang starten')

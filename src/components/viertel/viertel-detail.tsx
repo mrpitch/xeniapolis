@@ -36,7 +36,7 @@ const WEGE_ANCHOR = 'wege-durch-dieses-viertel'
 // Steckbrief, "Mehr aus dem Viertel" (its Aufsätze, Dossiers and
 // Mosaik-Bausteine together, epic #180 issue #185), "Wege durch dieses
 // Viertel" and "Weiter im Stadtplan", shared between its dedicated German
-// route (src/app/(site)/stadt/[viertel]/page.tsx) and the catch-all route's
+// route (src/app/(site)/wissensstadt/stadt/[viertel]/page.tsx) and the catch-all route's
 // prefixed, localized rendering (issue #36). Its Kapitel and its three
 // related Bibliothek lists are the German document's own (content-layer.md).
 async function ViertelDetail({ viertel, locale, ...props }: ViertelDetailProps) {

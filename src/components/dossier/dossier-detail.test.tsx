@@ -27,7 +27,7 @@ async function render(dossierId: string) {
 
 describe('DossierDetail', () => {
 	it('shows the eyebrow, Umfang Badge, zitate as Leads and the right rail cards', async () => {
-		const html = await render('bibliothek/dossiers/vollstaendig')
+		const html = await render('wissensstadt/bibliothek/dossiers/vollstaendig')
 
 		expect(html).toContain('Dossier 01 · Ausstellung · Platzhalter-Zeitraum.')
 		expect(html).toContain('Einleitung der Redaktion')
@@ -39,14 +39,14 @@ describe('DossierDetail', () => {
 		expect(html).toContain('data-slot="inhaltsseite-right-rail"')
 		expect(html).toContain('In der Chronik')
 		expect(html).toContain('1848 · Ausstellung')
-		expect(html).toContain(`href="${graph.getEreignis('chronik/ein-ereignis')!.url}"`)
+		expect(html).toContain(`href="${graph.getEreignis('wissensstadt/chronik/ein-ereignis')!.url}"`)
 		expect(html).toContain('Im Original')
 		expect(html).toContain('xeniapolis.de/ins/original.html')
 		expect(html).toContain('href="https://xeniapolis.de/ins/original.html"')
 	})
 
 	it("lists every Inhalt entry with its number, title, source address, type Badge and minutes, omitting what an entry doesn't set", async () => {
-		const html = await render('bibliothek/dossiers/vollstaendig')
+		const html = await render('wissensstadt/bibliothek/dossiers/vollstaendig')
 
 		expect(html).toContain('Inhalt des Dossiers')
 		expect(html).toContain('Erster Eintrag')
@@ -57,25 +57,29 @@ describe('DossierDetail', () => {
 	})
 
 	it('links each Inhalt entry to its own Dossier-Eintrag page (issue #230)', async () => {
-		const html = await render('bibliothek/dossiers/vollstaendig')
+		const html = await render('wissensstadt/bibliothek/dossiers/vollstaendig')
 
-		const ersterEintrag = graph.getDossierEintrag('bibliothek/dossiers/vollstaendig/erster-eintrag')
+		const ersterEintrag = graph.getDossierEintrag(
+			'wissensstadt/bibliothek/dossiers/vollstaendig/erster-eintrag',
+		)
 		expect(ersterEintrag).toBeDefined()
 		expect(html).toContain(`href="${ersterEintrag!.url}"`)
 	})
 
 	it("lists every Dossier in the left rail, labelled with the total count and each sibling's Short title", async () => {
-		const html = await render('bibliothek/dossiers/vollstaendig')
+		const html = await render('wissensstadt/bibliothek/dossiers/vollstaendig')
 
 		expect(html).toContain('Alle Dossiers · 4')
 		expect(html).toContain('01 · Vollständiges Dossier')
 		expect(html).toContain('02 · Schlicht')
 		expect(html).not.toContain('02 · Schlichtes Dossier')
-		expect(html).toContain(`href="${graph.getDossier('bibliothek/dossiers/schlicht')!.url}"`)
+		expect(html).toContain(
+			`href="${graph.getDossier('wissensstadt/bibliothek/dossiers/schlicht')!.url}"`,
+		)
 	})
 
 	it('shows only the "Im Original" card when ereignisId is unset but originalUrl is set', async () => {
-		const html = await render('bibliothek/dossiers/nur-original')
+		const html = await render('wissensstadt/bibliothek/dossiers/nur-original')
 
 		expect(html).toContain('data-slot="inhaltsseite-right-rail"')
 		expect(html).toContain('Im Original')
@@ -84,17 +88,17 @@ describe('DossierDetail', () => {
 	})
 
 	it('shows only the "In der Chronik" card when originalUrl is unset but ereignisId is set', async () => {
-		const html = await render('bibliothek/dossiers/nur-ereignis')
+		const html = await render('wissensstadt/bibliothek/dossiers/nur-ereignis')
 
 		expect(html).toContain('data-slot="inhaltsseite-right-rail"')
 		expect(html).toContain('In der Chronik')
 		expect(html).toContain('1848 · Ausstellung')
-		expect(html).toContain(`href="${graph.getEreignis('chronik/ein-ereignis')!.url}"`)
+		expect(html).toContain(`href="${graph.getEreignis('wissensstadt/chronik/ein-ereignis')!.url}"`)
 		expect(html).not.toContain('Im Original')
 	})
 
 	it('leaves out the right rail entirely without an ereignisId or an originalUrl, reserving no xl column', async () => {
-		const html = await render('bibliothek/dossiers/schlicht')
+		const html = await render('wissensstadt/bibliothek/dossiers/schlicht')
 
 		expect(html).not.toContain('data-slot="inhaltsseite-right-rail"')
 		expect(html).not.toContain('In der Chronik')
@@ -103,7 +107,7 @@ describe('DossierDetail', () => {
 	})
 
 	it('leaves out the Zitate block without any zitate, and computes an Umfang with no Dauer when inhalt sets no minuten', async () => {
-		const html = await render('bibliothek/dossiers/schlicht')
+		const html = await render('wissensstadt/bibliothek/dossiers/schlicht')
 
 		// One `data-slot="lead"` is InhaltsseiteLayout's own Seitenkopf subtitle
 		// (the Dossier's description); zitate would add one more each.

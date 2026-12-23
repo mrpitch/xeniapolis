@@ -14,8 +14,8 @@ describe('WegLeiste', () => {
 	describe('Stadt mode', () => {
 		it('marks only the current place "aktuell" and every other Stopp, the Zentrum included, "offen"', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'weg-leiste-valid'))
-			const aktuell = graph.viertel.find((viertel) => viertel.id === 'stadt/kontexte')
-			if (!aktuell) throw new Error('fixture missing stadt/kontexte')
+			const aktuell = graph.viertel.find((viertel) => viertel.id === 'wissensstadt/stadt/kontexte')
+			if (!aktuell) throw new Error('fixture missing wissensstadt/stadt/kontexte')
 
 			const html = renderToStaticMarkup(
 				<WegLeiste viertel={graph.viertel} zentrum={graph.zentrum} aktuellId={aktuell.id} />,
@@ -71,8 +71,8 @@ describe('WegLeiste', () => {
 	describe('Rundgang mode', () => {
 		it('renders a Stopp for a Station at an Ort and a Routen-Stopp for one without, Label/Titel from the Rundgang, no Hinweis', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'weg-leiste-valid'))
-			const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
-			if (!rundgang) throw new Error('fixture missing rundgaenge/besuch-im-zentrum')
+			const rundgang = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
+			if (!rundgang) throw new Error('fixture missing wissensstadt/rundgaenge/besuch-im-zentrum')
 			const stationen = graph.getStationenByRundgang(rundgang.id)
 
 			const html = renderToStaticMarkup(
@@ -89,8 +89,8 @@ describe('WegLeiste', () => {
 
 		it('defaults every Stopp to "offen" with no statuses — the Erstbesuch markup (issue #196)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'weg-leiste-valid'))
-			const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
-			if (!rundgang) throw new Error('fixture missing rundgaenge/besuch-im-zentrum')
+			const rundgang = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
+			if (!rundgang) throw new Error('fixture missing wissensstadt/rundgaenge/besuch-im-zentrum')
 			const stationen = graph.getStationenByRundgang(rundgang.id)
 
 			const html = renderToStaticMarkup(
@@ -103,8 +103,8 @@ describe('WegLeiste', () => {
 
 		it('shows each Station its own stored "gelesen" status from the "statuses" map (issue #196)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'weg-leiste-valid'))
-			const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
-			if (!rundgang) throw new Error('fixture missing rundgaenge/besuch-im-zentrum')
+			const rundgang = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
+			if (!rundgang) throw new Error('fixture missing wissensstadt/rundgaenge/besuch-im-zentrum')
 			const stationen = graph.getStationenByRundgang(rundgang.id)
 			const [gelesen] = stationen
 			if (!gelesen) throw new Error('fixture missing a Station')
@@ -125,8 +125,8 @@ describe('WegLeiste', () => {
 
 		it('renders an optional Hinweis when passed, for a future Rundgang that has one', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'weg-leiste-valid'))
-			const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
-			if (!rundgang) throw new Error('fixture missing rundgaenge/besuch-im-zentrum')
+			const rundgang = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
+			if (!rundgang) throw new Error('fixture missing wissensstadt/rundgaenge/besuch-im-zentrum')
 			const stationen = graph.getStationenByRundgang(rundgang.id)
 
 			const html = renderToStaticMarkup(
@@ -143,8 +143,8 @@ describe('WegLeiste', () => {
 
 		it('links every Station to its own page', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'weg-leiste-valid'))
-			const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
-			if (!rundgang) throw new Error('fixture missing rundgaenge/besuch-im-zentrum')
+			const rundgang = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
+			if (!rundgang) throw new Error('fixture missing wissensstadt/rundgaenge/besuch-im-zentrum')
 			const stationen = graph.getStationenByRundgang(rundgang.id)
 
 			const html = renderToStaticMarkup(

@@ -5,7 +5,7 @@
 			"source": "/zen/zenstart.html",
 			"status": "migrated",
 			"sourceFile": null,
-			"target": { "kind": "zentrum", "id": "stadt/zentrum" },
+			"target": { "kind": "zentrum", "id": "wissensstadt/stadt/zentrum" },
 			"viertel": null,
 			"note": "Zentrum.",
 			"unclear": null

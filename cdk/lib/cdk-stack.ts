@@ -7,6 +7,7 @@ import * as route53 from 'aws-cdk-lib/aws-route53'
 import * as route53Targets from 'aws-cdk-lib/aws-route53-targets'
 import * as s3 from 'aws-cdk-lib/aws-s3'
 import { Construct } from 'constructs'
+import { URL_FUNCTION } from './url-function'
 
 export interface XeniapolisStackProps extends cdk.StackProps {
 	// ARN of the live us-east-1 certificate. Referenced directly: a cross-region reference
@@ -21,8 +22,8 @@ export interface XeniapolisStackProps extends cdk.StackProps {
 	regionCert: string
 	regionMain: string
 	// 'import' reproduces the live configuration so `cdk import` sees no drift.
-	// 'converged' (the default) is the target: flat-file Function, index.html root,
-	// 404 page and the response-headers policy attached.
+	// 'converged' (the default) is the target: Function with redirects and flat files,
+	// index.html root, 404 page and the response-headers policy attached.
 	phase?: StackPhase
 }
 
@@ -46,22 +47,6 @@ const LIVE_REWRITE_FUNCTION = `function handler(event) {
         request.uri += '/index.html';
     }
 
-    return request;
-}`
-
-// The target Function: the export is flat (`foo.html`, never `foo/index.html`), so
-// `/` serves index.html and every extension-less path gets `.html`. A trailing slash
-// is dropped first. Paths with a dot (assets, sitemap.xml) pass through.
-const FLAT_REWRITE_FUNCTION = `function handler(event) {
-    var request = event.request;
-    var uri = request.uri;
-    if (uri === '/') {
-        request.uri = '/index.html';
-    } else if (uri.endsWith('/')) {
-        request.uri = uri.slice(0, -1) + '.html';
-    } else if (!uri.includes('.')) {
-        request.uri = uri + '.html';
-    }
     return request;
 }`
 
@@ -90,9 +75,7 @@ export class XeniapolisStack extends cdk.Stack {
 
 		const urlRewriteFunction = new cloudfront.Function(this, 'UrlRewriteFunction', {
 			functionName: 'RewriteSPAUrls',
-			code: cloudfront.FunctionCode.fromInline(
-				converged ? FLAT_REWRITE_FUNCTION : LIVE_REWRITE_FUNCTION,
-			),
+			code: cloudfront.FunctionCode.fromInline(converged ? URL_FUNCTION : LIVE_REWRITE_FUNCTION),
 			runtime: cloudfront.FunctionRuntime.JS_2_0,
 		})
 

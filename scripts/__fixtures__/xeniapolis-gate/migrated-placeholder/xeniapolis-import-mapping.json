@@ -5,7 +5,7 @@
 			"source": "/ins/aufstz01.html",
 			"status": "migrated",
 			"sourceFile": null,
-			"target": { "kind": "seite", "id": "beispiel" },
+			"target": { "kind": "seite", "id": "wissensstadt/beispiel" },
 			"viertel": null,
 			"note": "Seite.",
 			"unclear": null

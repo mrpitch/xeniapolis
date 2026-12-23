@@ -23,7 +23,7 @@ describe('Footer', () => {
 
 		const html = renderToStaticMarkup(
 			<Footer
-				wortmarke={<Wortmarke site={graph.site} homeUrl={graph.navigation.url} />}
+				wortmarke={<Wortmarke name="Testname" tagline="Test-Tagline" homeUrl="/" />}
 				copyright={graph.site.copyright}
 				repositoryUrl={graph.site.repository}
 				groups={groups}
@@ -71,7 +71,7 @@ describe('Footer', () => {
 
 		const html = renderToStaticMarkup(
 			<Footer
-				wortmarke={<Wortmarke site={graph.site} homeUrl={graph.navigation.url} />}
+				wortmarke={<Wortmarke name="Testname" tagline="Test-Tagline" homeUrl="/" />}
 				copyright={graph.site.copyright}
 				repositoryUrl={graph.site.repository}
 				groups={graph.getMenu('footer')}

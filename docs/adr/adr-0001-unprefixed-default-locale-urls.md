@@ -9,6 +9,8 @@ date: 2026-11-20
 
 # ADR-0001: Unprefixed URLs for the default locale
 
+> The addresses below have changed: [ADR-0007](adr-0007-two-straenge-under-one-brand.md) puts them behind `/wissensstadt`, holds the current table and gives `/` to the Landingpage. The rest of this decision stands.
+
 ## Context and Problem Statement
 
 The site is German-only, but its structure has to allow translations later. It is a static export with no server and no middleware, so nothing can detect a visitor's language and redirect. Every published URL depends on how the locale shows up in the path, and changing that after launch breaks every link.

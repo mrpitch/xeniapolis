@@ -16,7 +16,7 @@ interface BibliothekListeProps extends React.ComponentProps<'div'> {
 	locale?: string
 }
 
-// `/bibliothek`, the Bibliothek-Liste (Figma "A · Übersicht", epic #180
+// `/wissensstadt/bibliothek`, the Bibliothek-Liste (Figma "A · Übersicht", epic #180
 // issue #182): an Ortsleiste, a Seitenkopf, the "Alle | Aufsätze | Dossiers |
 // Mosaik-Bausteine" tabs and the list itself, replacing the plain Seite the
 // catch-all route rendered before. Every Aufsatz, Dossier and

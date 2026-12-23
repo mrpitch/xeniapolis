@@ -63,7 +63,7 @@ function countLabel(n: number, oneKey: DictionaryKey, otherKey: DictionaryKey): 
 // The Startseite's "Aus der Bibliothek" section (issue #192, epic #180's own
 // leftover of the Startseite epic #128): up to three Bibliothek / Eintrag
 // rows (issue #181) for `seite.bibliothekIds`' resolution, and the head link
-// "n Aufsätze · n Mosaik-Bausteine →" to `/bibliothek`, both counts the
+// "n Aufsätze · n Mosaik-Bausteine →" to `/wissensstadt/bibliothek`, both counts the
 // published content's own (never the three referenced here). Left out
 // entirely when `bibliothekIds` is empty or unset, the same "no gap" rule
 // `MehrAusDemViertel` follows for a Viertel with nothing to show.

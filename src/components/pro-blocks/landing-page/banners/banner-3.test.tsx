@@ -7,7 +7,7 @@ function render() {
 	return renderToStaticMarkup(
 		<Banner3
 			description="Lieber lesen statt laufen?"
-			action={{ label: 'Zu den Dossiers', href: '/bibliothek?typ=dossier' }}
+			action={{ label: 'Zu den Dossiers', href: '/wissensstadt/bibliothek?typ=dossier' }}
 		/>,
 	)
 }
@@ -18,7 +18,7 @@ describe('Banner3', () => {
 
 		expect(html).toContain('data-slot="banner-3"')
 		expect(html).toContain('Lieber lesen statt laufen?')
-		expect(html).toContain('href="/bibliothek?typ=dossier"')
+		expect(html).toContain('href="/wissensstadt/bibliothek?typ=dossier"')
 		expect(html).toContain('Zu den Dossiers')
 	})
 

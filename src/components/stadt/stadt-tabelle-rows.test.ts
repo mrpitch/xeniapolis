@@ -37,7 +37,7 @@ describe('buildStadtTabelle', () => {
 
 	it('builds the Zentrum row with "Einführung" linking to the Leitthema, and no Themen-Ort', () => {
 		const current = graph()
-		const leitthema = current.getThema('themen/thema-leit')
+		const leitthema = current.getThema('wissensstadt/themen/thema-leit')
 		if (!leitthema || !current.zentrum)
 			throw new Error('fixture is missing the Leitthema or Zentrum')
 
@@ -52,9 +52,9 @@ describe('buildStadtTabelle', () => {
 
 	it('builds a Viertel row with its Kapitel and the Themen-Ort branching off it', () => {
 		const current = graph()
-		const mitAllem = current.getViertel('stadt/mit-allem')
-		const kapitel = current.getKapitel('leitthema/kapitel-mit-allem')
-		const themenOrt = current.getThema('themen/thema-ort')
+		const mitAllem = current.getViertel('wissensstadt/stadt/mit-allem')
+		const kapitel = current.getKapitel('wissensstadt/leitthema/kapitel-mit-allem')
+		const themenOrt = current.getThema('wissensstadt/themen/thema-ort')
 		if (!mitAllem || !kapitel || !themenOrt)
 			throw new Error('fixture is missing expected documents')
 
@@ -75,9 +75,10 @@ describe('buildStadtTabelle', () => {
 
 	it("shows a Viertel's Station from its own Schauen Rundgang, named in the cell, even when the Zentrum's Rundgang is another", () => {
 		const current = graph()
-		const ohneKapitel = current.getViertel('stadt/ohne-kapitel')
-		const station = current.getStation('rundgaenge/rundgang-b/station-ohne-kapitel')
-		if (!ohneKapitel || !station) throw new Error('fixture is missing stadt/ohne-kapitel')
+		const ohneKapitel = current.getViertel('wissensstadt/stadt/ohne-kapitel')
+		const station = current.getStation('wissensstadt/rundgaenge/rundgang-b/station-ohne-kapitel')
+		if (!ohneKapitel || !station)
+			throw new Error('fixture is missing wissensstadt/stadt/ohne-kapitel')
 
 		const { rows } = buildStadtTabelle(current, current.viertel, current.zentrum)
 		const ohneKapitelRow = rows[2]
@@ -99,7 +100,7 @@ describe('buildStadtTabelle', () => {
 			path.join(fixturesDir, '..', '..', 'zentrum', '__fixtures__', 'zentrum-detail-valid'),
 		)
 		const { rows } = buildStadtTabelle(einzeln, einzeln.viertel, einzeln.zentrum)
-		const fuehrung = rows.find((row) => row.key === 'stadt/fuehrung')
+		const fuehrung = rows.find((row) => row.key === 'wissensstadt/stadt/fuehrung')
 
 		expect(fuehrung?.station).toEqual({ label: '–' })
 	})

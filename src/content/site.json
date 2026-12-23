@@ -1,7 +1,10 @@
 {
 	"name": "Xeniapolis",
-	"tagline": "Städte des Wissens",
-	"baseUrl": "https://xenia.example.com",
+	"straenge": {
+		"wissensstadt": { "tagline": "Städte des Wissens", "frontPageId": "wissensstadt" },
+		"atelier-fuer-innovationen": { "tagline": "Atelier für Innovationen" }
+	},
+	"baseUrl": "https://atelier-fuer-innovationen.mrpitch.rocks",
 	"repository": "https://github.com/mrpitch/xeniapolis",
 	"copyright": "© Xeniapolis · Inhalte: VIP Verbundforschung GmbH / Dr. Helmut Volkmann, Magnus Volkmann"
 }

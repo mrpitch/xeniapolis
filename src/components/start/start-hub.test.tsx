@@ -21,8 +21,8 @@ const { StartHub } = await import('./start-hub')
 // whatever an earlier test left `graph` set to.
 function renderFixture(name: string) {
 	graph = buildContentGraph(path.join(fixturesDir, name))
-	const seite = graph.getSeite('')
-	if (!seite) throw new Error('fixture missing the root Seite')
+	const seite = graph.getSeite('wissensstadt')
+	if (!seite) throw new Error('fixture missing the front page')
 	return renderToStaticMarkup(<StartHub seite={seite} />)
 }
 
@@ -59,7 +59,7 @@ describe('StartHub', () => {
 		expect(hero).toContain(`href="${firstStation.url}"`)
 		expect(hero).not.toContain(`href="${schauenStation.url}"`)
 		expect(hero).toContain('Rundgang starten')
-		expect(hero).toContain('href="/stadt"')
+		expect(hero).toContain('href="/wissensstadt/stadt"')
 		expect(hero).toContain('Zum Stadtplan')
 	})
 
@@ -69,10 +69,10 @@ describe('StartHub', () => {
 		expect(html).toContain('data-slot="start-stadtplan-section"')
 		expect(html).toContain('data-slot="stadtplan"')
 		expect(html).toContain('data-slot="viertel-kachel" data-variant="zentrum"')
-		expect(html).toContain('href="/stadt/zentrum"')
+		expect(html).toContain('href="/wissensstadt/stadt/zentrum"')
 	})
 
-	it('renders one Rundgang-Karte per Rundgang, in rundgaenge/meta.json order, under the "Stadtrundgänge" tagline', () => {
+	it('renders one Rundgang-Karte per Rundgang, in wissensstadt/rundgaenge/meta.json order, under the "Stadtrundgänge" tagline', () => {
 		const html = renderFixture('start-hub-valid')
 
 		expect(html).toContain('data-slot="start-rundgaenge-section"')
@@ -94,7 +94,7 @@ describe('StartHub', () => {
 	it('links to the Rundgänge with the dictionary label', () => {
 		const html = renderFixture('start-hub-valid')
 
-		expect(html).toContain('href="/rundgaenge"')
+		expect(html).toContain('href="/wissensstadt/rundgaenge"')
 		expect(html).toContain('Alle Rundgänge →')
 	})
 
@@ -116,9 +116,9 @@ describe('StartHub', () => {
 
 	it('"Themen-Weg beginnen" opens Kapitel 1; "Als Rundgang ansehen" opens Station 0 of the first Rundgang', () => {
 		const html = renderFixture('start-hub-valid')
-		const kapitelEins = graph.getKapitel('leitthema/kapitel-a')
+		const kapitelEins = graph.getKapitel('wissensstadt/leitthema/kapitel-a')
 		const { zentrum } = graph
-		if (!kapitelEins) throw new Error('fixture missing leitthema/kapitel-a')
+		if (!kapitelEins) throw new Error('fixture missing wissensstadt/leitthema/kapitel-a')
 		if (!zentrum) throw new Error('fixture missing a Zentrum')
 		const station = graph.getSchauenStation(zentrum.id)
 		if (!station) throw new Error('fixture missing a Schauen Station at the Zentrum')
@@ -133,8 +133,8 @@ describe('StartHub', () => {
 
 	it('shows both Themen-Orte as a Thema-Karte, Themen-Ort variant, each opening its own Viertel', () => {
 		const html = renderFixture('start-hub-valid')
-		const netzwerk = graph.getThema('themen/netzwerk-der-innovatoren')
-		const futursysteme = graph.getThema('themen/futursysteme')
+		const netzwerk = graph.getThema('wissensstadt/themen/netzwerk-der-innovatoren')
+		const futursysteme = graph.getThema('wissensstadt/themen/futursysteme')
 		if (!netzwerk?.kapitelId || !futursysteme?.kapitelId)
 			throw new Error('fixture missing a Themen-Ort')
 		const netzwerkKapitel = graph.getKapitel(netzwerk.kapitelId)
@@ -161,13 +161,15 @@ describe('StartHub', () => {
 
 	it('shows "Aus der Bibliothek" with one Bibliothek / Eintrag per bibliothekIds reference and the head link with the published counts (issue #192)', () => {
 		const html = renderFixture('start-hub-valid')
-		const aufsatz = graph.getAufsatz('bibliothek/aufsaetze/mein-aufsatz')
-		const dossier = graph.getDossier('bibliothek/dossiers/mein-dossier')
-		const mosaikBaustein = graph.getMosaikBaustein('bibliothek/mosaik-bausteine/mein-baustein')
+		const aufsatz = graph.getAufsatz('wissensstadt/bibliothek/aufsaetze/mein-aufsatz')
+		const dossier = graph.getDossier('wissensstadt/bibliothek/dossiers/mein-dossier')
+		const mosaikBaustein = graph.getMosaikBaustein(
+			'wissensstadt/bibliothek/mosaik-bausteine/mein-baustein',
+		)
 		if (!aufsatz || !dossier || !mosaikBaustein)
 			throw new Error('fixture missing a Bibliothek document')
-		const viertel = graph.getViertel('stadt/annaeherung')
-		if (!viertel) throw new Error('fixture missing stadt/annaeherung')
+		const viertel = graph.getViertel('wissensstadt/stadt/annaeherung')
+		if (!viertel) throw new Error('fixture missing wissensstadt/stadt/annaeherung')
 
 		expect(html).toContain('data-slot="start-bibliothek-section"')
 		expect(html).toContain('Aus der Bibliothek')
@@ -183,7 +185,7 @@ describe('StartHub', () => {
 		expect(html).toContain('>Aufsatz<')
 		expect(html).toContain('>Baustein<')
 		expect(html).toContain('>Ausstellung<')
-		expect(html).toContain('href="/bibliothek"')
+		expect(html).toContain('href="/wissensstadt/bibliothek"')
 		// The fixture has a second Aufsatz and a second Mosaik-Baustein that
 		// aren't in bibliothekIds, so these counts can only be right if they
 		// come from every published document of each kind, not just the ones
@@ -210,6 +212,6 @@ describe('StartHub', () => {
 		expect(hero).toContain('Start</h1>')
 		expect(html).not.toContain('data-slot="testimonials-section-1"')
 		expect(html).not.toContain('Rundgang starten')
-		expect(html).toContain('href="/stadt"')
+		expect(html).toContain('href="/wissensstadt/stadt"')
 	})
 })

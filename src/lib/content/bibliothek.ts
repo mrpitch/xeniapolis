@@ -29,13 +29,8 @@ export interface ResolvedBibliothekDocuments {
 	readonly mosaikBausteine: readonly MosaikBaustein[]
 }
 
-// The Bibliothek's own landing Seite (issue #190): `/bibliothek`, special-cased
-// by the catch-all route for its own full-page layout (issue #182), the same
-// way STADT_SEITE_ID and THEMEN_SEITE_ID are.
-export const BIBLIOTHEK_SEITE_ID = 'bibliothek'
-
-// Aufsatz, Dossier and Mosaik-Baustein all resolve to `/bibliothek/{slug}`
-// (issue #190, ADR-0005): their folder subfolder (aufsaetze/, dossiers/,
+// Aufsatz, Dossier and Mosaik-Baustein all resolve to `/wissensstadt/bibliothek/{slug}`
+// (issue #190, ADR-0007): their folder subfolder (aufsaetze/, dossiers/,
 // mosaik-bausteine/) only disambiguates the type on disk, not in the URL, so
 // two of them sharing a slug would resolve to the same page — checked once,
 // across all three published lists together, after each resolves its own
@@ -62,7 +57,7 @@ type BibliothekOrderEntry =
 	| { readonly id: string; readonly kind: 'dossier' }
 	| { readonly id: string; readonly kind: 'mosaikBaustein' }
 
-// The Bibliothek's curated order (bibliothek/meta.json, issue #182) across
+// The Bibliothek's curated order (wissensstadt/bibliothek/meta.json, issue #182) across
 // all three kinds together — Aufsätze, Dossiers and Mosaik-Bausteine
 // interleaved in one list, the shape `reconcileOrder` (order.ts) already
 // enforces for the Viertel: every raw loaded document, Drafts included, is

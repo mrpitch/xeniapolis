@@ -22,8 +22,8 @@ const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__f
 describe('MiniStadtplan', () => {
 	it('marks only the current Viertel "aktuell" and every other Plan-Feld, the Zentrum included, "offen"', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'stadtplan-valid'))
-		const aktuell = graph.viertel.find((viertel) => viertel.id === 'stadt/kontexte')
-		if (!aktuell) throw new Error('fixture missing stadt/kontexte')
+		const aktuell = graph.viertel.find((viertel) => viertel.id === 'wissensstadt/stadt/kontexte')
+		if (!aktuell) throw new Error('fixture missing wissensstadt/stadt/kontexte')
 
 		const html = renderToStaticMarkup(
 			<MiniStadtplan viertel={graph.viertel} zentrum={graph.zentrum} aktuellId={aktuell.id} />,
@@ -63,9 +63,12 @@ describe('MiniStadtplan', () => {
 
 	it('stays Erstbesuch on first paint, then shows "gelesen" for a visited Viertel once hydrated (issue #197)', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'stadtplan-valid'))
-		const aktuell = graph.viertel.find((viertel) => viertel.id === 'stadt/kontexte')
-		const gelesen = graph.viertel.find((viertel) => viertel.id === 'stadt/annaeherung')
-		if (!aktuell || !gelesen) throw new Error('fixture missing stadt/kontexte or stadt/annaeherung')
+		const aktuell = graph.viertel.find((viertel) => viertel.id === 'wissensstadt/stadt/kontexte')
+		const gelesen = graph.viertel.find((viertel) => viertel.id === 'wissensstadt/stadt/annaeherung')
+		if (!aktuell || !gelesen)
+			throw new Error(
+				'fixture missing wissensstadt/stadt/kontexte or wissensstadt/stadt/annaeherung',
+			)
 
 		const storage = createFakeStorage()
 		recordVisit(storage, gelesen.id)
@@ -87,8 +90,8 @@ describe('MiniStadtplan', () => {
 
 	it('keeps the current Viertel "aktuell", never "gelesen", even once hydrated and visited', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'stadtplan-valid'))
-		const aktuell = graph.viertel.find((viertel) => viertel.id === 'stadt/kontexte')
-		if (!aktuell) throw new Error('fixture missing stadt/kontexte')
+		const aktuell = graph.viertel.find((viertel) => viertel.id === 'wissensstadt/stadt/kontexte')
+		if (!aktuell) throw new Error('fixture missing wissensstadt/stadt/kontexte')
 
 		const storage = createFakeStorage()
 		recordVisit(storage, aktuell.id)

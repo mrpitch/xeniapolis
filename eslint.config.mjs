@@ -360,21 +360,19 @@ const eslintConfig = defineConfig([
 				},
 			],
 
-			// ADR-0003: a string or template literal that starts with a content-graph URL prefix,
+			// ADR-0003: a string or template literal with an address below an area of the Wissensstadt,
 			// and any literal internal path in an `href` (`/` included), are hand-built URLs. The
 			// `:not(TSLiteralType > Literal)` guard excludes a type position such as
-			// `PageProps<'/stadt/[viertel]'>`, which Next generates from the route's file path, not
+			// `PageProps<'/wissensstadt/stadt/[viertel]'>`, which Next generates from the route's file path, not
 			// a literal a caller wrote to link somewhere.
 			'restrictions/content-url-literals': [
 				'error',
 				{
-					selector:
-						'Literal[value=/^\\/(stadt|rundgaenge|themen|bibliothek)\\//]:not(TSLiteralType > Literal)',
+					selector: 'Literal[value=/^\\/wissensstadt\\/[^/]+\\//]:not(TSLiteralType > Literal)',
 					message: CONTENT_URL_MESSAGE,
 				},
 				{
-					selector:
-						'TemplateElement:first-child[value.raw=/^\\/(stadt|rundgaenge|themen|bibliothek)\\//]',
+					selector: 'TemplateElement:first-child[value.raw=/^\\/wissensstadt\\/[^/]+\\//]',
 					message: CONTENT_URL_MESSAGE,
 				},
 				{

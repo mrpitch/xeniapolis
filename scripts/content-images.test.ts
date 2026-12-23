@@ -35,8 +35,8 @@ describe('content:images', () => {
 
 		runContentImages(path.join(fixturesDir, 'body-valid'), publicDir)
 
-		expect(fs.existsSync(path.join(publicDir, 'content', 'foto.svg'))).toBe(true)
-		expect(fs.existsSync(path.join(publicDir, 'foto.svg'))).toBe(false)
+		expect(fs.existsSync(path.join(publicDir, 'content', 'wissensstadt', 'foto.svg'))).toBe(true)
+		expect(fs.existsSync(path.join(publicDir, 'wissensstadt', 'foto.svg'))).toBe(false)
 	})
 
 	it('exits non-zero on a missing body image, naming the file and the path', () => {
@@ -48,7 +48,7 @@ describe('content:images', () => {
 		} catch (error) {
 			const execError = error as NodeJS.ErrnoException & { status: number; stderr: string }
 			expect(execError.status).not.toBe(0)
-			expect(execError.stderr).toContain('index.mdx')
+			expect(execError.stderr).toContain('wissensstadt/index.mdx')
 			expect(execError.stderr).toContain('./fehlt.jpg')
 		}
 	})
@@ -56,6 +56,8 @@ describe('content:images', () => {
 	it('exits zero against the real content directory and copies the start image', () => {
 		const publicDir = makeTempDir()
 		expect(() => runContentImages(path.join(repoRoot, 'src/content'), publicDir)).not.toThrow()
-		expect(fs.existsSync(path.join(publicDir, 'content', 'startbild.svg'))).toBe(true)
+		expect(fs.existsSync(path.join(publicDir, 'content', 'wissensstadt', 'startbild.svg'))).toBe(
+			true,
+		)
 	})
 })

@@ -38,8 +38,8 @@ describe('Stadtplan', () => {
 
 		const html = renderToStaticMarkup(<Stadtplan viertel={graph.viertel} zentrum={graph.zentrum} />)
 
-		expect(html).toContain('href="/stadt/annaeherung"')
-		expect(html).toContain('href="/stadt/zentrum"')
+		expect(html).toContain('href="/wissensstadt/stadt/annaeherung"')
+		expect(html).toContain('href="/wissensstadt/stadt/zentrum"')
 		expect(html).toContain('data-variant="zentrum"')
 	})
 })
