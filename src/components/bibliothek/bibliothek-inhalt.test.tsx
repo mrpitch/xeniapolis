@@ -8,8 +8,8 @@ import { BibliothekInhalt } from './bibliothek-inhalt'
 import { countBibliothekRows } from './bibliothek-typ'
 
 const seite: Seite = {
-	id: 'bibliothek',
-	url: '/bibliothek',
+	id: 'wissensstadt/bibliothek',
+	url: '/wissensstadt/bibliothek',
 	title: 'Bibliothek',
 	description: 'Platzhalter für Tests.',
 	body: '',
@@ -17,20 +17,20 @@ const seite: Seite = {
 }
 
 const aufsatz: Aufsatz = {
-	id: 'bibliothek/aufsaetze/ein-aufsatz',
+	id: 'wissensstadt/bibliothek/aufsaetze/ein-aufsatz',
 	url: '/mein-aufsatz',
 	title: 'Ein Aufsatz',
 	description: 'Aufsatz-Teaser.',
 	body: '',
 	draft: false,
-	viertelId: 'stadt/ein-viertel',
+	viertelId: 'wissensstadt/stadt/ein-viertel',
 	jahr: 1995,
 	readingTimeMinutes: 24,
 	toc: [],
 }
 
 const dossier: Dossier = {
-	id: 'bibliothek/dossiers/ein-dossier',
+	id: 'wissensstadt/bibliothek/dossiers/ein-dossier',
 	url: '/mein-dossier',
 	title: 'Ein Dossier',
 	description: 'Dossier-Teaser.',
@@ -40,14 +40,14 @@ const dossier: Dossier = {
 	zeitraum: 'März 1995',
 	inhalt: [
 		{
-			id: 'bibliothek/dossiers/ein-dossier/erste-seite',
+			id: 'wissensstadt/bibliothek/dossiers/ein-dossier/erste-seite',
 			url: '/mein-dossier/1',
 			title: 'Erste Seite',
 			description: 'Platzhalter für Tests.',
 			body: '',
 			draft: false,
 			typ: 'Originalseite',
-			dossierId: 'bibliothek/dossiers/ein-dossier',
+			dossierId: 'wissensstadt/bibliothek/dossiers/ein-dossier',
 			number: 1,
 		},
 	],
@@ -56,16 +56,16 @@ const dossier: Dossier = {
 }
 
 const mosaikBaustein: MosaikBaustein = {
-	id: 'bibliothek/mosaik-bausteine/ein-baustein',
+	id: 'wissensstadt/bibliothek/mosaik-bausteine/ein-baustein',
 	url: '/mein-baustein',
 	title: 'Ein Mosaik-Baustein',
 	description: 'Baustein-Teaser.',
 	body: '',
 	draft: false,
-	abschnittIds: ['stadt/ein-viertel/kapitel-1/abschnitt-1'],
+	abschnittIds: ['wissensstadt/stadt/ein-viertel/kapitel-1/abschnitt-1'],
 	quelle: 'XENARIO 64/96',
 	label: '1_1',
-	viertelId: 'stadt/ein-viertel',
+	viertelId: 'wissensstadt/stadt/ein-viertel',
 	number: 1,
 }
 
@@ -92,7 +92,7 @@ function render(typ: 'alle' | 'aufsatz' | 'dossier' | 'mosaikBaustein', ownEntri
 			seite={seite}
 			breadcrumbsBase={[
 				{ id: '', url: '/', title: 'Start' },
-				{ id: 'bibliothek', url: '/bibliothek', title: 'Bibliothek' },
+				{ id: 'wissensstadt/bibliothek', url: '/wissensstadt/bibliothek', title: 'Bibliothek' },
 			]}
 			counts={countBibliothekRows(rows)}
 			rows={rows}

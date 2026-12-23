@@ -10,7 +10,7 @@ import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 import { ortIsViertel, stadtplanOrdnung } from './stadtplan-ordnung'
 
 interface StadtplanProps extends React.ComponentProps<'div'> {
-	// The 8 Viertel, in `stadt/meta.json` number order (ADR-0003).
+	// The 8 Viertel, in `wissensstadt/stadt/meta.json` number order (ADR-0003).
 	viertel: readonly Viertel[]
 	zentrum: Zentrum | undefined
 }

@@ -35,7 +35,7 @@ describe('firstPaintScript', () => {
 			getItem: (key: string) => stored.get(key) ?? null,
 			setItem: (key: string, value: string) => stored.set(key, value),
 		}
-		recordVisit(storage, 'rundgaenge/besuch-im-zentrum/am-zentrum')
+		recordVisit(storage, 'wissensstadt/rundgaenge/besuch-im-zentrum/am-zentrum')
 
 		const setAttribute = vi.fn()
 		runScript(storage.getItem, setAttribute)
@@ -47,7 +47,7 @@ describe('firstPaintScript', () => {
 	it('sets data-returning for a Themen-Weg Kapitel visit', () => {
 		const raw = JSON.stringify({
 			version: VERSION,
-			visits: { 'leitthema/einstimmung-zur-zukunftsgestaltung': 1 },
+			visits: { 'wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung': 1 },
 		})
 
 		const setAttribute = vi.fn()
@@ -60,7 +60,7 @@ describe('firstPaintScript', () => {
 		['oben/rundgaenge/besuch/station', 1],
 		['oben/leitthema/kapitel', 1],
 		['oben/leitthema/kapitel/abschnitt', 0],
-		['rundgaenge/besuch/station', 0],
+		['wissensstadt/rundgaenge/besuch/station', 0],
 	])('follows the areas it is given (%s)', (id, times) => {
 		const raw = JSON.stringify({ version: VERSION, visits: { [id]: 1 } })
 
@@ -74,10 +74,10 @@ describe('firstPaintScript', () => {
 	})
 
 	it.each([
-		'stadt/annaeherung',
-		'leitthema/einstimmung-zur-zukunftsgestaltung/abschnitt',
-		'themen/ort',
-		'rundgaenge/besuch',
+		'wissensstadt/stadt/annaeherung',
+		'wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung/abschnitt',
+		'wissensstadt/themen/ort',
+		'wissensstadt/rundgaenge/besuch',
 	])('leaves Erstbesuch for a stored visit that cannot give Wiederkehr content (%s)', (id) => {
 		const raw = JSON.stringify({ version: VERSION, visits: { [id]: 1 } })
 
@@ -95,7 +95,10 @@ describe('firstPaintScript', () => {
 	})
 
 	it('leaves Erstbesuch for a stored entry with an unknown version', () => {
-		const raw = JSON.stringify({ version: VERSION + 1, visits: { 'stadt/annaeherung': 1 } })
+		const raw = JSON.stringify({
+			version: VERSION + 1,
+			visits: { 'wissensstadt/stadt/annaeherung': 1 },
+		})
 
 		const setAttribute = vi.fn()
 		runScript(() => raw, setAttribute)
@@ -115,7 +118,10 @@ describe('firstPaintScript', () => {
 	it('leaves Erstbesuch when no visit time is a finite number, matching readVisits', () => {
 		const raw = JSON.stringify({
 			version: VERSION,
-			visits: { 'stadt/annaeherung': 'not a time', 'stadt/kontexte': Infinity },
+			visits: {
+				'wissensstadt/stadt/annaeherung': 'not a time',
+				'wissensstadt/stadt/kontexte': Infinity,
+			},
 		})
 
 		const setAttribute = vi.fn()

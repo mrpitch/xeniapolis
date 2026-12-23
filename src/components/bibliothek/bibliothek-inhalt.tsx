@@ -137,7 +137,7 @@ interface BibliothekInhaltProps extends React.ComponentProps<'div'> {
 	alleIntro: React.ReactNode
 }
 
-// The Bibliothek-Liste's content (`/bibliothek`, issue #182), a pure function
+// The Bibliothek-Liste's content (`/wissensstadt/bibliothek`, issue #182), a pure function
 // of `typ`: the same markup renders every entry on the server regardless of
 // the tab (epic #180's own decision — "every entry is rendered on the
 // server") and used both as the Suspense fallback (BibliothekListe's own

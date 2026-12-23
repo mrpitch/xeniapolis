@@ -19,7 +19,7 @@ interface BibliothekListenEintragProps extends React.ComponentProps<'li'> {
 
 // Xenia / Bibliothek / Listen-Eintrag (component set 36793:17102; Desktop
 // 36605:16773, Mobile 36793:17089; epic #180 issue #181): one row of the
-// Bibliothek-Liste (`/bibliothek`, issue #182) — its number, type Badge,
+// Bibliothek-Liste (`/wissensstadt/bibliothek`, issue #182) — its number, type Badge,
 // meta line, title, text, the "Umfang" line and a "{Typ} lesen" action. One
 // component renders both breakpoints: the row switches from a stacked card
 // to a single line at `lg` (Kartei design system, Breakpoints), not two

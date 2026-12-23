@@ -18,11 +18,11 @@ describe('VisitRecorder', () => {
 		const storage = createFakeStorage()
 		vi.stubGlobal('window', { localStorage: storage })
 
-		const result = VisitRecorder({ pageId: 'stadt/annaeherung' })
+		const result = VisitRecorder({ pageId: 'wissensstadt/stadt/annaeherung' })
 
 		expect(result).toBeNull()
-		expect(isGelesen(storage, 'stadt/annaeherung')).toBe(true)
-		expect(isGelesen(storage, 'stadt/zentrum')).toBe(false)
+		expect(isGelesen(storage, 'wissensstadt/stadt/annaeherung')).toBe(true)
+		expect(isGelesen(storage, 'wissensstadt/stadt/zentrum')).toBe(false)
 	})
 
 	it('renders nothing and never throws when storage is blocked', () => {
@@ -30,7 +30,7 @@ describe('VisitRecorder', () => {
 
 		let result: unknown
 		expect(() => {
-			result = VisitRecorder({ pageId: 'stadt/annaeherung' })
+			result = VisitRecorder({ pageId: 'wissensstadt/stadt/annaeherung' })
 		}).not.toThrow()
 		expect(result).toBeNull()
 	})

@@ -31,7 +31,7 @@ test('opens from the header button, and the query and results survive closing an
 })
 
 test('opens from the Ctrl/Cmd+K shortcut', async ({ page }) => {
-	await page.goto('/stadt')
+	await page.goto('/wissensstadt/stadt')
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 	await expect(dialog).not.toBeVisible()
 
@@ -85,7 +85,7 @@ test('follows a result to its page, to the heading anchor when the hit is under 
 	await expect(headingHit).toBeVisible()
 	await headingHit.click()
 
-	await expect(page).toHaveURL('/stadt/kontexte/kapitel-3/1')
+	await expect(page).toHaveURL('/wissensstadt/stadt/kontexte/kapitel-3/1')
 	await expect(dialog).not.toBeVisible()
 
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()

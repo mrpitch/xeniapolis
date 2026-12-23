@@ -26,7 +26,7 @@ const ABSCHNITT_IDS_FIELD = 'abschnittIds'
 // same split Kapitel's own `resolveKapitel` makes for `allViertel`;
 // `abschnitte` and `kapitel` are the already-resolved, published ones the
 // label and `viertelId` come from. `meta`, when editors set a
-// bibliothek/mosaik-bausteine/meta.json, reconciles the order strictly
+// wissensstadt/bibliothek/mosaik-bausteine/meta.json, reconciles the order strictly
 // (Drafts included) the same way the Dossier order does; `undefined` keeps
 // the loader's own read order instead (issue #185: Mosaik-Baustein content is
 // small and curated enough that this one order file is optional too, unlike

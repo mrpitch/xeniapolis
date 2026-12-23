@@ -19,7 +19,7 @@ const ENGLISCHE_FASSUNG_ID_FIELD = 'englischeFassungId'
 // against the same `documents` list it's resolved from. Both reference
 // checks reuse references.ts's one generic resolver. Its URL is the
 // Bibliothek area's own plus its own folder slug (ADR-0005), not its
-// `bibliothek/aufsaetze/` location.
+// `wissensstadt/bibliothek/aufsaetze/` location.
 export function resolveAufsaetze(
 	documents: readonly Loaded<'aufsatz'>[],
 	viertel: readonly Loaded<'viertel'>[],

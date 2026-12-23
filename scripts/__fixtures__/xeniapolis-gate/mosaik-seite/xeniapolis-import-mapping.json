@@ -5,7 +5,7 @@
 			"source": "/pot/reg0.html",
 			"status": "deferred",
 			"sourceFile": null,
-			"target": { "kind": "seite", "id": "bibliothek/mosaik-register" },
+			"target": { "kind": "seite", "id": "wissensstadt/bibliothek/mosaik-register" },
 			"viertel": null,
 			"note": "Zielvorschlag: seite bibliothek/mosaik-register.",
 			"unclear": "Kein Schritt von #170 deckt MOSAIK ab."

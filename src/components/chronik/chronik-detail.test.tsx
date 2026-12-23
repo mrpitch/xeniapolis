@@ -20,7 +20,7 @@ vi.mock('@/lib/content', async (importOriginal) => ({
 const { ChronikDetail } = await import('./chronik-detail')
 
 function getChronikSeite() {
-	const seite = graph.getSeite('chronik')
+	const seite = graph.getSeite('wissensstadt/chronik')
 	if (!seite) throw new Error('fixture missing the Chronik Seite')
 	return seite
 }
@@ -59,14 +59,18 @@ describe('ChronikDetail', () => {
 		const html = renderToStaticMarkup(await ChronikDetail({ seite: getChronikSeite() }))
 
 		expect(html).toContain('Zur Ausstellung')
-		expect(html).toContain(`href="${graph.getEreignis('chronik/eine-ausstellung')!.url}"`)
+		expect(html).toContain(
+			`href="${graph.getEreignis('wissensstadt/chronik/eine-ausstellung')!.url}"`,
+		)
 	})
 
 	it('opens the Dossier for a Chronik-Eintrag whose dossierId resolves (user story 32, acceptance criterion)', async () => {
 		const html = renderToStaticMarkup(await ChronikDetail({ seite: getChronikSeite() }))
 
 		expect(html).toContain('Dossier: Presse')
-		expect(html).toContain(`href="${graph.getDossier('bibliothek/dossiers/ein-dossier')!.url}"`)
+		expect(html).toContain(
+			`href="${graph.getDossier('wissensstadt/bibliothek/dossiers/ein-dossier')!.url}"`,
+		)
 	})
 
 	it('leaves the button out for a Chronik-Eintrag without a dossierId', async () => {

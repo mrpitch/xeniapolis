@@ -67,7 +67,7 @@ export function missingAltTexts(images: readonly BodyImage[]): readonly string[]
 }
 
 // An image whose alt text is still the scaffolded Platzhalter value
-// (`stadt/kontexte/index.mdx`'s own `Platzhalter-Alt-Text für…` convention).
+// (`wissensstadt/stadt/kontexte/index.mdx`'s own `Platzhalter-Alt-Text für…` convention).
 export function placeholderAltTexts(images: readonly BodyImage[]): readonly string[] {
 	return images.filter((image) => containsPlaceholder(image.alt)).map((image) => image.src)
 }

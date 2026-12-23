@@ -9,7 +9,7 @@ import { STORAGE_KEY, VERSION } from '../src/lib/reading-state/store'
 
 async function seedStoredVisit(
 	page: Page,
-	id = 'leitthema/einstimmung-zur-zukunftsgestaltung',
+	id = 'wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung',
 ): Promise<void> {
 	await page.addInitScript(
 		(seed: { key: string; version: number; id: string }) => {
@@ -31,7 +31,7 @@ test('sets data-returning before paint when a stored visit exists', async ({ pag
 })
 
 test('leaves Erstbesuch before paint for a Viertel-only visitor', async ({ page }) => {
-	await seedStoredVisit(page, 'stadt/annaeherung')
+	await seedStoredVisit(page, 'wissensstadt/stadt/annaeherung')
 
 	await page.goto('/', { waitUntil: 'domcontentloaded' })
 
@@ -48,7 +48,7 @@ test('no layout shift between Erstbesuch and a Viertel-only visit', async ({ pag
 	await page.goto('/')
 	const erstbesuchHeight = await page.evaluate(() => document.body.getBoundingClientRect().height)
 
-	await seedStoredVisit(page, 'stadt/annaeherung')
+	await seedStoredVisit(page, 'wissensstadt/stadt/annaeherung')
 	await page.goto('/')
 	const wiederkehrHeight = await page.evaluate(() => document.body.getBoundingClientRect().height)
 

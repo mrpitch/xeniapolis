@@ -19,9 +19,11 @@ vi.mock('@/lib/content', async (importOriginal) => ({
 
 const { AbschnittDetail } = await import('./abschnitt-detail')
 
-const abschnitte = graph.getAbschnitteByKapitel('leitthema/mein-kapitel')
+const abschnitte = graph.getAbschnitteByKapitel('wissensstadt/leitthema/mein-kapitel')
 const [erster, zweiter, dritter] = abschnitte
-const [ersterDesZweitenKapitels] = graph.getAbschnitteByKapitel('leitthema/zweites-kapitel')
+const [ersterDesZweitenKapitels] = graph.getAbschnitteByKapitel(
+	'wissensstadt/leitthema/zweites-kapitel',
+)
 
 async function render(abschnitt: (typeof abschnitte)[number]) {
 	return renderToStaticMarkup(await AbschnittDetail({ abschnitt }))

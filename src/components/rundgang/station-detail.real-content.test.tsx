@@ -21,8 +21,8 @@ const graph = contentGraph()
 
 describe('StationDetail against the real content graph (issue #120)', () => {
 	it('has no previous Station at Station 0 of Besuch im Zentrum', async () => {
-		const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
-		if (!rundgang) throw new Error('missing rundgaenge/besuch-im-zentrum')
+		const rundgang = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
+		if (!rundgang) throw new Error('missing wissensstadt/rundgaenge/besuch-im-zentrum')
 		const [first] = graph.getStationenByRundgang(rundgang.id)
 		if (!first) throw new Error('missing the first Station')
 		expect(first.number).toBe(0)
@@ -34,8 +34,8 @@ describe('StationDetail against the real content graph (issue #120)', () => {
 	})
 
 	it('has no next Station at Station 8 of Besuch im Zentrum', async () => {
-		const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
-		if (!rundgang) throw new Error('missing rundgaenge/besuch-im-zentrum')
+		const rundgang = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
+		if (!rundgang) throw new Error('missing wissensstadt/rundgaenge/besuch-im-zentrum')
 		const stationen = graph.getStationenByRundgang(rundgang.id)
 		const last = stationen[stationen.length - 1]
 		if (!last) throw new Error('missing the last Station')
@@ -49,10 +49,10 @@ describe('StationDetail against the real content graph (issue #120)', () => {
 	})
 
 	it('derives "Station n von N" and the remaining time from the content graph', async () => {
-		const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
-		if (!rundgang) throw new Error('missing rundgaenge/besuch-im-zentrum')
-		const station = graph.getStation('rundgaenge/besuch-im-zentrum/kontexte')
-		if (!station) throw new Error('missing rundgaenge/besuch-im-zentrum/kontexte')
+		const rundgang = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
+		if (!rundgang) throw new Error('missing wissensstadt/rundgaenge/besuch-im-zentrum')
+		const station = graph.getStation('wissensstadt/rundgaenge/besuch-im-zentrum/kontexte')
+		if (!station) throw new Error('missing wissensstadt/rundgaenge/besuch-im-zentrum/kontexte')
 
 		const html = renderToStaticMarkup(await StationDetail({ station }))
 
@@ -61,8 +61,8 @@ describe('StationDetail against the real content graph (issue #120)', () => {
 	})
 
 	it('shows the Stations-Bühne with its Mini-Stadtplan, Gangart item and Viertel link for a Besuch im Zentrum Station (issue #121)', async () => {
-		const station = graph.getStation('rundgaenge/besuch-im-zentrum/kontexte')
-		if (!station) throw new Error('missing rundgaenge/besuch-im-zentrum/kontexte')
+		const station = graph.getStation('wissensstadt/rundgaenge/besuch-im-zentrum/kontexte')
+		if (!station) throw new Error('missing wissensstadt/rundgaenge/besuch-im-zentrum/kontexte')
 		if (station.ortId === undefined) throw new Error('fixture expectation: this Station has an Ort')
 
 		const html = renderToStaticMarkup(await StationDetail({ station }))
@@ -75,8 +75,8 @@ describe('StationDetail against the real content graph (issue #120)', () => {
 
 	it('shows only the Rundgang illustration, no Ort parts, for Erste Annäherung and Besuch in der Umgebung Stationen (issue #121)', async () => {
 		for (const rundgangId of [
-			'rundgaenge/erste-annaeherung',
-			'rundgaenge/besuch-in-der-umgebung',
+			'wissensstadt/rundgaenge/erste-annaeherung',
+			'wissensstadt/rundgaenge/besuch-in-der-umgebung',
 		]) {
 			const rundgang = graph.getRundgang(rundgangId)
 			if (!rundgang) throw new Error(`missing ${rundgangId}`)

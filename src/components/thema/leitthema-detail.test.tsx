@@ -31,16 +31,16 @@ const { LeitthemaDetail } = await import('./leitthema-detail')
 
 async function render(graph: typeof validGraph) {
 	currentGraph = graph
-	const thema = graph.getThema('themen/eine-welt-fuer-morgen')
-	if (!thema) throw new Error('fixture content has no themen/eine-welt-fuer-morgen')
+	const thema = graph.getThema('wissensstadt/themen/eine-welt-fuer-morgen')
+	if (!thema) throw new Error('fixture content has no wissensstadt/themen/eine-welt-fuer-morgen')
 	return renderToStaticMarkup(await LeitthemaDetail({ thema }))
 }
 
 describe('LeitthemaDetail', () => {
 	it('shows the Ortsleiste breadcrumb with both Themen-Orte as actions', async () => {
 		const html = await render(validGraph)
-		const netzwerk = validGraph.getThema('themen/netzwerk-der-innovatoren')
-		const futursysteme = validGraph.getThema('themen/futursysteme')
+		const netzwerk = validGraph.getThema('wissensstadt/themen/netzwerk-der-innovatoren')
+		const futursysteme = validGraph.getThema('wissensstadt/themen/futursysteme')
 		if (!netzwerk || !futursysteme) throw new Error('fixture missing a Themen-Ort')
 
 		expect(html).toContain('data-slot="ortsleiste"')
@@ -61,8 +61,8 @@ describe('LeitthemaDetail', () => {
 
 	it('links "Themen-Weg beginnen" to Kapitel 1', async () => {
 		const html = await render(validGraph)
-		const kapitelEins = validGraph.getKapitel('leitthema/kapitel-a')
-		if (!kapitelEins) throw new Error('fixture missing leitthema/kapitel-a')
+		const kapitelEins = validGraph.getKapitel('wissensstadt/leitthema/kapitel-a')
+		if (!kapitelEins) throw new Error('fixture missing wissensstadt/leitthema/kapitel-a')
 
 		expect(kapitelEins.number).toBe(1)
 		expect(html).toContain(`href="${kapitelEins.url}"`)
@@ -84,9 +84,9 @@ describe('LeitthemaDetail', () => {
 	it('lists the Kapitel in Viertel order, each with its Viertel, Abschnitt count and illustration', async () => {
 		const html = await render(validGraph)
 
-		const kapitelA = validGraph.getKapitel('leitthema/kapitel-a')
-		const kapitelB = validGraph.getKapitel('leitthema/kapitel-b')
-		const kapitelC = validGraph.getKapitel('leitthema/kapitel-c')
+		const kapitelA = validGraph.getKapitel('wissensstadt/leitthema/kapitel-a')
+		const kapitelB = validGraph.getKapitel('wissensstadt/leitthema/kapitel-b')
+		const kapitelC = validGraph.getKapitel('wissensstadt/leitthema/kapitel-c')
 		if (!kapitelA || !kapitelB || !kapitelC) throw new Error('fixture missing a Kapitel')
 
 		expect(kapitelA.number).toBe(1)
@@ -113,8 +113,8 @@ describe('LeitthemaDetail', () => {
 
 	it('"Lesen" opens the Kapitel', async () => {
 		const html = await render(validGraph)
-		const kapitelA = validGraph.getKapitel('leitthema/kapitel-a')
-		if (!kapitelA) throw new Error('fixture missing leitthema/kapitel-a')
+		const kapitelA = validGraph.getKapitel('wissensstadt/leitthema/kapitel-a')
+		if (!kapitelA) throw new Error('fixture missing wissensstadt/leitthema/kapitel-a')
 
 		expect(html).toContain(`href="${kapitelA.url}"`)
 		expect(html).toContain('Lesen')

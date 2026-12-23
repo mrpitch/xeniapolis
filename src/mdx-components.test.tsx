@@ -22,13 +22,13 @@ const fixturesDir = path.join(
 // just that the component itself works in isolation.
 describe('useMDXComponents', () => {
 	it('is the map a compiled MDX body resolves ViertelTeaser through, with data from the content graph', () => {
-		const body = 'Text.\n\n<ViertelTeaser id="stadt/annaeherung" />\n'
+		const body = 'Text.\n\n<ViertelTeaser id="wissensstadt/stadt/annaeherung" />\n'
 
 		const { default: Content } = evaluateSync(body, { Fragment, jsx, jsxs, useMDXComponents })
 		const html = renderToStaticMarkup(<Content />)
 
 		expect(html).toContain('Annäherung')
-		expect(html).toContain('href="/stadt/annaeherung"')
+		expect(html).toContain('href="/wissensstadt/stadt/annaeherung"')
 	})
 
 	it('is the map a compiled MDX body resolves Lead through (issue #138)', () => {
@@ -66,7 +66,7 @@ describe('useMDXComponents', () => {
 
 		expect(html).toContain('data-slot="viertel-teaser-card"')
 		expect(html).toContain('Platzhalter-Leitsatz.')
-		expect(html).toContain('href="/stadt/erste-viertel"')
+		expect(html).toContain('href="/wissensstadt/stadt/erste-viertel"')
 	})
 })
 
@@ -77,7 +77,7 @@ describe('bodyImageComponents', () => {
 	}
 
 	it('resolves a relative image path against the document folder, under /content/', () => {
-		const html = render('![Alt](./bild.svg)\n', 'stadt/annaeherung')
+		const html = render('![Alt](./bild.svg)\n', 'wissensstadt/stadt/annaeherung')
 
 		expect(html).toContain('src="/content/stadt/annaeherung/bild.svg"')
 		expect(html).toContain('alt="Alt"')
@@ -89,7 +89,7 @@ describe('bodyImageComponents', () => {
 	})
 
 	it('passes an absolute src through unchanged', () => {
-		const html = render('![Extern](https://example.com/x.png)\n', 'stadt/annaeherung')
+		const html = render('![Extern](https://example.com/x.png)\n', 'wissensstadt/stadt/annaeherung')
 
 		expect(html).toContain('src="https://example.com/x.png"')
 	})

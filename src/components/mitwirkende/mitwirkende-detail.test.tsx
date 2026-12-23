@@ -17,7 +17,7 @@ vi.mock('@/lib/content', async (importOriginal) => ({
 const { MitwirkendeDetail } = await import('./mitwirkende-detail')
 
 function render() {
-	const seite = graph.getSeite('mitwirkende')
+	const seite = graph.getSeite('wissensstadt/mitwirkende')
 	if (!seite) throw new Error('fixture missing the Mitwirkende Seite')
 	return renderToStaticMarkup(<MitwirkendeDetail seite={seite} />)
 }
@@ -39,6 +39,6 @@ describe('MitwirkendeDetail', () => {
 		expect(html).toContain('Werkstudentin')
 		expect(html).toContain('Anna Partner')
 		expect(html).toContain('Zeichnungen für Xenia')
-		expect(html).toContain('href="/mitwirkende/team-person"')
+		expect(html).toContain('href="/wissensstadt/mitwirkende/team-person"')
 	})
 })

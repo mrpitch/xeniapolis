@@ -27,7 +27,7 @@ describe('MosaikBausteinDetail', () => {
 	it('shows the eyebrow, title and lead, and the left rail of every Mosaik-Baustein', () => {
 		graph = buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-detail-valid'))
 
-		const html = render('bibliothek/mosaik-bausteine/vollstaendig')
+		const html = render('wissensstadt/bibliothek/mosaik-bausteine/vollstaendig')
 
 		expect(html).toContain('Mosaik-Baustein 01 · Xenia-Kollektion Mosaik')
 		expect(html).toContain('Vollständiger Baustein')
@@ -38,14 +38,14 @@ describe('MosaikBausteinDetail', () => {
 		expect(html).toContain('02 · Schlicht')
 		expect(html).not.toContain('02 · Schlichter Baustein')
 		expect(html).toContain(
-			`href="${graph.getMosaikBaustein('bibliothek/mosaik-bausteine/schlicht')!.url}"`,
+			`href="${graph.getMosaikBaustein('wissensstadt/bibliothek/mosaik-bausteine/schlicht')!.url}"`,
 		)
 	})
 
 	it('lists one Item per Abschnitt in the Bausteine section, each with its own Viertel, title, text and per-Abschnitt Baustein label', () => {
 		graph = buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-detail-valid'))
 
-		const html = render('bibliothek/mosaik-bausteine/vollstaendig')
+		const html = render('wissensstadt/bibliothek/mosaik-bausteine/vollstaendig')
 
 		expect(html).toContain('Bausteine')
 		expect(html).toContain('Der Marktplatz')
@@ -60,8 +60,8 @@ describe('MosaikBausteinDetail', () => {
 		)
 		expect(html).toContain('Abschnitt 2.1 lesen')
 
-		const marktplatz = graph.getAbschnitt('leitthema/erstes-kapitel/zweiter-abschnitt')
-		const wegweiser = graph.getAbschnitt('leitthema/zweites-kapitel/erster-abschnitt')
+		const marktplatz = graph.getAbschnitt('wissensstadt/leitthema/erstes-kapitel/zweiter-abschnitt')
+		const wegweiser = graph.getAbschnitt('wissensstadt/leitthema/zweites-kapitel/erster-abschnitt')
 		expect(html).toContain(`href="${marktplatz!.url}"`)
 		expect(html).toContain(`href="${wegweiser!.url}"`)
 	})
@@ -69,7 +69,7 @@ describe('MosaikBausteinDetail', () => {
 	it('shows the right "Zum Baustein" rail linking the Leitthema', () => {
 		graph = buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-detail-valid'))
 
-		const html = render('bibliothek/mosaik-bausteine/vollstaendig')
+		const html = render('wissensstadt/bibliothek/mosaik-bausteine/vollstaendig')
 
 		expect(html).toContain('data-slot="inhaltsseite-right-rail"')
 		expect(html).toContain('Zum Baustein')
@@ -81,7 +81,7 @@ describe('MosaikBausteinDetail', () => {
 	it('leaves the right rail out entirely without a published Leitthema, reserving no xl column', () => {
 		graph = buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-detail-ohne-leitthema'))
 
-		const html = render('bibliothek/mosaik-bausteine/schlicht')
+		const html = render('wissensstadt/bibliothek/mosaik-bausteine/schlicht')
 
 		expect(html).not.toContain('data-slot="inhaltsseite-right-rail"')
 		expect(html).not.toContain('Zum Baustein')

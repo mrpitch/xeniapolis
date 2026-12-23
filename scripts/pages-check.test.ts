@@ -30,7 +30,7 @@ describe('pages:check', () => {
 
 	it('exits non-zero, naming the page, when a built page is missing from sitemap.xml', () => {
 		expect(stderrOfFailingRun(path.join(fixturesDir, 'missing-page'))).toContain(
-			'/stadt/ein-viertel is a built page but missing from sitemap.xml',
+			'/wissensstadt/stadt/ein-viertel is a built page but missing from sitemap.xml',
 		)
 	})
 

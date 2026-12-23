@@ -26,7 +26,7 @@ vi.mock('@/lib/content', async (importOriginal) => ({
 const { ThemenHub } = await import('./themen-hub')
 
 async function render() {
-	const seite = graph.getSeite('themen')
+	const seite = graph.getSeite('wissensstadt/themen')
 	if (!seite) throw new Error('fixture missing the Themen Seite')
 	return renderToStaticMarkup(await ThemenHub({ seite }))
 }
@@ -69,8 +69,8 @@ describe('ThemenHub', () => {
 	it('derives each label and meta line from the graph, not hand-typed', async () => {
 		const html = await render()
 
-		const kapitelA = graph.getKapitel('leitthema/kapitel-a')
-		const kapitelC = graph.getKapitel('leitthema/kapitel-c')
+		const kapitelA = graph.getKapitel('wissensstadt/leitthema/kapitel-a')
+		const kapitelC = graph.getKapitel('wissensstadt/leitthema/kapitel-c')
 		if (!kapitelA || !kapitelC) throw new Error('fixture missing a Kapitel')
 		expect(kapitelA.number).toBe(1)
 		expect(kapitelC.number).toBe(3)
@@ -86,10 +86,10 @@ describe('ThemenHub', () => {
 	it('links "Themen-Weg beginnen" to Kapitel 1, each Themen-Ort action to its own Thema page, and the Hinweis to the Rundgänge-Hub', async () => {
 		const html = await render()
 
-		const kapitelEins = graph.getKapitel('leitthema/kapitel-a')
-		const netzwerk = graph.getThema('themen/netzwerk-der-innovatoren')
-		const futursysteme = graph.getThema('themen/futursysteme')
-		const rundgaengeHub = graph.getSeite('rundgaenge')
+		const kapitelEins = graph.getKapitel('wissensstadt/leitthema/kapitel-a')
+		const netzwerk = graph.getThema('wissensstadt/themen/netzwerk-der-innovatoren')
+		const futursysteme = graph.getThema('wissensstadt/themen/futursysteme')
+		const rundgaengeHub = graph.getSeite('wissensstadt/rundgaenge')
 		if (!kapitelEins || !netzwerk || !futursysteme || !rundgaengeHub) {
 			throw new Error('fixture missing an expected document')
 		}

@@ -13,14 +13,15 @@ import { ThemaKarte } from './thema-karte'
 
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
 const graph = buildContentGraph(path.join(fixturesDir, 'themen-ort-detail-valid'))
-const thema = graph.getThema('themen/futursysteme')
-if (!thema) throw new Error('fixture content has no themen/futursysteme')
-const leitthema = graph.getThema('themen/eine-welt-fuer-morgen')
-if (!leitthema) throw new Error('fixture content has no themen/eine-welt-fuer-morgen')
-const kapitelEins = graph.getKapitel('leitthema/ankunft')
-if (!kapitelEins) throw new Error('fixture content has no leitthema/ankunft')
-const netzwerk = graph.getThema('themen/netzwerk-der-innovatoren')
-if (!netzwerk) throw new Error('fixture content has no themen/netzwerk-der-innovatoren')
+const thema = graph.getThema('wissensstadt/themen/futursysteme')
+if (!thema) throw new Error('fixture content has no wissensstadt/themen/futursysteme')
+const leitthema = graph.getThema('wissensstadt/themen/eine-welt-fuer-morgen')
+if (!leitthema) throw new Error('fixture content has no wissensstadt/themen/eine-welt-fuer-morgen')
+const kapitelEins = graph.getKapitel('wissensstadt/leitthema/ankunft')
+if (!kapitelEins) throw new Error('fixture content has no wissensstadt/leitthema/ankunft')
+const netzwerk = graph.getThema('wissensstadt/themen/netzwerk-der-innovatoren')
+if (!netzwerk)
+	throw new Error('fixture content has no wissensstadt/themen/netzwerk-der-innovatoren')
 
 describe('ThemaKarte', () => {
 	it('defaults to the Themen-Ort variant, showing its label, title, text and action', () => {
