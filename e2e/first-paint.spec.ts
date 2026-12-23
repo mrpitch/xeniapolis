@@ -45,7 +45,9 @@ test('keeps an entry stored before the Stränge: Wiederkehr on the first load, u
 		version: VERSION,
 		visits: { [`wissensstadt/${oldId}`]: expect.any(Number) },
 	})
-	await expect(page.getByRole('link', { name: 'Weiterlesen' }).first()).toBeVisible()
+	await expect(
+		page.locator('[data-slot="hero-section-7"]').getByRole('link', { name: 'Weiterlesen' }),
+	).toBeVisible()
 })
 
 test('leaves Erstbesuch before paint for a Viertel-only visitor', async ({ page }) => {
