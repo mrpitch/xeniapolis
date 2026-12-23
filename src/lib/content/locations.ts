@@ -51,63 +51,93 @@ function relativeDir(relativePath: string): string {
 	return path.dirname(relativePath).split(path.sep).join('/')
 }
 
+// Where each area of the Wissensstadt lives: the one place that knows its
+// folder. An area's folder is also the ID of its landing Seite (ADR-0003: a
+// Seite's URL is its folder path); `start` is the Startseite, the folder every
+// other area sits in, and `leitthema`, the Kapitel's, has no landing Seite.
+// The location rules below, the URL rules (urls.ts) and the Sitemap are built
+// from this map, and everything outside src/lib/content/ reads it
+// as `graph.areaIds`.
+const START_ID: string = ''
+
+function inStart(folder: string): string {
+	return START_ID === '' ? folder : `${START_ID}/${folder}`
+}
+
+export const AREA_IDS = {
+	start: START_ID,
+	stadt: inStart('stadt'),
+	leitthema: inStart('leitthema'),
+	themen: inStart('themen'),
+	rundgaenge: inStart('rundgaenge'),
+	bibliothek: inStart('bibliothek'),
+	chronik: inStart('chronik'),
+	mitwirkende: inStart('mitwirkende'),
+} as const
+
+export type Area = keyof typeof AREA_IDS
+
+// The directories exactly `depth` levels below a folder, the last segment
+// captured.
+function below(folder: string, depth: 1 | 2 = 1): RegExp {
+	return new RegExp(`^${folder}/${'[^/]+/'.repeat(depth - 1)}([^/]+)$`)
+}
+
 // Stadt area (ADR-0003): a document directly inside src/content/stadt/<slug>/
 // is the Zentrum if slug is "zentrum", a Viertel otherwise. stadt/index.mdx
 // itself (no further segment) is a plain Seite, the Stadt area's landing
 // page.
-export const STADT_DIR = 'stadt'
 const ZENTRUM_SLUG = 'zentrum'
-const STADT_CHILD_PATTERN = /^stadt\/([^/]+)$/
+export const ZENTRUM_ID = `${AREA_IDS.stadt}/${ZENTRUM_SLUG}`
+const STADT_CHILD_PATTERN = below(AREA_IDS.stadt)
 
 // Aufsatz (issue #29): directly inside src/content/bibliothek/aufsaetze/<slug>/.
 // Dossier and Mosaik-Baustein (issue #190) sit the same way, in their own
 // Bibliothek subfolder — a location detail only, since their URL rule
 // (ADR-0005) drops the subfolder and uses the Bibliothek area plus their own
 // slug, the same as Aufsatz's.
-export const BIBLIOTHEK_DIR = 'bibliothek'
-const AUFSATZ_CHILD_PATTERN = /^bibliothek\/aufsaetze\/[^/]+$/
+const AUFSATZ_CHILD_PATTERN = below(`${AREA_IDS.bibliothek}/aufsaetze`)
 // Exported for loader.ts's loadOptionalOrder (issue #184): the one folder
 // whose own meta.json gives Dossier its number (content-layer.md).
-export const BIBLIOTHEK_DOSSIERS_DIR = 'bibliothek/dossiers'
-const DOSSIER_CHILD_PATTERN = new RegExp(`^${BIBLIOTHEK_DOSSIERS_DIR}/[^/]+$`)
+export const BIBLIOTHEK_DOSSIERS_DIR = `${AREA_IDS.bibliothek}/dossiers`
+const DOSSIER_CHILD_PATTERN = below(BIBLIOTHEK_DOSSIERS_DIR)
 // A Dossier-Eintrag (issue #230): one level deeper than its Dossier, the
 // same shape Abschnitt and Station take under their own parent.
-const DOSSIER_EINTRAG_CHILD_PATTERN = new RegExp(`^${BIBLIOTHEK_DOSSIERS_DIR}/[^/]+/[^/]+$`)
+const DOSSIER_EINTRAG_CHILD_PATTERN = below(BIBLIOTHEK_DOSSIERS_DIR, 2)
 // Exported for loader.ts's loadOptionalOrder (issue #185): the one folder
 // whose own meta.json gives Mosaik-Baustein its number, the same optional
 // fallback the Dossiers' own gives them (content-layer.md).
-export const BIBLIOTHEK_MOSAIK_DIR = 'bibliothek/mosaik-bausteine'
-const MOSAIK_BAUSTEIN_CHILD_PATTERN = new RegExp(`^${BIBLIOTHEK_MOSAIK_DIR}/[^/]+$`)
+export const BIBLIOTHEK_MOSAIK_DIR = `${AREA_IDS.bibliothek}/mosaik-bausteine`
+const MOSAIK_BAUSTEIN_CHILD_PATTERN = below(BIBLIOTHEK_MOSAIK_DIR)
 
 // Kapitel and Abschnitt (issue #30): a Kapitel belongs to the Leitthema, not
 // to the Viertel it's set in, so it sits directly inside
 // src/content/leitthema/<slug>/. An Abschnitt sits one level deeper, inside
 // its Kapitel's own folder.
-const KAPITEL_CHILD_PATTERN = /^leitthema\/[^/]+$/
-const ABSCHNITT_CHILD_PATTERN = /^leitthema\/[^/]+\/[^/]+$/
+const KAPITEL_CHILD_PATTERN = below(AREA_IDS.leitthema)
+const ABSCHNITT_CHILD_PATTERN = below(AREA_IDS.leitthema, 2)
 
 // Rundgang and Station (issue #32): the same shape as Kapitel/Abschnitt,
 // under src/content/rundgaenge/.
-export const RUNDGAENGE_DIR = 'rundgaenge'
-const RUNDGANG_CHILD_PATTERN = /^rundgaenge\/[^/]+$/
-const STATION_CHILD_PATTERN = /^rundgaenge\/[^/]+\/[^/]+$/
+const RUNDGANG_CHILD_PATTERN = below(AREA_IDS.rundgaenge)
+const STATION_CHILD_PATTERN = below(AREA_IDS.rundgaenge, 2)
 
 // Thema and Themen-Ort (issue #31): both kinds sit directly inside
 // src/content/themen/<slug>/, at the same level. Which kind a document is
 // comes from whether its frontmatter carries a Kapitel reference, not from a
 // further location rule.
-const THEMA_CHILD_PATTERN = /^themen\/[^/]+$/
+const THEMA_CHILD_PATTERN = below(AREA_IDS.themen)
 
 // Ereignis (issue #190): directly inside src/content/chronik/<slug>/. The
 // Chronik area's own landing Seite is chronik/index.mdx, with no further
 // segment, so it falls through to 'seite' below, the same way stadt/index.mdx
 // does for the Stadt area.
-const EREIGNIS_CHILD_PATTERN = /^chronik\/[^/]+$/
+const EREIGNIS_CHILD_PATTERN = below(AREA_IDS.chronik)
 
 // Person: directly inside src/content/mitwirkende/<slug>/. The Mitwirkende
 // credits Seite is mitwirkende/index.mdx, with no further segment, so it
 // falls through to 'seite' below, the same way chronik/index.mdx does.
-const PERSON_CHILD_PATTERN = /^mitwirkende\/[^/]+$/
+const PERSON_CHILD_PATTERN = below(AREA_IDS.mitwirkende)
 
 // The content type a (non-translation) file under src/content belongs to.
 export function kindOfPath(relativePath: string): ContentKind {
@@ -144,9 +174,9 @@ export function kindOfPath(relativePath: string): ContentKind {
 export function isNonSeiteMetaDir(relativeMetaPath: string): boolean {
 	const dir = relativeDir(relativeMetaPath)
 	return (
-		dir === STADT_DIR ||
-		dir === RUNDGAENGE_DIR ||
-		dir === BIBLIOTHEK_DIR ||
+		dir === AREA_IDS.stadt ||
+		dir === AREA_IDS.rundgaenge ||
+		dir === AREA_IDS.bibliothek ||
 		dir === BIBLIOTHEK_DOSSIERS_DIR ||
 		dir === BIBLIOTHEK_MOSAIK_DIR ||
 		KAPITEL_CHILD_PATTERN.test(dir) ||

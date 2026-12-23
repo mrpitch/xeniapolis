@@ -13,7 +13,7 @@ import { bildHeroIllustrationSize } from '@/components/ui/bild-hero-illustration
 import { Illustration } from '@/components/ui/illustration'
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
 import type { Rundgang } from '@/lib/content'
-import { BIBLIOTHEK_SEITE_ID, contentGraph } from '@/lib/content'
+import { contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 import { bodyImageComponents } from '@/mdx-components'
@@ -45,8 +45,8 @@ async function RundgangDetail({ rundgang, locale, ...props }: RundgangDetailProp
 	// Viertel's own "Mehr aus dem Viertel", the section never has nothing to
 	// show, so it needs no gate (contrast ViertelDetail's own `hasWege`); next
 	// and thema join it only when set.
-	const bibliothek = graph.getSeite(BIBLIOTHEK_SEITE_ID)
-	if (!bibliothek) throw new Error(`RundgangDetail: unknown Seite ID: ${BIBLIOTHEK_SEITE_ID}`)
+	const bibliothek = graph.getSeite(graph.areaIds.bibliothek)
+	if (!bibliothek) throw new Error(`RundgangDetail: unknown Seite ID: ${graph.areaIds.bibliothek}`)
 
 	return (
 		<div data-slot="rundgang-detail" {...props}>

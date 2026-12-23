@@ -16,7 +16,7 @@ import { BildHero } from '@/components/ui/bild-hero'
 import { fullBleedBackground } from '@/components/ui/full-bleed'
 import { Illustration } from '@/components/ui/illustration'
 import type { Seite } from '@/lib/content'
-import { BIBLIOTHEK_SEITE_ID, contentGraph } from '@/lib/content'
+import { contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { bodyImageComponents } from '@/mdx-components'
 
@@ -45,8 +45,8 @@ async function RundgaengeHub({ seite, locale, className, ...props }: RundgaengeH
 	const { rundgaenge } = graph
 	const rundgaengeMitStationen = resolveRundgaengeMitStationen(graph)
 	const ortTitelByStationId = resolveOrtTitelByStationId(graph, rundgaengeMitStationen)
-	const bibliothek = graph.getSeite(BIBLIOTHEK_SEITE_ID)
-	if (!bibliothek) throw new Error(`RundgaengeHub: unknown Seite ID: ${BIBLIOTHEK_SEITE_ID}`)
+	const bibliothek = graph.getSeite(graph.areaIds.bibliothek)
+	if (!bibliothek) throw new Error(`RundgaengeHub: unknown Seite ID: ${graph.areaIds.bibliothek}`)
 
 	return (
 		<div data-slot="rundgaenge-hub" className={cn(className)} {...props}>

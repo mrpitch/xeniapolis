@@ -7,11 +7,6 @@ import type { ChronikEintrag, ChronikTimelineItem, Dossier, Ereignis, Visibility
 
 const EINTRAEGE_FIELD = 'eintraege'
 
-// The Chronik area's own landing Seite (issue #190), the one Seite whose
-// `eintraege` the checks and timeline below actually read — any other Seite
-// simply has none, the same split other Seite-only fields make.
-export const CHRONIK_SEITE_ID = 'chronik'
-
 // Validates every Seite's optional `eintraege` (issue #190): each entry's
 // `dossierId`, when set, is checked against the actual Dossier, Drafts
 // included, the same generic resolver a frontmatter reference field uses — a

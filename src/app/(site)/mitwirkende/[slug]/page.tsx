@@ -2,13 +2,13 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { PersonDetail } from '@/components/person/person-detail'
-import { contentGraph, findDocument, urlSegments } from '@/lib/content'
+import { contentGraph, findDocument, routeSegments } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 export function generateStaticParams() {
 	return contentGraph().personen.map((person) => {
-		const [, slug] = urlSegments(person.url)
+		const [slug] = routeSegments('person', person.url)
 		return { slug }
 	})
 }
@@ -17,10 +17,7 @@ export async function generateMetadata({
 	params,
 }: PageProps<'/mitwirkende/[slug]'>): Promise<Metadata> {
 	const { slug } = await params
-	return documentMetadata(
-		findDocument('person', 'mitwirkende', slug) ?? notFound(),
-		contentGraph().site.name,
-	)
+	return documentMetadata(findDocument('person', slug) ?? notFound(), contentGraph().site.name)
 }
 
 export default async function PersonPage({ params }: PageProps<'/mitwirkende/[slug]'>) {
@@ -28,7 +25,7 @@ export default async function PersonPage({ params }: PageProps<'/mitwirkende/[sl
 
 	return (
 		<main data-pagefind-meta={`type:${t('search.resultType.person')}`}>
-			<PersonDetail person={findDocument('person', 'mitwirkende', slug) ?? notFound()} />
+			<PersonDetail person={findDocument('person', slug) ?? notFound()} />
 		</main>
 	)
 }

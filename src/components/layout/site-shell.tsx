@@ -9,7 +9,7 @@ import {
 } from '@/components/reading-state/rundgaenge-mit-stationen'
 import { WegeMenuStatus } from '@/components/reading-state/wege-menu-status'
 import { SearchDialog } from '@/components/search/search-dialog'
-import { BIBLIOTHEK_SEITE_ID, contentGraph, STADT_SEITE_ID } from '@/lib/content'
+import { contentGraph } from '@/lib/content'
 
 // The site Header and Footer (Kartei design system, Navigation), around
 // every page's own content, capped to the 1280px the Header and Footer share
@@ -52,8 +52,8 @@ function SiteShell({ children }: { children: React.ReactNode }) {
 			    which the Client Component below can't read itself. */}
 			<SearchDialog
 				fallbackLinks={{
-					bibliothek: graph.getSeite(BIBLIOTHEK_SEITE_ID)?.url,
-					stadtplan: graph.getSeite(STADT_SEITE_ID)?.url,
+					bibliothek: graph.getSeite(graph.areaIds.bibliothek)?.url,
+					stadtplan: graph.getSeite(graph.areaIds.stadt)?.url,
 				}}
 			/>
 		</>
