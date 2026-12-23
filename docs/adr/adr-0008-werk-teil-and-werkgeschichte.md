@@ -13,7 +13,7 @@ date: 2026-12-23
 
 [ADR-0007](adr-0007-two-straenge-under-one-brand.md) gives the Atelier für Innovationen its Strang, its Einstieg and its URL rules. It names Werk, Teil and Werkgeschichte in the URL table without saying what they are. This ADR defines them (epic #297).
 
-The Strang publishes four Werke by Helmut Volkmann: VitaFutur, Xenia, Information 2015 and Die Gestalt-Balance. They are books, not places in a city, so none of the Wissensstadt types fit. The manuscripts are also uneven. Xenia has a Prolog and stayed unfinished, Information 2015 counts its Teile in Roman numerals, Die Gestalt-Balance has a single Teil, a Teil of VitaFutur has no title, and several texts have gaps. The original texts stay verbatim ([PRODUCT.md](../../PRODUCT.md)), so the model has to describe these gaps instead of hiding them.
+The Strang publishes four Werke by Helmut Volkmann: VitaFutur, Xenia, Information 2015 and Die Gestalt-Balance. They are books, not places in a city, so none of the Wissensstadt types fit. The manuscripts are also uneven. Xenia has a Prolog and stayed unfinished, Information 2015 counts its Teile in Roman numerals, Die Gestalt-Balance has a single Teil, the manuscript of VitaFutur leaves one Teil without a title, and several texts have gaps. The original texts stay verbatim ([PRODUCT.md](../../PRODUCT.md)), so the model has to describe these gaps instead of hiding them.
 
 Most Werke also have shorter texts around them, such as talks and essays, and VitaFutur has earlier versions.
 
@@ -44,13 +44,12 @@ The URL rules are in ADR-0007.
 | State               | Meaning                                                                                 |
 | ------------------- | --------------------------------------------------------------------------------------- |
 | vollständig         | nothing to report                                                                       |
-| Lücke               | the Teil has its title, but text is missing                                             |
-| Titel fehlt         | the manuscript gives no title, whether or not text is missing too                       |
+| Lücke               | text is missing                                                                         |
 | nicht eingearbeitet | belongs to the Werk, but the author never worked it into the series; its role is Anhang |
 
-A Teil without a title is shown as "Teil 4", derived from its number in the Werk's numbering style. Nobody invents a title for it.
+Every Teil has a title. Where the manuscript gives none, as for Teil 4 of VitaFutur, the owner settles it.
 
-Each single gap is also marked in the text, at the place where the manuscript breaks off, whatever the state is. Teil 4 of VitaFutur needs both: its state is Titel fehlt, and its text has three marked gaps. The number of gaps in a Werk is counted from these marks.
+Each single gap is also marked in the text, at the place where the manuscript breaks off, whatever the state is. The number of gaps in a Werk is counted from these marks.
 
 The state is not the Draft flag. A Teil in any state can be published.
 
@@ -60,7 +59,7 @@ The state is not the Draft flag. A Teil in any state can be published.
 
 **There is one Werkgeschichte.** It covers all Werke in one timeline: the published version of each and the earlier versions behind it. The text of an earlier version is not published, and an earlier version is not a document.
 
-**An Aufsatz belongs to a Viertel or to a Werk.** It names exactly one of the two; neither or both fails the build. Its location and address don't depend on which: every Aufsatz sits in `wissensstadt/bibliothek/aufsaetze/<slug>/` and is read at `/wissensstadt/bibliothek/{slug}`. The Bibliothek therefore also holds the Aufsätze related to the Werke, and the page of a Werk lists its own under the heading "Begleittexte".
+**An Aufsatz belongs to a Viertel or to a Werk.** It names at least one of the two and may name both; naming neither fails the build. Its location and address don't depend on which: every Aufsatz sits in `wissensstadt/bibliothek/aufsaetze/<slug>/` and is read at `/wissensstadt/bibliothek/{slug}`. The Bibliothek therefore also holds the Aufsätze related to the Werke, and the page of a Werk lists its own under the heading "Begleittexte".
 
 ## Consequences
 
