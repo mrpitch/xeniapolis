@@ -11,9 +11,11 @@ import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 
 interface OrtsleisteProps extends React.ComponentProps<'div'> {
 	// The breadcrumb trail (graph.getBreadcrumbs), front page included — it
-	// never shows here (issue #82, Figma): every Ortsleiste screen draws
-	// it starting at the area's own hub Seite (Stadtplan, Rundgänge, Themen).
+	// shows only with `showFrontPage` (issue #82, Figma): every Ortsleiste screen of
+	// the Wissensstadt starts at the area's own hub Seite (Stadtplan, Rundgänge,
+	// Themen), one of the Atelier at the Einstieg.
 	breadcrumbs: readonly NavigationLink[]
+	showFrontPage?: boolean
 	previous?: NavigationLink
 	next?: NavigationLink
 	// The other footer-legal pages (graph.getMenu('footer-legal'), minus the
@@ -69,6 +71,7 @@ function ActionLink({ action }: { action: MenuLink }) {
 // neighbour pair with the other footer-legal pages for a legal page.
 function Ortsleiste({
 	breadcrumbs,
+	showFrontPage,
 	previous,
 	next,
 	actions,
@@ -82,7 +85,7 @@ function Ortsleiste({
 			className={cn('xl:justify-between', className)}
 			{...props}
 		>
-			<BreadcrumbTrail breadcrumbs={breadcrumbs} />
+			<BreadcrumbTrail breadcrumbs={breadcrumbs} showFrontPage={showFrontPage} />
 			{actions !== undefined
 				? actions.length > 0 && (
 						<div data-pagefind-ignore="" className="flex flex-wrap items-center gap-6">

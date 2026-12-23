@@ -16,6 +16,8 @@ vi.mock('@/lib/content', async (importOriginal) => ({
 	contentGraph: () => graph,
 }))
 
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: () => {} }) }))
+
 const { TeilDetail } = await import('./teil-detail')
 
 async function render(slug: string) {
@@ -28,24 +30,28 @@ describe('TeilDetail', () => {
 	it('names the Werk, the number and the title, and links the neighbours', async () => {
 		const html = await render('erster-teil')
 
-		expect(html).toContain('Ein Werk · Teil I · ca. 1 Min.')
+		expect(html).toContain('Ein Werk · Teil I<')
 		expect(html).toContain('Erster Teil')
 		expect(html).toContain('href="/atelier-fuer-innovationen/ein-werk/prolog"')
+		expect(html).toContain('← Prolog')
 		expect(html).toContain('In diesem Teil fehlt Text.')
+		expect(html).toContain('1 Wörter · 1 Min.')
 	})
 
 	it('gives a Prolog no number and says nothing about a complete manuscript', async () => {
 		const html = await render('prolog')
 
-		expect(html).toContain('Ein Werk · Prolog · ca. 1 Min.')
+		expect(html).toContain('Ein Werk · Prolog<')
 		expect(html).not.toContain('fehlt Text')
 	})
 
 	it('links no neighbour from a Teil that is not worked in, and says so', async () => {
 		const html = await render('notizen')
 
-		expect(html).toContain('Ein Werk · Anhang · ca. 1 Min.')
+		expect(html).toContain('Ein Werk · Anhang<')
 		expect(html).toContain('nie in seine Reihe eingearbeitet')
-		expect(html).not.toContain('href="/atelier-fuer-innovationen/ein-werk/erster-teil"')
+		expect(html).not.toContain('data-slot="weiterlesen"')
+		expect(html).not.toContain('Prolog →')
+		expect(html).not.toContain('← ')
 	})
 })

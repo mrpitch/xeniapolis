@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest'
+
+import type { OutlineEintrag, Teil } from '@/lib/content'
+
+import { toBaumTeile } from './baum-teile'
+
+function teil(id: string, outline: readonly OutlineEintrag[], rolle: Teil['rolle'] = 'teil'): Teil {
+	return {
+		id,
+		url: `/${id}`,
+		title: id,
+		description: '',
+		body: '',
+		draft: false,
+		rolle,
+		zustand: 'vollstaendig',
+		werkId: 'werk',
+		wordCount: 0,
+		readingTimeMinutes: 1,
+		gapCount: 0,
+		outline,
+	}
+}
+
+const outline: OutlineEintrag[] = [
+	{ id: 'vorab', title: 'Vorab', level: 3 },
+	{ id: 'eins', title: 'Eins', level: 2 },
+	{ id: 'eins-a', title: 'Eins A', level: 3 },
+	{ id: 'zwei', title: 'Zwei', level: 2 },
+]
+
+describe('toBaumTeile', () => {
+	it('puts each H3 below its H2, and one before the first H2 beside it', () => {
+		const [current] = toBaumTeile([teil('a', outline)], 'a')
+
+		expect(current?.kapitel).toEqual([
+			{ id: 'vorab', title: 'Vorab', unterkapitel: [] },
+			{ id: 'eins', title: 'Eins', unterkapitel: [{ id: 'eins-a', title: 'Eins A' }] },
+			{ id: 'zwei', title: 'Zwei', unterkapitel: [] },
+		])
+	})
+
+	it('leaves the H3 of every other Teil out', () => {
+		const [, other] = toBaumTeile([teil('a', []), teil('b', outline, 'anhang')], 'a')
+
+		expect(other?.isAnhang).toBe(true)
+		expect(other?.kapitel.flatMap(({ unterkapitel }) => unterkapitel)).toEqual([])
+	})
+})

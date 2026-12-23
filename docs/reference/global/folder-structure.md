@@ -47,10 +47,10 @@ A document's top folder under `src/content/` decides its Strang and the start of
 
 ## Content directories outside src
 
-| Path                        | Contents                                                                          |
-| --------------------------- | --------------------------------------------------------------------------------- |
-| `e2e/__fixtures__/content/` | A small Wissensstadt and a Werk with invented text, built by `pnpm build:fixture` |
-| `content-local/`            | Unreleased texts for a local build, gitignored                                    |
+| Path                        | Contents                                                                             |
+| --------------------------- | ------------------------------------------------------------------------------------ |
+| `e2e/__fixtures__/content/` | A small Wissensstadt and two Werke with invented text, built by `pnpm build:fixture` |
+| `content-local/`            | Unreleased texts for a local build, gitignored                                       |
 
 A build reads them through `CONTENT_DIR`: [Content layer](../content/content-layer.md#building-another-content-directory).
 

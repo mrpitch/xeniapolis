@@ -26,6 +26,12 @@ describe('BreadcrumbTrail', () => {
 		expect(html).toContain('aria-current="page"')
 	})
 
+	it('starts at the front page on request', () => {
+		const html = renderToStaticMarkup(<BreadcrumbTrail breadcrumbs={trail} showFrontPage />)
+
+		expect(html).toContain('Start')
+	})
+
 	it('falls back to the "Brotkrumen" aria-label when none is given', () => {
 		const html = renderToStaticMarkup(<BreadcrumbTrail breadcrumbs={trail} />)
 
