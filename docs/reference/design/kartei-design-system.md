@@ -97,7 +97,7 @@ Sizes per screen are in Figma; the roles decide which face a text gets.
 - **Body** (Schibsted Grotesk 400): introductions and interface prose.
 - **UI** (Schibsted Grotesk 500): nav items, buttons, section labels and list item titles; meta lines in 400. The Themen-Weg sidebar lists chapters in SemiBold.
 - **Label** (DM Mono 500, 12px, uppercase as typed): eyebrows such as "VIERTEL 03", "PROZESSANSATZ", "GANGART WECHSELN". Mono 400 carries mixed-case meta lines, counts and routes ("5 Stationen · 15 Min.", "Annäherung → Kontexte → Zukunft").
-- **Wordmark**: the Marke, then "Xeniapolis" in Instrument Serif (28px) with "Städte des Wissens" in DM Mono (12px, Bleigrau) directly below. The Marke is Variante B "Grundriss" (Figma `Xeniapolis / Logo / Marke` 37035:8037, `src/components/ui/logo-marke.tsx`): token colours, so it follows Light and Dark. The Favicon (`src/app/icon.svg`, Figma `Xeniapolis / Logo / Favicon` 37035:8048) is always Light, with fixed hex colours, no ground line and heavier strokes (readable at 16px). The header is 80px tall (navbar 80px on mobile) to hold the two-line Wortmarke.
+- **Wordmark**: the Marke, then "Xeniapolis" in Instrument Serif (28px) with "Städte des Wissens" in DM Mono (12px, Bleigrau) directly below. The Marke is Variante B "Grundriss" (Figma `Xeniapolis / Logo / Marke` 37035:8037, `src/components/ui/logo-marke.tsx`): token colours, so it follows Light and Dark. The Favicon (`src/app/icon.svg`, Figma `Xeniapolis / Logo / Favicon` 37035:8048) is always Light, with fixed hex colours, no ground line and heavier strokes (readable at 16px). The header is 80px tall (navbar 80px on mobile) to hold the two-line Wortmarke. The line under "Xeniapolis" names the current Strang; outside both Stränge it is left out. The mobile header uses `Xenia / Site / Wortmarke (kompakt)` with a 32px Marke, so the longer Atelier tagline and the switcher fit at 390.
 
 ### Typography rules
 
@@ -218,6 +218,15 @@ Feldlinie on Archivstein is 1.5:1, below the 3:1 that WCAG 2.2 AA asks for the b
 - **Werkzeugleiste:** two ghost icon buttons for services that don't lead to content: the Darstellung control (sun icon) and the GitHub link. Figma `Xenia / Site / Werkzeugleiste` 36953:10402; its `Show GitHub` property hides the GitHub button. The Darstellung control opens a Dropdown of Hell, Dunkel and System with a check on the active choice (`Xenia / Site / Darstellung-Dropdown` 36953:10397, `Aktiv` variants). Light only: the icon is drawn as the sun and Dark has no frames.
 - **Mobile header:** below `lg` a menu button opens a panel under the navbar with the header Menu stacked full-width, the current area on the same Pappe pill. Escape closes it and returns focus to the button. The navbar holds the Wortmarke, the Werkzeugleiste and the menu button (Figma Header (Mobile) 36622:8752). At 390 the Werkzeugleiste has no GitHub button (`Show GitHub` off): the GitHub link moves to the top of the open panel, which is drawn only in Figma 36622:10621, not in a screen. From 428px the code shows the GitHub button in the navbar again.
 - **Footer:** every link is a Button link instance, the GitHub text link beside the copyright line (below it on mobile; Figma Footer 36622:8814). Kontakt is not in the header or the footer.
+
+### Stränge: header, switcher, footer, Landingpage
+
+Drawn on Figma page 8 (`37117:8244`), sections 8 to 10 and the shared Werkgeschichte in section 5. Spec: issue #297.
+
+- **Header:** both header sets carry a `Strang` variant: Städte des Wissens, Atelier für Innovationen, Keiner. The Atelier Menu is VitaFutur, Xenia, Information 2015, Die Gestalt-Balance, Werkgeschichte. Keiner lists the two Stränge and has no switcher. "Ihre Wege" belongs to the Städte des Wissens only.
+- **Switcher:** a ghost icon button beside the logo (`Xenia / Site / Strang-Schalter`) opens `Xenia / Site / Strang-Menü`: both Stränge, the current one checked, then "Xeniapolis-Übersicht". It needs an accessible name and an open state.
+- **Footer:** one footer on every page, with a column per Strang and a column "Rechtliches". The bottom row holds the copyright line and the GitHub link.
+- **Landingpage:** from 768, `Xenia / Landing / Panorama` sets the Stadtplatz and `Illustration / Atelier / Vier Werke` on one ground line, joined by a dashed path, with one text column per Strang below. Under 768 each drawing stays with its own text and a short dashed line joins the two blocks. Both Strang links are secondary buttons, so neither leads.
 
 ### Icons
 
