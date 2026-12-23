@@ -4,8 +4,8 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import * as React from 'react'
 
-import { BaumKapitelListe } from '@/components/teil/baum-kapitel-liste'
 import type { BaumTeil } from '@/components/teil/baum-teile'
+import { BaumUeberschriftenListe } from '@/components/teil/baum-ueberschriften-liste'
 import { baumZiel } from '@/components/teil/baum-ziel'
 import { Icon } from '@/components/ui/icons'
 import { t } from '@/lib/dictionary'
@@ -14,8 +14,8 @@ interface BaumTeilZeileProps extends React.ComponentProps<'li'> {
 	readonly teil: BaumTeil
 	readonly isCurrent: boolean
 	// The ID of the H2 or H3 the reader is at, in the current Teil.
-	readonly currentKapitelId?: string
-	readonly onKapitelOpen?: (id: string) => void
+	readonly currentUeberschriftId?: string
+	readonly onUeberschriftOpen?: (id: string) => void
 }
 
 // A Teil in the tree (Xenia / Werk / Baum-Teil, Figma 37162:12969): the title is
@@ -24,8 +24,8 @@ interface BaumTeilZeileProps extends React.ComponentProps<'li'> {
 function BaumTeilZeile({
 	teil,
 	isCurrent,
-	currentKapitelId,
-	onKapitelOpen,
+	currentUeberschriftId,
+	onUeberschriftOpen,
 	className,
 	...props
 }: BaumTeilZeileProps) {
@@ -37,8 +37,8 @@ function BaumTeilZeile({
 	}
 
 	// The chapters of another Teil are on another page, which marks its own.
-	function handleKapitelOpen(id: string) {
-		if (isCurrent) onKapitelOpen?.(id)
+	function handleUeberschriftOpen(id: string) {
+		if (isCurrent) onUeberschriftOpen?.(id)
 	}
 
 	return (
@@ -62,12 +62,12 @@ function BaumTeilZeile({
 					</span>
 					<span className="min-w-0 flex-1 wrap-break-word">{teil.title}</span>
 				</Link>
-				{teil.kapitel.length > 0 && (
+				{teil.ueberschriften.length > 0 && (
 					<button
 						type="button"
 						aria-expanded={isOpen}
 						aria-controls={isOpen ? listId : undefined}
-						aria-label={t('leseseite.kapitelVon', { title: teil.title })}
+						aria-label={t('leseseite.ueberschriftenVon', { title: teil.title })}
 						onClick={handleToggle}
 						className={cn(
 							baumZiel,
@@ -82,13 +82,13 @@ function BaumTeilZeile({
 					</button>
 				)}
 			</div>
-			{isOpen && teil.kapitel.length > 0 && (
-				<BaumKapitelListe
+			{isOpen && teil.ueberschriften.length > 0 && (
+				<BaumUeberschriftenListe
 					id={listId}
-					kapitel={teil.kapitel}
+					ueberschriften={teil.ueberschriften}
 					teilUrl={teil.url}
-					currentId={isCurrent ? currentKapitelId : undefined}
-					onOpen={handleKapitelOpen}
+					currentId={isCurrent ? currentUeberschriftId : undefined}
+					onOpen={handleUeberschriftOpen}
 					className="pl-4"
 				/>
 			)}

@@ -14,9 +14,9 @@ function teil(id: string, isAnhang = false) {
 		url: `/werk/${id}`,
 		title: `Teil ${id}`,
 		isAnhang,
-		kapitel: [
-			{ id: `${id}-1`, title: `Kapitel ${id} 1`, unterkapitel: [] },
-			{ id: `${id}-2`, title: `Kapitel ${id} 2`, unterkapitel: [] },
+		ueberschriften: [
+			{ id: `${id}-1`, title: `Überschrift ${id} 1`, unterueberschriften: [] },
+			{ id: `${id}-2`, title: `Überschrift ${id} 2`, unterueberschriften: [] },
 		],
 	}
 }
@@ -30,8 +30,8 @@ describe('InhaltsLeiste', () => {
 
 		expect(html).toContain('aria-label="Inhalt von Ein Werk"')
 		expect(html).toContain('href="/werk"')
-		expect(html).toMatch(/aria-current="location"[^>]*>Kapitel a 1</)
-		expect(html).not.toContain('Kapitel b 1')
+		expect(html).toMatch(/aria-current="location"[^>]*>Überschrift a 1</)
+		expect(html).not.toContain('Überschrift b 1')
 		expect(html).not.toContain('>Anhang<')
 	})
 
@@ -53,7 +53,7 @@ describe('InhaltsLeiste', () => {
 			<InhaltsLeiste werke={werke} werk={werk} teile={[teil('a')]} currentTeilId="a" />,
 		)
 
-		expect(html).toContain('Kapitel a 2')
+		expect(html).toContain('Überschrift a 2')
 		expect(html).not.toContain('Teil a')
 		expect(html).not.toContain('aria-expanded="true"')
 	})

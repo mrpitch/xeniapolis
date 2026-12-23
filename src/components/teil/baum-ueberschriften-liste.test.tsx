@@ -1,17 +1,21 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { BaumKapitelListe } from './baum-kapitel-liste'
+import { BaumUeberschriftenListe } from './baum-ueberschriften-liste'
 
-const kapitel = [
-	{ id: 'eins', title: 'Eins', unterkapitel: [{ id: 'eins-a', title: 'Eins A' }] },
-	{ id: 'zwei', title: 'Zwei', unterkapitel: [{ id: 'zwei-a', title: 'Zwei A' }] },
+const ueberschriften = [
+	{ id: 'eins', title: 'Eins', unterueberschriften: [{ id: 'eins-a', title: 'Eins A' }] },
+	{ id: 'zwei', title: 'Zwei', unterueberschriften: [{ id: 'zwei-a', title: 'Zwei A' }] },
 ]
 
-describe('BaumKapitelListe', () => {
+describe('BaumUeberschriftenListe', () => {
 	it('shows the H3 of the current H2 only, and marks one entry', () => {
 		const html = renderToStaticMarkup(
-			<BaumKapitelListe kapitel={kapitel} teilUrl="/werk/teil" currentId="eins" />,
+			<BaumUeberschriftenListe
+				ueberschriften={ueberschriften}
+				teilUrl="/werk/teil"
+				currentId="eins"
+			/>,
 		)
 
 		expect(html).toContain('href="/werk/teil#eins-a"')
@@ -21,7 +25,11 @@ describe('BaumKapitelListe', () => {
 
 	it('keeps the H3 open while the reader is at one of them', () => {
 		const html = renderToStaticMarkup(
-			<BaumKapitelListe kapitel={kapitel} teilUrl="/werk/teil" currentId="zwei-a" />,
+			<BaumUeberschriftenListe
+				ueberschriften={ueberschriften}
+				teilUrl="/werk/teil"
+				currentId="zwei-a"
+			/>,
 		)
 
 		expect(html).toMatch(
@@ -31,7 +39,9 @@ describe('BaumKapitelListe', () => {
 	})
 
 	it('marks nothing in a Teil the reader is not at', () => {
-		const html = renderToStaticMarkup(<BaumKapitelListe kapitel={kapitel} teilUrl="/werk/teil" />)
+		const html = renderToStaticMarkup(
+			<BaumUeberschriftenListe ueberschriften={ueberschriften} teilUrl="/werk/teil" />,
+		)
 
 		expect(html).toContain('href="/werk/teil#eins"')
 		expect(html).not.toContain('aria-current')

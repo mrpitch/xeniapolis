@@ -21,7 +21,7 @@ function tree(page: Page, werk = 'Das Haus am Hang') {
 	return page.getByRole('navigation', { name: `Inhalt von ${werk}` })
 }
 
-function currentKapitel(page: Page) {
+function currentUeberschrift(page: Page) {
 	return page.locator('[data-slot="inhalts-baum"] [aria-current="location"]')
 }
 
@@ -37,36 +37,36 @@ test('marks the current chapter while scrolling and opens its H3 only', async ({
 	const nav = tree(page)
 
 	await expect(nav.getByRole('link', { name: 'Das Dach' })).toHaveAttribute('aria-current', 'page')
-	await expect(currentKapitel(page)).toHaveText('Der First')
+	await expect(currentUeberschrift(page)).toHaveText('Der First')
 	await expect(nav.getByRole('link', { name: 'Die roten Ziegel' })).toHaveCount(0)
 
 	await scrollToHeading(page, 'die-ziegel')
-	await expect(currentKapitel(page)).toHaveText('Die Ziegel')
+	await expect(currentUeberschrift(page)).toHaveText('Die Ziegel')
 	await scrollToHeading(page, 'die-roten-ziegel')
-	await expect(currentKapitel(page)).toHaveText('Die roten Ziegel')
+	await expect(currentUeberschrift(page)).toHaveText('Die roten Ziegel')
 
 	await scrollToHeading(page, 'die-rinne')
-	await expect(currentKapitel(page)).toHaveText('Die Rinne')
+	await expect(currentUeberschrift(page)).toHaveText('Die Rinne')
 	await expect(nav.getByRole('link', { name: 'Die roten Ziegel' })).toHaveCount(0)
 })
 
 test('marks the chapter of the address, also at the end of the page', async ({ page }) => {
 	await page.goto(`${DACH}#der-schornstein`)
-	await expect(currentKapitel(page)).toHaveText('Der Schornstein')
+	await expect(currentUeberschrift(page)).toHaveText('Der Schornstein')
 
 	for (const title of ['Der Blick ins Tal', 'Das Fenster zum Hang']) {
 		await tree(page).getByRole('link', { name: title }).click()
-		await expect(currentKapitel(page)).toHaveText(title)
+		await expect(currentUeberschrift(page)).toHaveText(title)
 	}
 	await expect(page).toHaveURL(`${DACH}#das-fenster-zum-hang`)
 })
 
 test('marks every short chapter at the end of the page in turn', async ({ page }) => {
 	await page.goto(`${DACH}#die-rinne`)
-	await expect(currentKapitel(page)).toHaveText('Die Rinne')
+	await expect(currentUeberschrift(page)).toHaveText('Die Rinne')
 	const marked = new Set<string>()
 	for (let step = 0; step < 60; step += 1) {
-		marked.add((await currentKapitel(page).textContent()) ?? '')
+		marked.add((await currentUeberschrift(page).textContent()) ?? '')
 		await page.evaluate(
 			() =>
 				new Promise((resolve) => {
@@ -121,8 +121,8 @@ test('scrolls the tree to the current chapter on load', async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 420 })
 	await page.goto(`${DACH}#der-schornstein`)
 
-	await expect(currentKapitel(page)).toHaveText('Der Schornstein')
-	await expect(currentKapitel(page)).toBeInViewport({ ratio: 1 })
+	await expect(currentUeberschrift(page)).toHaveText('Der Schornstein')
+	await expect(currentUeberschrift(page)).toBeInViewport({ ratio: 1 })
 	expect(await tree(page).evaluate(({ scrollTop }) => scrollTop)).toBeGreaterThan(0)
 })
 
@@ -141,23 +141,26 @@ test('keeps the column inside the screen', async ({ page }) => {
 test('opens another Teil with its switch and stays on the page', async ({ page }) => {
 	await page.goto(DACH)
 	const nav = tree(page)
-	const toggle = nav.getByRole('button', { name: 'Kapitel von Das Fundament' })
-	const kapitel = nav.getByRole('link', { name: 'Der Plan' })
-	await expect(kapitel).toHaveCount(0)
+	const toggle = nav.getByRole('button', { name: 'Überschriften von Das Fundament' })
+	const ueberschrift = nav.getByRole('link', { name: 'Der Plan' })
+	await expect(ueberschrift).toHaveCount(0)
 
 	await toggle.click()
 
 	await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-	await expect(kapitel).toHaveCount(2)
+	await expect(ueberschrift).toHaveCount(2)
 	await expect(nav.getByRole('link', { name: 'Der erste Stein' })).toHaveCount(0)
 	await expect(nav.getByRole('link', { name: 'Der First' })).toBeVisible()
 	await expect(page).toHaveURL(DACH)
 
-	await kapitel.last().click()
+	await ueberschrift.last().click()
 	await expect(page).toHaveURL(`${WERK}/das-fundament#der-plan-2`)
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Das Fundament')
-	await expect(currentKapitel(page)).toHaveText('Der Plan')
-	await expect(currentKapitel(page)).toHaveAttribute('href', `${WERK}/das-fundament#der-plan-2`)
+	await expect(currentUeberschrift(page)).toHaveText('Der Plan')
+	await expect(currentUeberschrift(page)).toHaveAttribute(
+		'href',
+		`${WERK}/das-fundament#der-plan-2`,
+	)
 })
 
 test('opens a Teil by its title', async ({ page }) => {
@@ -222,7 +225,7 @@ test('works with the keyboard alone', async ({ page }) => {
 
 	await nav.getByRole('link', { name: 'Die Rinne' }).focus()
 	await page.keyboard.press('Enter')
-	await expect(currentKapitel(page)).toHaveText('Die Rinne')
+	await expect(currentUeberschrift(page)).toHaveText('Die Rinne')
 
 	await select.focus()
 	await page.keyboard.press('Enter')
@@ -257,7 +260,7 @@ test('moves nothing with reduced motion', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' })
 	await page.goto(DACH)
 
-	const toggle = tree(page).getByRole('button', { name: 'Kapitel von Das Fundament' })
+	const toggle = tree(page).getByRole('button', { name: 'Überschriften von Das Fundament' })
 	expect(
 		await toggle.locator('svg').evaluate((icon) => getComputedStyle(icon).transitionDuration),
 	).toBe('0s')
@@ -273,7 +276,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		await page.emulateMedia({ colorScheme })
 		await page.goto(DACH)
 		await expect(page.locator('html')).toHaveClass(new RegExp(colorScheme))
-		await tree(page).getByRole('button', { name: 'Kapitel von Das Fundament' }).click()
+		await tree(page).getByRole('button', { name: 'Überschriften von Das Fundament' }).click()
 		await page.evaluate(axeSource)
 
 		const violations = await page.evaluate(async () => {

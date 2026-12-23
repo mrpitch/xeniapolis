@@ -4,9 +4,9 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import * as React from 'react'
 
-import { BaumKapitelListe } from '@/components/teil/baum-kapitel-liste'
 import { BaumTeilZeile } from '@/components/teil/baum-teil-zeile'
 import type { BaumTeil } from '@/components/teil/baum-teile'
+import { BaumUeberschriftenListe } from '@/components/teil/baum-ueberschriften-liste'
 import { baumZiel } from '@/components/teil/baum-ziel'
 import { type AuswahlWerk, WerkAuswahl } from '@/components/teil/werk-auswahl'
 import { t } from '@/lib/dictionary'
@@ -39,15 +39,15 @@ function InhaltsLeiste({
 }: InhaltsLeisteProps) {
 	const columnRef = React.useRef<HTMLDivElement>(null)
 	const treeRef = React.useRef<HTMLElement>(null)
-	const kapitel = teile.find(({ id }) => id === currentTeilId)?.kapitel
-	const [currentKapitelId, setCurrentKapitelId] = React.useState(kapitel?.[0]?.id)
+	const ueberschriften = teile.find(({ id }) => id === currentTeilId)?.ueberschriften
+	const [currentUeberschriftId, setCurrentUeberschriftId] = React.useState(ueberschriften?.[0]?.id)
 	const [onlyTeil] = teile.length === 1 ? teile : []
 
 	React.useEffect(() => {
 		const column = columnRef.current
 		if (!column) return
-		const headings = (kapitel ?? [])
-			.flatMap(({ id, unterkapitel }) => [id, ...unterkapitel.map((item) => item.id)])
+		const headings = (ueberschriften ?? [])
+			.flatMap(({ id, unterueberschriften }) => [id, ...unterueberschriften.map((item) => item.id)])
 			.flatMap((id) => document.getElementById(id) ?? [])
 
 		function fitHeight() {
@@ -59,9 +59,11 @@ function InhaltsLeiste({
 		// The H3 of a chapter go once the reader leaves it. If one of them has the focus,
 		// their H2 takes it, or the next Tab would start at the top of the page.
 		function keepFocus(nextId: string | undefined) {
-			const focused = treeRef.current?.querySelector('[data-slot="baum-unterkapitel"] a:focus')
+			const focused = treeRef.current?.querySelector(
+				'[data-slot="baum-unterueberschriften"] a:focus',
+			)
 			const links = focused
-				?.closest('[data-slot="baum-kapitel"]')
+				?.closest('[data-slot="baum-ueberschrift"]')
 				?.querySelectorAll<HTMLAnchorElement>('a')
 			if (!links || [...links].some(({ hash }) => hash === `#${nextId}`)) return
 			links[0]?.focus({ preventScroll: true })
@@ -83,7 +85,7 @@ function InhaltsLeiste({
 				},
 			)
 			keepFocus(currentId)
-			setCurrentKapitelId(currentId)
+			setCurrentUeberschriftId(currentId)
 		}
 
 		fitHeight()
@@ -99,7 +101,7 @@ function InhaltsLeiste({
 			window.removeEventListener('resize', handleMove)
 			window.removeEventListener('hashchange', handleMove)
 		}
-	}, [kapitel])
+	}, [ueberschriften])
 
 	// Keeps the current chapter in view in the tree, or the Teil if it has none. Not
 	// `scrollIntoView`: that would scroll the page as well.
@@ -114,10 +116,10 @@ function InhaltsLeiste({
 		const fade = Number.parseFloat(getComputedStyle(tree).scrollPaddingBottom) || 0
 		if (item.top >= frame.top && item.bottom <= frame.bottom - fade) return
 		tree.scrollTop += item.top - frame.top - (frame.height - item.height) / 2
-	}, [currentKapitelId])
+	}, [currentUeberschriftId])
 
-	function handleKapitelOpen(id: string) {
-		setCurrentKapitelId(id)
+	function handleUeberschriftOpen(id: string) {
+		setCurrentUeberschriftId(id)
 	}
 
 	return (
@@ -149,11 +151,11 @@ function InhaltsLeiste({
 				className="min-h-0 scroll-pb-24 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] overflow-y-auto mask-b-from-[calc(100%-6rem)] pr-1 pb-24"
 			>
 				{onlyTeil ? (
-					<BaumKapitelListe
-						kapitel={onlyTeil.kapitel}
+					<BaumUeberschriftenListe
+						ueberschriften={onlyTeil.ueberschriften}
 						teilUrl={onlyTeil.url}
-						currentId={currentKapitelId}
-						onOpen={handleKapitelOpen}
+						currentId={currentUeberschriftId}
+						onOpen={handleUeberschriftOpen}
 					/>
 				) : (
 					<ul className="flex flex-col gap-1">
@@ -165,8 +167,8 @@ function InhaltsLeiste({
 								<BaumTeilZeile
 									teil={teil}
 									isCurrent={teil.id === currentTeilId}
-									currentKapitelId={currentKapitelId}
-									onKapitelOpen={handleKapitelOpen}
+									currentUeberschriftId={currentUeberschriftId}
+									onUeberschriftOpen={handleUeberschriftOpen}
 								/>
 							</React.Fragment>
 						))}

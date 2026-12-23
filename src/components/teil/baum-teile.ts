@@ -1,7 +1,7 @@
 import type { OutlineEintrag, Teil, TocEintrag } from '@/lib/content'
 
-interface BaumKapitel extends TocEintrag {
-	readonly unterkapitel: readonly TocEintrag[]
+interface BaumUeberschrift extends TocEintrag {
+	readonly unterueberschriften: readonly TocEintrag[]
 }
 
 // What the tree of the Leseseite shows of one Teil. Plain data: the tree is a
@@ -12,25 +12,25 @@ interface BaumTeil {
 	readonly title: string
 	readonly number?: string
 	readonly isAnhang: boolean
-	readonly kapitel: readonly BaumKapitel[]
+	readonly ueberschriften: readonly BaumUeberschrift[]
 }
 
 // Puts each H3 below its H2. An H3 before the first H2 has none, so it stands
 // beside the H2: left out, no reader could reach it from the tree.
-function groupOutline(outline: readonly OutlineEintrag[]): BaumKapitel[] {
-	const groups: { entry: OutlineEintrag; unterkapitel: TocEintrag[] }[] = []
+function groupOutline(outline: readonly OutlineEintrag[]): BaumUeberschrift[] {
+	const groups: { entry: OutlineEintrag; unterueberschriften: TocEintrag[] }[] = []
 	for (const entry of outline) {
 		const parent = groups.at(-1)
 		if (entry.level === 3 && parent?.entry.level === 2) {
-			parent.unterkapitel.push({ id: entry.id, title: entry.title })
+			parent.unterueberschriften.push({ id: entry.id, title: entry.title })
 		} else {
-			groups.push({ entry, unterkapitel: [] })
+			groups.push({ entry, unterueberschriften: [] })
 		}
 	}
-	return groups.map(({ entry, unterkapitel }) => ({
+	return groups.map(({ entry, unterueberschriften }) => ({
 		id: entry.id,
 		title: entry.title,
-		unterkapitel,
+		unterueberschriften,
 	}))
 }
 
@@ -43,10 +43,10 @@ function toBaumTeile(teile: readonly Teil[], currentTeilId: string): BaumTeil[] 
 		title: teil.title,
 		number: teil.number,
 		isAnhang: teil.rolle === 'anhang',
-		kapitel: groupOutline(teil.outline).map((kapitel) =>
-			teil.id === currentTeilId ? kapitel : { ...kapitel, unterkapitel: [] },
+		ueberschriften: groupOutline(teil.outline).map((ueberschrift) =>
+			teil.id === currentTeilId ? ueberschrift : { ...ueberschrift, unterueberschriften: [] },
 		),
 	}))
 }
 
-export { type BaumKapitel, type BaumTeil, toBaumTeile }
+export { type BaumTeil, type BaumUeberschrift, toBaumTeile }
