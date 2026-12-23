@@ -32,7 +32,8 @@ export function deriveId(relativePath: string): string {
 // The content file a document's ID derives from — the inverse of deriveId —
 // or, with `locale`, its translation file's (index.<locale>.mdx, issue #36).
 // For the error messages a body-level check or a reference check throws,
-// since by then the original relativePath is out of scope.
+// since by then the original relativePath is out of scope. graph.ts also
+// builds the module path of a page's body from it.
 export function documentFile(id: string, locale?: string): string {
 	const name = locale === undefined ? 'index.mdx' : `index.${locale}.mdx`
 	return id === '' ? name : path.join(id, name)
