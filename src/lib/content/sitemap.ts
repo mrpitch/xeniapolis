@@ -26,7 +26,8 @@ export const SITEMAP_SEITE_ID = 'sitemap'
 // documents only (issue #60). Seite is the Navigation tree itself (issue
 // #34); each other type hangs off the Seite of its own area.
 export interface SitemapInput {
-	// Built from the published Seiten alone, in or out of development.
+	// Built from the published Seiten alone, in or out of development. Only its
+	// root may be a Draft, in development when no published Seite can be it.
 	readonly tree: NavigationNode
 	// Stadt: the Zentrum, then every Viertel in number order.
 	readonly zentrum: Zentrum | undefined
