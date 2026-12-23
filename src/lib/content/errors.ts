@@ -15,6 +15,10 @@ export const SITE_FIELD = '(site)'
 // has no matching Seite instead names that ID directly (issue #27).
 export const MENU_FIELD = '(menu)'
 
+// The field name when no published Seite can be the root Seite: neither the one
+// at `/` nor the front page of the Wissensstadt (issue #331).
+export const ROOT_SEITE_FIELD = '(root-seite)'
+
 // The field name when the Zentrum document's problem isn't tied to one
 // frontmatter key: the file is missing, or a schema issue with no path of its
 // own (issue #28).
