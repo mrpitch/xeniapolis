@@ -32,7 +32,7 @@ interface FirstPaintAreas {
 // once: its IDs get the Wissensstadt's folder in front, which is where every
 // page that recorded a visit then went. It happens here because this runs on
 // every page before anything else reads the entry.
-function applyStoredVisits(
+function migrateAndApplyStoredVisits(
 	key: string,
 	version: number,
 	versionBeforeStraenge: number,
@@ -72,7 +72,7 @@ function applyStoredVisits(
 	}
 }
 
-// The <script>'s literal text: the source of applyStoredVisits, called
+// The <script>'s literal text: the source of migrateAndApplyStoredVisits, called
 // immediately with the reading-state module's own key and versions, not a
 // copy of them, and the folders.
 export function firstPaintScript({ start, rundgaenge, leitthema }: FirstPaintAreas): string {
@@ -80,5 +80,5 @@ export function firstPaintScript({ start, rundgaenge, leitthema }: FirstPaintAre
 	const args = [STORAGE_KEY, VERSION, VERSION_BEFORE_STRAENGE, areas].map((arg) =>
 		JSON.stringify(arg),
 	)
-	return `(${applyStoredVisits.toString()})(${args.join(', ')})`
+	return `(${migrateAndApplyStoredVisits.toString()})(${args.join(', ')})`
 }
