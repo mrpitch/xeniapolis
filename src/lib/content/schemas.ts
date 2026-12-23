@@ -461,9 +461,10 @@ export type StationFrontmatter = z.infer<typeof stationFrontmatterSchema>
 
 // A Werk (glossary, ADR-0008): `zaehlung` is its numbering style, set once for
 // all its Teile. Their numbers come from the Werk's order file (werk.ts). The
-// other four stand in the head of its page (issue #314): `entstehung` is a line
+// next four stand in the head of its page (issue #314): `entstehung` is a line
 // on its years ("Entstanden 2019 bis 2025"), `stand` the date of the text, which
-// can carry a note ("1998, unvollendet").
+// can carry a note ("1998, unvollendet"). `vorstufen` says that earlier versions
+// of it are told in the Werkgeschichte.
 export const werkFrontmatterSchema = z.object({
 	...baseShape,
 	zaehlung: z.enum(['arabisch', 'roemisch']),
@@ -471,6 +472,7 @@ export const werkFrontmatterSchema = z.object({
 	autor: z.string().min(1),
 	entstehung: z.string().min(1),
 	stand: z.string().min(1),
+	vorstufen: z.boolean().optional(),
 })
 
 export type WerkZaehlung = z.infer<typeof werkFrontmatterSchema>['zaehlung']
@@ -479,13 +481,16 @@ export type WerkZaehlung = z.infer<typeof werkFrontmatterSchema>['zaehlung']
 // says where it stands in the Werk, `zustand` what to know about its
 // manuscript as a whole. A Teil that was never worked into the series is always
 // an Anhang. `vermerk` is a short note under its title on the page of the Werk,
-// such as "Zehn von zwölf Kapiteln fehlen" (issue #314).
+// such as "Zehn von zwölf Kapiteln fehlen" (issue #314). `stand` is the date of
+// the text as the manuscript gives it, so it is display text ("Frühjahr 1999"),
+// not a date.
 export const teilFrontmatterSchema = z
 	.object({
 		...baseShape,
 		rolle: z.enum(['prolog', 'teil', 'anhang']),
 		zustand: z.enum(['vollstaendig', 'luecke', 'nicht-eingearbeitet']),
 		vermerk: z.string().min(1).optional(),
+		stand: z.string().min(1).optional(),
 	})
 	.superRefine((teil, ctx) => {
 		if (teil.zustand === 'nicht-eingearbeitet' && teil.rolle !== 'anhang') {
