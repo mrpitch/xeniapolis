@@ -83,6 +83,29 @@ test('marks every short chapter at the end of the page in turn', async ({ page }
 	])
 })
 
+test('marks the last chapter once the reader comes back to the end of the page', async ({
+	page,
+}) => {
+	// So high that the last two chapters can't scroll up to the top edge.
+	await page.setViewportSize({ width: 1440, height: 1200 })
+	await page.goto(`${DACH}#das-fenster-zum-hang`)
+	await expect(currentUeberschrift(page)).toHaveText('Das Fenster zum Hang')
+
+	await page.evaluate(() => window.scrollBy(0, -1000))
+	await expect(currentUeberschrift(page)).not.toHaveText('Das Fenster zum Hang')
+	await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+	await expect(currentUeberschrift(page)).toHaveText('Der Blick ins Tal')
+
+	// The same address again is a new jump, and a change of the window doesn't end it.
+	await tree(page).getByRole('link', { name: 'Das Fenster zum Hang' }).click()
+	await expect(currentUeberschrift(page)).toHaveText('Das Fenster zum Hang')
+	await page.setViewportSize({ width: 1440, height: 1220 })
+	await page.evaluate(
+		() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+	)
+	await expect(currentUeberschrift(page)).toHaveText('Das Fenster zum Hang')
+})
+
 test('goes back to the Teil after a chapter and another Teil', async ({ page }) => {
 	await page.goto(DACH)
 	await tree(page).getByRole('link', { name: 'Die Rinne' }).click()
@@ -272,6 +295,35 @@ test('moves nothing with reduced motion', async ({ page }) => {
 })
 
 for (const colorScheme of ['light', 'dark'] as const) {
+	test(`draws the border of the selector at 3:1 or more, ${colorScheme} mode`, async ({ page }) => {
+		await page.emulateMedia({ colorScheme })
+		await page.goto(DACH)
+		await expect(page.locator('html')).toHaveClass(new RegExp(colorScheme))
+
+		const contrast = await page
+			.getByRole('combobox', { name: 'Werk wechseln' })
+			.evaluate((trigger) => {
+				// A canvas turns any CSS colour into sRGB bytes.
+				function luminance(color: string) {
+					const context = document.createElement('canvas').getContext('2d')
+					if (!context) throw new Error('no canvas')
+					context.fillStyle = color
+					context.fillRect(0, 0, 1, 1)
+					const [red = 0, green = 0, blue = 0] = [...context.getImageData(0, 0, 1, 1).data].map(
+						(byte) => {
+							const value = byte / 255
+							return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+						},
+					)
+					return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+				}
+				const border = luminance(getComputedStyle(trigger).borderTopColor)
+				const ground = luminance(getComputedStyle(document.body).backgroundColor)
+				return (Math.max(border, ground) + 0.05) / (Math.min(border, ground) + 0.05)
+			})
+		expect(contrast).toBeGreaterThanOrEqual(3)
+	})
+
 	test(`axe finds no violations in the column, ${colorScheme} mode`, async ({ page }) => {
 		await page.emulateMedia({ colorScheme })
 		await page.goto(DACH)
