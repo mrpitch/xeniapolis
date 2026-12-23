@@ -33,10 +33,10 @@ describe('toBaumTeile', () => {
 	it('puts each H3 below its H2, and one before the first H2 beside it', () => {
 		const [current] = toBaumTeile([teil('a', outline)], 'a')
 
-		expect(current?.kapitel).toEqual([
-			{ id: 'vorab', title: 'Vorab', unterkapitel: [] },
-			{ id: 'eins', title: 'Eins', unterkapitel: [{ id: 'eins-a', title: 'Eins A' }] },
-			{ id: 'zwei', title: 'Zwei', unterkapitel: [] },
+		expect(current?.ueberschriften).toEqual([
+			{ id: 'vorab', title: 'Vorab', unterueberschriften: [] },
+			{ id: 'eins', title: 'Eins', unterueberschriften: [{ id: 'eins-a', title: 'Eins A' }] },
+			{ id: 'zwei', title: 'Zwei', unterueberschriften: [] },
 		])
 	})
 
@@ -44,6 +44,8 @@ describe('toBaumTeile', () => {
 		const [, other] = toBaumTeile([teil('a', []), teil('b', outline, 'anhang')], 'a')
 
 		expect(other?.isAnhang).toBe(true)
-		expect(other?.kapitel.flatMap(({ unterkapitel }) => unterkapitel)).toEqual([])
+		expect(other?.ueberschriften.flatMap(({ unterueberschriften }) => unterueberschriften)).toEqual(
+			[],
+		)
 	})
 })

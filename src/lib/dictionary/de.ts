@@ -394,7 +394,7 @@ export const de = {
 	'leseseite.werkWechseln': 'Werk wechseln',
 	'leseseite.zurWerkseite': 'Zur Werkseite',
 	'leseseite.inhaltVon': 'Inhalt von {werk}',
-	'leseseite.kapitelVon': 'Kapitel von {title}',
+	'leseseite.ueberschriftenVon': 'Überschriften von {title}',
 	'leseseite.anhang': 'Anhang',
 	'person.eyebrow.team': 'Mitwirkende · Team',
 	'person.eyebrow.partner': 'Mitwirkende · Partner',

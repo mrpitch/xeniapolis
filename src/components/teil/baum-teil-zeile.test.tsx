@@ -9,14 +9,14 @@ const teil = {
 	title: 'Ein Teil',
 	number: 'II',
 	isAnhang: false,
-	kapitel: [{ id: 'eins', title: 'Eins', unterkapitel: [] }],
+	ueberschriften: [{ id: 'eins', title: 'Eins', unterueberschriften: [] }],
 }
 
 // Opening and closing: e2e/fixture-build/leseseite.spec.ts.
 describe('BaumTeilZeile', () => {
 	it('starts open for the current Teil', () => {
 		const html = renderToStaticMarkup(
-			<BaumTeilZeile teil={teil} isCurrent currentKapitelId="eins" />,
+			<BaumTeilZeile teil={teil} isCurrent currentUeberschriftId="eins" />,
 		)
 
 		expect(html).toContain('aria-current="page"')
@@ -29,13 +29,13 @@ describe('BaumTeilZeile', () => {
 
 		expect(html).toContain('href="/werk/teil"')
 		expect(html).toContain('aria-expanded="false"')
-		expect(html).toContain('aria-label="Kapitel von Ein Teil"')
+		expect(html).toContain('aria-label="Überschriften von Ein Teil"')
 		expect(html).not.toContain('Eins')
 	})
 
 	it('has no switch without chapters', () => {
 		const html = renderToStaticMarkup(
-			<BaumTeilZeile teil={{ ...teil, kapitel: [] }} isCurrent={false} />,
+			<BaumTeilZeile teil={{ ...teil, ueberschriften: [] }} isCurrent={false} />,
 		)
 
 		expect(html).not.toContain('<button')
