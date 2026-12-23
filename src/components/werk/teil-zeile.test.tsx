@@ -26,7 +26,7 @@ describe('TeilZeile', () => {
 		expect(html).toMatch(
 			/href="\/atelier-fuer-innovationen\/ein-werk\/zweiter-teil"[^>]*>Zweiter Teil</,
 		)
-		expect(html).toContain('>2 Wörter</span>')
+		expect(html).toContain('>2\u00a0Wörter</span>')
 		expect(html).toContain('>1 Min.</span>')
 		expect(html).toContain('ein-werk/zweiter-teil#anfang"')
 	})

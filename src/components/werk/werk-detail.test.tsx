@@ -32,12 +32,14 @@ describe('WerkDetail', () => {
 	it('shows title, subtitle, author, years, Stand and length', async () => {
 		const html = await render('ein-werk')
 
-		expect(html).toContain('Werk · Prolog und 2 Teile')
+		expect(html).toContain('Werk · Prolog und 2\u00a0Teile')
 		expect(html).toContain('>Ein Werk</h1>')
 		expect(html).toContain('>Ein Untertitel</p>')
 		expect(html).toContain('>Eine Testperson</p>')
 		expect(html).toContain('>Entstanden 1990 bis 1991</p>')
-		expect(html).toContain('>Stand: 3. Januar 1991 · Prolog, 2 Teile, 2 Anhänge · 12 Wörter</p>')
+		expect(html).toContain(
+			'>Stand:\u00a03. Januar 1991 · Prolog, 2\u00a0Teile, 2\u00a0Anhänge · 12\u00a0Wörter</p>',
+		)
 	})
 
 	it('starts at the first Teil, here the Prolog', async () => {
@@ -62,8 +64,8 @@ describe('WerkDetail', () => {
 		const html = await render('kurzes-werk')
 		const teil = '/atelier-fuer-innovationen/kurzes-werk/der-text'
 
-		expect(html).toContain('Werk · 1 Teil')
-		expect(html).toContain('>Stand: April 1998 · 4 Wörter</p>')
+		expect(html).toContain('Werk · 1\u00a0Teil')
+		expect(html).toContain('>Stand:\u00a0April 1998 · 4\u00a0Wörter</p>')
 		expect(html).toMatch(new RegExp(`href="${teil}"[^>]*>Lesen<`))
 		expect(html).not.toContain('data-slot="teil-zeile"')
 		expect(html).toContain(`href="${teil}#kapitel"`)
