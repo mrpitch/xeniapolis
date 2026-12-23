@@ -6,6 +6,9 @@ export const FRONTMATTER_FIELD = '(frontmatter)'
 // JSON, or a schema issue with no path of its own.
 export const META_FIELD = '(meta)'
 
+// The site data file, named by every problem in it.
+export const SITE_FILE_NAME = 'site.json'
+
 // The field name when the site data file's problem isn't tied to one key:
 // invalid JSON, or a schema issue with no path of its own.
 export const SITE_FIELD = '(site)'
@@ -16,7 +19,7 @@ export const SITE_FIELD = '(site)'
 export const MENU_FIELD = '(menu)'
 
 // The field name when no published Seite can be the root Seite: neither the one
-// at `/` nor the front page of the Wissensstadt (issue #331).
+// at `/` nor the one at the top folder of the Wissensstadt (issue #331).
 export const ROOT_SEITE_FIELD = '(root-seite)'
 
 // The field name when the Zentrum document's problem isn't tied to one

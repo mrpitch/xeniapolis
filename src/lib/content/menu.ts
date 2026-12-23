@@ -1,5 +1,7 @@
 import { ContentValidationError, MENU_FIELD } from './errors'
 import type { RawMenu } from './loader'
+import type { Strang } from './locations'
+import { STRAENGE } from './locations'
 import { shortTitleOrTitle } from './presentation'
 import type { AnyTargets } from './references'
 import { resolveAnyReference } from './references'
@@ -66,13 +68,18 @@ function resolveItems(
 	return items.filter(isMenuEntry).map((entry) => resolveEntry(file, entry, targets))
 }
 
-// RootLayout's own convention (not something the Menu schema can see, since
-// a Menu file alone never states its expected shape): header and
-// footer-legal must resolve flat; footer and sitemap grouped (glossary: Menu
-// group).
+// The Menu file of a Strang's header (issue #301).
+export function headerMenuName(strang: Strang): `header-${Strang}` {
+	return `header-${strang}`
+}
+
+// The convention of the components that show a Menu (not something the Menu
+// schema can see, since a Menu file alone never states its expected shape): the
+// header Menu of each Strang and footer-legal must resolve flat; footer and
+// sitemap grouped (glossary: Menu group).
 // Checked here, during graph building, so a Menu file edited into the wrong
 // shape fails `content:check` instead of only crashing the Next.js build.
-export const FLAT_MENU_NAMES = ['header', 'footer-legal'] as const
+export const FLAT_MENU_NAMES = [...STRAENGE.map(headerMenuName), 'footer-legal'] as const
 export const GROUPED_MENU_NAMES = ['footer', 'sitemap'] as const
 export type FlatMenuName = (typeof FLAT_MENU_NAMES)[number]
 export type GroupedMenuName = (typeof GROUPED_MENU_NAMES)[number]
