@@ -164,20 +164,31 @@ describe('firstPaintScript', () => {
 		expect(setAttribute).not.toHaveBeenCalled()
 	})
 
-	it('leaves Erstbesuch when no visit time is a finite number, matching readVisits', () => {
-		const raw = JSON.stringify({
-			version: VERSION,
-			visits: {
-				'wissensstadt/stadt/annaeherung': 'not a time',
-				'wissensstadt/stadt/kontexte': Infinity,
-			},
-		})
+	it.each([
+		['text', '"gestern"'],
+		['null', 'null'],
+		['too large for a number', '1e999'],
+		['negative', '-1'],
+		['in the future', String(Date.now() + 24 * 60 * 60 * 1000)],
+	])('leaves Erstbesuch when the visit time is broken, matching readVisits (%s)', (_, time) => {
+		const station = 'wissensstadt/rundgaenge/besuch-im-zentrum/am-zentrum'
+		const raw = `{"version":${VERSION},"visits":{"${station}":${time}}}`
 
 		const setAttribute = vi.fn()
 		runScript(() => raw, setAttribute)
 
 		expect(setAttribute).not.toHaveBeenCalled()
 	})
+
+	it.each(['null', '7', '[]', `{"version":${VERSION}}`, `{"version":${VERSION},"visits":null}`])(
+		'leaves Erstbesuch, and never throws, for an entry of the wrong shape (%s)',
+		(raw) => {
+			const setAttribute = vi.fn()
+
+			expect(() => runScript(() => raw, setAttribute)).not.toThrow()
+			expect(setAttribute).not.toHaveBeenCalled()
+		},
+	)
 
 	it('leaves Erstbesuch for unparsable JSON in storage', () => {
 		const setAttribute = vi.fn()
