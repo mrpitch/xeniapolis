@@ -104,11 +104,11 @@ function headProblems(html: string, url: string): string[] {
 
 // Every link of a page that stays on the site: root-relative, relative or with
 // the site's own host, over http too.
-function linkProblems(html: string, url: string, site: URL): string[] {
+function linkProblems(html: string, url: string, siteUrl: URL): string[] {
 	const oldAddresses = new Set<string>()
 	for (const tag of tagAttributes(html, ['a', 'area'])) {
-		const link = URL.parse(tag.get('href') ?? '', new URL(url, site))
-		if (link?.host === site.host && isOldAddress(link.pathname)) oldAddresses.add(link.pathname)
+		const link = URL.parse(tag.get('href') ?? '', new URL(url, siteUrl))
+		if (link?.host === siteUrl.host && isOldAddress(link.pathname)) oldAddresses.add(link.pathname)
 	}
 	return [...oldAddresses].map((address) => `links to the old address ${address}`)
 }
@@ -118,8 +118,8 @@ const pages = htmlFiles.filter((file) => !isExempt(file))
 const sitemapEntries = listSitemapEntries(path.join(outDir, 'sitemap.xml'))
 const sitemapUrls = new Set(sitemapEntries.map((entry) => entry.pathname))
 // Any entry names the site's own host.
-const [site] = sitemapEntries
-if (!site) {
+const [siteUrl] = sitemapEntries
+if (!siteUrl) {
 	console.error('pages:check: sitemap.xml has no entries')
 	process.exit(1)
 }
@@ -127,7 +127,7 @@ if (!site) {
 const pageProblems = htmlFiles.flatMap((file) => {
 	const url = urlForPage(file)
 	const html = fs.readFileSync(path.join(outDir, file), 'utf8')
-	const problems = linkProblems(html, url, site)
+	const problems = linkProblems(html, url, siteUrl)
 	if (!isExempt(file)) {
 		if (isOldAddress(url)) problems.push('is built at an old address')
 		if (!sitemapUrls.has(url)) problems.push('is a built page but missing from sitemap.xml')
