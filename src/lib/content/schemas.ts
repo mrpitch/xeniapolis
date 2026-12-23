@@ -30,12 +30,12 @@ export type Zitat = z.infer<typeof zitatSchema>
 // The first content type (ADR-0002). Each type gets its own schema here as the
 // content layer grows.
 //
-// `tagline`, `heading` and `intro` are the Startseite's own Hero copy,
-// and `zitat` its own testimonial, in the shared Zitat shape above (issue
-// #129, epic #128). All four are optional on every Seite, since the schema
-// can't tell the Startseite from any other by its frontmatter alone; only the Startseite reads `heading`, `intro` and
-// `zitat`. The Sitemap Seite's own Seitenkopf (issue #136) reads `tagline`
-// too, as its kicker.
+// `tagline`, `heading` and `intro` are the Startseite's own Hero copy, and
+// `zitat` its own testimonial, in the shared Zitat shape above (issue #129,
+// epic #128). All four are optional on every Seite, since the schema can't
+// tell the Startseite from any other by its frontmatter alone; only the
+// Startseite reads `heading`, `intro` and `zitat`. The Sitemap Seite's own
+// Seitenkopf (issue #136) reads `tagline` too, as its kicker.
 // One milestone of the Chronik (glossary: Chronik-Eintrag, issue #190): a
 // Projekt or Presse entry, embedded directly in the Chronik Seite's own
 // `eintraege` (below) rather than a document of its own — unlike an
