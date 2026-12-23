@@ -16,27 +16,29 @@ import { Wertschoepfung } from '@/components/ui/illustrations/wertschoepfung'
 import { Zentrum } from '@/components/ui/illustrations/zentrum'
 import { Zukunft } from '@/components/ui/illustrations/zukunft'
 
-// Looked up by the owning document's ID (8 Viertel, Zentrum, 3 Themen,
-// 3 Rundgänge), so content never names an illustration file (issue #28).
+// Looked up by the place's own folder name, the last segment of its ID (8
+// Viertel, Zentrum, 3 Themen, 3 Rundgänge), so content never names an
+// illustration file (issue #28) and the drawing doesn't depend on where the
+// place's area sits.
 const illustrations = {
-	'stadt/annaeherung': Annaeherung,
-	'stadt/maerkte-kooperation': MaerkteKooperation,
-	'stadt/kontexte': Kontexte,
-	'stadt/inszenierung': Inszenierung,
-	'stadt/zukunft': Zukunft,
-	'stadt/wertschoepfung': Wertschoepfung,
-	'stadt/potenziale': Potenziale,
-	'stadt/fuehrung': Fuehrung,
-	'stadt/zentrum': Zentrum,
-	'themen/eine-welt-fuer-morgen': EineWeltFuerMorgen,
-	'themen/futursysteme': Futursysteme,
-	'themen/netzwerk-der-innovatoren': NetzwerkDerInnovatoren,
-	'rundgaenge/erste-annaeherung': ErsteAnnaeherung,
-	'rundgaenge/besuch-im-zentrum': BesuchImZentrum,
-	'rundgaenge/besuch-in-der-umgebung': BesuchInDerUmgebung,
+	annaeherung: Annaeherung,
+	'maerkte-kooperation': MaerkteKooperation,
+	kontexte: Kontexte,
+	inszenierung: Inszenierung,
+	zukunft: Zukunft,
+	wertschoepfung: Wertschoepfung,
+	potenziale: Potenziale,
+	fuehrung: Fuehrung,
+	zentrum: Zentrum,
+	'eine-welt-fuer-morgen': EineWeltFuerMorgen,
+	futursysteme: Futursysteme,
+	'netzwerk-der-innovatoren': NetzwerkDerInnovatoren,
+	'erste-annaeherung': ErsteAnnaeherung,
+	'besuch-im-zentrum': BesuchImZentrum,
+	'besuch-in-der-umgebung': BesuchInDerUmgebung,
 } satisfies Record<string, React.ComponentType<{ label: string } & React.ComponentProps<'svg'>>>
 
-type IllustrationId = keyof typeof illustrations
+type IllustrationName = keyof typeof illustrations
 
 interface IllustrationProps extends React.ComponentProps<'svg'> {
 	id: string
@@ -44,11 +46,11 @@ interface IllustrationProps extends React.ComponentProps<'svg'> {
 }
 
 // id comes from the content graph (a Viertel's, the Zentrum's, a Thema's or a Rundgang's own ID), not
-// from a caller-written literal, so it can't be typed as IllustrationId —
+// from a caller-written literal, so it can't be typed as a name —
 // an unmatched id is a registry gap, not a possible caller mistake to permit
 // silently.
 function Illustration({ id, label, ...props }: IllustrationProps) {
-	const IllustrationComponent = illustrations[id as IllustrationId]
+	const IllustrationComponent = illustrations[id.split('/').at(-1) as IllustrationName]
 	if (!IllustrationComponent) {
 		throw new Error(`Illustration: no illustration registered for ID "${id}"`)
 	}

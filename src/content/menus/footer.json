@@ -2,12 +2,15 @@
 	{
 		"label": "Entdecken",
 		"entries": [
-			{ "id": "stadt" },
-			{ "id": "rundgaenge" },
-			{ "id": "themen" },
-			{ "id": "bibliothek" }
+			{ "id": "wissensstadt/stadt" },
+			{ "id": "wissensstadt/rundgaenge" },
+			{ "id": "wissensstadt/themen" },
+			{ "id": "wissensstadt/bibliothek" }
 		]
 	},
-	{ "label": "Lesen", "entries": [{ "id": "bibliothek" }] },
-	{ "label": "Projekt", "entries": [{ "id": "chronik" }, { "id": "mitwirkende" }] }
+	{ "label": "Lesen", "entries": [{ "id": "wissensstadt/bibliothek" }] },
+	{
+		"label": "Projekt",
+		"entries": [{ "id": "wissensstadt/chronik" }, { "id": "wissensstadt/mitwirkende" }]
+	}
 ]

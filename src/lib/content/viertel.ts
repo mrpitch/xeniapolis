@@ -1,8 +1,6 @@
-import path from 'node:path'
-
 import { ContentValidationError, ZENTRUM_FIELD } from './errors'
 import type { Loaded } from './loader'
-import { STADT_DIR } from './locations'
+import { documentFile, ZENTRUM_ID } from './locations'
 import type { Meta } from './order'
 import { reconcileOrder } from './order'
 import { shortTitleOrTitle } from './presentation'
@@ -11,7 +9,7 @@ import { resolveAnyReference } from './references'
 import type { Hinweis, Viertel, Visibility, Zentrum } from './types'
 import { pathUrl } from './urls'
 
-// A Viertel's number is its 1-based position in stadt/meta.json (issue #28),
+// A Viertel's number is its 1-based position in wissensstadt/stadt/meta.json (issue #28),
 // and never comes from frontmatter. The order is reconciled strictly against
 // every Viertel document, Drafts included; only then are Drafts left out
 // (issue #33), so the numbers of the published Viertel run 1..n without
@@ -75,8 +73,7 @@ export function resolveZentrum(
 	isVisible: Visibility,
 ): Zentrum | undefined {
 	if (documents.length === 0) {
-		const file = path.join(STADT_DIR, 'zentrum', 'index.mdx')
-		throw new ContentValidationError(file, ZENTRUM_FIELD, 'file not found')
+		throw new ContentValidationError(documentFile(ZENTRUM_ID), ZENTRUM_FIELD, 'file not found')
 	}
 	return documents.filter(isVisible).map(({ file: _file, ...document }) => ({
 		...document,

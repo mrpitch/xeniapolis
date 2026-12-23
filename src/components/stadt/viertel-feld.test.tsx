@@ -25,19 +25,19 @@ function graph() {
 
 describe('ViertelFeld', () => {
 	it("shows the Viertel's own number", () => {
-		const viertel = graph().viertel.find((item) => item.id === 'stadt/kontexte')
-		if (!viertel) throw new Error('fixture missing stadt/kontexte')
+		const viertel = graph().viertel.find((item) => item.id === 'wissensstadt/stadt/kontexte')
+		if (!viertel) throw new Error('fixture missing wissensstadt/stadt/kontexte')
 
 		const html = renderToStaticMarkup(
-			<ViertelFeld viertel={viertel} aktuellId="stadt/annaeherung" />,
+			<ViertelFeld viertel={viertel} aktuellId="wissensstadt/stadt/annaeherung" />,
 		)
 
 		expect(html).toContain(`>${viertel.number}<`)
 	})
 
 	it('marks the current Viertel "aktuell", even once hydrated and visited', () => {
-		const viertel = graph().viertel.find((item) => item.id === 'stadt/kontexte')
-		if (!viertel) throw new Error('fixture missing stadt/kontexte')
+		const viertel = graph().viertel.find((item) => item.id === 'wissensstadt/stadt/kontexte')
+		if (!viertel) throw new Error('fixture missing wissensstadt/stadt/kontexte')
 
 		const storage = createFakeStorage()
 		recordVisit(storage, viertel.id)
@@ -51,44 +51,50 @@ describe('ViertelFeld', () => {
 	})
 
 	it('stays Erstbesuch ("offen") on first paint, even when already visited', () => {
-		const viertel = graph().viertel.find((item) => item.id === 'stadt/kontexte')
-		if (!viertel) throw new Error('fixture missing stadt/kontexte')
+		const viertel = graph().viertel.find((item) => item.id === 'wissensstadt/stadt/kontexte')
+		if (!viertel) throw new Error('fixture missing wissensstadt/stadt/kontexte')
 
 		const storage = createFakeStorage()
 		recordVisit(storage, viertel.id)
 		vi.stubGlobal('window', { localStorage: storage })
 
 		const [firstPaint] = renderTwice(() =>
-			renderToStaticMarkup(<ViertelFeld viertel={viertel} aktuellId="stadt/annaeherung" />),
+			renderToStaticMarkup(
+				<ViertelFeld viertel={viertel} aktuellId="wissensstadt/stadt/annaeherung" />,
+			),
 		)
 
 		expect(firstPaint).toContain('data-status="offen"')
 	})
 
 	it('shows "gelesen" once hydrated for a visited, non-current Viertel', () => {
-		const viertel = graph().viertel.find((item) => item.id === 'stadt/kontexte')
-		if (!viertel) throw new Error('fixture missing stadt/kontexte')
+		const viertel = graph().viertel.find((item) => item.id === 'wissensstadt/stadt/kontexte')
+		if (!viertel) throw new Error('fixture missing wissensstadt/stadt/kontexte')
 
 		const storage = createFakeStorage()
 		recordVisit(storage, viertel.id)
 		vi.stubGlobal('window', { localStorage: storage })
 
 		const [, afterMount] = renderTwice(() =>
-			renderToStaticMarkup(<ViertelFeld viertel={viertel} aktuellId="stadt/annaeherung" />),
+			renderToStaticMarkup(
+				<ViertelFeld viertel={viertel} aktuellId="wissensstadt/stadt/annaeherung" />,
+			),
 		)
 
 		expect(afterMount).toContain('data-status="gelesen"')
 	})
 
 	it('stays "offen" once hydrated for a non-current Viertel that has not been visited', () => {
-		const viertel = graph().viertel.find((item) => item.id === 'stadt/kontexte')
-		if (!viertel) throw new Error('fixture missing stadt/kontexte')
+		const viertel = graph().viertel.find((item) => item.id === 'wissensstadt/stadt/kontexte')
+		if (!viertel) throw new Error('fixture missing wissensstadt/stadt/kontexte')
 
 		const storage = createFakeStorage()
 		vi.stubGlobal('window', { localStorage: storage })
 
 		const [, afterMount] = renderTwice(() =>
-			renderToStaticMarkup(<ViertelFeld viertel={viertel} aktuellId="stadt/annaeherung" />),
+			renderToStaticMarkup(
+				<ViertelFeld viertel={viertel} aktuellId="wissensstadt/stadt/annaeherung" />,
+			),
 		)
 
 		expect(afterMount).toContain('data-status="offen"')

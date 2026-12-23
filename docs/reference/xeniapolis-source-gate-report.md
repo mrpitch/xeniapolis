@@ -17,7 +17,7 @@ None.
 
 ## Ausnahmen
 
-- `/ann/annstart.html` → `viertel stadt/annaeherung`: 38.7% Abdeckung, 19 von 31 Sätzen fehlen — Ausnahme: Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung trägt darüber hinaus denselben "Was ist Xenia"/"Was bietet Xenia"-Textblock wie /zen/zenstart.html (dort bereits migriert, #237); eine zweite Kopie auf dieser Seite würde den Inhalt nur duplizieren, darum nicht erneut übernommen.
+- `/ann/annstart.html` → `viertel wissensstadt/stadt/annaeherung`: 38.7% Abdeckung, 19 von 31 Sätzen fehlen — Ausnahme: Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung trägt darüber hinaus denselben "Was ist Xenia"/"Was bietet Xenia"-Textblock wie /zen/zenstart.html (dort bereits migriert, #237); eine zweite Kopie auf dieser Seite würde den Inhalt nur duplizieren, darum nicht erneut übernommen.
   - `Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt: Informationsgesellschaft ist mehr als Indurstriegesellschaft [sic] plus Informationstechnik!`
   - `eine Idee: Die Wiederbelebung der Polis ...`
   - `in zwei Ausprägungen: Xenia, Wissenstadt am Wege in die Informationsgesellschaft XENIA, eine Zukunftssystematik ...`
@@ -37,7 +37,7 @@ None.
   - `Xenia selbst ist in seiner systematischen Anlage mit den acht Stadtvierteln dem Thema des Auf- und Ausbaus und der Konzeption von Wissenstätten gewidmet.`
   - `Der Aufbau eines jeden Viertels mit seinen Straßen, Plätzen und Bauten orientiert sich an der Aufgabenstellung, die dem Viertel innerhalb von Problemlösungsprozessen zukommt.`
   - `Im Rahmen des Prozesses zur Konzeption von Wissensstädten konzentriert sich jedes Stadtviertel auf einen Gestaltungsschwerpunkt zu diesem Thema.`
-- `/ann/besuch1.html` → `station rundgaenge/besuch-im-zentrum/in-der-annaeherung`: 10.5% Abdeckung, 51 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/ann/besuch1.html` → `station wissensstadt/rundgaenge/besuch-im-zentrum/in-der-annaeherung`: 10.5% Abdeckung, 51 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `meine Damen und Herren.`
   - `Wir nähern uns jetzt dem zentralen Stadtplatz der Wissensstadt Xenia.`
   - `Der Stadtplatz ist das Herz der Wissensstadt.`
@@ -89,7 +89,7 @@ None.
   - `Führung und Leiten wird neu gelernt.`
   - `Entscheidungen mit lanfristiger Orientierung treffen.`
   - `Führung in der Informationsgesellschaft: Neue Wege für die Zukunft.`
-- `/ann/besuch2.html` → `station rundgaenge/besuch-im-zentrum/maerkte-kooperation`: 8.8% Abdeckung, 52 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/ann/besuch2.html` → `station wissensstadt/rundgaenge/besuch-im-zentrum/maerkte-kooperation`: 8.8% Abdeckung, 52 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `meine Damen und Herren.`
   - `Wir nähern uns jetzt dem zentralen Stadtplatz der Wissensstadt Xenia.`
   - `Der Stadtplatz ist das Herz der Wissensstadt.`
@@ -142,7 +142,7 @@ None.
   - `Führung und Leiten wird neu gelernt.`
   - `Entscheidungen mit lanfristiger Orientierung treffen.`
   - `Führung in der Informationsgesellschaft: Neue Wege für die Zukunft.`
-- `/ann/besuch3.html` → `station rundgaenge/besuch-im-zentrum/kontexte`: 10.5% Abdeckung, 51 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/ann/besuch3.html` → `station wissensstadt/rundgaenge/besuch-im-zentrum/kontexte`: 10.5% Abdeckung, 51 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `meine Damen und Herren.`
   - `Wir nähern uns jetzt dem zentralen Stadtplatz der Wissensstadt Xenia.`
   - `Der Stadtplatz ist das Herz der Wissensstadt.`
@@ -194,7 +194,7 @@ None.
   - `Führung und Leiten wird neu gelernt.`
   - `Entscheidungen mit lanfristiger Orientierung treffen.`
   - `Führung in der Informationsgesellschaft: Neue Wege für die Zukunft.`
-- `/ann/besuch4.html` → `station rundgaenge/besuch-im-zentrum/in-der-inszenierung`: 8.8% Abdeckung, 52 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/ann/besuch4.html` → `station wissensstadt/rundgaenge/besuch-im-zentrum/in-der-inszenierung`: 8.8% Abdeckung, 52 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `meine Damen und Herren.`
   - `Wir nähern uns jetzt dem zentralen Stadtplatz der Wissensstadt Xenia.`
   - `Der Stadtplatz ist das Herz der Wissensstadt.`
@@ -247,7 +247,7 @@ None.
   - `Führung und Leiten wird neu gelernt.`
   - `Entscheidungen mit lanfristiger Orientierung treffen.`
   - `Führung in der Informationsgesellschaft: Neue Wege für die Zukunft.`
-- `/ann/besuch5.html` → `station rundgaenge/besuch-im-zentrum/zukunft`: 15.8% Abdeckung, 48 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/ann/besuch5.html` → `station wissensstadt/rundgaenge/besuch-im-zentrum/zukunft`: 15.8% Abdeckung, 48 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `meine Damen und Herren.`
   - `Wir nähern uns jetzt dem zentralen Stadtplatz der Wissensstadt Xenia.`
   - `Der Stadtplatz ist das Herz der Wissensstadt.`
@@ -296,7 +296,7 @@ None.
   - `Führung und Leiten wird neu gelernt.`
   - `Entscheidungen mit lanfristiger Orientierung treffen.`
   - `Führung in der Informationsgesellschaft: Neue Wege für die Zukunft.`
-- `/ann/besuch6.html` → `station rundgaenge/besuch-im-zentrum/wertschoepfung`: 8.8% Abdeckung, 52 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/ann/besuch6.html` → `station wissensstadt/rundgaenge/besuch-im-zentrum/wertschoepfung`: 8.8% Abdeckung, 52 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `meine Damen und Herren.`
   - `Wir nähern uns jetzt dem zentralen Stadtplatz der Wissensstadt Xenia.`
   - `Der Stadtplatz ist das Herz der Wissensstadt.`
@@ -349,7 +349,7 @@ None.
   - `Führung und Leiten wird neu gelernt.`
   - `Entscheidungen mit lanfristiger Orientierung treffen.`
   - `Führung in der Informationsgesellschaft: Neue Wege für die Zukunft.`
-- `/ann/besuch7.html` → `station rundgaenge/besuch-im-zentrum/potenziale`: 7% Abdeckung, 53 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/ann/besuch7.html` → `station wissensstadt/rundgaenge/besuch-im-zentrum/potenziale`: 7% Abdeckung, 53 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `meine Damen und Herren.`
   - `Wir nähern uns jetzt dem zentralen Stadtplatz der Wissensstadt Xenia.`
   - `Der Stadtplatz ist das Herz der Wissensstadt.`
@@ -403,7 +403,7 @@ None.
   - `Führung und Leiten wird neu gelernt.`
   - `Entscheidungen mit lanfristiger Orientierung treffen.`
   - `Führung in der Informationsgesellschaft: Neue Wege für die Zukunft.`
-- `/ann/besuch8.html` → `station rundgaenge/besuch-im-zentrum/fuehrung`: 10.5% Abdeckung, 51 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/ann/besuch8.html` → `station wissensstadt/rundgaenge/besuch-im-zentrum/fuehrung`: 10.5% Abdeckung, 51 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `meine Damen und Herren.`
   - `Wir nähern uns jetzt dem zentralen Stadtplatz der Wissensstadt Xenia.`
   - `Der Stadtplatz ist das Herz der Wissensstadt.`
@@ -455,7 +455,7 @@ None.
   - `Der altehrwürdige Bau des Viertels der Potentiale dient als kulturelles Gedächtnis, als Fundgrube für Ressourcen zur Didaktik und Darstellung von Problemen und Lösungen.`
   - `In seiner Anlage und Planung methodisch in sich selbst abgeschlossen, trägt er so zur Bewältigung des inhaltlichen Chaos der potentiellen Möglichkeiten bei, sodaß trotzdem eine Entwicklung stattfinden kann.`
   - `Lebenslanges Lernen: Das Human-Potential mobilisieren.`
-- `/ann/besuch9.html` → `rundgang rundgaenge/besuch-im-zentrum`: 33.3% Abdeckung, 38 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/ann/besuch9.html` → `rundgang wissensstadt/rundgaenge/besuch-im-zentrum`: 33.3% Abdeckung, 38 von 57 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `Das Viertel der Annäherung heißt Sie in seinem Bahnhofsgebäude willkommen.`
   - `Ein Verkehrszentrum für Informationstouristik.`
   - `Treten Sie aus dem Bahnhof heraus, so bietet sich ein Überblick auf den Marktplatz.`
@@ -494,9 +494,9 @@ None.
   - `Führung und Leiten wird neu gelernt.`
   - `Entscheidungen mit lanfristiger Orientierung treffen.`
   - `Führung in der Informationsgesellschaft: Neue Wege für die Zukunft.`
-- `/ann/kurzueb5.html` → `station rundgaenge/erste-annaeherung/netzwerk-der-wissensstaedte`: 85.7% Abdeckung, 1 von 7 Sätzen fehlen — Ausnahme: Die Quelle schließt mit dem Rücklink-Satz "Zurück zu den Stadtrundgängen" — Seitenchrome, ersetzt durch die echte Rundgang-Navigation, nicht in den Textkörper übernommen.
+- `/ann/kurzueb5.html` → `station wissensstadt/rundgaenge/erste-annaeherung/netzwerk-der-wissensstaedte`: 85.7% Abdeckung, 1 von 7 Sätzen fehlen — Ausnahme: Die Quelle schließt mit dem Rücklink-Satz "Zurück zu den Stadtrundgängen" — Seitenchrome, ersetzt durch die echte Rundgang-Navigation, nicht in den Textkörper übernommen.
   - `Zurück zu den Stadtrundgängen`
-- `/ann/viertel0.html` → `zentrum stadt/zentrum`: 8.3% Abdeckung, 44 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
+- `/ann/viertel0.html` → `zentrum wissensstadt/stadt/zentrum`: 8.3% Abdeckung, 44 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
   - `Xenia, die Wissensstadt am Wege in die Informationsgesellschaft ist in ihrer Systematik in acht Stadtviertel mit einem Zentrum angelegt.`
   - `In dieser fraktalen Anlage ermöglicht die Wissensstadt gleichzeitiges Arbeiten zu einem Thema oder mehreren Themen unter verschiedenen Gesichtspunkten und mit verschiedenen Methoden und Zielsetzungen, angelegt in den jeweiligen Szenarien.`
   - `Dem Zentrum kommt hierbei die Aufgabe der Koordination der einzelnen Arbeitsvorgänge zu.`
@@ -541,7 +541,7 @@ None.
   - `Prozeßansatz: Chancen denken lernen!`
   - `Konzeptionelle Hinweise: Die X-förmige Anlage der Alleen, der Allee der Initiativen, Ideen und Inspirationen (von links unten nach rechts oben) und der Allee der Konsequenzen und Bedenken symbolisiert den notwendigen Abstimmprozeß auf der Ebene der Führung bezüglich der Erwartungen zu Märkten und Geschäften, Bestrebungen zu Produkten und Leistungen und der Verfügbarkeit von Ressourcen.`
   - `Prozeßdokument: unternehmerisches Programm Gestaltungs- und Nutzungspotential Wahrung der komparativen Vorteile im internationalen Wettbewerb Gestaltungsschwerpunkt für die Konzeption von Wissensstädten Perspektive: Förderung der Effektivität und Effizienz von Innovationen durch Wandel der Unternehmens- und Innovationskultur Prozeßansatz: Freiraum für Gedanken schaffen!`
-- `/ann/viertel1.html` → `viertel stadt/annaeherung`: 10.4% Abdeckung, 43 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
+- `/ann/viertel1.html` → `viertel wissensstadt/stadt/annaeherung`: 10.4% Abdeckung, 43 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
   - `Xenia, die Wissensstadt am Wege in die Informationsgesellschaft ist in ihrer Systematik in acht Stadtviertel mit einem Zentrum angelegt.`
   - `In dieser fraktalen Anlage ermöglicht die Wissensstadt gleichzeitiges Arbeiten zu einem Thema oder mehreren Themen unter verschiedenen Gesichtspunkten und mit verschiedenen Methoden und Zielsetzungen, angelegt in den jeweiligen Szenarien.`
   - `Dem Zentrum kommt hierbei die Aufgabe der Koordination der einzelnen Arbeitsvorgänge zu.`
@@ -585,7 +585,7 @@ None.
   - `Konzeptionelle Hinweise: Das im Stadtplan ausgewiesene, scheinbar leere Zentrum, der Agora der Polis vergleichbar, ist der aktuelle Treffpunkt einer Gruppe, die Freiraum braucht, um fundamentale Innovationen erschließen zu können.`
   - `Dort trifft sie Verabredungen über die Gestaltung des Arbeitsprozesses und schwärmt dann in die Stadtviertel aus, um spezifische Aufgabenstellungen in kleinen Gruppen und auch einzeln zu bearbeiten.`
   - `Prozeßdokument: Arbeits- und Vorgehensplanung Gestaltungs- und Nutzungspotential`
-- `/ann/viertel2.html` → `viertel stadt/maerkte-kooperation`: 14.6% Abdeckung, 41 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
+- `/ann/viertel2.html` → `viertel wissensstadt/stadt/maerkte-kooperation`: 14.6% Abdeckung, 41 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
   - `Xenia, die Wissensstadt am Wege in die Informationsgesellschaft ist in ihrer Systematik in acht Stadtviertel mit einem Zentrum angelegt.`
   - `In dieser fraktalen Anlage ermöglicht die Wissensstadt gleichzeitiges Arbeiten zu einem Thema oder mehreren Themen unter verschiedenen Gesichtspunkten und mit verschiedenen Methoden und Zielsetzungen, angelegt in den jeweiligen Szenarien.`
   - `Dem Zentrum kommt hierbei die Aufgabe der Koordination der einzelnen Arbeitsvorgänge zu.`
@@ -627,7 +627,7 @@ None.
   - `Konzeptionelle Hinweise: Das im Stadtplan ausgewiesene, scheinbar leere Zentrum, der Agora der Polis vergleichbar, ist der aktuelle Treffpunkt einer Gruppe, die Freiraum braucht, um fundamentale Innovationen erschließen zu können.`
   - `Dort trifft sie Verabredungen über die Gestaltung des Arbeitsprozesses und schwärmt dann in die Stadtviertel aus, um spezifische Aufgabenstellungen in kleinen Gruppen und auch einzeln zu bearbeiten.`
   - `Prozeßdokument: Arbeits- und Vorgehensplanung Gestaltungs- und Nutzungspotential`
-- `/ann/viertel3.html` → `viertel stadt/kontexte`: 10.4% Abdeckung, 43 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
+- `/ann/viertel3.html` → `viertel wissensstadt/stadt/kontexte`: 10.4% Abdeckung, 43 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
   - `Xenia, die Wissensstadt am Wege in die Informationsgesellschaft ist in ihrer Systematik in acht Stadtviertel mit einem Zentrum angelegt.`
   - `In dieser fraktalen Anlage ermöglicht die Wissensstadt gleichzeitiges Arbeiten zu einem Thema oder mehreren Themen unter verschiedenen Gesichtspunkten und mit verschiedenen Methoden und Zielsetzungen, angelegt in den jeweiligen Szenarien.`
   - `Dem Zentrum kommt hierbei die Aufgabe der Koordination der einzelnen Arbeitsvorgänge zu.`
@@ -671,7 +671,7 @@ None.
   - `Konzeptionelle Hinweise: Das im Stadtplan ausgewiesene, scheinbar leere Zentrum, der Agora der Polis vergleichbar, ist der aktuelle Treffpunkt einer Gruppe, die Freiraum braucht, um fundamentale Innovationen erschließen zu können.`
   - `Dort trifft sie Verabredungen über die Gestaltung des Arbeitsprozesses und schwärmt dann in die Stadtviertel aus, um spezifische Aufgabenstellungen in kleinen Gruppen und auch einzeln zu bearbeiten.`
   - `Prozeßdokument: Arbeits- und Vorgehensplanung Gestaltungs- und Nutzungspotential`
-- `/ann/viertel4.html` → `viertel stadt/inszenierung`: 10.4% Abdeckung, 43 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
+- `/ann/viertel4.html` → `viertel wissensstadt/stadt/inszenierung`: 10.4% Abdeckung, 43 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
   - `Xenia, die Wissensstadt am Wege in die Informationsgesellschaft ist in ihrer Systematik in acht Stadtviertel mit einem Zentrum angelegt.`
   - `In dieser fraktalen Anlage ermöglicht die Wissensstadt gleichzeitiges Arbeiten zu einem Thema oder mehreren Themen unter verschiedenen Gesichtspunkten und mit verschiedenen Methoden und Zielsetzungen, angelegt in den jeweiligen Szenarien.`
   - `Dem Zentrum kommt hierbei die Aufgabe der Koordination der einzelnen Arbeitsvorgänge zu.`
@@ -715,7 +715,7 @@ None.
   - `Konzeptionelle Hinweise: Das im Stadtplan ausgewiesene, scheinbar leere Zentrum, der Agora der Polis vergleichbar, ist der aktuelle Treffpunkt einer Gruppe, die Freiraum braucht, um fundamentale Innovationen erschließen zu können.`
   - `Dort trifft sie Verabredungen über die Gestaltung des Arbeitsprozesses und schwärmt dann in die Stadtviertel aus, um spezifische Aufgabenstellungen in kleinen Gruppen und auch einzeln zu bearbeiten.`
   - `Prozeßdokument: Arbeits- und Vorgehensplanung Gestaltungs- und Nutzungspotential`
-- `/ann/viertel5.html` → `viertel stadt/zukunft`: 16.7% Abdeckung, 40 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
+- `/ann/viertel5.html` → `viertel wissensstadt/stadt/zukunft`: 16.7% Abdeckung, 40 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
   - `Xenia, die Wissensstadt am Wege in die Informationsgesellschaft ist in ihrer Systematik in acht Stadtviertel mit einem Zentrum angelegt.`
   - `In dieser fraktalen Anlage ermöglicht die Wissensstadt gleichzeitiges Arbeiten zu einem Thema oder mehreren Themen unter verschiedenen Gesichtspunkten und mit verschiedenen Methoden und Zielsetzungen, angelegt in den jeweiligen Szenarien.`
   - `Dem Zentrum kommt hierbei die Aufgabe der Koordination der einzelnen Arbeitsvorgänge zu.`
@@ -756,7 +756,7 @@ None.
   - `Konzeptionelle Hinweise: Das im Stadtplan ausgewiesene, scheinbar leere Zentrum, der Agora der Polis vergleichbar, ist der aktuelle Treffpunkt einer Gruppe, die Freiraum braucht, um fundamentale Innovationen erschließen zu können.`
   - `Dort trifft sie Verabredungen über die Gestaltung des Arbeitsprozesses und schwärmt dann in die Stadtviertel aus, um spezifische Aufgabenstellungen in kleinen Gruppen und auch einzeln zu bearbeiten.`
   - `Prozeßdokument: Arbeits- und Vorgehensplanung Gestaltungs- und Nutzungspotential`
-- `/ann/viertel6.html` → `viertel stadt/wertschoepfung`: 6.3% Abdeckung, 45 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern. Die Zeile "Geschäfte: Content-Business, Equipmentgeschäft, Systemgeschäft, Transfergeschäft Marktarenen: …" trägt im Quelltext zwischen "Transfergeschäft" und "Marktarenen:" kein Satzzeichen und verschmilzt im naiven Satztrenner zu einem Lauftext-Satz, den der Quelltext so nicht noch einmal bildet; die Wörter selbst stehen unverändert im Zieltext.
+- `/ann/viertel6.html` → `viertel wissensstadt/stadt/wertschoepfung`: 6.3% Abdeckung, 45 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern. Die Zeile "Geschäfte: Content-Business, Equipmentgeschäft, Systemgeschäft, Transfergeschäft Marktarenen: …" trägt im Quelltext zwischen "Transfergeschäft" und "Marktarenen:" kein Satzzeichen und verschmilzt im naiven Satztrenner zu einem Lauftext-Satz, den der Quelltext so nicht noch einmal bildet; die Wörter selbst stehen unverändert im Zieltext.
   - `Xenia, die Wissensstadt am Wege in die Informationsgesellschaft ist in ihrer Systematik in acht Stadtviertel mit einem Zentrum angelegt.`
   - `In dieser fraktalen Anlage ermöglicht die Wissensstadt gleichzeitiges Arbeiten zu einem Thema oder mehreren Themen unter verschiedenen Gesichtspunkten und mit verschiedenen Methoden und Zielsetzungen, angelegt in den jeweiligen Szenarien.`
   - `Dem Zentrum kommt hierbei die Aufgabe der Koordination der einzelnen Arbeitsvorgänge zu.`
@@ -802,7 +802,7 @@ None.
   - `Konzeptionelle Hinweise: Das im Stadtplan ausgewiesene, scheinbar leere Zentrum, der Agora der Polis vergleichbar, ist der aktuelle Treffpunkt einer Gruppe, die Freiraum braucht, um fundamentale Innovationen erschließen zu können.`
   - `Dort trifft sie Verabredungen über die Gestaltung des Arbeitsprozesses und schwärmt dann in die Stadtviertel aus, um spezifische Aufgabenstellungen in kleinen Gruppen und auch einzeln zu bearbeiten.`
   - `Prozeßdokument: Arbeits- und Vorgehensplanung Gestaltungs- und Nutzungspotential`
-- `/ann/viertel7.html` → `viertel stadt/potenziale`: 8.3% Abdeckung, 44 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
+- `/ann/viertel7.html` → `viertel wissensstadt/stadt/potenziale`: 8.3% Abdeckung, 44 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
   - `Xenia, die Wissensstadt am Wege in die Informationsgesellschaft ist in ihrer Systematik in acht Stadtviertel mit einem Zentrum angelegt.`
   - `In dieser fraktalen Anlage ermöglicht die Wissensstadt gleichzeitiges Arbeiten zu einem Thema oder mehreren Themen unter verschiedenen Gesichtspunkten und mit verschiedenen Methoden und Zielsetzungen, angelegt in den jeweiligen Szenarien.`
   - `Dem Zentrum kommt hierbei die Aufgabe der Koordination der einzelnen Arbeitsvorgänge zu.`
@@ -847,7 +847,7 @@ None.
   - `Konzeptionelle Hinweise: Das im Stadtplan ausgewiesene, scheinbar leere Zentrum, der Agora der Polis vergleichbar, ist der aktuelle Treffpunkt einer Gruppe, die Freiraum braucht, um fundamentale Innovationen erschließen zu können.`
   - `Dort trifft sie Verabredungen über die Gestaltung des Arbeitsprozesses und schwärmt dann in die Stadtviertel aus, um spezifische Aufgabenstellungen in kleinen Gruppen und auch einzeln zu bearbeiten.`
   - `Prozeßdokument: Arbeits- und Vorgehensplanung Gestaltungs- und Nutzungspotential`
-- `/ann/viertel8.html` → `viertel stadt/fuehrung`: 6.3% Abdeckung, 45 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
+- `/ann/viertel8.html` → `viertel wissensstadt/stadt/fuehrung`: 6.3% Abdeckung, 45 von 48 Sätzen fehlen — Ausnahme: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.
   - `Xenia, die Wissensstadt am Wege in die Informationsgesellschaft ist in ihrer Systematik in acht Stadtviertel mit einem Zentrum angelegt.`
   - `In dieser fraktalen Anlage ermöglicht die Wissensstadt gleichzeitiges Arbeiten zu einem Thema oder mehreren Themen unter verschiedenen Gesichtspunkten und mit verschiedenen Methoden und Zielsetzungen, angelegt in den jeweiligen Szenarien.`
   - `Dem Zentrum kommt hierbei die Aufgabe der Koordination der einzelnen Arbeitsvorgänge zu.`
@@ -893,7 +893,7 @@ None.
   - `Konzeptionelle Hinweise: Das im Stadtplan ausgewiesene, scheinbar leere Zentrum, der Agora der Polis vergleichbar, ist der aktuelle Treffpunkt einer Gruppe, die Freiraum braucht, um fundamentale Innovationen erschließen zu können.`
   - `Dort trifft sie Verabredungen über die Gestaltung des Arbeitsprozesses und schwärmt dann in die Stadtviertel aus, um spezifische Aufgabenstellungen in kleinen Gruppen und auch einzeln zu bearbeiten.`
   - `Prozeßdokument: Arbeits- und Vorgehensplanung Gestaltungs- und Nutzungspotential`
-- `/ann/viertel9.html` → `seite stadt`: 12.5% Abdeckung, 42 von 48 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx fasst 10 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/ann/viertel9.html` → `seite wissensstadt/stadt`: 12.5% Abdeckung, 42 von 48 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx fasst 10 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `Prozeßansatz: Probleme, Ideen und Bedürfnisse sind die klassischen Anreger für Innovationen.`
   - `Konzeptionelle Hinweise: An der S-förmigen Allee der Zukunft entlang haben Besucher Gelegenheit, die Erfordernisse des gesellschaftlichen Wandels und die Gestaltungsfelder der Informationsgesellschaft kennenzulernen.`
   - `Sie können mit den für Innovationen Verantwortlichen in erste Diskussionen eintreten und ihre Anregungen und Vorschläge, aber auch ihre Besorgnisse und Befürchtungen einspeisen.`
@@ -936,12 +936,12 @@ None.
   - `Konzeptionelle Hinweise: Das im Stadtplan ausgewiesene, scheinbar leere Zentrum, der Agora der Polis vergleichbar, ist der aktuelle Treffpunkt einer Gruppe, die Freiraum braucht, um fundamentale Innovationen erschließen zu können.`
   - `Dort trifft sie Verabredungen über die Gestaltung des Arbeitsprozesses und schwärmt dann in die Stadtviertel aus, um spezifische Aufgabenstellungen in kleinen Gruppen und auch einzeln zu bearbeiten.`
   - `Prozeßdokument: Arbeits- und Vorgehensplanung Gestaltungs- und Nutzungspotential`
-- `/fue/fuestart.html` → `viertel stadt/fuehrung`: 95% Abdeckung, 1 von 20 Sätzen fehlen — Ausnahme: Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann.
+- `/fue/fuestart.html` → `viertel wissensstadt/stadt/fuehrung`: 95% Abdeckung, 1 von 20 Sätzen fehlen — Ausnahme: Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann.
   - `Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:`
-- `/fue/netzw0.html` → `ereignis chronik/erlangen-1997`: 33.3% Abdeckung, 2 von 3 Sätzen fehlen — Ausnahme: Die Quelle nennt Zeitraum, Ort und Anlass der Veranstaltung ("11.-30. Juni 1997 Heinrich-Lades-Halle Erlangen. Eine Veranstaltung der Siemens AG zur 150-Jahrfeier.") in einem Satz; im Ziel stehen dieselben Angaben strukturiert in den Frontmatter-Feldern zeitraum/ort/veranstalter/anlass, nicht im Textkörper.
+- `/fue/netzw0.html` → `ereignis wissensstadt/chronik/erlangen-1997`: 33.3% Abdeckung, 2 von 3 Sätzen fehlen — Ausnahme: Die Quelle nennt Zeitraum, Ort und Anlass der Veranstaltung ("11.-30. Juni 1997 Heinrich-Lades-Halle Erlangen. Eine Veranstaltung der Siemens AG zur 150-Jahrfeier.") in einem Satz; im Ziel stehen dieselben Angaben strukturiert in den Frontmatter-Feldern zeitraum/ort/veranstalter/anlass, nicht im Textkörper.
   - `-30.`
   - `Juni 1997 Heinrich-Lades-Halle Erlangen.`
-- `/ins/aufstz0.html` → `dossier bibliothek/dossiers/praesentationen`: 88.9% Abdeckung, 8 von 72 Sätzen fehlen — Ausnahme: Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden.
+- `/ins/aufstz0.html` → `dossier wissensstadt/bibliothek/dossiers/praesentationen`: 88.9% Abdeckung, 8 von 72 Sätzen fehlen — Ausnahme: Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden.
   - `— Kundenveranstaltung SNI für "Bund Länder und Kommunen", Radebeul 1995.`
   - `— Deutscher Wirtschaftsingenieurtag, München 1995.`
   - `Politik, Wirtschaft und Wissenschaft im Dialog — in: Weimarer Umwelttage, 1995.`
@@ -950,24 +950,24 @@ None.
   - `— Vortrag beim VDI/VDE München, 29.`
   - `— München 1985.`
   - `(Volkmann, 1985) - XENIA, Wissensstadt am Wege zur Informationsgesellschaft — Beilage zum Informationsblat [sic] zfe-aktuell der Zentralabteilung Forschung und Entwicklung, Ausgabe 28/2-1995, München 1995.`
-- `/ins/cebit0.html` → `dossierEintrag bibliothek/dossiers/xenia-auf-der-cebit-95/cebit0`: 71.4% Abdeckung, 6 von 21 Sätzen fehlen — Ausnahme: Die Quelle bindet ihr(e) Inhaltsbild(er) über `<Illu>` ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor, darum entfallen Import-Zeile und Tag(s) ersatzlos. Die Quelle listet zudem zwei Linklisten zu den übrigen fünf Seiten dieser Gruppe — reine Navigation, keine eigene Prosa, darum ebenfalls nicht übernommen. Die beiden Linklisten am Ende tragen je Eintrag einen Teaser; Linkliste und Teaser sind Navigation und stehen nicht im Textkörper. Die Teaser einzeln: »- Die Stadt als Schaufenster — Die komplexer werdende Welt in der vertrauten Struktur der Stadt - Die Zyklen des Kondratieff — An der Schwelle zum Informationszeitalter: Epochale Herausforderungen - neue Lösungen!« »- Ateliers für Innovatoren — Neues Denken in kommunikativen Architekturen - Das Ensemble der Medien — Zukunft gestalten.« »Die Integration der Medien-, Informations- und Kommunikationstechnik nutzen - Kulturen des Wissens — Die Welt der Zukunft in aktuellen und virtuellen Realitäten erleben!« »Eine interaktive Gestaltung des Medieninstituts Berlin.« »- Impressionen von der Messe — Atmosphähre [sic] und Menschen in einer Stätte der Begegnung - Stimmen zu Xenia — Reaktionen der Presse auf die Ausstellung.« »- Das Goldene Buch der Stadt Xenia — Erste Einträge in das Gästebuch der Wissensstadt - Rückblick auf die Ausstellung — Eine Dokumentaion [sic] der Austellung [sic] als Beiblatt zur Informationsschrift "ZFE-aktuell" der Siemens AG«
+- `/ins/cebit0.html` → `dossierEintrag wissensstadt/bibliothek/dossiers/xenia-auf-der-cebit-95/cebit0`: 71.4% Abdeckung, 6 von 21 Sätzen fehlen — Ausnahme: Die Quelle bindet ihr(e) Inhaltsbild(er) über `<Illu>` ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor, darum entfallen Import-Zeile und Tag(s) ersatzlos. Die Quelle listet zudem zwei Linklisten zu den übrigen fünf Seiten dieser Gruppe — reine Navigation, keine eigene Prosa, darum ebenfalls nicht übernommen. Die beiden Linklisten am Ende tragen je Eintrag einen Teaser; Linkliste und Teaser sind Navigation und stehen nicht im Textkörper. Die Teaser einzeln: »- Die Stadt als Schaufenster — Die komplexer werdende Welt in der vertrauten Struktur der Stadt - Die Zyklen des Kondratieff — An der Schwelle zum Informationszeitalter: Epochale Herausforderungen - neue Lösungen!« »- Ateliers für Innovatoren — Neues Denken in kommunikativen Architekturen - Das Ensemble der Medien — Zukunft gestalten.« »Die Integration der Medien-, Informations- und Kommunikationstechnik nutzen - Kulturen des Wissens — Die Welt der Zukunft in aktuellen und virtuellen Realitäten erleben!« »Eine interaktive Gestaltung des Medieninstituts Berlin.« »- Impressionen von der Messe — Atmosphähre [sic] und Menschen in einer Stätte der Begegnung - Stimmen zu Xenia — Reaktionen der Presse auf die Ausstellung.« »- Das Goldene Buch der Stadt Xenia — Erste Einträge in das Gästebuch der Wissensstadt - Rückblick auf die Ausstellung — Eine Dokumentaion [sic] der Austellung [sic] als Beiblatt zur Informationsschrift "ZFE-aktuell" der Siemens AG«
   - `- Die Stadt als Schaufenster — Die komplexer werdende Welt in der vertrauten Struktur der Stadt - Die Zyklen des Kondratieff — An der Schwelle zum Informationszeitalter: Epochale Herausforderungen - neue Lösungen!`
   - `- Ateliers für Innovatoren — Neues Denken in kommunikativen Architekturen - Das Ensemble der Medien — Zukunft gestalten.`
   - `Die Integration der Medien-, Informations- und Kommunikationstechnik nutzen - Kulturen des Wissens — Die Welt der Zukunft in aktuellen und virtuellen Realitäten erleben!`
   - `Eine interaktive Gestaltung des Medieninstituts Berlin.`
   - `- Impressionen von der Messe — Atmosphähre [sic] und Menschen in einer Stätte der Begegnung - Stimmen zu Xenia — Reaktionen der Presse auf die Ausstellung.`
   - `- Das Goldene Buch der Stadt Xenia — Erste Einträge in das Gästebuch der Wissensstadt - Rückblick auf die Ausstellung — Eine Dokumentaion [sic] der Austellung [sic] als Beiblatt zur Informationsschrift "ZFE-aktuell" der Siemens AG`
-- `/ins/cebit2.html` → `dossierEintrag bibliothek/dossiers/xenia-auf-der-cebit-95/cebit2`: 94.3% Abdeckung, 2 von 35 Sätzen fehlen — Ausnahme: Die Quelle bindet ihr(e) Inhaltsbild(er) über `<Illu>` ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor, darum entfallen Import-Zeile und Tag(s) ersatzlos. Die Quelle vermerkt an zwei Stellen zudem selbst, dass das jeweilige Bild in der Quelle nicht mehr abrufbar ist — ein Hinweis auf die alte Quelle selbst, keine XENIA-Prosa von 1996, darum ebenfalls nicht übernommen. Der Hinweis der Quelle auf ihr nicht mehr abrufbares Bild lautet: »Die Abbildung ist in der Quelle nicht mehr abrufbar.« »Die Abbildung ist in der Quelle nicht mehr abrufbar.«
+- `/ins/cebit2.html` → `dossierEintrag wissensstadt/bibliothek/dossiers/xenia-auf-der-cebit-95/cebit2`: 94.3% Abdeckung, 2 von 35 Sätzen fehlen — Ausnahme: Die Quelle bindet ihr(e) Inhaltsbild(er) über `<Illu>` ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor, darum entfallen Import-Zeile und Tag(s) ersatzlos. Die Quelle vermerkt an zwei Stellen zudem selbst, dass das jeweilige Bild in der Quelle nicht mehr abrufbar ist — ein Hinweis auf die alte Quelle selbst, keine XENIA-Prosa von 1996, darum ebenfalls nicht übernommen. Der Hinweis der Quelle auf ihr nicht mehr abrufbares Bild lautet: »Die Abbildung ist in der Quelle nicht mehr abrufbar.« »Die Abbildung ist in der Quelle nicht mehr abrufbar.«
   - `Die Abbildung ist in der Quelle nicht mehr abrufbar.`
   - `Die Abbildung ist in der Quelle nicht mehr abrufbar.`
-- `/ins/insstart.html` → `viertel stadt/inszenierung`: 60% Abdeckung, 6 von 15 Sätzen fehlen — Ausnahme: Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich Medienspiegel- und Präsentations-Rubriken (Meilensteine, Zeitungsberichte, Fernsehen und Radio, Internet, Xenia in der Beschreibung, CeBIT, Telepolis) als Linkliste – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Der Hinweis der Quellkopie auf die ins Archiv migrierten Präsentationen ist ein Vermerk der Migration, keine XENIA-Prosa von 1996; die Rubrikenliste mit ihren Teasern ist Navigation. Beides steht nicht im Textkörper, einzeln: »Die Präsentationen von Xenia (u.« »html verwies, sind als datiertes Quellmaterial (rund um den öffentlichen Durchbruch 1995/96, mit Medienspiegel-Belegen von 1991 bis 1997) in xeniapolis/archiv/ migriert, nicht hier im laufenden Stadtviertel.« »Mit Unterstützung der Medien, durch Vorträge, Korrespondenzen und Kontakte hat sich ein Prozeß entfaltet, in dem mehr und mehr Interessenten einbezogen werden: Meilensteine Langsame, aber stetige Schritte zur öffentlichen Präsentation Zeitungsberichte Xenia im Spiegel der Presse.« »Fernsehen und Radio Berichte über Xenia in Fernsehen und Radio Internet Webseiten, die sich auf die Wissenstadt beziehen Xenia in der Beschreibung Veröffentlichungen von Dr.« »Helmut Volkmann zum Themenkreis "Die Wiederbelebung der Polis mit den Städten des Wissens als Stätten der Begegnung" Xenia auf der CeBIT'95 Ausstellung zum Thema "Städte des Wissens als Stätten der Begegnung" im Rahmen der Ausstellung "Chancen 2000 - Computer, Kommunikation und Umwelt" in Halle 15 auf der CeBIT '95 Xenia in Telepolis Eine erste vernetzte Repäsentation [sic] der Wissensstadt im Rahmen von "Telepolis - Ausstellung und Symposium über die interaktive und vernetzte Stadt" in Luxemburg.«
+- `/ins/insstart.html` → `viertel wissensstadt/stadt/inszenierung`: 60% Abdeckung, 6 von 15 Sätzen fehlen — Ausnahme: Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich Medienspiegel- und Präsentations-Rubriken (Meilensteine, Zeitungsberichte, Fernsehen und Radio, Internet, Xenia in der Beschreibung, CeBIT, Telepolis) als Linkliste – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Der Hinweis der Quellkopie auf die ins Archiv migrierten Präsentationen ist ein Vermerk der Migration, keine XENIA-Prosa von 1996; die Rubrikenliste mit ihren Teasern ist Navigation. Beides steht nicht im Textkörper, einzeln: »Die Präsentationen von Xenia (u.« »html verwies, sind als datiertes Quellmaterial (rund um den öffentlichen Durchbruch 1995/96, mit Medienspiegel-Belegen von 1991 bis 1997) in xeniapolis/archiv/ migriert, nicht hier im laufenden Stadtviertel.« »Mit Unterstützung der Medien, durch Vorträge, Korrespondenzen und Kontakte hat sich ein Prozeß entfaltet, in dem mehr und mehr Interessenten einbezogen werden: Meilensteine Langsame, aber stetige Schritte zur öffentlichen Präsentation Zeitungsberichte Xenia im Spiegel der Presse.« »Fernsehen und Radio Berichte über Xenia in Fernsehen und Radio Internet Webseiten, die sich auf die Wissenstadt beziehen Xenia in der Beschreibung Veröffentlichungen von Dr.« »Helmut Volkmann zum Themenkreis "Die Wiederbelebung der Polis mit den Städten des Wissens als Stätten der Begegnung" Xenia auf der CeBIT'95 Ausstellung zum Thema "Städte des Wissens als Stätten der Begegnung" im Rahmen der Ausstellung "Chancen 2000 - Computer, Kommunikation und Umwelt" in Halle 15 auf der CeBIT '95 Xenia in Telepolis Eine erste vernetzte Repäsentation [sic] der Wissensstadt im Rahmen von "Telepolis - Ausstellung und Symposium über die interaktive und vernetzte Stadt" in Luxemburg.«
   - `Die Präsentationen von Xenia (u.`
   - `html verwies, sind als datiertes Quellmaterial (rund um den öffentlichen Durchbruch 1995/96, mit Medienspiegel-Belegen von 1991 bis 1997) in xeniapolis/archiv/ migriert, nicht hier im laufenden Stadtviertel.`
   - `Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt: Die Wiederbelebung der Polis: Gemeinsam für mehr Lebensqualität wirken!`
   - `Mit Unterstützung der Medien, durch Vorträge, Korrespondenzen und Kontakte hat sich ein Prozeß entfaltet, in dem mehr und mehr Interessenten einbezogen werden: Meilensteine Langsame, aber stetige Schritte zur öffentlichen Präsentation Zeitungsberichte Xenia im Spiegel der Presse.`
   - `Fernsehen und Radio Berichte über Xenia in Fernsehen und Radio Internet Webseiten, die sich auf die Wissenstadt beziehen Xenia in der Beschreibung Veröffentlichungen von Dr.`
   - `Helmut Volkmann zum Themenkreis "Die Wiederbelebung der Polis mit den Städten des Wissens als Stätten der Begegnung" Xenia auf der CeBIT'95 Ausstellung zum Thema "Städte des Wissens als Stätten der Begegnung" im Rahmen der Ausstellung "Chancen 2000 - Computer, Kommunikation und Umwelt" in Halle 15 auf der CeBIT '95 Xenia in Telepolis Eine erste vernetzte Repäsentation [sic] der Wissensstadt im Rahmen von "Telepolis - Ausstellung und Symposium über die interaktive und vernetzte Stadt" in Luxemburg.`
-- `/ins/meilen0.html` → `dossierEintrag bibliothek/dossiers/xenia-im-spiegel-der-presse/meilen0`: 22.4% Abdeckung, 52 von 67 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/archiv/medienspiegel.mdx fasst 4 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/ins/meilen0.html` → `dossierEintrag wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/meilen0`: 22.4% Abdeckung, 52 von 67 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/archiv/medienspiegel.mdx fasst 4 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `Seit der Entstehung der Idee von der Wissensstadt Xenia erschienen verschiedene Zeitungsartikel über die Wissensstadt Xenia und ihren Initiator Helmut Volkmann.`
   - `96 - Mit Bauklötzen aus der Krise - Freidenker mit Festanstellung sinnt über neue Wege in die Zukunft nach.`
   - `/2.`
@@ -1020,7 +1020,7 @@ None.
   - `Vortrag und Gespräch mit Dr.`
   - `Helmut Volkmann am 2.`
   - `Juni 1996 in Chemnitz.`
-- `/ins/radio0.html` → `dossierEintrag bibliothek/dossiers/xenia-im-spiegel-der-presse/radio0`: 10.4% Abdeckung, 60 von 67 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/archiv/medienspiegel.mdx fasst 4 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/ins/radio0.html` → `dossierEintrag wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/radio0`: 10.4% Abdeckung, 60 von 67 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/archiv/medienspiegel.mdx fasst 4 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `Der Grundstein zur Idee wurde 1991 mit einer fiktiven Meldung lanciert.`
   - `Die Baustelle war eröffnet.`
   - `Eine Skizze wurde veröffentlicht (Zukünfte 4/92): Der "Spinner vom Dienst" erfuhr Resonanz (Tempo, Liebig, Manager Magazin).`
@@ -1081,7 +1081,7 @@ None.
   - `Vortrag und Gespräch mit Dr.`
   - `Helmut Volkmann am 2.`
   - `Juni 1996 in Chemnitz.`
-- `/ins/telepol0.html` → `dossier bibliothek/dossiers/xenia-in-telepolis-95`: 4.3% Abdeckung, 22 von 23 Sätzen fehlen — Ausnahme: Die Quelldatei ist die eigene Migrationsübersicht des alten Repos über sein Archiv (Rechtschreib- und [sic]-Konvention, nicht übernommene Seiten, fehlende Bilder) — keine XENIA-Prosa von 1996. Das Dossier beschreibt dieselben Fakten in eigenen Worten, nicht wortgetreu übernommen. Die Quelldatei besteht ganz aus diesen Sätzen, einer Beschreibung der Migration; keiner davon ist XENIA-Prosa von 1996, keiner steht wortgleich im Dossier: »1995 präsentierte sich Xenia in Telepolis - Ausstellung und Symposium über die interaktive und vernetzte Stadt in Luxemburg mit einer ersten vernetzten Repräsentation der Wissensstadt.« »de/telepol/ liegt ein eigener Seitenbaum, dessen Startseite mit dem Satz "...« »zu Gast bei Telepolis" grüßt.« »Er enthält Leitbild, Themenschwerpunkte, Wissensarchitekturen, die neun Stadtviertel, Projekthistorie und Messerückblick.« »Die Projekthistorie reicht bis zur CeBit home '96 im August 1996 und blickt auf die EXPO 2000 voraus.« »Die Seiten sind wörtlich übernommen, mit der Rechtschreibung der Vorlage (etwa "muß").« »Offensichtliche Fehler der Vorlage bleiben stehen und sind mit [sic] markiert.« »- Willkommen bei Xenia: die Startseite mit dem Telepolis-Gruß.« »- Übersicht: das Menü mit den neun Einstiegen.« »- XENIA, Wissensstadt am Wege zur Informationsgesellschaft: Ansatz und Stadtplan der Wissensstadt.« »- Netzwerk für Innovatoren: Projekthistorie, Messerückblick, Publikationen, Kooperationspartner und Gästebuch.« »- Das Netzwerk der Städte des Wissens: Xenia als Lern-, Werk- und Handelsstadt.« »- Das Leitbild: die Wiederbelebung der Polis: der Dialog zur Illustration "Aufbruch zum Kontinent der Lösungen".« »- Themenschwerpunkte: neun Schwerpunkte der Zukunftsgestaltung.« »- Wissensarchitekturen: zwölf Formen, Wissen anschaulich zu gestalten.« »- Kulturen des Wissens: die Computeranimation des MedienInstituts Berlin.« »- Eine programmatische Skizzierung der Informationsgesellschaft: Kondratieffs Zyklen und acht Thesen.« »- Atelier für Innovatoren: die Stätte der Begegnung für Innovatoren.« »- Die neun Stadtviertel: Annäherung, Kooperation, Kontext, Inszenierung, Zukunft, Wertschöpfung, Ressourcen, Führung und Zentrum.« »Von der Quelle fehlen die Seiten unter ~mib/agora/ ("Von der Agora zu Xenia") und die Detailseiten der Stadtviertel unter telepol/Stadtv/.« »de mit 404.« »gif) sind dort ebenfalls nicht mehr abrufbar; die betroffenen Seiten vermerken das.«
+- `/ins/telepol0.html` → `dossier wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95`: 4.3% Abdeckung, 22 von 23 Sätzen fehlen — Ausnahme: Die Quelldatei ist die eigene Migrationsübersicht des alten Repos über sein Archiv (Rechtschreib- und [sic]-Konvention, nicht übernommene Seiten, fehlende Bilder) — keine XENIA-Prosa von 1996. Das Dossier beschreibt dieselben Fakten in eigenen Worten, nicht wortgetreu übernommen. Die Quelldatei besteht ganz aus diesen Sätzen, einer Beschreibung der Migration; keiner davon ist XENIA-Prosa von 1996, keiner steht wortgleich im Dossier: »1995 präsentierte sich Xenia in Telepolis - Ausstellung und Symposium über die interaktive und vernetzte Stadt in Luxemburg mit einer ersten vernetzten Repräsentation der Wissensstadt.« »de/telepol/ liegt ein eigener Seitenbaum, dessen Startseite mit dem Satz "...« »zu Gast bei Telepolis" grüßt.« »Er enthält Leitbild, Themenschwerpunkte, Wissensarchitekturen, die neun Stadtviertel, Projekthistorie und Messerückblick.« »Die Projekthistorie reicht bis zur CeBit home '96 im August 1996 und blickt auf die EXPO 2000 voraus.« »Die Seiten sind wörtlich übernommen, mit der Rechtschreibung der Vorlage (etwa "muß").« »Offensichtliche Fehler der Vorlage bleiben stehen und sind mit [sic] markiert.« »- Willkommen bei Xenia: die Startseite mit dem Telepolis-Gruß.« »- Übersicht: das Menü mit den neun Einstiegen.« »- XENIA, Wissensstadt am Wege zur Informationsgesellschaft: Ansatz und Stadtplan der Wissensstadt.« »- Netzwerk für Innovatoren: Projekthistorie, Messerückblick, Publikationen, Kooperationspartner und Gästebuch.« »- Das Netzwerk der Städte des Wissens: Xenia als Lern-, Werk- und Handelsstadt.« »- Das Leitbild: die Wiederbelebung der Polis: der Dialog zur Illustration "Aufbruch zum Kontinent der Lösungen".« »- Themenschwerpunkte: neun Schwerpunkte der Zukunftsgestaltung.« »- Wissensarchitekturen: zwölf Formen, Wissen anschaulich zu gestalten.« »- Kulturen des Wissens: die Computeranimation des MedienInstituts Berlin.« »- Eine programmatische Skizzierung der Informationsgesellschaft: Kondratieffs Zyklen und acht Thesen.« »- Atelier für Innovatoren: die Stätte der Begegnung für Innovatoren.« »- Die neun Stadtviertel: Annäherung, Kooperation, Kontext, Inszenierung, Zukunft, Wertschöpfung, Ressourcen, Führung und Zentrum.« »Von der Quelle fehlen die Seiten unter ~mib/agora/ ("Von der Agora zu Xenia") und die Detailseiten der Stadtviertel unter telepol/Stadtv/.« »de mit 404.« »gif) sind dort ebenfalls nicht mehr abrufbar; die betroffenen Seiten vermerken das.«
   - `1995 präsentierte sich Xenia in Telepolis - Ausstellung und Symposium über die interaktive und vernetzte Stadt in Luxemburg mit einer ersten vernetzten Repräsentation der Wissensstadt.`
   - `de/telepol/ liegt ein eigener Seitenbaum, dessen Startseite mit dem Satz "...`
   - `zu Gast bei Telepolis" grüßt.`
@@ -1104,7 +1104,7 @@ None.
   - `Von der Quelle fehlen die Seiten unter ~mib/agora/ ("Von der Agora zu Xenia") und die Detailseiten der Stadtviertel unter telepol/Stadtv/.`
   - `de mit 404.`
   - `gif) sind dort ebenfalls nicht mehr abrufbar; die betroffenen Seiten vermerken das.`
-- `/ins/web0.html` → `dossierEintrag bibliothek/dossiers/xenia-im-spiegel-der-presse/web0`: 29.9% Abdeckung, 47 von 67 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/archiv/medienspiegel.mdx fasst 4 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/ins/web0.html` → `dossierEintrag wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/web0`: 29.9% Abdeckung, 47 von 67 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/archiv/medienspiegel.mdx fasst 4 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `Der Grundstein zur Idee wurde 1991 mit einer fiktiven Meldung lanciert.`
   - `Die Baustelle war eröffnet.`
   - `Eine Skizze wurde veröffentlicht (Zukünfte 4/92): Der "Spinner vom Dienst" erfuhr Resonanz (Tempo, Liebig, Manager Magazin).`
@@ -1152,7 +1152,7 @@ None.
   - `00 Uhr) - 24.`
   - `Mai 1996 — Norddeutscher Rundfunk.`
   - `00) Xenia ist bereits an verschiedenen Orten im Web vertreten bzw.`
-- `/ins/zeitun0.html` → `dossierEintrag bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun0`: 37.3% Abdeckung, 42 von 67 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/archiv/medienspiegel.mdx fasst 4 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/ins/zeitun0.html` → `dossierEintrag wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun0`: 37.3% Abdeckung, 42 von 67 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/archiv/medienspiegel.mdx fasst 4 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `Der Grundstein zur Idee wurde 1991 mit einer fiktiven Meldung lanciert.`
   - `Die Baustelle war eröffnet.`
   - `Eine Skizze wurde veröffentlicht (Zukünfte 4/92): Der "Spinner vom Dienst" erfuhr Resonanz (Tempo, Liebig, Manager Magazin).`
@@ -1195,7 +1195,7 @@ None.
   - `Vortrag und Gespräch mit Dr.`
   - `Helmut Volkmann am 2.`
   - `Juni 1996 in Chemnitz.`
-- `/kon/ewelt2.html` → `kapitel leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft`: 0.9% Abdeckung, 106 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/kon/ewelt2.html` → `kapitel wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft`: 0.9% Abdeckung, 106 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `Güter und Leistungen, die von den Gesellschaften erbracht und gebraucht werden, lassen sich in aufsteigender Reihenfolge der Bedürfnisbefriedigung - in Orientierung an der Maslow-Pyramide - in einem Trapezschema anordnen.`
   - `Jede Positionierung kann in einer weitergehenden Betrachtung nach Produktangeboten im Low-end (links) bis zum High-end (rechts) differenziert werden.`
   - `Eine vertikale, von links nach rechts wandernde, ggf.`
@@ -1302,580 +1302,7 @@ None.
   - `Wegbereiter sind vonnöten, um den neuen Markt zu erschließen und zu gestalten.`
   - `"alte Hasen" sollen Bewährtes in den Prozeß einbringen und Neues in die Pflege des kollektiv-kulturellen Gedächtnisses einbeziehen.`
   - `Das Zusammenwirken von Beteiligten und Betroffenen aus unterschiedlichen Wissenskukturen ist der beste Garant für den Durchbruch zu einer fundamentalen Innovation.`
-- `/kon/ewelt2a.html` → `abschnitt leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/spektrum-von-guetern-und-leistungen-in-der-gesellschaftlichen-entwicklung`: 15% Abdeckung, 91 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
-  - `Für einen fundamentalen Aufschwung und Aufbruch im Kondratieff-Zyklus müssen daher die Rahmenbedingungen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industriellen Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.`
-  - `Ein Kondratieff-Zyklus - benannt nach dem russischen Ökonomen - beschreibt eine wirtschaftliche Entwicklung von etwa 50 Jahren als Phase des Aufschwungs und Aufbruchs von etwa zwei bis drei Jahrzehnten, die nach dem Höhepunkt sich stabilisiert und auf höherem Niveau einschwingt.`
-  - `Der Aufschwung eines Kondratieff-Zyklus wird durch die breite Nutzung einiger großer, , sogenannter fundamentaler Innovationen geprägt, die über ein Netzwerk Breitenwirkung erlangen.`
-  - `In Stichworten: (1) Dampfmaschine; (2) Eisenbahn; (3) Elektrifizierung; (4) Auto und Elektronisierung; (5) Wissen und Information, Ökologie.`
-  - `Fundamentale Innovationen sind dadurch charakterisiert, daß zu Beginn des Zyklus die Vorstellungen zu möglichen Applikationen noch vage sind, ein Markt erschlossen werden muß und auch technisch neue Kombinationen - weitgehend jedoch auf bekannten Erfindungen basiert - erprobt werden müssen.`
-  - `Gefragt ist der Unternehmer, der bahnbrechende Erfindungen aufspürt, für große Applikationen zu nutzen und umzusetzen versteht (kurz: Erfinderunternehmer).`
-  - `In der Konsolidierungsphase dominiert eher der Manager-Unternehmer, der die Märkte ausschöpft und die Produkte durchrationalisiert.`
-  - `Diese Phase ist eher durch die inkrementalen Innovationen des Besser, Schneller, Kleiner und Billiger geprägt.`
-  - `Sie hat die Unternehmenskultur und Innovationskultur der letzten zwei Jahrzehnte geprägt und neigt sich dem Ende zu.`
-  - `Der bevorstehende Wechsel im Kondratieff-Zyklus ist während der Übergangsphase mit Risiken behaftet, bietet aber auch neue unternehmerische Chancen.`
-  - `Die Organisation muß sich dem "Wandel außen" durch "Wandel innen" anpassen (Unternehmenskultur).`
-  - `Die Erschließung fundamentaler Innovationen erfordert andere Methodiken und Systematiken als die Erarbeitung inkrementaler Innovationen (Innovationskultur).`
-  - `Der Unternehmer und Innovator muß von der Zukunft her in einem erweiterten Kontext denken und handeln.`
-  - `Deshalb ändert sich auch das Repertoire der Denk- und Arbeitsmethodiken.`
-  - `Der Unternehmer muß sich ein visionäres Vorfeld erschließen.`
-  - `Die Gesellschaften sind gut beraten, sich die Probleme, mit denen sie in den nächsten Jahrzehnten konfrontiert sein werden, in aller Eindringlichkeit vor Augen zu führen.`
-  - `Die Verantwortlichen müssen die Bevölkerung auch in verstärktem Umfange aufklären, damit unbequeme Wahrheiten verkraftet werden können.`
-  - `Eine deutliche Analyse zu den Herausforderungen der Zukunftsgestaltung hat Paul Kennedy mit seinem Buch "In Vorbereitung auf das 21.`
-  - `Jahrhundert" vorgelegt.`
-  - `Es lohnt, einigen seiner Gedankengänge zu folgen.`
-  - `Der Planet Erde, auf dem wir leben, ist von einer hauchdünnen Hülle umgeben.`
-  - `Sie ist durchlässig gegenüber den wärmenden Sonnenstrahlen und schütz zugleich vor unliebsamen Strahlungskomponenten.`
-  - `Abgesehen von dem damit verbundenen Wärmeaustausch ist die Erde ein geschlossenes System.`
-  - `Eine Beschädigung der Hülle gefährdet das Leben auf der Erde.`
-  - `Zt.`
-  - `etwa 5,6 Milliarden Menschen.`
-  - `Nach Schätzung der Wissenschaftler ist in den nächsten Jahrzehnten, etwa bis zum Jahr 2040, mit einem Anstieg auf 10 - 14 Milliarden Menschen zu rechnen.`
-  - `Bevölkerungsexplosion und Klima-/Umweltkatastrophe sind damit die größten Bedrohungen, denen die Menschheit je ausgesetzt war.`
-  - `Eine symbolische Veranschaulichung sagt mehr als Tausend Worte.`
-  - `Die Welt wird enger.`
-  - `Es müssen mehr Menschen auf dem gleichen Raum leben.`
-  - `Die Menschen kommen durch die technischen Entwicklungen auch in einen engeren Kontakt.`
-  - `Die bisher getrennt operierenden Regionen bilden "Eine Welt".`
-  - `Fehlentwicklungen in einer Region beschädigen auch das Leben in einer anderen.`
-  - `Unabhängig von unserem Wollen wird es "Eine Welt" werden.`
-  - `Unser Wollen ist jedoch ausschlaggebend dafür, ob es eine lebenswerte Welt bleibt, in vielen Regionen auch erst wird.`
-  - `Die Industrialisierung, die Entwicklung von der Manufaktur zur industriellen Produktion in rund 200 Jahren, etwa beginnend mit der Französischen Revolution, ging mit einem fundamentalen gesellschaftlichen Wandel einher.`
-  - `Die wirtschaftliche Entwicklung wurde durch vier große Innovationsschübe (Dampfmaschine, Eisenbahn, Elektrifizierung, Auto und Elektronik) mit einer Wirkung von jeweils etwa 50 Jahren, die sogenannten Kondratieff-Zyklen, geprägt, deren Übergang und Höhepunkt sich etwa zeitlich bestimmen lassen.`
-  - `Für die vier Zeiträume lassen sich korrespondierend wesentliche Konstellationen der gesellschaftlichen Entwicklung positionieren.`
-  - `Wirtschaftlicher Aufschwung und politische Aufbruchstimmung haben sich gegenseitig beeinflußt.`
-  - `Mit dem fünften Kondratieff-Zyklus setzt der Übergang zur Informationsgesellschaft ein, deren gesellschaftlicher Wandel sich auf der wirtschaftlichen Basis mit den Global Players schon in vollem Umfange entfaltet, aber noch andersartige gesellschaftliche Regulierungen nach sich ziehen wird.`
-  - `Aus der Vergangenheit lernen: Die langen Wellen der Wirtschaft Eine Analyse der bisher vier identifizierbaren Kondratieff-Zyklen zeigt, daß alle Zyklen durch eine Meta-Konstellation geprägt wurden, die den Beteiligten und Betroffenen auch bewußt wurde und zur Aufbruchstimmung beigetragen hat: - Prägende Applikationen: Einige wenige neue Applikationen haben mit Breitenwirkung ein fundamentales Bedürfnis befriedigt und den gesellschaftlichen Fortschritt geprägt (Dampfmaschine, Eisenbahn, Beleuchtung, Kino, Telefon, Auto, Fernsehen, Computer, Raketen).`
-  - `- Flächendeckendes Netzwerk: Die breite Anwendung erforderte mit der Schaffung eines Netzes ein erhebliches unternehmerisches Investment: das Eisenbahnnetz (2.`
-  - `Zyklus), das Elektrizitätsversorgungsnetz (3.`
-  - `Zyklus), das Autobahnennetz und das Kommunikationsnetz (4.`
-  - `Zyklus) - Neue Technologiekombinationen: Diese gingen teilweise auf Erfindungen älteren Datums zurück.`
-  - `- Befriedigung fundamentaler Bedürfnisse: Die neue Nutzanwendung führt zur Befriedigung fundamentaler Bedürfnisse.`
-  - `Erleichterung der Arbeit, weltweite Ressourcenverfügbarkeit, lebenswerte Urbanität, Förderung von Individualität und Mobilität.`
-  - `Es war jedesmal etwas völlig Neues, über das zu Beginn eines Zyklus nur wenige Beteiligte Vorstellungen hatten und was sich nicht aus Extrapolationen ableiten läßt.`
-  - `Projektionen für die Zukunft wagen: Aufschwung im fünften Kondratieff-Zyklus Die Annahme ist, daß eine derartige Meta-Konstellation auch im fünften Kondratieff-Zyklus prägend sein wird: - Befriedigung fundamentaler Bedürfnisse: Probleme heute bieten Chancen für morgen: Problemlösungsgeschäfte!`
-  - `Es lohnt, die eigene Zukunftsgestaltung an einem weitreichenden Erfordernis zu orientieren: Probleme für die Mitwelt lösem!`
-  - `[sic] - Flächendeckendes Netzwerk: Für diese Aufgabe wird Wissen nicht allein als Rohstoff, sondern in semantisch vernetzter Form - vergleichbar Halb- und Fertigfabrikaten - für die Erschließung, Aufbereitung und Vermittlung der Innovationen benötigt.`
-  - `- Prägende Applikationen: Die Problemlösungsgesellschaft muß sich für den Fortschritt geistig ertüchtigen: die Organisationen und Bürger müssen lebenslang lernen können.`
-  - `Es sind Technologien und Methodologien in neuen Kombinationen zu nutzen, die geeignet sind, die mentalen Fähigkeiten des Menschen zu fördern: Informationsanlagen, innovative Dienste, immaterielle Waren (Content-Business).`
-  - `Das erfordert die Mobilisierung unternehmerischer Kräfte, aber auch Aufklärung der Bevölkerung.`
-  - `Dazu kann ein Leitbild dienen: "Städte des Wissens als Stätten der Begegnung!"`
-  - `Mit jedem Kondratieff-Zyklus entsteht eine neue Schicht wirtschaftlicher Betätigung zur weiteren Befriedigung menschlicher Bedürfnisse, die alle bisherigen Schichten überwölbt.`
-  - `Die wirtschaftlichen Aktivitäten entwickeln sich in jeder Schicht vom low end des Produktspektrums zum high end weiter.`
-  - `Eine neue Schicht wirkt auch auf die vorherigen zurück: - Die Elektrifizierung (3.`
-  - `Schicht) hat die Weiterentwicklung der Verkehrssysteme (2.`
-  - `Schicht) und Systeme der Arbeitsunterstützung und Automatisierung (1.`
-  - `Schicht) befruchtet.`
-  - `- Die Informatisierung und Telematisierung, basierend auf Elektronik, (4.`
-  - `Schicht) hat neue Perspektiven der Gestaltung in der Energieerzeugung und -verteilung, im Verkehrswesen (Leitsysteme) und in der Produktionsgestaltung (Robotik!)`
-  - `eröffnet.`
-  - `Aller Wahrscheinlichkeit nach wird auch die erweiterte Nutzung von Information und Wissen in der 5.`
-  - `Schicht auf alle anderen Systeme weitere Auswirkungen haben.`
-  - `Die Devise lautet: Mehrwert durch mehr Wissen schaffen!`
-  - `Aber die großen und prägenden Applikationen werden noch gesucht.`
-  - `Die Märkte in den etablierten Schichten werden weltweit weiter wachsen, während sie für die 5.`
-  - `Schicht erst gemacht werden müssen.`
-  - `Das macht verständlich, daß es besonderer unternehmerischer Anreize bedarf, sich in der nächsten Schicht im 5.`
-  - `Kondratieff-Zyklus zu engagieren.`
-  - `Den einzelnen Betrachtungspositionen, repräsentiert durch die Stadtviertel in Xenia, lassen sich spezifische Antriebskräfte der Gestaltung zuordnen.`
-  - `Es sind zugleich verschüttete Quellen, die es zu mobilisieren gilt.`
-  - `Die Zuordnungen charakterisieren gesellschaftliche Herausforderungen: - Nachhaltige Entwicklung für "Eine Welt" und Sicherung und Förderung der Wettbewerbsfähigkeit der Gesellschaften sind in Einklang zu bringen.`
-  - `- Grundlegende Orientierungen, ethische Ausprägungen in Übereinstimmung mit den Prinzipien der Evolution, werden gebraucht.`
-  - `- Jeder und jeder einzelne ist anzusprechen, um seine/ihre Wirkungskraft erfahren und gestaltend einsetzen zu können.`
-  - `- Wirtschaftliches Handeln zur Befriedigung von Bedürfnissen wird durch die Nutzung des menschlichen Potentials mitbestimmt.`
-  - `Die notwendige Entfaltung und Harmonisierung der Kräfte ist noch zu leisten.`
-  - `Die Erschließung, Aufbereitung und Vermittlung fundamentaler Innovationen braucht vielfältige Erfahrungsträger unterschiedlicher Mentalität.`
-  - `Was ein Erfinderunternehmer noch in sich personell vereinigt, muß im Team durch die verschiedenen Mitwirkenden repräsentiert werden: Trendanalysten versuchen, sich abzeichnende Entwicklungen zu deuten.`
-  - `Futuristen skizzieren langfristig realisierbare Systeme und ihre Applikationen (vgl.`
-  - `Delphi-Report).`
-  - `Mahner zeigen den Kontext auf und warnen vor unliebsamen Konsequenzen.`
-  - `Visionäre müssen den Brückenschlag zwischen den gesellschaftlichen Konstellationen und den Futurentwicklungen wagen.`
-  - `Erfinder sind die genialen Tüftler, die Ideen kombinieren und Innovationen den Weg bereiten.`
-  - `Zur Umsetzung der Erfindungen werden Unternehmer in der Rolle der Paradigmen-Pioniere gebraucht, die das neue Paradigma einer Erfindung erkennen und nicht zögern, ein unternehmerisches Engagement zu wagen.`
-  - `Wegbereiter sind vonnöten, um den neuen Markt zu erschließen und zu gestalten.`
-  - `"alte Hasen" sollen Bewährtes in den Prozeß einbringen und Neues in die Pflege des kollektiv-kulturellen Gedächtnisses einbeziehen.`
-  - `Das Zusammenwirken von Beteiligten und Betroffenen aus unterschiedlichen Wissenskukturen ist der beste Garant für den Durchbruch zu einer fundamentalen Innovation.`
-- `/kon/ewelt2b.html` → `abschnitt leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/innovative-durchbrueche-fuer-komparative-vorteile`: 14% Abdeckung, 92 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
-  - `Güter und Leistungen, die von den Gesellschaften erbracht und gebraucht werden, lassen sich in aufsteigender Reihenfolge der Bedürfnisbefriedigung - in Orientierung an der Maslow-Pyramide - in einem Trapezschema anordnen.`
-  - `Jede Positionierung kann in einer weitergehenden Betrachtung nach Produktangeboten im Low-end (links) bis zum High-end (rechts) differenziert werden.`
-  - `Eine vertikale, von links nach rechts wandernde, ggf.`
-  - `gezackte Grenzlinie, symbolisiert dann den Wohlstand einzelner Regionen bis hin zu Nationen.`
-  - `Positionen links der Grenzlinie können Regionen selber produzieren, ggf.`
-  - `können sie sich einen Import leisten; rechts von der Grenzlinie liegt das Potential für Exportregionen.`
-  - `Mit zunehmender Globalisierung verschiebt sich die vertikale Grenzlinie: Immer mehr Schwellenländer können Produktionen und damit Positionen übernehmen, die bisher eine Domäne der reichen und entwickelten Industriegesellschaften gewesen sind.`
-  - `Letzere verlieren - im Sprachgebrauch der Nationalökonomie - ihre bisherigen komparativen Vorteile.`
-  - `Sie sind zu Innovationen gezwungen, um ihren Wettbewerbsstandard halten zu können.`
-  - `Die potentiellen Innovationen liegen einerseits in der Ausweitung des Highend-Bereichs eines Produkt- und Leistungsspektrums.`
-  - `Hier werden neue Produkte eher durch ständige kleine Verbesserungen, durch inkrementale Innovationen, geschaffen.`
-  - `Die Schaffung völlig neuer Produkte und Leistungen führt zu neuen Positionierungen in der Vertikalen.`
-  - `Es handelt sich jeweils um etwas völlig Neues, um fundamentale Innovationen.`
-  - `Diese fundamentalen Innovationen sind von höherer Komplexität und befriedigen damit auch komplexere Bedürfnisse.`
-  - `Als Zugkraft, sozusagen, um das Trapez weiter öffnen zu können, fungieren - im Schema oben angegeben - politische Gestaltungsleistungen, Grundlagenforschung und neue Aktivitäten der Markterschließung.`
-  - `Diese zeichnen sich ebenfalls durch eine zunehmende Komplexität aus.`
-  - `Für einen fundamentalen Aufschwung und Aufbruch im Kondratieff-Zyklus müssen daher die Rahmenbedingungen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industriellen Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.`
-  - `Die Gesellschaften sind gut beraten, sich die Probleme, mit denen sie in den nächsten Jahrzehnten konfrontiert sein werden, in aller Eindringlichkeit vor Augen zu führen.`
-  - `Die Verantwortlichen müssen die Bevölkerung auch in verstärktem Umfange aufklären, damit unbequeme Wahrheiten verkraftet werden können.`
-  - `Eine deutliche Analyse zu den Herausforderungen der Zukunftsgestaltung hat Paul Kennedy mit seinem Buch "In Vorbereitung auf das 21.`
-  - `Jahrhundert" vorgelegt.`
-  - `Es lohnt, einigen seiner Gedankengänge zu folgen.`
-  - `Der Planet Erde, auf dem wir leben, ist von einer hauchdünnen Hülle umgeben.`
-  - `Sie ist durchlässig gegenüber den wärmenden Sonnenstrahlen und schütz zugleich vor unliebsamen Strahlungskomponenten.`
-  - `Abgesehen von dem damit verbundenen Wärmeaustausch ist die Erde ein geschlossenes System.`
-  - `Eine Beschädigung der Hülle gefährdet das Leben auf der Erde.`
-  - `etwa 5,6 Milliarden Menschen.`
-  - `Nach Schätzung der Wissenschaftler ist in den nächsten Jahrzehnten, etwa bis zum Jahr 2040, mit einem Anstieg auf 10 - 14 Milliarden Menschen zu rechnen.`
-  - `Bevölkerungsexplosion und Klima-/Umweltkatastrophe sind damit die größten Bedrohungen, denen die Menschheit je ausgesetzt war.`
-  - `Eine symbolische Veranschaulichung sagt mehr als Tausend Worte.`
-  - `Die Welt wird enger.`
-  - `Es müssen mehr Menschen auf dem gleichen Raum leben.`
-  - `Die Menschen kommen durch die technischen Entwicklungen auch in einen engeren Kontakt.`
-  - `Die bisher getrennt operierenden Regionen bilden "Eine Welt".`
-  - `Fehlentwicklungen in einer Region beschädigen auch das Leben in einer anderen.`
-  - `Unabhängig von unserem Wollen wird es "Eine Welt" werden.`
-  - `Unser Wollen ist jedoch ausschlaggebend dafür, ob es eine lebenswerte Welt bleibt, in vielen Regionen auch erst wird.`
-  - `Die Industrialisierung, die Entwicklung von der Manufaktur zur industriellen Produktion in rund 200 Jahren, etwa beginnend mit der Französischen Revolution, ging mit einem fundamentalen gesellschaftlichen Wandel einher.`
-  - `Die wirtschaftliche Entwicklung wurde durch vier große Innovationsschübe (Dampfmaschine, Eisenbahn, Elektrifizierung, Auto und Elektronik) mit einer Wirkung von jeweils etwa 50 Jahren, die sogenannten Kondratieff-Zyklen, geprägt, deren Übergang und Höhepunkt sich etwa zeitlich bestimmen lassen.`
-  - `Für die vier Zeiträume lassen sich korrespondierend wesentliche Konstellationen der gesellschaftlichen Entwicklung positionieren.`
-  - `Wirtschaftlicher Aufschwung und politische Aufbruchstimmung haben sich gegenseitig beeinflußt.`
-  - `Mit dem fünften Kondratieff-Zyklus setzt der Übergang zur Informationsgesellschaft ein, deren gesellschaftlicher Wandel sich auf der wirtschaftlichen Basis mit den Global Players schon in vollem Umfange entfaltet, aber noch andersartige gesellschaftliche Regulierungen nach sich ziehen wird.`
-  - `Aus der Vergangenheit lernen: Die langen Wellen der Wirtschaft Eine Analyse der bisher vier identifizierbaren Kondratieff-Zyklen zeigt, daß alle Zyklen durch eine Meta-Konstellation geprägt wurden, die den Beteiligten und Betroffenen auch bewußt wurde und zur Aufbruchstimmung beigetragen hat: - Prägende Applikationen: Einige wenige neue Applikationen haben mit Breitenwirkung ein fundamentales Bedürfnis befriedigt und den gesellschaftlichen Fortschritt geprägt (Dampfmaschine, Eisenbahn, Beleuchtung, Kino, Telefon, Auto, Fernsehen, Computer, Raketen).`
-  - `- Flächendeckendes Netzwerk: Die breite Anwendung erforderte mit der Schaffung eines Netzes ein erhebliches unternehmerisches Investment: das Eisenbahnnetz (2.`
-  - `Zyklus), das Elektrizitätsversorgungsnetz (3.`
-  - `Zyklus), das Autobahnennetz und das Kommunikationsnetz (4.`
-  - `Zyklus) - Neue Technologiekombinationen: Diese gingen teilweise auf Erfindungen älteren Datums zurück.`
-  - `- Befriedigung fundamentaler Bedürfnisse: Die neue Nutzanwendung führt zur Befriedigung fundamentaler Bedürfnisse.`
-  - `Erleichterung der Arbeit, weltweite Ressourcenverfügbarkeit, lebenswerte Urbanität, Förderung von Individualität und Mobilität.`
-  - `Es war jedesmal etwas völlig Neues, über das zu Beginn eines Zyklus nur wenige Beteiligte Vorstellungen hatten und was sich nicht aus Extrapolationen ableiten läßt.`
-  - `Projektionen für die Zukunft wagen: Aufschwung im fünften Kondratieff-Zyklus Die Annahme ist, daß eine derartige Meta-Konstellation auch im fünften Kondratieff-Zyklus prägend sein wird: - Befriedigung fundamentaler Bedürfnisse: Probleme heute bieten Chancen für morgen: Problemlösungsgeschäfte!`
-  - `Es lohnt, die eigene Zukunftsgestaltung an einem weitreichenden Erfordernis zu orientieren: Probleme für die Mitwelt lösem!`
-  - `[sic] - Flächendeckendes Netzwerk: Für diese Aufgabe wird Wissen nicht allein als Rohstoff, sondern in semantisch vernetzter Form - vergleichbar Halb- und Fertigfabrikaten - für die Erschließung, Aufbereitung und Vermittlung der Innovationen benötigt.`
-  - `- Prägende Applikationen: Die Problemlösungsgesellschaft muß sich für den Fortschritt geistig ertüchtigen: die Organisationen und Bürger müssen lebenslang lernen können.`
-  - `Es sind Technologien und Methodologien in neuen Kombinationen zu nutzen, die geeignet sind, die mentalen Fähigkeiten des Menschen zu fördern: Informationsanlagen, innovative Dienste, immaterielle Waren (Content-Business).`
-  - `Das erfordert die Mobilisierung unternehmerischer Kräfte, aber auch Aufklärung der Bevölkerung.`
-  - `Dazu kann ein Leitbild dienen: "Städte des Wissens als Stätten der Begegnung!"`
-  - `Mit jedem Kondratieff-Zyklus entsteht eine neue Schicht wirtschaftlicher Betätigung zur weiteren Befriedigung menschlicher Bedürfnisse, die alle bisherigen Schichten überwölbt.`
-  - `Die wirtschaftlichen Aktivitäten entwickeln sich in jeder Schicht vom low end des Produktspektrums zum high end weiter.`
-  - `Eine neue Schicht wirkt auch auf die vorherigen zurück: - Die Elektrifizierung (3.`
-  - `Schicht) hat die Weiterentwicklung der Verkehrssysteme (2.`
-  - `Schicht) und Systeme der Arbeitsunterstützung und Automatisierung (1.`
-  - `Schicht) befruchtet.`
-  - `- Die Informatisierung und Telematisierung, basierend auf Elektronik, (4.`
-  - `Schicht) hat neue Perspektiven der Gestaltung in der Energieerzeugung und -verteilung, im Verkehrswesen (Leitsysteme) und in der Produktionsgestaltung (Robotik!)`
-  - `eröffnet.`
-  - `Aller Wahrscheinlichkeit nach wird auch die erweiterte Nutzung von Information und Wissen in der 5.`
-  - `Schicht auf alle anderen Systeme weitere Auswirkungen haben.`
-  - `Die Devise lautet: Mehrwert durch mehr Wissen schaffen!`
-  - `Aber die großen und prägenden Applikationen werden noch gesucht.`
-  - `Die Märkte in den etablierten Schichten werden weltweit weiter wachsen, während sie für die 5.`
-  - `Schicht erst gemacht werden müssen.`
-  - `Das macht verständlich, daß es besonderer unternehmerischer Anreize bedarf, sich in der nächsten Schicht im 5.`
-  - `Kondratieff-Zyklus zu engagieren.`
-  - `Den einzelnen Betrachtungspositionen, repräsentiert durch die Stadtviertel in Xenia, lassen sich spezifische Antriebskräfte der Gestaltung zuordnen.`
-  - `Es sind zugleich verschüttete Quellen, die es zu mobilisieren gilt.`
-  - `Die Zuordnungen charakterisieren gesellschaftliche Herausforderungen: - Nachhaltige Entwicklung für "Eine Welt" und Sicherung und Förderung der Wettbewerbsfähigkeit der Gesellschaften sind in Einklang zu bringen.`
-  - `- Grundlegende Orientierungen, ethische Ausprägungen in Übereinstimmung mit den Prinzipien der Evolution, werden gebraucht.`
-  - `- Jeder und jeder einzelne ist anzusprechen, um seine/ihre Wirkungskraft erfahren und gestaltend einsetzen zu können.`
-  - `- Wirtschaftliches Handeln zur Befriedigung von Bedürfnissen wird durch die Nutzung des menschlichen Potentials mitbestimmt.`
-  - `Die notwendige Entfaltung und Harmonisierung der Kräfte ist noch zu leisten.`
-  - `Die Erschließung, Aufbereitung und Vermittlung fundamentaler Innovationen braucht vielfältige Erfahrungsträger unterschiedlicher Mentalität.`
-  - `Was ein Erfinderunternehmer noch in sich personell vereinigt, muß im Team durch die verschiedenen Mitwirkenden repräsentiert werden: Trendanalysten versuchen, sich abzeichnende Entwicklungen zu deuten.`
-  - `Futuristen skizzieren langfristig realisierbare Systeme und ihre Applikationen (vgl.`
-  - `Delphi-Report).`
-  - `Mahner zeigen den Kontext auf und warnen vor unliebsamen Konsequenzen.`
-  - `Visionäre müssen den Brückenschlag zwischen den gesellschaftlichen Konstellationen und den Futurentwicklungen wagen.`
-  - `Erfinder sind die genialen Tüftler, die Ideen kombinieren und Innovationen den Weg bereiten.`
-  - `Zur Umsetzung der Erfindungen werden Unternehmer in der Rolle der Paradigmen-Pioniere gebraucht, die das neue Paradigma einer Erfindung erkennen und nicht zögern, ein unternehmerisches Engagement zu wagen.`
-  - `Wegbereiter sind vonnöten, um den neuen Markt zu erschließen und zu gestalten.`
-  - `"alte Hasen" sollen Bewährtes in den Prozeß einbringen und Neues in die Pflege des kollektiv-kulturellen Gedächtnisses einbeziehen.`
-  - `Das Zusammenwirken von Beteiligten und Betroffenen aus unterschiedlichen Wissenskukturen ist der beste Garant für den Durchbruch zu einer fundamentalen Innovation.`
-- `/kon/ewelt2c.html` → `abschnitt leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/eine-welt-und-ihre-probleme`: 19.6% Abdeckung, 86 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
-  - `Güter und Leistungen, die von den Gesellschaften erbracht und gebraucht werden, lassen sich in aufsteigender Reihenfolge der Bedürfnisbefriedigung - in Orientierung an der Maslow-Pyramide - in einem Trapezschema anordnen.`
-  - `Jede Positionierung kann in einer weitergehenden Betrachtung nach Produktangeboten im Low-end (links) bis zum High-end (rechts) differenziert werden.`
-  - `Eine vertikale, von links nach rechts wandernde, ggf.`
-  - `gezackte Grenzlinie, symbolisiert dann den Wohlstand einzelner Regionen bis hin zu Nationen.`
-  - `Positionen links der Grenzlinie können Regionen selber produzieren, ggf.`
-  - `können sie sich einen Import leisten; rechts von der Grenzlinie liegt das Potential für Exportregionen.`
-  - `Mit zunehmender Globalisierung verschiebt sich die vertikale Grenzlinie: Immer mehr Schwellenländer können Produktionen und damit Positionen übernehmen, die bisher eine Domäne der reichen und entwickelten Industriegesellschaften gewesen sind.`
-  - `Letzere verlieren - im Sprachgebrauch der Nationalökonomie - ihre bisherigen komparativen Vorteile.`
-  - `Sie sind zu Innovationen gezwungen, um ihren Wettbewerbsstandard halten zu können.`
-  - `Die potentiellen Innovationen liegen einerseits in der Ausweitung des Highend-Bereichs eines Produkt- und Leistungsspektrums.`
-  - `Hier werden neue Produkte eher durch ständige kleine Verbesserungen, durch inkrementale Innovationen, geschaffen.`
-  - `Die Schaffung völlig neuer Produkte und Leistungen führt zu neuen Positionierungen in der Vertikalen.`
-  - `Es handelt sich jeweils um etwas völlig Neues, um fundamentale Innovationen.`
-  - `Diese fundamentalen Innovationen sind von höherer Komplexität und befriedigen damit auch komplexere Bedürfnisse.`
-  - `Als Zugkraft, sozusagen, um das Trapez weiter öffnen zu können, fungieren - im Schema oben angegeben - politische Gestaltungsleistungen, Grundlagenforschung und neue Aktivitäten der Markterschließung.`
-  - `Diese zeichnen sich ebenfalls durch eine zunehmende Komplexität aus.`
-  - `Für einen fundamentalen Aufschwung und Aufbruch im Kondratieff-Zyklus müssen daher die Rahmenbedingungen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industriellen Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.`
-  - `Ein Kondratieff-Zyklus - benannt nach dem russischen Ökonomen - beschreibt eine wirtschaftliche Entwicklung von etwa 50 Jahren als Phase des Aufschwungs und Aufbruchs von etwa zwei bis drei Jahrzehnten, die nach dem Höhepunkt sich stabilisiert und auf höherem Niveau einschwingt.`
-  - `Der Aufschwung eines Kondratieff-Zyklus wird durch die breite Nutzung einiger großer, , sogenannter fundamentaler Innovationen geprägt, die über ein Netzwerk Breitenwirkung erlangen.`
-  - `In Stichworten: (1) Dampfmaschine; (2) Eisenbahn; (3) Elektrifizierung; (4) Auto und Elektronisierung; (5) Wissen und Information, Ökologie.`
-  - `Fundamentale Innovationen sind dadurch charakterisiert, daß zu Beginn des Zyklus die Vorstellungen zu möglichen Applikationen noch vage sind, ein Markt erschlossen werden muß und auch technisch neue Kombinationen - weitgehend jedoch auf bekannten Erfindungen basiert - erprobt werden müssen.`
-  - `Gefragt ist der Unternehmer, der bahnbrechende Erfindungen aufspürt, für große Applikationen zu nutzen und umzusetzen versteht (kurz: Erfinderunternehmer).`
-  - `In der Konsolidierungsphase dominiert eher der Manager-Unternehmer, der die Märkte ausschöpft und die Produkte durchrationalisiert.`
-  - `Diese Phase ist eher durch die inkrementalen Innovationen des Besser, Schneller, Kleiner und Billiger geprägt.`
-  - `Sie hat die Unternehmenskultur und Innovationskultur der letzten zwei Jahrzehnte geprägt und neigt sich dem Ende zu.`
-  - `Der bevorstehende Wechsel im Kondratieff-Zyklus ist während der Übergangsphase mit Risiken behaftet, bietet aber auch neue unternehmerische Chancen.`
-  - `Die Organisation muß sich dem "Wandel außen" durch "Wandel innen" anpassen (Unternehmenskultur).`
-  - `Die Erschließung fundamentaler Innovationen erfordert andere Methodiken und Systematiken als die Erarbeitung inkrementaler Innovationen (Innovationskultur).`
-  - `Der Unternehmer und Innovator muß von der Zukunft her in einem erweiterten Kontext denken und handeln.`
-  - `Deshalb ändert sich auch das Repertoire der Denk- und Arbeitsmethodiken.`
-  - `Der Unternehmer muß sich ein visionäres Vorfeld erschließen.`
-  - `Die Industrialisierung, die Entwicklung von der Manufaktur zur industriellen Produktion in rund 200 Jahren, etwa beginnend mit der Französischen Revolution, ging mit einem fundamentalen gesellschaftlichen Wandel einher.`
-  - `Die wirtschaftliche Entwicklung wurde durch vier große Innovationsschübe (Dampfmaschine, Eisenbahn, Elektrifizierung, Auto und Elektronik) mit einer Wirkung von jeweils etwa 50 Jahren, die sogenannten Kondratieff-Zyklen, geprägt, deren Übergang und Höhepunkt sich etwa zeitlich bestimmen lassen.`
-  - `Für die vier Zeiträume lassen sich korrespondierend wesentliche Konstellationen der gesellschaftlichen Entwicklung positionieren.`
-  - `Wirtschaftlicher Aufschwung und politische Aufbruchstimmung haben sich gegenseitig beeinflußt.`
-  - `Mit dem fünften Kondratieff-Zyklus setzt der Übergang zur Informationsgesellschaft ein, deren gesellschaftlicher Wandel sich auf der wirtschaftlichen Basis mit den Global Players schon in vollem Umfange entfaltet, aber noch andersartige gesellschaftliche Regulierungen nach sich ziehen wird.`
-  - `Aus der Vergangenheit lernen: Die langen Wellen der Wirtschaft Eine Analyse der bisher vier identifizierbaren Kondratieff-Zyklen zeigt, daß alle Zyklen durch eine Meta-Konstellation geprägt wurden, die den Beteiligten und Betroffenen auch bewußt wurde und zur Aufbruchstimmung beigetragen hat: - Prägende Applikationen: Einige wenige neue Applikationen haben mit Breitenwirkung ein fundamentales Bedürfnis befriedigt und den gesellschaftlichen Fortschritt geprägt (Dampfmaschine, Eisenbahn, Beleuchtung, Kino, Telefon, Auto, Fernsehen, Computer, Raketen).`
-  - `- Flächendeckendes Netzwerk: Die breite Anwendung erforderte mit der Schaffung eines Netzes ein erhebliches unternehmerisches Investment: das Eisenbahnnetz (2.`
-  - `Zyklus), das Elektrizitätsversorgungsnetz (3.`
-  - `Zyklus), das Autobahnennetz und das Kommunikationsnetz (4.`
-  - `Zyklus) - Neue Technologiekombinationen: Diese gingen teilweise auf Erfindungen älteren Datums zurück.`
-  - `- Befriedigung fundamentaler Bedürfnisse: Die neue Nutzanwendung führt zur Befriedigung fundamentaler Bedürfnisse.`
-  - `Erleichterung der Arbeit, weltweite Ressourcenverfügbarkeit, lebenswerte Urbanität, Förderung von Individualität und Mobilität.`
-  - `Es war jedesmal etwas völlig Neues, über das zu Beginn eines Zyklus nur wenige Beteiligte Vorstellungen hatten und was sich nicht aus Extrapolationen ableiten läßt.`
-  - `Projektionen für die Zukunft wagen: Aufschwung im fünften Kondratieff-Zyklus Die Annahme ist, daß eine derartige Meta-Konstellation auch im fünften Kondratieff-Zyklus prägend sein wird: - Befriedigung fundamentaler Bedürfnisse: Probleme heute bieten Chancen für morgen: Problemlösungsgeschäfte!`
-  - `Es lohnt, die eigene Zukunftsgestaltung an einem weitreichenden Erfordernis zu orientieren: Probleme für die Mitwelt lösem!`
-  - `[sic] - Flächendeckendes Netzwerk: Für diese Aufgabe wird Wissen nicht allein als Rohstoff, sondern in semantisch vernetzter Form - vergleichbar Halb- und Fertigfabrikaten - für die Erschließung, Aufbereitung und Vermittlung der Innovationen benötigt.`
-  - `- Prägende Applikationen: Die Problemlösungsgesellschaft muß sich für den Fortschritt geistig ertüchtigen: die Organisationen und Bürger müssen lebenslang lernen können.`
-  - `Es sind Technologien und Methodologien in neuen Kombinationen zu nutzen, die geeignet sind, die mentalen Fähigkeiten des Menschen zu fördern: Informationsanlagen, innovative Dienste, immaterielle Waren (Content-Business).`
-  - `Das erfordert die Mobilisierung unternehmerischer Kräfte, aber auch Aufklärung der Bevölkerung.`
-  - `Dazu kann ein Leitbild dienen: "Städte des Wissens als Stätten der Begegnung!"`
-  - `Mit jedem Kondratieff-Zyklus entsteht eine neue Schicht wirtschaftlicher Betätigung zur weiteren Befriedigung menschlicher Bedürfnisse, die alle bisherigen Schichten überwölbt.`
-  - `Die wirtschaftlichen Aktivitäten entwickeln sich in jeder Schicht vom low end des Produktspektrums zum high end weiter.`
-  - `Eine neue Schicht wirkt auch auf die vorherigen zurück: - Die Elektrifizierung (3.`
-  - `Schicht) hat die Weiterentwicklung der Verkehrssysteme (2.`
-  - `Schicht) und Systeme der Arbeitsunterstützung und Automatisierung (1.`
-  - `Schicht) befruchtet.`
-  - `- Die Informatisierung und Telematisierung, basierend auf Elektronik, (4.`
-  - `Schicht) hat neue Perspektiven der Gestaltung in der Energieerzeugung und -verteilung, im Verkehrswesen (Leitsysteme) und in der Produktionsgestaltung (Robotik!)`
-  - `eröffnet.`
-  - `Aller Wahrscheinlichkeit nach wird auch die erweiterte Nutzung von Information und Wissen in der 5.`
-  - `Schicht auf alle anderen Systeme weitere Auswirkungen haben.`
-  - `Die Devise lautet: Mehrwert durch mehr Wissen schaffen!`
-  - `Aber die großen und prägenden Applikationen werden noch gesucht.`
-  - `Die Märkte in den etablierten Schichten werden weltweit weiter wachsen, während sie für die 5.`
-  - `Schicht erst gemacht werden müssen.`
-  - `Das macht verständlich, daß es besonderer unternehmerischer Anreize bedarf, sich in der nächsten Schicht im 5.`
-  - `Kondratieff-Zyklus zu engagieren.`
-  - `Den einzelnen Betrachtungspositionen, repräsentiert durch die Stadtviertel in Xenia, lassen sich spezifische Antriebskräfte der Gestaltung zuordnen.`
-  - `Es sind zugleich verschüttete Quellen, die es zu mobilisieren gilt.`
-  - `Die Zuordnungen charakterisieren gesellschaftliche Herausforderungen: - Nachhaltige Entwicklung für "Eine Welt" und Sicherung und Förderung der Wettbewerbsfähigkeit der Gesellschaften sind in Einklang zu bringen.`
-  - `- Grundlegende Orientierungen, ethische Ausprägungen in Übereinstimmung mit den Prinzipien der Evolution, werden gebraucht.`
-  - `- Jeder und jeder einzelne ist anzusprechen, um seine/ihre Wirkungskraft erfahren und gestaltend einsetzen zu können.`
-  - `- Wirtschaftliches Handeln zur Befriedigung von Bedürfnissen wird durch die Nutzung des menschlichen Potentials mitbestimmt.`
-  - `Die notwendige Entfaltung und Harmonisierung der Kräfte ist noch zu leisten.`
-  - `Die Erschließung, Aufbereitung und Vermittlung fundamentaler Innovationen braucht vielfältige Erfahrungsträger unterschiedlicher Mentalität.`
-  - `Was ein Erfinderunternehmer noch in sich personell vereinigt, muß im Team durch die verschiedenen Mitwirkenden repräsentiert werden: Trendanalysten versuchen, sich abzeichnende Entwicklungen zu deuten.`
-  - `Futuristen skizzieren langfristig realisierbare Systeme und ihre Applikationen (vgl.`
-  - `Delphi-Report).`
-  - `Mahner zeigen den Kontext auf und warnen vor unliebsamen Konsequenzen.`
-  - `Visionäre müssen den Brückenschlag zwischen den gesellschaftlichen Konstellationen und den Futurentwicklungen wagen.`
-  - `Erfinder sind die genialen Tüftler, die Ideen kombinieren und Innovationen den Weg bereiten.`
-  - `Zur Umsetzung der Erfindungen werden Unternehmer in der Rolle der Paradigmen-Pioniere gebraucht, die das neue Paradigma einer Erfindung erkennen und nicht zögern, ein unternehmerisches Engagement zu wagen.`
-  - `Wegbereiter sind vonnöten, um den neuen Markt zu erschließen und zu gestalten.`
-  - `"alte Hasen" sollen Bewährtes in den Prozeß einbringen und Neues in die Pflege des kollektiv-kulturellen Gedächtnisses einbeziehen.`
-  - `Das Zusammenwirken von Beteiligten und Betroffenen aus unterschiedlichen Wissenskukturen ist der beste Garant für den Durchbruch zu einer fundamentalen Innovation.`
-- `/kon/ewelt2d.html` → `abschnitt leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/der-wandel-der-gesellschaft-im-zeitalter-der-industrialisierung`: 5.6% Abdeckung, 101 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
-  - `Güter und Leistungen, die von den Gesellschaften erbracht und gebraucht werden, lassen sich in aufsteigender Reihenfolge der Bedürfnisbefriedigung - in Orientierung an der Maslow-Pyramide - in einem Trapezschema anordnen.`
-  - `Jede Positionierung kann in einer weitergehenden Betrachtung nach Produktangeboten im Low-end (links) bis zum High-end (rechts) differenziert werden.`
-  - `Eine vertikale, von links nach rechts wandernde, ggf.`
-  - `gezackte Grenzlinie, symbolisiert dann den Wohlstand einzelner Regionen bis hin zu Nationen.`
-  - `Positionen links der Grenzlinie können Regionen selber produzieren, ggf.`
-  - `können sie sich einen Import leisten; rechts von der Grenzlinie liegt das Potential für Exportregionen.`
-  - `Mit zunehmender Globalisierung verschiebt sich die vertikale Grenzlinie: Immer mehr Schwellenländer können Produktionen und damit Positionen übernehmen, die bisher eine Domäne der reichen und entwickelten Industriegesellschaften gewesen sind.`
-  - `Letzere verlieren - im Sprachgebrauch der Nationalökonomie - ihre bisherigen komparativen Vorteile.`
-  - `Sie sind zu Innovationen gezwungen, um ihren Wettbewerbsstandard halten zu können.`
-  - `Die potentiellen Innovationen liegen einerseits in der Ausweitung des Highend-Bereichs eines Produkt- und Leistungsspektrums.`
-  - `Hier werden neue Produkte eher durch ständige kleine Verbesserungen, durch inkrementale Innovationen, geschaffen.`
-  - `Die Schaffung völlig neuer Produkte und Leistungen führt zu neuen Positionierungen in der Vertikalen.`
-  - `Es handelt sich jeweils um etwas völlig Neues, um fundamentale Innovationen.`
-  - `Diese fundamentalen Innovationen sind von höherer Komplexität und befriedigen damit auch komplexere Bedürfnisse.`
-  - `Als Zugkraft, sozusagen, um das Trapez weiter öffnen zu können, fungieren - im Schema oben angegeben - politische Gestaltungsleistungen, Grundlagenforschung und neue Aktivitäten der Markterschließung.`
-  - `Diese zeichnen sich ebenfalls durch eine zunehmende Komplexität aus.`
-  - `Für einen fundamentalen Aufschwung und Aufbruch im Kondratieff-Zyklus müssen daher die Rahmenbedingungen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industriellen Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.`
-  - `Ein Kondratieff-Zyklus - benannt nach dem russischen Ökonomen - beschreibt eine wirtschaftliche Entwicklung von etwa 50 Jahren als Phase des Aufschwungs und Aufbruchs von etwa zwei bis drei Jahrzehnten, die nach dem Höhepunkt sich stabilisiert und auf höherem Niveau einschwingt.`
-  - `Der Aufschwung eines Kondratieff-Zyklus wird durch die breite Nutzung einiger großer, , sogenannter fundamentaler Innovationen geprägt, die über ein Netzwerk Breitenwirkung erlangen.`
-  - `In Stichworten: (1) Dampfmaschine; (2) Eisenbahn; (3) Elektrifizierung; (4) Auto und Elektronisierung; (5) Wissen und Information, Ökologie.`
-  - `Fundamentale Innovationen sind dadurch charakterisiert, daß zu Beginn des Zyklus die Vorstellungen zu möglichen Applikationen noch vage sind, ein Markt erschlossen werden muß und auch technisch neue Kombinationen - weitgehend jedoch auf bekannten Erfindungen basiert - erprobt werden müssen.`
-  - `Gefragt ist der Unternehmer, der bahnbrechende Erfindungen aufspürt, für große Applikationen zu nutzen und umzusetzen versteht (kurz: Erfinderunternehmer).`
-  - `In der Konsolidierungsphase dominiert eher der Manager-Unternehmer, der die Märkte ausschöpft und die Produkte durchrationalisiert.`
-  - `Diese Phase ist eher durch die inkrementalen Innovationen des Besser, Schneller, Kleiner und Billiger geprägt.`
-  - `Sie hat die Unternehmenskultur und Innovationskultur der letzten zwei Jahrzehnte geprägt und neigt sich dem Ende zu.`
-  - `Der bevorstehende Wechsel im Kondratieff-Zyklus ist während der Übergangsphase mit Risiken behaftet, bietet aber auch neue unternehmerische Chancen.`
-  - `Die Organisation muß sich dem "Wandel außen" durch "Wandel innen" anpassen (Unternehmenskultur).`
-  - `Die Erschließung fundamentaler Innovationen erfordert andere Methodiken und Systematiken als die Erarbeitung inkrementaler Innovationen (Innovationskultur).`
-  - `Der Unternehmer und Innovator muß von der Zukunft her in einem erweiterten Kontext denken und handeln.`
-  - `Deshalb ändert sich auch das Repertoire der Denk- und Arbeitsmethodiken.`
-  - `Der Unternehmer muß sich ein visionäres Vorfeld erschließen.`
-  - `Die Gesellschaften sind gut beraten, sich die Probleme, mit denen sie in den nächsten Jahrzehnten konfrontiert sein werden, in aller Eindringlichkeit vor Augen zu führen.`
-  - `Die Verantwortlichen müssen die Bevölkerung auch in verstärktem Umfange aufklären, damit unbequeme Wahrheiten verkraftet werden können.`
-  - `Eine deutliche Analyse zu den Herausforderungen der Zukunftsgestaltung hat Paul Kennedy mit seinem Buch "In Vorbereitung auf das 21.`
-  - `Jahrhundert" vorgelegt.`
-  - `Es lohnt, einigen seiner Gedankengänge zu folgen.`
-  - `Der Planet Erde, auf dem wir leben, ist von einer hauchdünnen Hülle umgeben.`
-  - `Sie ist durchlässig gegenüber den wärmenden Sonnenstrahlen und schütz zugleich vor unliebsamen Strahlungskomponenten.`
-  - `Abgesehen von dem damit verbundenen Wärmeaustausch ist die Erde ein geschlossenes System.`
-  - `Eine Beschädigung der Hülle gefährdet das Leben auf der Erde.`
-  - `etwa 5,6 Milliarden Menschen.`
-  - `Nach Schätzung der Wissenschaftler ist in den nächsten Jahrzehnten, etwa bis zum Jahr 2040, mit einem Anstieg auf 10 - 14 Milliarden Menschen zu rechnen.`
-  - `Bevölkerungsexplosion und Klima-/Umweltkatastrophe sind damit die größten Bedrohungen, denen die Menschheit je ausgesetzt war.`
-  - `Eine symbolische Veranschaulichung sagt mehr als Tausend Worte.`
-  - `Die Welt wird enger.`
-  - `Es müssen mehr Menschen auf dem gleichen Raum leben.`
-  - `Die Menschen kommen durch die technischen Entwicklungen auch in einen engeren Kontakt.`
-  - `Die bisher getrennt operierenden Regionen bilden "Eine Welt".`
-  - `Fehlentwicklungen in einer Region beschädigen auch das Leben in einer anderen.`
-  - `Unabhängig von unserem Wollen wird es "Eine Welt" werden.`
-  - `Unser Wollen ist jedoch ausschlaggebend dafür, ob es eine lebenswerte Welt bleibt, in vielen Regionen auch erst wird.`
-  - `Aus der Vergangenheit lernen: Die langen Wellen der Wirtschaft Eine Analyse der bisher vier identifizierbaren Kondratieff-Zyklen zeigt, daß alle Zyklen durch eine Meta-Konstellation geprägt wurden, die den Beteiligten und Betroffenen auch bewußt wurde und zur Aufbruchstimmung beigetragen hat: - Prägende Applikationen: Einige wenige neue Applikationen haben mit Breitenwirkung ein fundamentales Bedürfnis befriedigt und den gesellschaftlichen Fortschritt geprägt (Dampfmaschine, Eisenbahn, Beleuchtung, Kino, Telefon, Auto, Fernsehen, Computer, Raketen).`
-  - `- Flächendeckendes Netzwerk: Die breite Anwendung erforderte mit der Schaffung eines Netzes ein erhebliches unternehmerisches Investment: das Eisenbahnnetz (2.`
-  - `Zyklus), das Elektrizitätsversorgungsnetz (3.`
-  - `Zyklus), das Autobahnennetz und das Kommunikationsnetz (4.`
-  - `Zyklus) - Neue Technologiekombinationen: Diese gingen teilweise auf Erfindungen älteren Datums zurück.`
-  - `- Befriedigung fundamentaler Bedürfnisse: Die neue Nutzanwendung führt zur Befriedigung fundamentaler Bedürfnisse.`
-  - `Erleichterung der Arbeit, weltweite Ressourcenverfügbarkeit, lebenswerte Urbanität, Förderung von Individualität und Mobilität.`
-  - `Es war jedesmal etwas völlig Neues, über das zu Beginn eines Zyklus nur wenige Beteiligte Vorstellungen hatten und was sich nicht aus Extrapolationen ableiten läßt.`
-  - `Projektionen für die Zukunft wagen: Aufschwung im fünften Kondratieff-Zyklus Die Annahme ist, daß eine derartige Meta-Konstellation auch im fünften Kondratieff-Zyklus prägend sein wird: - Befriedigung fundamentaler Bedürfnisse: Probleme heute bieten Chancen für morgen: Problemlösungsgeschäfte!`
-  - `Es lohnt, die eigene Zukunftsgestaltung an einem weitreichenden Erfordernis zu orientieren: Probleme für die Mitwelt lösem!`
-  - `[sic] - Flächendeckendes Netzwerk: Für diese Aufgabe wird Wissen nicht allein als Rohstoff, sondern in semantisch vernetzter Form - vergleichbar Halb- und Fertigfabrikaten - für die Erschließung, Aufbereitung und Vermittlung der Innovationen benötigt.`
-  - `- Prägende Applikationen: Die Problemlösungsgesellschaft muß sich für den Fortschritt geistig ertüchtigen: die Organisationen und Bürger müssen lebenslang lernen können.`
-  - `Es sind Technologien und Methodologien in neuen Kombinationen zu nutzen, die geeignet sind, die mentalen Fähigkeiten des Menschen zu fördern: Informationsanlagen, innovative Dienste, immaterielle Waren (Content-Business).`
-  - `Das erfordert die Mobilisierung unternehmerischer Kräfte, aber auch Aufklärung der Bevölkerung.`
-  - `Dazu kann ein Leitbild dienen: "Städte des Wissens als Stätten der Begegnung!"`
-  - `Mit jedem Kondratieff-Zyklus entsteht eine neue Schicht wirtschaftlicher Betätigung zur weiteren Befriedigung menschlicher Bedürfnisse, die alle bisherigen Schichten überwölbt.`
-  - `Die wirtschaftlichen Aktivitäten entwickeln sich in jeder Schicht vom low end des Produktspektrums zum high end weiter.`
-  - `Eine neue Schicht wirkt auch auf die vorherigen zurück: - Die Elektrifizierung (3.`
-  - `Schicht) hat die Weiterentwicklung der Verkehrssysteme (2.`
-  - `Schicht) und Systeme der Arbeitsunterstützung und Automatisierung (1.`
-  - `Schicht) befruchtet.`
-  - `- Die Informatisierung und Telematisierung, basierend auf Elektronik, (4.`
-  - `Schicht) hat neue Perspektiven der Gestaltung in der Energieerzeugung und -verteilung, im Verkehrswesen (Leitsysteme) und in der Produktionsgestaltung (Robotik!)`
-  - `eröffnet.`
-  - `Aller Wahrscheinlichkeit nach wird auch die erweiterte Nutzung von Information und Wissen in der 5.`
-  - `Schicht auf alle anderen Systeme weitere Auswirkungen haben.`
-  - `Die Devise lautet: Mehrwert durch mehr Wissen schaffen!`
-  - `Aber die großen und prägenden Applikationen werden noch gesucht.`
-  - `Die Märkte in den etablierten Schichten werden weltweit weiter wachsen, während sie für die 5.`
-  - `Schicht erst gemacht werden müssen.`
-  - `Das macht verständlich, daß es besonderer unternehmerischer Anreize bedarf, sich in der nächsten Schicht im 5.`
-  - `Kondratieff-Zyklus zu engagieren.`
-  - `Den einzelnen Betrachtungspositionen, repräsentiert durch die Stadtviertel in Xenia, lassen sich spezifische Antriebskräfte der Gestaltung zuordnen.`
-  - `Es sind zugleich verschüttete Quellen, die es zu mobilisieren gilt.`
-  - `Die Zuordnungen charakterisieren gesellschaftliche Herausforderungen: - Nachhaltige Entwicklung für "Eine Welt" und Sicherung und Förderung der Wettbewerbsfähigkeit der Gesellschaften sind in Einklang zu bringen.`
-  - `- Grundlegende Orientierungen, ethische Ausprägungen in Übereinstimmung mit den Prinzipien der Evolution, werden gebraucht.`
-  - `- Jeder und jeder einzelne ist anzusprechen, um seine/ihre Wirkungskraft erfahren und gestaltend einsetzen zu können.`
-  - `- Wirtschaftliches Handeln zur Befriedigung von Bedürfnissen wird durch die Nutzung des menschlichen Potentials mitbestimmt.`
-  - `Die notwendige Entfaltung und Harmonisierung der Kräfte ist noch zu leisten.`
-  - `Die Erschließung, Aufbereitung und Vermittlung fundamentaler Innovationen braucht vielfältige Erfahrungsträger unterschiedlicher Mentalität.`
-  - `Was ein Erfinderunternehmer noch in sich personell vereinigt, muß im Team durch die verschiedenen Mitwirkenden repräsentiert werden: Trendanalysten versuchen, sich abzeichnende Entwicklungen zu deuten.`
-  - `Futuristen skizzieren langfristig realisierbare Systeme und ihre Applikationen (vgl.`
-  - `Delphi-Report).`
-  - `Mahner zeigen den Kontext auf und warnen vor unliebsamen Konsequenzen.`
-  - `Visionäre müssen den Brückenschlag zwischen den gesellschaftlichen Konstellationen und den Futurentwicklungen wagen.`
-  - `Erfinder sind die genialen Tüftler, die Ideen kombinieren und Innovationen den Weg bereiten.`
-  - `Zur Umsetzung der Erfindungen werden Unternehmer in der Rolle der Paradigmen-Pioniere gebraucht, die das neue Paradigma einer Erfindung erkennen und nicht zögern, ein unternehmerisches Engagement zu wagen.`
-  - `Wegbereiter sind vonnöten, um den neuen Markt zu erschließen und zu gestalten.`
-  - `"alte Hasen" sollen Bewährtes in den Prozeß einbringen und Neues in die Pflege des kollektiv-kulturellen Gedächtnisses einbeziehen.`
-  - `Das Zusammenwirken von Beteiligten und Betroffenen aus unterschiedlichen Wissenskukturen ist der beste Garant für den Durchbruch zu einer fundamentalen Innovation.`
-- `/kon/ewelt2e.html` → `abschnitt leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/kondratieff-zyklen-analyse-und-projektion`: 15% Abdeckung, 91 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
-  - `Güter und Leistungen, die von den Gesellschaften erbracht und gebraucht werden, lassen sich in aufsteigender Reihenfolge der Bedürfnisbefriedigung - in Orientierung an der Maslow-Pyramide - in einem Trapezschema anordnen.`
-  - `Jede Positionierung kann in einer weitergehenden Betrachtung nach Produktangeboten im Low-end (links) bis zum High-end (rechts) differenziert werden.`
-  - `Eine vertikale, von links nach rechts wandernde, ggf.`
-  - `gezackte Grenzlinie, symbolisiert dann den Wohlstand einzelner Regionen bis hin zu Nationen.`
-  - `Positionen links der Grenzlinie können Regionen selber produzieren, ggf.`
-  - `können sie sich einen Import leisten; rechts von der Grenzlinie liegt das Potential für Exportregionen.`
-  - `Mit zunehmender Globalisierung verschiebt sich die vertikale Grenzlinie: Immer mehr Schwellenländer können Produktionen und damit Positionen übernehmen, die bisher eine Domäne der reichen und entwickelten Industriegesellschaften gewesen sind.`
-  - `Letzere verlieren - im Sprachgebrauch der Nationalökonomie - ihre bisherigen komparativen Vorteile.`
-  - `Sie sind zu Innovationen gezwungen, um ihren Wettbewerbsstandard halten zu können.`
-  - `Die potentiellen Innovationen liegen einerseits in der Ausweitung des Highend-Bereichs eines Produkt- und Leistungsspektrums.`
-  - `Hier werden neue Produkte eher durch ständige kleine Verbesserungen, durch inkrementale Innovationen, geschaffen.`
-  - `Die Schaffung völlig neuer Produkte und Leistungen führt zu neuen Positionierungen in der Vertikalen.`
-  - `Es handelt sich jeweils um etwas völlig Neues, um fundamentale Innovationen.`
-  - `Diese fundamentalen Innovationen sind von höherer Komplexität und befriedigen damit auch komplexere Bedürfnisse.`
-  - `Als Zugkraft, sozusagen, um das Trapez weiter öffnen zu können, fungieren - im Schema oben angegeben - politische Gestaltungsleistungen, Grundlagenforschung und neue Aktivitäten der Markterschließung.`
-  - `Diese zeichnen sich ebenfalls durch eine zunehmende Komplexität aus.`
-  - `Für einen fundamentalen Aufschwung und Aufbruch im Kondratieff-Zyklus müssen daher die Rahmenbedingungen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industriellen Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.`
-  - `Ein Kondratieff-Zyklus - benannt nach dem russischen Ökonomen - beschreibt eine wirtschaftliche Entwicklung von etwa 50 Jahren als Phase des Aufschwungs und Aufbruchs von etwa zwei bis drei Jahrzehnten, die nach dem Höhepunkt sich stabilisiert und auf höherem Niveau einschwingt.`
-  - `Der Aufschwung eines Kondratieff-Zyklus wird durch die breite Nutzung einiger großer, , sogenannter fundamentaler Innovationen geprägt, die über ein Netzwerk Breitenwirkung erlangen.`
-  - `In Stichworten: (1) Dampfmaschine; (2) Eisenbahn; (3) Elektrifizierung; (4) Auto und Elektronisierung; (5) Wissen und Information, Ökologie.`
-  - `Fundamentale Innovationen sind dadurch charakterisiert, daß zu Beginn des Zyklus die Vorstellungen zu möglichen Applikationen noch vage sind, ein Markt erschlossen werden muß und auch technisch neue Kombinationen - weitgehend jedoch auf bekannten Erfindungen basiert - erprobt werden müssen.`
-  - `Gefragt ist der Unternehmer, der bahnbrechende Erfindungen aufspürt, für große Applikationen zu nutzen und umzusetzen versteht (kurz: Erfinderunternehmer).`
-  - `In der Konsolidierungsphase dominiert eher der Manager-Unternehmer, der die Märkte ausschöpft und die Produkte durchrationalisiert.`
-  - `Diese Phase ist eher durch die inkrementalen Innovationen des Besser, Schneller, Kleiner und Billiger geprägt.`
-  - `Sie hat die Unternehmenskultur und Innovationskultur der letzten zwei Jahrzehnte geprägt und neigt sich dem Ende zu.`
-  - `Der bevorstehende Wechsel im Kondratieff-Zyklus ist während der Übergangsphase mit Risiken behaftet, bietet aber auch neue unternehmerische Chancen.`
-  - `Die Organisation muß sich dem "Wandel außen" durch "Wandel innen" anpassen (Unternehmenskultur).`
-  - `Die Erschließung fundamentaler Innovationen erfordert andere Methodiken und Systematiken als die Erarbeitung inkrementaler Innovationen (Innovationskultur).`
-  - `Der Unternehmer und Innovator muß von der Zukunft her in einem erweiterten Kontext denken und handeln.`
-  - `Deshalb ändert sich auch das Repertoire der Denk- und Arbeitsmethodiken.`
-  - `Der Unternehmer muß sich ein visionäres Vorfeld erschließen.`
-  - `Die Gesellschaften sind gut beraten, sich die Probleme, mit denen sie in den nächsten Jahrzehnten konfrontiert sein werden, in aller Eindringlichkeit vor Augen zu führen.`
-  - `Die Verantwortlichen müssen die Bevölkerung auch in verstärktem Umfange aufklären, damit unbequeme Wahrheiten verkraftet werden können.`
-  - `Eine deutliche Analyse zu den Herausforderungen der Zukunftsgestaltung hat Paul Kennedy mit seinem Buch "In Vorbereitung auf das 21.`
-  - `Jahrhundert" vorgelegt.`
-  - `Es lohnt, einigen seiner Gedankengänge zu folgen.`
-  - `Der Planet Erde, auf dem wir leben, ist von einer hauchdünnen Hülle umgeben.`
-  - `Sie ist durchlässig gegenüber den wärmenden Sonnenstrahlen und schütz zugleich vor unliebsamen Strahlungskomponenten.`
-  - `Abgesehen von dem damit verbundenen Wärmeaustausch ist die Erde ein geschlossenes System.`
-  - `Eine Beschädigung der Hülle gefährdet das Leben auf der Erde.`
-  - `etwa 5,6 Milliarden Menschen.`
-  - `Nach Schätzung der Wissenschaftler ist in den nächsten Jahrzehnten, etwa bis zum Jahr 2040, mit einem Anstieg auf 10 - 14 Milliarden Menschen zu rechnen.`
-  - `Bevölkerungsexplosion und Klima-/Umweltkatastrophe sind damit die größten Bedrohungen, denen die Menschheit je ausgesetzt war.`
-  - `Eine symbolische Veranschaulichung sagt mehr als Tausend Worte.`
-  - `Die Welt wird enger.`
-  - `Es müssen mehr Menschen auf dem gleichen Raum leben.`
-  - `Die Menschen kommen durch die technischen Entwicklungen auch in einen engeren Kontakt.`
-  - `Die bisher getrennt operierenden Regionen bilden "Eine Welt".`
-  - `Fehlentwicklungen in einer Region beschädigen auch das Leben in einer anderen.`
-  - `Unabhängig von unserem Wollen wird es "Eine Welt" werden.`
-  - `Unser Wollen ist jedoch ausschlaggebend dafür, ob es eine lebenswerte Welt bleibt, in vielen Regionen auch erst wird.`
-  - `Die Industrialisierung, die Entwicklung von der Manufaktur zur industriellen Produktion in rund 200 Jahren, etwa beginnend mit der Französischen Revolution, ging mit einem fundamentalen gesellschaftlichen Wandel einher.`
-  - `Die wirtschaftliche Entwicklung wurde durch vier große Innovationsschübe (Dampfmaschine, Eisenbahn, Elektrifizierung, Auto und Elektronik) mit einer Wirkung von jeweils etwa 50 Jahren, die sogenannten Kondratieff-Zyklen, geprägt, deren Übergang und Höhepunkt sich etwa zeitlich bestimmen lassen.`
-  - `Für die vier Zeiträume lassen sich korrespondierend wesentliche Konstellationen der gesellschaftlichen Entwicklung positionieren.`
-  - `Wirtschaftlicher Aufschwung und politische Aufbruchstimmung haben sich gegenseitig beeinflußt.`
-  - `Mit dem fünften Kondratieff-Zyklus setzt der Übergang zur Informationsgesellschaft ein, deren gesellschaftlicher Wandel sich auf der wirtschaftlichen Basis mit den Global Players schon in vollem Umfange entfaltet, aber noch andersartige gesellschaftliche Regulierungen nach sich ziehen wird.`
-  - `Mit jedem Kondratieff-Zyklus entsteht eine neue Schicht wirtschaftlicher Betätigung zur weiteren Befriedigung menschlicher Bedürfnisse, die alle bisherigen Schichten überwölbt.`
-  - `Die wirtschaftlichen Aktivitäten entwickeln sich in jeder Schicht vom low end des Produktspektrums zum high end weiter.`
-  - `Eine neue Schicht wirkt auch auf die vorherigen zurück: - Die Elektrifizierung (3.`
-  - `Schicht) hat die Weiterentwicklung der Verkehrssysteme (2.`
-  - `Schicht) und Systeme der Arbeitsunterstützung und Automatisierung (1.`
-  - `Schicht) befruchtet.`
-  - `- Die Informatisierung und Telematisierung, basierend auf Elektronik, (4.`
-  - `Schicht) hat neue Perspektiven der Gestaltung in der Energieerzeugung und -verteilung, im Verkehrswesen (Leitsysteme) und in der Produktionsgestaltung (Robotik!)`
-  - `eröffnet.`
-  - `Aller Wahrscheinlichkeit nach wird auch die erweiterte Nutzung von Information und Wissen in der 5.`
-  - `Schicht auf alle anderen Systeme weitere Auswirkungen haben.`
-  - `Die Devise lautet: Mehrwert durch mehr Wissen schaffen!`
-  - `Aber die großen und prägenden Applikationen werden noch gesucht.`
-  - `Die Märkte in den etablierten Schichten werden weltweit weiter wachsen, während sie für die 5.`
-  - `Schicht erst gemacht werden müssen.`
-  - `Das macht verständlich, daß es besonderer unternehmerischer Anreize bedarf, sich in der nächsten Schicht im 5.`
-  - `Kondratieff-Zyklus zu engagieren.`
-  - `Den einzelnen Betrachtungspositionen, repräsentiert durch die Stadtviertel in Xenia, lassen sich spezifische Antriebskräfte der Gestaltung zuordnen.`
-  - `Es sind zugleich verschüttete Quellen, die es zu mobilisieren gilt.`
-  - `Die Zuordnungen charakterisieren gesellschaftliche Herausforderungen: - Nachhaltige Entwicklung für "Eine Welt" und Sicherung und Förderung der Wettbewerbsfähigkeit der Gesellschaften sind in Einklang zu bringen.`
-  - `- Grundlegende Orientierungen, ethische Ausprägungen in Übereinstimmung mit den Prinzipien der Evolution, werden gebraucht.`
-  - `- Jeder und jeder einzelne ist anzusprechen, um seine/ihre Wirkungskraft erfahren und gestaltend einsetzen zu können.`
-  - `- Wirtschaftliches Handeln zur Befriedigung von Bedürfnissen wird durch die Nutzung des menschlichen Potentials mitbestimmt.`
-  - `Die notwendige Entfaltung und Harmonisierung der Kräfte ist noch zu leisten.`
-  - `Die Erschließung, Aufbereitung und Vermittlung fundamentaler Innovationen braucht vielfältige Erfahrungsträger unterschiedlicher Mentalität.`
-  - `Was ein Erfinderunternehmer noch in sich personell vereinigt, muß im Team durch die verschiedenen Mitwirkenden repräsentiert werden: Trendanalysten versuchen, sich abzeichnende Entwicklungen zu deuten.`
-  - `Futuristen skizzieren langfristig realisierbare Systeme und ihre Applikationen (vgl.`
-  - `Delphi-Report).`
-  - `Mahner zeigen den Kontext auf und warnen vor unliebsamen Konsequenzen.`
-  - `Visionäre müssen den Brückenschlag zwischen den gesellschaftlichen Konstellationen und den Futurentwicklungen wagen.`
-  - `Erfinder sind die genialen Tüftler, die Ideen kombinieren und Innovationen den Weg bereiten.`
-  - `Zur Umsetzung der Erfindungen werden Unternehmer in der Rolle der Paradigmen-Pioniere gebraucht, die das neue Paradigma einer Erfindung erkennen und nicht zögern, ein unternehmerisches Engagement zu wagen.`
-  - `Wegbereiter sind vonnöten, um den neuen Markt zu erschließen und zu gestalten.`
-  - `"alte Hasen" sollen Bewährtes in den Prozeß einbringen und Neues in die Pflege des kollektiv-kulturellen Gedächtnisses einbeziehen.`
-  - `Das Zusammenwirken von Beteiligten und Betroffenen aus unterschiedlichen Wissenskukturen ist der beste Garant für den Durchbruch zu einer fundamentalen Innovation.`
-- `/kon/ewelt2f.html` → `abschnitt leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/die-schichten-der-wirtschaftlichen-entwicklung`: 15.9% Abdeckung, 90 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
-  - `Güter und Leistungen, die von den Gesellschaften erbracht und gebraucht werden, lassen sich in aufsteigender Reihenfolge der Bedürfnisbefriedigung - in Orientierung an der Maslow-Pyramide - in einem Trapezschema anordnen.`
-  - `Jede Positionierung kann in einer weitergehenden Betrachtung nach Produktangeboten im Low-end (links) bis zum High-end (rechts) differenziert werden.`
-  - `Eine vertikale, von links nach rechts wandernde, ggf.`
-  - `gezackte Grenzlinie, symbolisiert dann den Wohlstand einzelner Regionen bis hin zu Nationen.`
-  - `Positionen links der Grenzlinie können Regionen selber produzieren, ggf.`
-  - `können sie sich einen Import leisten; rechts von der Grenzlinie liegt das Potential für Exportregionen.`
-  - `Mit zunehmender Globalisierung verschiebt sich die vertikale Grenzlinie: Immer mehr Schwellenländer können Produktionen und damit Positionen übernehmen, die bisher eine Domäne der reichen und entwickelten Industriegesellschaften gewesen sind.`
-  - `Letzere verlieren - im Sprachgebrauch der Nationalökonomie - ihre bisherigen komparativen Vorteile.`
-  - `Sie sind zu Innovationen gezwungen, um ihren Wettbewerbsstandard halten zu können.`
-  - `Die potentiellen Innovationen liegen einerseits in der Ausweitung des Highend-Bereichs eines Produkt- und Leistungsspektrums.`
-  - `Hier werden neue Produkte eher durch ständige kleine Verbesserungen, durch inkrementale Innovationen, geschaffen.`
-  - `Die Schaffung völlig neuer Produkte und Leistungen führt zu neuen Positionierungen in der Vertikalen.`
-  - `Es handelt sich jeweils um etwas völlig Neues, um fundamentale Innovationen.`
-  - `Diese fundamentalen Innovationen sind von höherer Komplexität und befriedigen damit auch komplexere Bedürfnisse.`
-  - `Als Zugkraft, sozusagen, um das Trapez weiter öffnen zu können, fungieren - im Schema oben angegeben - politische Gestaltungsleistungen, Grundlagenforschung und neue Aktivitäten der Markterschließung.`
-  - `Diese zeichnen sich ebenfalls durch eine zunehmende Komplexität aus.`
-  - `Für einen fundamentalen Aufschwung und Aufbruch im Kondratieff-Zyklus müssen daher die Rahmenbedingungen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industriellen Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.`
-  - `Ein Kondratieff-Zyklus - benannt nach dem russischen Ökonomen - beschreibt eine wirtschaftliche Entwicklung von etwa 50 Jahren als Phase des Aufschwungs und Aufbruchs von etwa zwei bis drei Jahrzehnten, die nach dem Höhepunkt sich stabilisiert und auf höherem Niveau einschwingt.`
-  - `Der Aufschwung eines Kondratieff-Zyklus wird durch die breite Nutzung einiger großer, , sogenannter fundamentaler Innovationen geprägt, die über ein Netzwerk Breitenwirkung erlangen.`
-  - `In Stichworten: (1) Dampfmaschine; (2) Eisenbahn; (3) Elektrifizierung; (4) Auto und Elektronisierung; (5) Wissen und Information, Ökologie.`
-  - `Fundamentale Innovationen sind dadurch charakterisiert, daß zu Beginn des Zyklus die Vorstellungen zu möglichen Applikationen noch vage sind, ein Markt erschlossen werden muß und auch technisch neue Kombinationen - weitgehend jedoch auf bekannten Erfindungen basiert - erprobt werden müssen.`
-  - `Gefragt ist der Unternehmer, der bahnbrechende Erfindungen aufspürt, für große Applikationen zu nutzen und umzusetzen versteht (kurz: Erfinderunternehmer).`
-  - `In der Konsolidierungsphase dominiert eher der Manager-Unternehmer, der die Märkte ausschöpft und die Produkte durchrationalisiert.`
-  - `Diese Phase ist eher durch die inkrementalen Innovationen des Besser, Schneller, Kleiner und Billiger geprägt.`
-  - `Sie hat die Unternehmenskultur und Innovationskultur der letzten zwei Jahrzehnte geprägt und neigt sich dem Ende zu.`
-  - `Der bevorstehende Wechsel im Kondratieff-Zyklus ist während der Übergangsphase mit Risiken behaftet, bietet aber auch neue unternehmerische Chancen.`
-  - `Die Organisation muß sich dem "Wandel außen" durch "Wandel innen" anpassen (Unternehmenskultur).`
-  - `Die Erschließung fundamentaler Innovationen erfordert andere Methodiken und Systematiken als die Erarbeitung inkrementaler Innovationen (Innovationskultur).`
-  - `Der Unternehmer und Innovator muß von der Zukunft her in einem erweiterten Kontext denken und handeln.`
-  - `Deshalb ändert sich auch das Repertoire der Denk- und Arbeitsmethodiken.`
-  - `Der Unternehmer muß sich ein visionäres Vorfeld erschließen.`
-  - `Die Gesellschaften sind gut beraten, sich die Probleme, mit denen sie in den nächsten Jahrzehnten konfrontiert sein werden, in aller Eindringlichkeit vor Augen zu führen.`
-  - `Die Verantwortlichen müssen die Bevölkerung auch in verstärktem Umfange aufklären, damit unbequeme Wahrheiten verkraftet werden können.`
-  - `Eine deutliche Analyse zu den Herausforderungen der Zukunftsgestaltung hat Paul Kennedy mit seinem Buch "In Vorbereitung auf das 21.`
-  - `Jahrhundert" vorgelegt.`
-  - `Es lohnt, einigen seiner Gedankengänge zu folgen.`
-  - `Der Planet Erde, auf dem wir leben, ist von einer hauchdünnen Hülle umgeben.`
-  - `Sie ist durchlässig gegenüber den wärmenden Sonnenstrahlen und schütz zugleich vor unliebsamen Strahlungskomponenten.`
-  - `Abgesehen von dem damit verbundenen Wärmeaustausch ist die Erde ein geschlossenes System.`
-  - `Eine Beschädigung der Hülle gefährdet das Leben auf der Erde.`
-  - `Zt.`
-  - `etwa 5,6 Milliarden Menschen.`
-  - `Nach Schätzung der Wissenschaftler ist in den nächsten Jahrzehnten, etwa bis zum Jahr 2040, mit einem Anstieg auf 10 - 14 Milliarden Menschen zu rechnen.`
-  - `Bevölkerungsexplosion und Klima-/Umweltkatastrophe sind damit die größten Bedrohungen, denen die Menschheit je ausgesetzt war.`
-  - `Eine symbolische Veranschaulichung sagt mehr als Tausend Worte.`
-  - `Die Welt wird enger.`
-  - `Es müssen mehr Menschen auf dem gleichen Raum leben.`
-  - `Die Menschen kommen durch die technischen Entwicklungen auch in einen engeren Kontakt.`
-  - `Die bisher getrennt operierenden Regionen bilden "Eine Welt".`
-  - `Fehlentwicklungen in einer Region beschädigen auch das Leben in einer anderen.`
-  - `Unabhängig von unserem Wollen wird es "Eine Welt" werden.`
-  - `Unser Wollen ist jedoch ausschlaggebend dafür, ob es eine lebenswerte Welt bleibt, in vielen Regionen auch erst wird.`
-  - `Die Industrialisierung, die Entwicklung von der Manufaktur zur industriellen Produktion in rund 200 Jahren, etwa beginnend mit der Französischen Revolution, ging mit einem fundamentalen gesellschaftlichen Wandel einher.`
-  - `Die wirtschaftliche Entwicklung wurde durch vier große Innovationsschübe (Dampfmaschine, Eisenbahn, Elektrifizierung, Auto und Elektronik) mit einer Wirkung von jeweils etwa 50 Jahren, die sogenannten Kondratieff-Zyklen, geprägt, deren Übergang und Höhepunkt sich etwa zeitlich bestimmen lassen.`
-  - `Für die vier Zeiträume lassen sich korrespondierend wesentliche Konstellationen der gesellschaftlichen Entwicklung positionieren.`
-  - `Wirtschaftlicher Aufschwung und politische Aufbruchstimmung haben sich gegenseitig beeinflußt.`
-  - `Mit dem fünften Kondratieff-Zyklus setzt der Übergang zur Informationsgesellschaft ein, deren gesellschaftlicher Wandel sich auf der wirtschaftlichen Basis mit den Global Players schon in vollem Umfange entfaltet, aber noch andersartige gesellschaftliche Regulierungen nach sich ziehen wird.`
-  - `Aus der Vergangenheit lernen: Die langen Wellen der Wirtschaft Eine Analyse der bisher vier identifizierbaren Kondratieff-Zyklen zeigt, daß alle Zyklen durch eine Meta-Konstellation geprägt wurden, die den Beteiligten und Betroffenen auch bewußt wurde und zur Aufbruchstimmung beigetragen hat: - Prägende Applikationen: Einige wenige neue Applikationen haben mit Breitenwirkung ein fundamentales Bedürfnis befriedigt und den gesellschaftlichen Fortschritt geprägt (Dampfmaschine, Eisenbahn, Beleuchtung, Kino, Telefon, Auto, Fernsehen, Computer, Raketen).`
-  - `- Flächendeckendes Netzwerk: Die breite Anwendung erforderte mit der Schaffung eines Netzes ein erhebliches unternehmerisches Investment: das Eisenbahnnetz (2.`
-  - `Zyklus), das Elektrizitätsversorgungsnetz (3.`
-  - `Zyklus), das Autobahnennetz und das Kommunikationsnetz (4.`
-  - `Zyklus) - Neue Technologiekombinationen: Diese gingen teilweise auf Erfindungen älteren Datums zurück.`
-  - `- Befriedigung fundamentaler Bedürfnisse: Die neue Nutzanwendung führt zur Befriedigung fundamentaler Bedürfnisse.`
-  - `Erleichterung der Arbeit, weltweite Ressourcenverfügbarkeit, lebenswerte Urbanität, Förderung von Individualität und Mobilität.`
-  - `Es war jedesmal etwas völlig Neues, über das zu Beginn eines Zyklus nur wenige Beteiligte Vorstellungen hatten und was sich nicht aus Extrapolationen ableiten läßt.`
-  - `Projektionen für die Zukunft wagen: Aufschwung im fünften Kondratieff-Zyklus Die Annahme ist, daß eine derartige Meta-Konstellation auch im fünften Kondratieff-Zyklus prägend sein wird: - Befriedigung fundamentaler Bedürfnisse: Probleme heute bieten Chancen für morgen: Problemlösungsgeschäfte!`
-  - `Es lohnt, die eigene Zukunftsgestaltung an einem weitreichenden Erfordernis zu orientieren: Probleme für die Mitwelt lösem!`
-  - `[sic] - Flächendeckendes Netzwerk: Für diese Aufgabe wird Wissen nicht allein als Rohstoff, sondern in semantisch vernetzter Form - vergleichbar Halb- und Fertigfabrikaten - für die Erschließung, Aufbereitung und Vermittlung der Innovationen benötigt.`
-  - `- Prägende Applikationen: Die Problemlösungsgesellschaft muß sich für den Fortschritt geistig ertüchtigen: die Organisationen und Bürger müssen lebenslang lernen können.`
-  - `Es sind Technologien und Methodologien in neuen Kombinationen zu nutzen, die geeignet sind, die mentalen Fähigkeiten des Menschen zu fördern: Informationsanlagen, innovative Dienste, immaterielle Waren (Content-Business).`
-  - `Das erfordert die Mobilisierung unternehmerischer Kräfte, aber auch Aufklärung der Bevölkerung.`
-  - `Dazu kann ein Leitbild dienen: "Städte des Wissens als Stätten der Begegnung!"`
-  - `Den einzelnen Betrachtungspositionen, repräsentiert durch die Stadtviertel in Xenia, lassen sich spezifische Antriebskräfte der Gestaltung zuordnen.`
-  - `Es sind zugleich verschüttete Quellen, die es zu mobilisieren gilt.`
-  - `Die Zuordnungen charakterisieren gesellschaftliche Herausforderungen: - Nachhaltige Entwicklung für "Eine Welt" und Sicherung und Förderung der Wettbewerbsfähigkeit der Gesellschaften sind in Einklang zu bringen.`
-  - `- Grundlegende Orientierungen, ethische Ausprägungen in Übereinstimmung mit den Prinzipien der Evolution, werden gebraucht.`
-  - `- Jeder und jeder einzelne ist anzusprechen, um seine/ihre Wirkungskraft erfahren und gestaltend einsetzen zu können.`
-  - `- Wirtschaftliches Handeln zur Befriedigung von Bedürfnissen wird durch die Nutzung des menschlichen Potentials mitbestimmt.`
-  - `Die notwendige Entfaltung und Harmonisierung der Kräfte ist noch zu leisten.`
-  - `Die Erschließung, Aufbereitung und Vermittlung fundamentaler Innovationen braucht vielfältige Erfahrungsträger unterschiedlicher Mentalität.`
-  - `Was ein Erfinderunternehmer noch in sich personell vereinigt, muß im Team durch die verschiedenen Mitwirkenden repräsentiert werden: Trendanalysten versuchen, sich abzeichnende Entwicklungen zu deuten.`
-  - `Futuristen skizzieren langfristig realisierbare Systeme und ihre Applikationen (vgl.`
-  - `Delphi-Report).`
-  - `Mahner zeigen den Kontext auf und warnen vor unliebsamen Konsequenzen.`
-  - `Visionäre müssen den Brückenschlag zwischen den gesellschaftlichen Konstellationen und den Futurentwicklungen wagen.`
-  - `Erfinder sind die genialen Tüftler, die Ideen kombinieren und Innovationen den Weg bereiten.`
-  - `Zur Umsetzung der Erfindungen werden Unternehmer in der Rolle der Paradigmen-Pioniere gebraucht, die das neue Paradigma einer Erfindung erkennen und nicht zögern, ein unternehmerisches Engagement zu wagen.`
-  - `Wegbereiter sind vonnöten, um den neuen Markt zu erschließen und zu gestalten.`
-  - `"alte Hasen" sollen Bewährtes in den Prozeß einbringen und Neues in die Pflege des kollektiv-kulturellen Gedächtnisses einbeziehen.`
-  - `Das Zusammenwirken von Beteiligten und Betroffenen aus unterschiedlichen Wissenskukturen ist der beste Garant für den Durchbruch zu einer fundamentalen Innovation.`
-- `/kon/ewelt2g.html` → `abschnitt leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/antriebskraefte-der-gestaltung-und-verschuettete-quellen`: 6.5% Abdeckung, 100 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
-  - `Güter und Leistungen, die von den Gesellschaften erbracht und gebraucht werden, lassen sich in aufsteigender Reihenfolge der Bedürfnisbefriedigung - in Orientierung an der Maslow-Pyramide - in einem Trapezschema anordnen.`
-  - `Jede Positionierung kann in einer weitergehenden Betrachtung nach Produktangeboten im Low-end (links) bis zum High-end (rechts) differenziert werden.`
-  - `Eine vertikale, von links nach rechts wandernde, ggf.`
-  - `gezackte Grenzlinie, symbolisiert dann den Wohlstand einzelner Regionen bis hin zu Nationen.`
-  - `Positionen links der Grenzlinie können Regionen selber produzieren, ggf.`
-  - `können sie sich einen Import leisten; rechts von der Grenzlinie liegt das Potential für Exportregionen.`
-  - `Mit zunehmender Globalisierung verschiebt sich die vertikale Grenzlinie: Immer mehr Schwellenländer können Produktionen und damit Positionen übernehmen, die bisher eine Domäne der reichen und entwickelten Industriegesellschaften gewesen sind.`
-  - `Letzere verlieren - im Sprachgebrauch der Nationalökonomie - ihre bisherigen komparativen Vorteile.`
-  - `Sie sind zu Innovationen gezwungen, um ihren Wettbewerbsstandard halten zu können.`
-  - `Die potentiellen Innovationen liegen einerseits in der Ausweitung des Highend-Bereichs eines Produkt- und Leistungsspektrums.`
-  - `Hier werden neue Produkte eher durch ständige kleine Verbesserungen, durch inkrementale Innovationen, geschaffen.`
-  - `Die Schaffung völlig neuer Produkte und Leistungen führt zu neuen Positionierungen in der Vertikalen.`
-  - `Es handelt sich jeweils um etwas völlig Neues, um fundamentale Innovationen.`
-  - `Diese fundamentalen Innovationen sind von höherer Komplexität und befriedigen damit auch komplexere Bedürfnisse.`
-  - `Als Zugkraft, sozusagen, um das Trapez weiter öffnen zu können, fungieren - im Schema oben angegeben - politische Gestaltungsleistungen, Grundlagenforschung und neue Aktivitäten der Markterschließung.`
-  - `Diese zeichnen sich ebenfalls durch eine zunehmende Komplexität aus.`
+- `/kon/ewelt2a.html` → `abschnitt wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/spektrum-von-guetern-und-leistungen-in-der-gesellschaftlichen-entwicklung`: 15% Abdeckung, 91 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `Für einen fundamentalen Aufschwung und Aufbruch im Kondratieff-Zyklus müssen daher die Rahmenbedingungen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industriellen Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.`
   - `Ein Kondratieff-Zyklus - benannt nach dem russischen Ökonomen - beschreibt eine wirtschaftliche Entwicklung von etwa 50 Jahren als Phase des Aufschwungs und Aufbruchs von etwa zwei bis drei Jahrzehnten, die nach dem Höhepunkt sich stabilisiert und auf höherem Niveau einschwingt.`
   - `Der Aufschwung eines Kondratieff-Zyklus wird durch die breite Nutzung einiger großer, , sogenannter fundamentaler Innovationen geprägt, die über ein Netzwerk Breitenwirkung erlangen.`
@@ -1949,6 +1376,13 @@ None.
   - `Schicht erst gemacht werden müssen.`
   - `Das macht verständlich, daß es besonderer unternehmerischer Anreize bedarf, sich in der nächsten Schicht im 5.`
   - `Kondratieff-Zyklus zu engagieren.`
+  - `Den einzelnen Betrachtungspositionen, repräsentiert durch die Stadtviertel in Xenia, lassen sich spezifische Antriebskräfte der Gestaltung zuordnen.`
+  - `Es sind zugleich verschüttete Quellen, die es zu mobilisieren gilt.`
+  - `Die Zuordnungen charakterisieren gesellschaftliche Herausforderungen: - Nachhaltige Entwicklung für "Eine Welt" und Sicherung und Förderung der Wettbewerbsfähigkeit der Gesellschaften sind in Einklang zu bringen.`
+  - `- Grundlegende Orientierungen, ethische Ausprägungen in Übereinstimmung mit den Prinzipien der Evolution, werden gebraucht.`
+  - `- Jeder und jeder einzelne ist anzusprechen, um seine/ihre Wirkungskraft erfahren und gestaltend einsetzen zu können.`
+  - `- Wirtschaftliches Handeln zur Befriedigung von Bedürfnissen wird durch die Nutzung des menschlichen Potentials mitbestimmt.`
+  - `Die notwendige Entfaltung und Harmonisierung der Kräfte ist noch zu leisten.`
   - `Die Erschließung, Aufbereitung und Vermittlung fundamentaler Innovationen braucht vielfältige Erfahrungsträger unterschiedlicher Mentalität.`
   - `Was ein Erfinderunternehmer noch in sich personell vereinigt, muß im Team durch die verschiedenen Mitwirkenden repräsentiert werden: Trendanalysten versuchen, sich abzeichnende Entwicklungen zu deuten.`
   - `Futuristen skizzieren langfristig realisierbare Systeme und ihre Applikationen (vgl.`
@@ -1960,7 +1394,472 @@ None.
   - `Wegbereiter sind vonnöten, um den neuen Markt zu erschließen und zu gestalten.`
   - `"alte Hasen" sollen Bewährtes in den Prozeß einbringen und Neues in die Pflege des kollektiv-kulturellen Gedächtnisses einbeziehen.`
   - `Das Zusammenwirken von Beteiligten und Betroffenen aus unterschiedlichen Wissenskukturen ist der beste Garant für den Durchbruch zu einer fundamentalen Innovation.`
-- `/kon/ewelt2h.html` → `abschnitt leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/das-team-das-wie-ein-erfinderunternehmer-handelt`: 10.3% Abdeckung, 96 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+- `/kon/ewelt2b.html` → `abschnitt wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/innovative-durchbrueche-fuer-komparative-vorteile`: 14% Abdeckung, 92 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+  - `Güter und Leistungen, die von den Gesellschaften erbracht und gebraucht werden, lassen sich in aufsteigender Reihenfolge der Bedürfnisbefriedigung - in Orientierung an der Maslow-Pyramide - in einem Trapezschema anordnen.`
+  - `Jede Positionierung kann in einer weitergehenden Betrachtung nach Produktangeboten im Low-end (links) bis zum High-end (rechts) differenziert werden.`
+  - `Eine vertikale, von links nach rechts wandernde, ggf.`
+  - `gezackte Grenzlinie, symbolisiert dann den Wohlstand einzelner Regionen bis hin zu Nationen.`
+  - `Positionen links der Grenzlinie können Regionen selber produzieren, ggf.`
+  - `können sie sich einen Import leisten; rechts von der Grenzlinie liegt das Potential für Exportregionen.`
+  - `Mit zunehmender Globalisierung verschiebt sich die vertikale Grenzlinie: Immer mehr Schwellenländer können Produktionen und damit Positionen übernehmen, die bisher eine Domäne der reichen und entwickelten Industriegesellschaften gewesen sind.`
+  - `Letzere verlieren - im Sprachgebrauch der Nationalökonomie - ihre bisherigen komparativen Vorteile.`
+  - `Sie sind zu Innovationen gezwungen, um ihren Wettbewerbsstandard halten zu können.`
+  - `Die potentiellen Innovationen liegen einerseits in der Ausweitung des Highend-Bereichs eines Produkt- und Leistungsspektrums.`
+  - `Hier werden neue Produkte eher durch ständige kleine Verbesserungen, durch inkrementale Innovationen, geschaffen.`
+  - `Die Schaffung völlig neuer Produkte und Leistungen führt zu neuen Positionierungen in der Vertikalen.`
+  - `Es handelt sich jeweils um etwas völlig Neues, um fundamentale Innovationen.`
+  - `Diese fundamentalen Innovationen sind von höherer Komplexität und befriedigen damit auch komplexere Bedürfnisse.`
+  - `Als Zugkraft, sozusagen, um das Trapez weiter öffnen zu können, fungieren - im Schema oben angegeben - politische Gestaltungsleistungen, Grundlagenforschung und neue Aktivitäten der Markterschließung.`
+  - `Diese zeichnen sich ebenfalls durch eine zunehmende Komplexität aus.`
+  - `Für einen fundamentalen Aufschwung und Aufbruch im Kondratieff-Zyklus müssen daher die Rahmenbedingungen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industriellen Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.`
+  - `Die Gesellschaften sind gut beraten, sich die Probleme, mit denen sie in den nächsten Jahrzehnten konfrontiert sein werden, in aller Eindringlichkeit vor Augen zu führen.`
+  - `Die Verantwortlichen müssen die Bevölkerung auch in verstärktem Umfange aufklären, damit unbequeme Wahrheiten verkraftet werden können.`
+  - `Eine deutliche Analyse zu den Herausforderungen der Zukunftsgestaltung hat Paul Kennedy mit seinem Buch "In Vorbereitung auf das 21.`
+  - `Jahrhundert" vorgelegt.`
+  - `Es lohnt, einigen seiner Gedankengänge zu folgen.`
+  - `Der Planet Erde, auf dem wir leben, ist von einer hauchdünnen Hülle umgeben.`
+  - `Sie ist durchlässig gegenüber den wärmenden Sonnenstrahlen und schütz zugleich vor unliebsamen Strahlungskomponenten.`
+  - `Abgesehen von dem damit verbundenen Wärmeaustausch ist die Erde ein geschlossenes System.`
+  - `Eine Beschädigung der Hülle gefährdet das Leben auf der Erde.`
+  - `etwa 5,6 Milliarden Menschen.`
+  - `Nach Schätzung der Wissenschaftler ist in den nächsten Jahrzehnten, etwa bis zum Jahr 2040, mit einem Anstieg auf 10 - 14 Milliarden Menschen zu rechnen.`
+  - `Bevölkerungsexplosion und Klima-/Umweltkatastrophe sind damit die größten Bedrohungen, denen die Menschheit je ausgesetzt war.`
+  - `Eine symbolische Veranschaulichung sagt mehr als Tausend Worte.`
+  - `Die Welt wird enger.`
+  - `Es müssen mehr Menschen auf dem gleichen Raum leben.`
+  - `Die Menschen kommen durch die technischen Entwicklungen auch in einen engeren Kontakt.`
+  - `Die bisher getrennt operierenden Regionen bilden "Eine Welt".`
+  - `Fehlentwicklungen in einer Region beschädigen auch das Leben in einer anderen.`
+  - `Unabhängig von unserem Wollen wird es "Eine Welt" werden.`
+  - `Unser Wollen ist jedoch ausschlaggebend dafür, ob es eine lebenswerte Welt bleibt, in vielen Regionen auch erst wird.`
+  - `Die Industrialisierung, die Entwicklung von der Manufaktur zur industriellen Produktion in rund 200 Jahren, etwa beginnend mit der Französischen Revolution, ging mit einem fundamentalen gesellschaftlichen Wandel einher.`
+  - `Die wirtschaftliche Entwicklung wurde durch vier große Innovationsschübe (Dampfmaschine, Eisenbahn, Elektrifizierung, Auto und Elektronik) mit einer Wirkung von jeweils etwa 50 Jahren, die sogenannten Kondratieff-Zyklen, geprägt, deren Übergang und Höhepunkt sich etwa zeitlich bestimmen lassen.`
+  - `Für die vier Zeiträume lassen sich korrespondierend wesentliche Konstellationen der gesellschaftlichen Entwicklung positionieren.`
+  - `Wirtschaftlicher Aufschwung und politische Aufbruchstimmung haben sich gegenseitig beeinflußt.`
+  - `Mit dem fünften Kondratieff-Zyklus setzt der Übergang zur Informationsgesellschaft ein, deren gesellschaftlicher Wandel sich auf der wirtschaftlichen Basis mit den Global Players schon in vollem Umfange entfaltet, aber noch andersartige gesellschaftliche Regulierungen nach sich ziehen wird.`
+  - `Aus der Vergangenheit lernen: Die langen Wellen der Wirtschaft Eine Analyse der bisher vier identifizierbaren Kondratieff-Zyklen zeigt, daß alle Zyklen durch eine Meta-Konstellation geprägt wurden, die den Beteiligten und Betroffenen auch bewußt wurde und zur Aufbruchstimmung beigetragen hat: - Prägende Applikationen: Einige wenige neue Applikationen haben mit Breitenwirkung ein fundamentales Bedürfnis befriedigt und den gesellschaftlichen Fortschritt geprägt (Dampfmaschine, Eisenbahn, Beleuchtung, Kino, Telefon, Auto, Fernsehen, Computer, Raketen).`
+  - `- Flächendeckendes Netzwerk: Die breite Anwendung erforderte mit der Schaffung eines Netzes ein erhebliches unternehmerisches Investment: das Eisenbahnnetz (2.`
+  - `Zyklus), das Elektrizitätsversorgungsnetz (3.`
+  - `Zyklus), das Autobahnennetz und das Kommunikationsnetz (4.`
+  - `Zyklus) - Neue Technologiekombinationen: Diese gingen teilweise auf Erfindungen älteren Datums zurück.`
+  - `- Befriedigung fundamentaler Bedürfnisse: Die neue Nutzanwendung führt zur Befriedigung fundamentaler Bedürfnisse.`
+  - `Erleichterung der Arbeit, weltweite Ressourcenverfügbarkeit, lebenswerte Urbanität, Förderung von Individualität und Mobilität.`
+  - `Es war jedesmal etwas völlig Neues, über das zu Beginn eines Zyklus nur wenige Beteiligte Vorstellungen hatten und was sich nicht aus Extrapolationen ableiten läßt.`
+  - `Projektionen für die Zukunft wagen: Aufschwung im fünften Kondratieff-Zyklus Die Annahme ist, daß eine derartige Meta-Konstellation auch im fünften Kondratieff-Zyklus prägend sein wird: - Befriedigung fundamentaler Bedürfnisse: Probleme heute bieten Chancen für morgen: Problemlösungsgeschäfte!`
+  - `Es lohnt, die eigene Zukunftsgestaltung an einem weitreichenden Erfordernis zu orientieren: Probleme für die Mitwelt lösem!`
+  - `[sic] - Flächendeckendes Netzwerk: Für diese Aufgabe wird Wissen nicht allein als Rohstoff, sondern in semantisch vernetzter Form - vergleichbar Halb- und Fertigfabrikaten - für die Erschließung, Aufbereitung und Vermittlung der Innovationen benötigt.`
+  - `- Prägende Applikationen: Die Problemlösungsgesellschaft muß sich für den Fortschritt geistig ertüchtigen: die Organisationen und Bürger müssen lebenslang lernen können.`
+  - `Es sind Technologien und Methodologien in neuen Kombinationen zu nutzen, die geeignet sind, die mentalen Fähigkeiten des Menschen zu fördern: Informationsanlagen, innovative Dienste, immaterielle Waren (Content-Business).`
+  - `Das erfordert die Mobilisierung unternehmerischer Kräfte, aber auch Aufklärung der Bevölkerung.`
+  - `Dazu kann ein Leitbild dienen: "Städte des Wissens als Stätten der Begegnung!"`
+  - `Mit jedem Kondratieff-Zyklus entsteht eine neue Schicht wirtschaftlicher Betätigung zur weiteren Befriedigung menschlicher Bedürfnisse, die alle bisherigen Schichten überwölbt.`
+  - `Die wirtschaftlichen Aktivitäten entwickeln sich in jeder Schicht vom low end des Produktspektrums zum high end weiter.`
+  - `Eine neue Schicht wirkt auch auf die vorherigen zurück: - Die Elektrifizierung (3.`
+  - `Schicht) hat die Weiterentwicklung der Verkehrssysteme (2.`
+  - `Schicht) und Systeme der Arbeitsunterstützung und Automatisierung (1.`
+  - `Schicht) befruchtet.`
+  - `- Die Informatisierung und Telematisierung, basierend auf Elektronik, (4.`
+  - `Schicht) hat neue Perspektiven der Gestaltung in der Energieerzeugung und -verteilung, im Verkehrswesen (Leitsysteme) und in der Produktionsgestaltung (Robotik!)`
+  - `eröffnet.`
+  - `Aller Wahrscheinlichkeit nach wird auch die erweiterte Nutzung von Information und Wissen in der 5.`
+  - `Schicht auf alle anderen Systeme weitere Auswirkungen haben.`
+  - `Die Devise lautet: Mehrwert durch mehr Wissen schaffen!`
+  - `Aber die großen und prägenden Applikationen werden noch gesucht.`
+  - `Die Märkte in den etablierten Schichten werden weltweit weiter wachsen, während sie für die 5.`
+  - `Schicht erst gemacht werden müssen.`
+  - `Das macht verständlich, daß es besonderer unternehmerischer Anreize bedarf, sich in der nächsten Schicht im 5.`
+  - `Kondratieff-Zyklus zu engagieren.`
+  - `Den einzelnen Betrachtungspositionen, repräsentiert durch die Stadtviertel in Xenia, lassen sich spezifische Antriebskräfte der Gestaltung zuordnen.`
+  - `Es sind zugleich verschüttete Quellen, die es zu mobilisieren gilt.`
+  - `Die Zuordnungen charakterisieren gesellschaftliche Herausforderungen: - Nachhaltige Entwicklung für "Eine Welt" und Sicherung und Förderung der Wettbewerbsfähigkeit der Gesellschaften sind in Einklang zu bringen.`
+  - `- Grundlegende Orientierungen, ethische Ausprägungen in Übereinstimmung mit den Prinzipien der Evolution, werden gebraucht.`
+  - `- Jeder und jeder einzelne ist anzusprechen, um seine/ihre Wirkungskraft erfahren und gestaltend einsetzen zu können.`
+  - `- Wirtschaftliches Handeln zur Befriedigung von Bedürfnissen wird durch die Nutzung des menschlichen Potentials mitbestimmt.`
+  - `Die notwendige Entfaltung und Harmonisierung der Kräfte ist noch zu leisten.`
+  - `Die Erschließung, Aufbereitung und Vermittlung fundamentaler Innovationen braucht vielfältige Erfahrungsträger unterschiedlicher Mentalität.`
+  - `Was ein Erfinderunternehmer noch in sich personell vereinigt, muß im Team durch die verschiedenen Mitwirkenden repräsentiert werden: Trendanalysten versuchen, sich abzeichnende Entwicklungen zu deuten.`
+  - `Futuristen skizzieren langfristig realisierbare Systeme und ihre Applikationen (vgl.`
+  - `Delphi-Report).`
+  - `Mahner zeigen den Kontext auf und warnen vor unliebsamen Konsequenzen.`
+  - `Visionäre müssen den Brückenschlag zwischen den gesellschaftlichen Konstellationen und den Futurentwicklungen wagen.`
+  - `Erfinder sind die genialen Tüftler, die Ideen kombinieren und Innovationen den Weg bereiten.`
+  - `Zur Umsetzung der Erfindungen werden Unternehmer in der Rolle der Paradigmen-Pioniere gebraucht, die das neue Paradigma einer Erfindung erkennen und nicht zögern, ein unternehmerisches Engagement zu wagen.`
+  - `Wegbereiter sind vonnöten, um den neuen Markt zu erschließen und zu gestalten.`
+  - `"alte Hasen" sollen Bewährtes in den Prozeß einbringen und Neues in die Pflege des kollektiv-kulturellen Gedächtnisses einbeziehen.`
+  - `Das Zusammenwirken von Beteiligten und Betroffenen aus unterschiedlichen Wissenskukturen ist der beste Garant für den Durchbruch zu einer fundamentalen Innovation.`
+- `/kon/ewelt2c.html` → `abschnitt wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/eine-welt-und-ihre-probleme`: 19.6% Abdeckung, 86 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+  - `Güter und Leistungen, die von den Gesellschaften erbracht und gebraucht werden, lassen sich in aufsteigender Reihenfolge der Bedürfnisbefriedigung - in Orientierung an der Maslow-Pyramide - in einem Trapezschema anordnen.`
+  - `Jede Positionierung kann in einer weitergehenden Betrachtung nach Produktangeboten im Low-end (links) bis zum High-end (rechts) differenziert werden.`
+  - `Eine vertikale, von links nach rechts wandernde, ggf.`
+  - `gezackte Grenzlinie, symbolisiert dann den Wohlstand einzelner Regionen bis hin zu Nationen.`
+  - `Positionen links der Grenzlinie können Regionen selber produzieren, ggf.`
+  - `können sie sich einen Import leisten; rechts von der Grenzlinie liegt das Potential für Exportregionen.`
+  - `Mit zunehmender Globalisierung verschiebt sich die vertikale Grenzlinie: Immer mehr Schwellenländer können Produktionen und damit Positionen übernehmen, die bisher eine Domäne der reichen und entwickelten Industriegesellschaften gewesen sind.`
+  - `Letzere verlieren - im Sprachgebrauch der Nationalökonomie - ihre bisherigen komparativen Vorteile.`
+  - `Sie sind zu Innovationen gezwungen, um ihren Wettbewerbsstandard halten zu können.`
+  - `Die potentiellen Innovationen liegen einerseits in der Ausweitung des Highend-Bereichs eines Produkt- und Leistungsspektrums.`
+  - `Hier werden neue Produkte eher durch ständige kleine Verbesserungen, durch inkrementale Innovationen, geschaffen.`
+  - `Die Schaffung völlig neuer Produkte und Leistungen führt zu neuen Positionierungen in der Vertikalen.`
+  - `Es handelt sich jeweils um etwas völlig Neues, um fundamentale Innovationen.`
+  - `Diese fundamentalen Innovationen sind von höherer Komplexität und befriedigen damit auch komplexere Bedürfnisse.`
+  - `Als Zugkraft, sozusagen, um das Trapez weiter öffnen zu können, fungieren - im Schema oben angegeben - politische Gestaltungsleistungen, Grundlagenforschung und neue Aktivitäten der Markterschließung.`
+  - `Diese zeichnen sich ebenfalls durch eine zunehmende Komplexität aus.`
+  - `Für einen fundamentalen Aufschwung und Aufbruch im Kondratieff-Zyklus müssen daher die Rahmenbedingungen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industriellen Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.`
+  - `Ein Kondratieff-Zyklus - benannt nach dem russischen Ökonomen - beschreibt eine wirtschaftliche Entwicklung von etwa 50 Jahren als Phase des Aufschwungs und Aufbruchs von etwa zwei bis drei Jahrzehnten, die nach dem Höhepunkt sich stabilisiert und auf höherem Niveau einschwingt.`
+  - `Der Aufschwung eines Kondratieff-Zyklus wird durch die breite Nutzung einiger großer, , sogenannter fundamentaler Innovationen geprägt, die über ein Netzwerk Breitenwirkung erlangen.`
+  - `In Stichworten: (1) Dampfmaschine; (2) Eisenbahn; (3) Elektrifizierung; (4) Auto und Elektronisierung; (5) Wissen und Information, Ökologie.`
+  - `Fundamentale Innovationen sind dadurch charakterisiert, daß zu Beginn des Zyklus die Vorstellungen zu möglichen Applikationen noch vage sind, ein Markt erschlossen werden muß und auch technisch neue Kombinationen - weitgehend jedoch auf bekannten Erfindungen basiert - erprobt werden müssen.`
+  - `Gefragt ist der Unternehmer, der bahnbrechende Erfindungen aufspürt, für große Applikationen zu nutzen und umzusetzen versteht (kurz: Erfinderunternehmer).`
+  - `In der Konsolidierungsphase dominiert eher der Manager-Unternehmer, der die Märkte ausschöpft und die Produkte durchrationalisiert.`
+  - `Diese Phase ist eher durch die inkrementalen Innovationen des Besser, Schneller, Kleiner und Billiger geprägt.`
+  - `Sie hat die Unternehmenskultur und Innovationskultur der letzten zwei Jahrzehnte geprägt und neigt sich dem Ende zu.`
+  - `Der bevorstehende Wechsel im Kondratieff-Zyklus ist während der Übergangsphase mit Risiken behaftet, bietet aber auch neue unternehmerische Chancen.`
+  - `Die Organisation muß sich dem "Wandel außen" durch "Wandel innen" anpassen (Unternehmenskultur).`
+  - `Die Erschließung fundamentaler Innovationen erfordert andere Methodiken und Systematiken als die Erarbeitung inkrementaler Innovationen (Innovationskultur).`
+  - `Der Unternehmer und Innovator muß von der Zukunft her in einem erweiterten Kontext denken und handeln.`
+  - `Deshalb ändert sich auch das Repertoire der Denk- und Arbeitsmethodiken.`
+  - `Der Unternehmer muß sich ein visionäres Vorfeld erschließen.`
+  - `Die Industrialisierung, die Entwicklung von der Manufaktur zur industriellen Produktion in rund 200 Jahren, etwa beginnend mit der Französischen Revolution, ging mit einem fundamentalen gesellschaftlichen Wandel einher.`
+  - `Die wirtschaftliche Entwicklung wurde durch vier große Innovationsschübe (Dampfmaschine, Eisenbahn, Elektrifizierung, Auto und Elektronik) mit einer Wirkung von jeweils etwa 50 Jahren, die sogenannten Kondratieff-Zyklen, geprägt, deren Übergang und Höhepunkt sich etwa zeitlich bestimmen lassen.`
+  - `Für die vier Zeiträume lassen sich korrespondierend wesentliche Konstellationen der gesellschaftlichen Entwicklung positionieren.`
+  - `Wirtschaftlicher Aufschwung und politische Aufbruchstimmung haben sich gegenseitig beeinflußt.`
+  - `Mit dem fünften Kondratieff-Zyklus setzt der Übergang zur Informationsgesellschaft ein, deren gesellschaftlicher Wandel sich auf der wirtschaftlichen Basis mit den Global Players schon in vollem Umfange entfaltet, aber noch andersartige gesellschaftliche Regulierungen nach sich ziehen wird.`
+  - `Aus der Vergangenheit lernen: Die langen Wellen der Wirtschaft Eine Analyse der bisher vier identifizierbaren Kondratieff-Zyklen zeigt, daß alle Zyklen durch eine Meta-Konstellation geprägt wurden, die den Beteiligten und Betroffenen auch bewußt wurde und zur Aufbruchstimmung beigetragen hat: - Prägende Applikationen: Einige wenige neue Applikationen haben mit Breitenwirkung ein fundamentales Bedürfnis befriedigt und den gesellschaftlichen Fortschritt geprägt (Dampfmaschine, Eisenbahn, Beleuchtung, Kino, Telefon, Auto, Fernsehen, Computer, Raketen).`
+  - `- Flächendeckendes Netzwerk: Die breite Anwendung erforderte mit der Schaffung eines Netzes ein erhebliches unternehmerisches Investment: das Eisenbahnnetz (2.`
+  - `Zyklus), das Elektrizitätsversorgungsnetz (3.`
+  - `Zyklus), das Autobahnennetz und das Kommunikationsnetz (4.`
+  - `Zyklus) - Neue Technologiekombinationen: Diese gingen teilweise auf Erfindungen älteren Datums zurück.`
+  - `- Befriedigung fundamentaler Bedürfnisse: Die neue Nutzanwendung führt zur Befriedigung fundamentaler Bedürfnisse.`
+  - `Erleichterung der Arbeit, weltweite Ressourcenverfügbarkeit, lebenswerte Urbanität, Förderung von Individualität und Mobilität.`
+  - `Es war jedesmal etwas völlig Neues, über das zu Beginn eines Zyklus nur wenige Beteiligte Vorstellungen hatten und was sich nicht aus Extrapolationen ableiten läßt.`
+  - `Projektionen für die Zukunft wagen: Aufschwung im fünften Kondratieff-Zyklus Die Annahme ist, daß eine derartige Meta-Konstellation auch im fünften Kondratieff-Zyklus prägend sein wird: - Befriedigung fundamentaler Bedürfnisse: Probleme heute bieten Chancen für morgen: Problemlösungsgeschäfte!`
+  - `Es lohnt, die eigene Zukunftsgestaltung an einem weitreichenden Erfordernis zu orientieren: Probleme für die Mitwelt lösem!`
+  - `[sic] - Flächendeckendes Netzwerk: Für diese Aufgabe wird Wissen nicht allein als Rohstoff, sondern in semantisch vernetzter Form - vergleichbar Halb- und Fertigfabrikaten - für die Erschließung, Aufbereitung und Vermittlung der Innovationen benötigt.`
+  - `- Prägende Applikationen: Die Problemlösungsgesellschaft muß sich für den Fortschritt geistig ertüchtigen: die Organisationen und Bürger müssen lebenslang lernen können.`
+  - `Es sind Technologien und Methodologien in neuen Kombinationen zu nutzen, die geeignet sind, die mentalen Fähigkeiten des Menschen zu fördern: Informationsanlagen, innovative Dienste, immaterielle Waren (Content-Business).`
+  - `Das erfordert die Mobilisierung unternehmerischer Kräfte, aber auch Aufklärung der Bevölkerung.`
+  - `Dazu kann ein Leitbild dienen: "Städte des Wissens als Stätten der Begegnung!"`
+  - `Mit jedem Kondratieff-Zyklus entsteht eine neue Schicht wirtschaftlicher Betätigung zur weiteren Befriedigung menschlicher Bedürfnisse, die alle bisherigen Schichten überwölbt.`
+  - `Die wirtschaftlichen Aktivitäten entwickeln sich in jeder Schicht vom low end des Produktspektrums zum high end weiter.`
+  - `Eine neue Schicht wirkt auch auf die vorherigen zurück: - Die Elektrifizierung (3.`
+  - `Schicht) hat die Weiterentwicklung der Verkehrssysteme (2.`
+  - `Schicht) und Systeme der Arbeitsunterstützung und Automatisierung (1.`
+  - `Schicht) befruchtet.`
+  - `- Die Informatisierung und Telematisierung, basierend auf Elektronik, (4.`
+  - `Schicht) hat neue Perspektiven der Gestaltung in der Energieerzeugung und -verteilung, im Verkehrswesen (Leitsysteme) und in der Produktionsgestaltung (Robotik!)`
+  - `eröffnet.`
+  - `Aller Wahrscheinlichkeit nach wird auch die erweiterte Nutzung von Information und Wissen in der 5.`
+  - `Schicht auf alle anderen Systeme weitere Auswirkungen haben.`
+  - `Die Devise lautet: Mehrwert durch mehr Wissen schaffen!`
+  - `Aber die großen und prägenden Applikationen werden noch gesucht.`
+  - `Die Märkte in den etablierten Schichten werden weltweit weiter wachsen, während sie für die 5.`
+  - `Schicht erst gemacht werden müssen.`
+  - `Das macht verständlich, daß es besonderer unternehmerischer Anreize bedarf, sich in der nächsten Schicht im 5.`
+  - `Kondratieff-Zyklus zu engagieren.`
+  - `Den einzelnen Betrachtungspositionen, repräsentiert durch die Stadtviertel in Xenia, lassen sich spezifische Antriebskräfte der Gestaltung zuordnen.`
+  - `Es sind zugleich verschüttete Quellen, die es zu mobilisieren gilt.`
+  - `Die Zuordnungen charakterisieren gesellschaftliche Herausforderungen: - Nachhaltige Entwicklung für "Eine Welt" und Sicherung und Förderung der Wettbewerbsfähigkeit der Gesellschaften sind in Einklang zu bringen.`
+  - `- Grundlegende Orientierungen, ethische Ausprägungen in Übereinstimmung mit den Prinzipien der Evolution, werden gebraucht.`
+  - `- Jeder und jeder einzelne ist anzusprechen, um seine/ihre Wirkungskraft erfahren und gestaltend einsetzen zu können.`
+  - `- Wirtschaftliches Handeln zur Befriedigung von Bedürfnissen wird durch die Nutzung des menschlichen Potentials mitbestimmt.`
+  - `Die notwendige Entfaltung und Harmonisierung der Kräfte ist noch zu leisten.`
+  - `Die Erschließung, Aufbereitung und Vermittlung fundamentaler Innovationen braucht vielfältige Erfahrungsträger unterschiedlicher Mentalität.`
+  - `Was ein Erfinderunternehmer noch in sich personell vereinigt, muß im Team durch die verschiedenen Mitwirkenden repräsentiert werden: Trendanalysten versuchen, sich abzeichnende Entwicklungen zu deuten.`
+  - `Futuristen skizzieren langfristig realisierbare Systeme und ihre Applikationen (vgl.`
+  - `Delphi-Report).`
+  - `Mahner zeigen den Kontext auf und warnen vor unliebsamen Konsequenzen.`
+  - `Visionäre müssen den Brückenschlag zwischen den gesellschaftlichen Konstellationen und den Futurentwicklungen wagen.`
+  - `Erfinder sind die genialen Tüftler, die Ideen kombinieren und Innovationen den Weg bereiten.`
+  - `Zur Umsetzung der Erfindungen werden Unternehmer in der Rolle der Paradigmen-Pioniere gebraucht, die das neue Paradigma einer Erfindung erkennen und nicht zögern, ein unternehmerisches Engagement zu wagen.`
+  - `Wegbereiter sind vonnöten, um den neuen Markt zu erschließen und zu gestalten.`
+  - `"alte Hasen" sollen Bewährtes in den Prozeß einbringen und Neues in die Pflege des kollektiv-kulturellen Gedächtnisses einbeziehen.`
+  - `Das Zusammenwirken von Beteiligten und Betroffenen aus unterschiedlichen Wissenskukturen ist der beste Garant für den Durchbruch zu einer fundamentalen Innovation.`
+- `/kon/ewelt2d.html` → `abschnitt wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/der-wandel-der-gesellschaft-im-zeitalter-der-industrialisierung`: 5.6% Abdeckung, 101 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+  - `Güter und Leistungen, die von den Gesellschaften erbracht und gebraucht werden, lassen sich in aufsteigender Reihenfolge der Bedürfnisbefriedigung - in Orientierung an der Maslow-Pyramide - in einem Trapezschema anordnen.`
+  - `Jede Positionierung kann in einer weitergehenden Betrachtung nach Produktangeboten im Low-end (links) bis zum High-end (rechts) differenziert werden.`
+  - `Eine vertikale, von links nach rechts wandernde, ggf.`
+  - `gezackte Grenzlinie, symbolisiert dann den Wohlstand einzelner Regionen bis hin zu Nationen.`
+  - `Positionen links der Grenzlinie können Regionen selber produzieren, ggf.`
+  - `können sie sich einen Import leisten; rechts von der Grenzlinie liegt das Potential für Exportregionen.`
+  - `Mit zunehmender Globalisierung verschiebt sich die vertikale Grenzlinie: Immer mehr Schwellenländer können Produktionen und damit Positionen übernehmen, die bisher eine Domäne der reichen und entwickelten Industriegesellschaften gewesen sind.`
+  - `Letzere verlieren - im Sprachgebrauch der Nationalökonomie - ihre bisherigen komparativen Vorteile.`
+  - `Sie sind zu Innovationen gezwungen, um ihren Wettbewerbsstandard halten zu können.`
+  - `Die potentiellen Innovationen liegen einerseits in der Ausweitung des Highend-Bereichs eines Produkt- und Leistungsspektrums.`
+  - `Hier werden neue Produkte eher durch ständige kleine Verbesserungen, durch inkrementale Innovationen, geschaffen.`
+  - `Die Schaffung völlig neuer Produkte und Leistungen führt zu neuen Positionierungen in der Vertikalen.`
+  - `Es handelt sich jeweils um etwas völlig Neues, um fundamentale Innovationen.`
+  - `Diese fundamentalen Innovationen sind von höherer Komplexität und befriedigen damit auch komplexere Bedürfnisse.`
+  - `Als Zugkraft, sozusagen, um das Trapez weiter öffnen zu können, fungieren - im Schema oben angegeben - politische Gestaltungsleistungen, Grundlagenforschung und neue Aktivitäten der Markterschließung.`
+  - `Diese zeichnen sich ebenfalls durch eine zunehmende Komplexität aus.`
+  - `Für einen fundamentalen Aufschwung und Aufbruch im Kondratieff-Zyklus müssen daher die Rahmenbedingungen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industriellen Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.`
+  - `Ein Kondratieff-Zyklus - benannt nach dem russischen Ökonomen - beschreibt eine wirtschaftliche Entwicklung von etwa 50 Jahren als Phase des Aufschwungs und Aufbruchs von etwa zwei bis drei Jahrzehnten, die nach dem Höhepunkt sich stabilisiert und auf höherem Niveau einschwingt.`
+  - `Der Aufschwung eines Kondratieff-Zyklus wird durch die breite Nutzung einiger großer, , sogenannter fundamentaler Innovationen geprägt, die über ein Netzwerk Breitenwirkung erlangen.`
+  - `In Stichworten: (1) Dampfmaschine; (2) Eisenbahn; (3) Elektrifizierung; (4) Auto und Elektronisierung; (5) Wissen und Information, Ökologie.`
+  - `Fundamentale Innovationen sind dadurch charakterisiert, daß zu Beginn des Zyklus die Vorstellungen zu möglichen Applikationen noch vage sind, ein Markt erschlossen werden muß und auch technisch neue Kombinationen - weitgehend jedoch auf bekannten Erfindungen basiert - erprobt werden müssen.`
+  - `Gefragt ist der Unternehmer, der bahnbrechende Erfindungen aufspürt, für große Applikationen zu nutzen und umzusetzen versteht (kurz: Erfinderunternehmer).`
+  - `In der Konsolidierungsphase dominiert eher der Manager-Unternehmer, der die Märkte ausschöpft und die Produkte durchrationalisiert.`
+  - `Diese Phase ist eher durch die inkrementalen Innovationen des Besser, Schneller, Kleiner und Billiger geprägt.`
+  - `Sie hat die Unternehmenskultur und Innovationskultur der letzten zwei Jahrzehnte geprägt und neigt sich dem Ende zu.`
+  - `Der bevorstehende Wechsel im Kondratieff-Zyklus ist während der Übergangsphase mit Risiken behaftet, bietet aber auch neue unternehmerische Chancen.`
+  - `Die Organisation muß sich dem "Wandel außen" durch "Wandel innen" anpassen (Unternehmenskultur).`
+  - `Die Erschließung fundamentaler Innovationen erfordert andere Methodiken und Systematiken als die Erarbeitung inkrementaler Innovationen (Innovationskultur).`
+  - `Der Unternehmer und Innovator muß von der Zukunft her in einem erweiterten Kontext denken und handeln.`
+  - `Deshalb ändert sich auch das Repertoire der Denk- und Arbeitsmethodiken.`
+  - `Der Unternehmer muß sich ein visionäres Vorfeld erschließen.`
+  - `Die Gesellschaften sind gut beraten, sich die Probleme, mit denen sie in den nächsten Jahrzehnten konfrontiert sein werden, in aller Eindringlichkeit vor Augen zu führen.`
+  - `Die Verantwortlichen müssen die Bevölkerung auch in verstärktem Umfange aufklären, damit unbequeme Wahrheiten verkraftet werden können.`
+  - `Eine deutliche Analyse zu den Herausforderungen der Zukunftsgestaltung hat Paul Kennedy mit seinem Buch "In Vorbereitung auf das 21.`
+  - `Jahrhundert" vorgelegt.`
+  - `Es lohnt, einigen seiner Gedankengänge zu folgen.`
+  - `Der Planet Erde, auf dem wir leben, ist von einer hauchdünnen Hülle umgeben.`
+  - `Sie ist durchlässig gegenüber den wärmenden Sonnenstrahlen und schütz zugleich vor unliebsamen Strahlungskomponenten.`
+  - `Abgesehen von dem damit verbundenen Wärmeaustausch ist die Erde ein geschlossenes System.`
+  - `Eine Beschädigung der Hülle gefährdet das Leben auf der Erde.`
+  - `etwa 5,6 Milliarden Menschen.`
+  - `Nach Schätzung der Wissenschaftler ist in den nächsten Jahrzehnten, etwa bis zum Jahr 2040, mit einem Anstieg auf 10 - 14 Milliarden Menschen zu rechnen.`
+  - `Bevölkerungsexplosion und Klima-/Umweltkatastrophe sind damit die größten Bedrohungen, denen die Menschheit je ausgesetzt war.`
+  - `Eine symbolische Veranschaulichung sagt mehr als Tausend Worte.`
+  - `Die Welt wird enger.`
+  - `Es müssen mehr Menschen auf dem gleichen Raum leben.`
+  - `Die Menschen kommen durch die technischen Entwicklungen auch in einen engeren Kontakt.`
+  - `Die bisher getrennt operierenden Regionen bilden "Eine Welt".`
+  - `Fehlentwicklungen in einer Region beschädigen auch das Leben in einer anderen.`
+  - `Unabhängig von unserem Wollen wird es "Eine Welt" werden.`
+  - `Unser Wollen ist jedoch ausschlaggebend dafür, ob es eine lebenswerte Welt bleibt, in vielen Regionen auch erst wird.`
+  - `Aus der Vergangenheit lernen: Die langen Wellen der Wirtschaft Eine Analyse der bisher vier identifizierbaren Kondratieff-Zyklen zeigt, daß alle Zyklen durch eine Meta-Konstellation geprägt wurden, die den Beteiligten und Betroffenen auch bewußt wurde und zur Aufbruchstimmung beigetragen hat: - Prägende Applikationen: Einige wenige neue Applikationen haben mit Breitenwirkung ein fundamentales Bedürfnis befriedigt und den gesellschaftlichen Fortschritt geprägt (Dampfmaschine, Eisenbahn, Beleuchtung, Kino, Telefon, Auto, Fernsehen, Computer, Raketen).`
+  - `- Flächendeckendes Netzwerk: Die breite Anwendung erforderte mit der Schaffung eines Netzes ein erhebliches unternehmerisches Investment: das Eisenbahnnetz (2.`
+  - `Zyklus), das Elektrizitätsversorgungsnetz (3.`
+  - `Zyklus), das Autobahnennetz und das Kommunikationsnetz (4.`
+  - `Zyklus) - Neue Technologiekombinationen: Diese gingen teilweise auf Erfindungen älteren Datums zurück.`
+  - `- Befriedigung fundamentaler Bedürfnisse: Die neue Nutzanwendung führt zur Befriedigung fundamentaler Bedürfnisse.`
+  - `Erleichterung der Arbeit, weltweite Ressourcenverfügbarkeit, lebenswerte Urbanität, Förderung von Individualität und Mobilität.`
+  - `Es war jedesmal etwas völlig Neues, über das zu Beginn eines Zyklus nur wenige Beteiligte Vorstellungen hatten und was sich nicht aus Extrapolationen ableiten läßt.`
+  - `Projektionen für die Zukunft wagen: Aufschwung im fünften Kondratieff-Zyklus Die Annahme ist, daß eine derartige Meta-Konstellation auch im fünften Kondratieff-Zyklus prägend sein wird: - Befriedigung fundamentaler Bedürfnisse: Probleme heute bieten Chancen für morgen: Problemlösungsgeschäfte!`
+  - `Es lohnt, die eigene Zukunftsgestaltung an einem weitreichenden Erfordernis zu orientieren: Probleme für die Mitwelt lösem!`
+  - `[sic] - Flächendeckendes Netzwerk: Für diese Aufgabe wird Wissen nicht allein als Rohstoff, sondern in semantisch vernetzter Form - vergleichbar Halb- und Fertigfabrikaten - für die Erschließung, Aufbereitung und Vermittlung der Innovationen benötigt.`
+  - `- Prägende Applikationen: Die Problemlösungsgesellschaft muß sich für den Fortschritt geistig ertüchtigen: die Organisationen und Bürger müssen lebenslang lernen können.`
+  - `Es sind Technologien und Methodologien in neuen Kombinationen zu nutzen, die geeignet sind, die mentalen Fähigkeiten des Menschen zu fördern: Informationsanlagen, innovative Dienste, immaterielle Waren (Content-Business).`
+  - `Das erfordert die Mobilisierung unternehmerischer Kräfte, aber auch Aufklärung der Bevölkerung.`
+  - `Dazu kann ein Leitbild dienen: "Städte des Wissens als Stätten der Begegnung!"`
+  - `Mit jedem Kondratieff-Zyklus entsteht eine neue Schicht wirtschaftlicher Betätigung zur weiteren Befriedigung menschlicher Bedürfnisse, die alle bisherigen Schichten überwölbt.`
+  - `Die wirtschaftlichen Aktivitäten entwickeln sich in jeder Schicht vom low end des Produktspektrums zum high end weiter.`
+  - `Eine neue Schicht wirkt auch auf die vorherigen zurück: - Die Elektrifizierung (3.`
+  - `Schicht) hat die Weiterentwicklung der Verkehrssysteme (2.`
+  - `Schicht) und Systeme der Arbeitsunterstützung und Automatisierung (1.`
+  - `Schicht) befruchtet.`
+  - `- Die Informatisierung und Telematisierung, basierend auf Elektronik, (4.`
+  - `Schicht) hat neue Perspektiven der Gestaltung in der Energieerzeugung und -verteilung, im Verkehrswesen (Leitsysteme) und in der Produktionsgestaltung (Robotik!)`
+  - `eröffnet.`
+  - `Aller Wahrscheinlichkeit nach wird auch die erweiterte Nutzung von Information und Wissen in der 5.`
+  - `Schicht auf alle anderen Systeme weitere Auswirkungen haben.`
+  - `Die Devise lautet: Mehrwert durch mehr Wissen schaffen!`
+  - `Aber die großen und prägenden Applikationen werden noch gesucht.`
+  - `Die Märkte in den etablierten Schichten werden weltweit weiter wachsen, während sie für die 5.`
+  - `Schicht erst gemacht werden müssen.`
+  - `Das macht verständlich, daß es besonderer unternehmerischer Anreize bedarf, sich in der nächsten Schicht im 5.`
+  - `Kondratieff-Zyklus zu engagieren.`
+  - `Den einzelnen Betrachtungspositionen, repräsentiert durch die Stadtviertel in Xenia, lassen sich spezifische Antriebskräfte der Gestaltung zuordnen.`
+  - `Es sind zugleich verschüttete Quellen, die es zu mobilisieren gilt.`
+  - `Die Zuordnungen charakterisieren gesellschaftliche Herausforderungen: - Nachhaltige Entwicklung für "Eine Welt" und Sicherung und Förderung der Wettbewerbsfähigkeit der Gesellschaften sind in Einklang zu bringen.`
+  - `- Grundlegende Orientierungen, ethische Ausprägungen in Übereinstimmung mit den Prinzipien der Evolution, werden gebraucht.`
+  - `- Jeder und jeder einzelne ist anzusprechen, um seine/ihre Wirkungskraft erfahren und gestaltend einsetzen zu können.`
+  - `- Wirtschaftliches Handeln zur Befriedigung von Bedürfnissen wird durch die Nutzung des menschlichen Potentials mitbestimmt.`
+  - `Die notwendige Entfaltung und Harmonisierung der Kräfte ist noch zu leisten.`
+  - `Die Erschließung, Aufbereitung und Vermittlung fundamentaler Innovationen braucht vielfältige Erfahrungsträger unterschiedlicher Mentalität.`
+  - `Was ein Erfinderunternehmer noch in sich personell vereinigt, muß im Team durch die verschiedenen Mitwirkenden repräsentiert werden: Trendanalysten versuchen, sich abzeichnende Entwicklungen zu deuten.`
+  - `Futuristen skizzieren langfristig realisierbare Systeme und ihre Applikationen (vgl.`
+  - `Delphi-Report).`
+  - `Mahner zeigen den Kontext auf und warnen vor unliebsamen Konsequenzen.`
+  - `Visionäre müssen den Brückenschlag zwischen den gesellschaftlichen Konstellationen und den Futurentwicklungen wagen.`
+  - `Erfinder sind die genialen Tüftler, die Ideen kombinieren und Innovationen den Weg bereiten.`
+  - `Zur Umsetzung der Erfindungen werden Unternehmer in der Rolle der Paradigmen-Pioniere gebraucht, die das neue Paradigma einer Erfindung erkennen und nicht zögern, ein unternehmerisches Engagement zu wagen.`
+  - `Wegbereiter sind vonnöten, um den neuen Markt zu erschließen und zu gestalten.`
+  - `"alte Hasen" sollen Bewährtes in den Prozeß einbringen und Neues in die Pflege des kollektiv-kulturellen Gedächtnisses einbeziehen.`
+  - `Das Zusammenwirken von Beteiligten und Betroffenen aus unterschiedlichen Wissenskukturen ist der beste Garant für den Durchbruch zu einer fundamentalen Innovation.`
+- `/kon/ewelt2e.html` → `abschnitt wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/kondratieff-zyklen-analyse-und-projektion`: 15% Abdeckung, 91 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+  - `Güter und Leistungen, die von den Gesellschaften erbracht und gebraucht werden, lassen sich in aufsteigender Reihenfolge der Bedürfnisbefriedigung - in Orientierung an der Maslow-Pyramide - in einem Trapezschema anordnen.`
+  - `Jede Positionierung kann in einer weitergehenden Betrachtung nach Produktangeboten im Low-end (links) bis zum High-end (rechts) differenziert werden.`
+  - `Eine vertikale, von links nach rechts wandernde, ggf.`
+  - `gezackte Grenzlinie, symbolisiert dann den Wohlstand einzelner Regionen bis hin zu Nationen.`
+  - `Positionen links der Grenzlinie können Regionen selber produzieren, ggf.`
+  - `können sie sich einen Import leisten; rechts von der Grenzlinie liegt das Potential für Exportregionen.`
+  - `Mit zunehmender Globalisierung verschiebt sich die vertikale Grenzlinie: Immer mehr Schwellenländer können Produktionen und damit Positionen übernehmen, die bisher eine Domäne der reichen und entwickelten Industriegesellschaften gewesen sind.`
+  - `Letzere verlieren - im Sprachgebrauch der Nationalökonomie - ihre bisherigen komparativen Vorteile.`
+  - `Sie sind zu Innovationen gezwungen, um ihren Wettbewerbsstandard halten zu können.`
+  - `Die potentiellen Innovationen liegen einerseits in der Ausweitung des Highend-Bereichs eines Produkt- und Leistungsspektrums.`
+  - `Hier werden neue Produkte eher durch ständige kleine Verbesserungen, durch inkrementale Innovationen, geschaffen.`
+  - `Die Schaffung völlig neuer Produkte und Leistungen führt zu neuen Positionierungen in der Vertikalen.`
+  - `Es handelt sich jeweils um etwas völlig Neues, um fundamentale Innovationen.`
+  - `Diese fundamentalen Innovationen sind von höherer Komplexität und befriedigen damit auch komplexere Bedürfnisse.`
+  - `Als Zugkraft, sozusagen, um das Trapez weiter öffnen zu können, fungieren - im Schema oben angegeben - politische Gestaltungsleistungen, Grundlagenforschung und neue Aktivitäten der Markterschließung.`
+  - `Diese zeichnen sich ebenfalls durch eine zunehmende Komplexität aus.`
+  - `Für einen fundamentalen Aufschwung und Aufbruch im Kondratieff-Zyklus müssen daher die Rahmenbedingungen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industriellen Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.`
+  - `Ein Kondratieff-Zyklus - benannt nach dem russischen Ökonomen - beschreibt eine wirtschaftliche Entwicklung von etwa 50 Jahren als Phase des Aufschwungs und Aufbruchs von etwa zwei bis drei Jahrzehnten, die nach dem Höhepunkt sich stabilisiert und auf höherem Niveau einschwingt.`
+  - `Der Aufschwung eines Kondratieff-Zyklus wird durch die breite Nutzung einiger großer, , sogenannter fundamentaler Innovationen geprägt, die über ein Netzwerk Breitenwirkung erlangen.`
+  - `In Stichworten: (1) Dampfmaschine; (2) Eisenbahn; (3) Elektrifizierung; (4) Auto und Elektronisierung; (5) Wissen und Information, Ökologie.`
+  - `Fundamentale Innovationen sind dadurch charakterisiert, daß zu Beginn des Zyklus die Vorstellungen zu möglichen Applikationen noch vage sind, ein Markt erschlossen werden muß und auch technisch neue Kombinationen - weitgehend jedoch auf bekannten Erfindungen basiert - erprobt werden müssen.`
+  - `Gefragt ist der Unternehmer, der bahnbrechende Erfindungen aufspürt, für große Applikationen zu nutzen und umzusetzen versteht (kurz: Erfinderunternehmer).`
+  - `In der Konsolidierungsphase dominiert eher der Manager-Unternehmer, der die Märkte ausschöpft und die Produkte durchrationalisiert.`
+  - `Diese Phase ist eher durch die inkrementalen Innovationen des Besser, Schneller, Kleiner und Billiger geprägt.`
+  - `Sie hat die Unternehmenskultur und Innovationskultur der letzten zwei Jahrzehnte geprägt und neigt sich dem Ende zu.`
+  - `Der bevorstehende Wechsel im Kondratieff-Zyklus ist während der Übergangsphase mit Risiken behaftet, bietet aber auch neue unternehmerische Chancen.`
+  - `Die Organisation muß sich dem "Wandel außen" durch "Wandel innen" anpassen (Unternehmenskultur).`
+  - `Die Erschließung fundamentaler Innovationen erfordert andere Methodiken und Systematiken als die Erarbeitung inkrementaler Innovationen (Innovationskultur).`
+  - `Der Unternehmer und Innovator muß von der Zukunft her in einem erweiterten Kontext denken und handeln.`
+  - `Deshalb ändert sich auch das Repertoire der Denk- und Arbeitsmethodiken.`
+  - `Der Unternehmer muß sich ein visionäres Vorfeld erschließen.`
+  - `Die Gesellschaften sind gut beraten, sich die Probleme, mit denen sie in den nächsten Jahrzehnten konfrontiert sein werden, in aller Eindringlichkeit vor Augen zu führen.`
+  - `Die Verantwortlichen müssen die Bevölkerung auch in verstärktem Umfange aufklären, damit unbequeme Wahrheiten verkraftet werden können.`
+  - `Eine deutliche Analyse zu den Herausforderungen der Zukunftsgestaltung hat Paul Kennedy mit seinem Buch "In Vorbereitung auf das 21.`
+  - `Jahrhundert" vorgelegt.`
+  - `Es lohnt, einigen seiner Gedankengänge zu folgen.`
+  - `Der Planet Erde, auf dem wir leben, ist von einer hauchdünnen Hülle umgeben.`
+  - `Sie ist durchlässig gegenüber den wärmenden Sonnenstrahlen und schütz zugleich vor unliebsamen Strahlungskomponenten.`
+  - `Abgesehen von dem damit verbundenen Wärmeaustausch ist die Erde ein geschlossenes System.`
+  - `Eine Beschädigung der Hülle gefährdet das Leben auf der Erde.`
+  - `etwa 5,6 Milliarden Menschen.`
+  - `Nach Schätzung der Wissenschaftler ist in den nächsten Jahrzehnten, etwa bis zum Jahr 2040, mit einem Anstieg auf 10 - 14 Milliarden Menschen zu rechnen.`
+  - `Bevölkerungsexplosion und Klima-/Umweltkatastrophe sind damit die größten Bedrohungen, denen die Menschheit je ausgesetzt war.`
+  - `Eine symbolische Veranschaulichung sagt mehr als Tausend Worte.`
+  - `Die Welt wird enger.`
+  - `Es müssen mehr Menschen auf dem gleichen Raum leben.`
+  - `Die Menschen kommen durch die technischen Entwicklungen auch in einen engeren Kontakt.`
+  - `Die bisher getrennt operierenden Regionen bilden "Eine Welt".`
+  - `Fehlentwicklungen in einer Region beschädigen auch das Leben in einer anderen.`
+  - `Unabhängig von unserem Wollen wird es "Eine Welt" werden.`
+  - `Unser Wollen ist jedoch ausschlaggebend dafür, ob es eine lebenswerte Welt bleibt, in vielen Regionen auch erst wird.`
+  - `Die Industrialisierung, die Entwicklung von der Manufaktur zur industriellen Produktion in rund 200 Jahren, etwa beginnend mit der Französischen Revolution, ging mit einem fundamentalen gesellschaftlichen Wandel einher.`
+  - `Die wirtschaftliche Entwicklung wurde durch vier große Innovationsschübe (Dampfmaschine, Eisenbahn, Elektrifizierung, Auto und Elektronik) mit einer Wirkung von jeweils etwa 50 Jahren, die sogenannten Kondratieff-Zyklen, geprägt, deren Übergang und Höhepunkt sich etwa zeitlich bestimmen lassen.`
+  - `Für die vier Zeiträume lassen sich korrespondierend wesentliche Konstellationen der gesellschaftlichen Entwicklung positionieren.`
+  - `Wirtschaftlicher Aufschwung und politische Aufbruchstimmung haben sich gegenseitig beeinflußt.`
+  - `Mit dem fünften Kondratieff-Zyklus setzt der Übergang zur Informationsgesellschaft ein, deren gesellschaftlicher Wandel sich auf der wirtschaftlichen Basis mit den Global Players schon in vollem Umfange entfaltet, aber noch andersartige gesellschaftliche Regulierungen nach sich ziehen wird.`
+  - `Mit jedem Kondratieff-Zyklus entsteht eine neue Schicht wirtschaftlicher Betätigung zur weiteren Befriedigung menschlicher Bedürfnisse, die alle bisherigen Schichten überwölbt.`
+  - `Die wirtschaftlichen Aktivitäten entwickeln sich in jeder Schicht vom low end des Produktspektrums zum high end weiter.`
+  - `Eine neue Schicht wirkt auch auf die vorherigen zurück: - Die Elektrifizierung (3.`
+  - `Schicht) hat die Weiterentwicklung der Verkehrssysteme (2.`
+  - `Schicht) und Systeme der Arbeitsunterstützung und Automatisierung (1.`
+  - `Schicht) befruchtet.`
+  - `- Die Informatisierung und Telematisierung, basierend auf Elektronik, (4.`
+  - `Schicht) hat neue Perspektiven der Gestaltung in der Energieerzeugung und -verteilung, im Verkehrswesen (Leitsysteme) und in der Produktionsgestaltung (Robotik!)`
+  - `eröffnet.`
+  - `Aller Wahrscheinlichkeit nach wird auch die erweiterte Nutzung von Information und Wissen in der 5.`
+  - `Schicht auf alle anderen Systeme weitere Auswirkungen haben.`
+  - `Die Devise lautet: Mehrwert durch mehr Wissen schaffen!`
+  - `Aber die großen und prägenden Applikationen werden noch gesucht.`
+  - `Die Märkte in den etablierten Schichten werden weltweit weiter wachsen, während sie für die 5.`
+  - `Schicht erst gemacht werden müssen.`
+  - `Das macht verständlich, daß es besonderer unternehmerischer Anreize bedarf, sich in der nächsten Schicht im 5.`
+  - `Kondratieff-Zyklus zu engagieren.`
+  - `Den einzelnen Betrachtungspositionen, repräsentiert durch die Stadtviertel in Xenia, lassen sich spezifische Antriebskräfte der Gestaltung zuordnen.`
+  - `Es sind zugleich verschüttete Quellen, die es zu mobilisieren gilt.`
+  - `Die Zuordnungen charakterisieren gesellschaftliche Herausforderungen: - Nachhaltige Entwicklung für "Eine Welt" und Sicherung und Förderung der Wettbewerbsfähigkeit der Gesellschaften sind in Einklang zu bringen.`
+  - `- Grundlegende Orientierungen, ethische Ausprägungen in Übereinstimmung mit den Prinzipien der Evolution, werden gebraucht.`
+  - `- Jeder und jeder einzelne ist anzusprechen, um seine/ihre Wirkungskraft erfahren und gestaltend einsetzen zu können.`
+  - `- Wirtschaftliches Handeln zur Befriedigung von Bedürfnissen wird durch die Nutzung des menschlichen Potentials mitbestimmt.`
+  - `Die notwendige Entfaltung und Harmonisierung der Kräfte ist noch zu leisten.`
+  - `Die Erschließung, Aufbereitung und Vermittlung fundamentaler Innovationen braucht vielfältige Erfahrungsträger unterschiedlicher Mentalität.`
+  - `Was ein Erfinderunternehmer noch in sich personell vereinigt, muß im Team durch die verschiedenen Mitwirkenden repräsentiert werden: Trendanalysten versuchen, sich abzeichnende Entwicklungen zu deuten.`
+  - `Futuristen skizzieren langfristig realisierbare Systeme und ihre Applikationen (vgl.`
+  - `Delphi-Report).`
+  - `Mahner zeigen den Kontext auf und warnen vor unliebsamen Konsequenzen.`
+  - `Visionäre müssen den Brückenschlag zwischen den gesellschaftlichen Konstellationen und den Futurentwicklungen wagen.`
+  - `Erfinder sind die genialen Tüftler, die Ideen kombinieren und Innovationen den Weg bereiten.`
+  - `Zur Umsetzung der Erfindungen werden Unternehmer in der Rolle der Paradigmen-Pioniere gebraucht, die das neue Paradigma einer Erfindung erkennen und nicht zögern, ein unternehmerisches Engagement zu wagen.`
+  - `Wegbereiter sind vonnöten, um den neuen Markt zu erschließen und zu gestalten.`
+  - `"alte Hasen" sollen Bewährtes in den Prozeß einbringen und Neues in die Pflege des kollektiv-kulturellen Gedächtnisses einbeziehen.`
+  - `Das Zusammenwirken von Beteiligten und Betroffenen aus unterschiedlichen Wissenskukturen ist der beste Garant für den Durchbruch zu einer fundamentalen Innovation.`
+- `/kon/ewelt2f.html` → `abschnitt wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/die-schichten-der-wirtschaftlichen-entwicklung`: 15.9% Abdeckung, 90 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+  - `Güter und Leistungen, die von den Gesellschaften erbracht und gebraucht werden, lassen sich in aufsteigender Reihenfolge der Bedürfnisbefriedigung - in Orientierung an der Maslow-Pyramide - in einem Trapezschema anordnen.`
+  - `Jede Positionierung kann in einer weitergehenden Betrachtung nach Produktangeboten im Low-end (links) bis zum High-end (rechts) differenziert werden.`
+  - `Eine vertikale, von links nach rechts wandernde, ggf.`
+  - `gezackte Grenzlinie, symbolisiert dann den Wohlstand einzelner Regionen bis hin zu Nationen.`
+  - `Positionen links der Grenzlinie können Regionen selber produzieren, ggf.`
+  - `können sie sich einen Import leisten; rechts von der Grenzlinie liegt das Potential für Exportregionen.`
+  - `Mit zunehmender Globalisierung verschiebt sich die vertikale Grenzlinie: Immer mehr Schwellenländer können Produktionen und damit Positionen übernehmen, die bisher eine Domäne der reichen und entwickelten Industriegesellschaften gewesen sind.`
+  - `Letzere verlieren - im Sprachgebrauch der Nationalökonomie - ihre bisherigen komparativen Vorteile.`
+  - `Sie sind zu Innovationen gezwungen, um ihren Wettbewerbsstandard halten zu können.`
+  - `Die potentiellen Innovationen liegen einerseits in der Ausweitung des Highend-Bereichs eines Produkt- und Leistungsspektrums.`
+  - `Hier werden neue Produkte eher durch ständige kleine Verbesserungen, durch inkrementale Innovationen, geschaffen.`
+  - `Die Schaffung völlig neuer Produkte und Leistungen führt zu neuen Positionierungen in der Vertikalen.`
+  - `Es handelt sich jeweils um etwas völlig Neues, um fundamentale Innovationen.`
+  - `Diese fundamentalen Innovationen sind von höherer Komplexität und befriedigen damit auch komplexere Bedürfnisse.`
+  - `Als Zugkraft, sozusagen, um das Trapez weiter öffnen zu können, fungieren - im Schema oben angegeben - politische Gestaltungsleistungen, Grundlagenforschung und neue Aktivitäten der Markterschließung.`
+  - `Diese zeichnen sich ebenfalls durch eine zunehmende Komplexität aus.`
+  - `Für einen fundamentalen Aufschwung und Aufbruch im Kondratieff-Zyklus müssen daher die Rahmenbedingungen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industriellen Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.`
+  - `Ein Kondratieff-Zyklus - benannt nach dem russischen Ökonomen - beschreibt eine wirtschaftliche Entwicklung von etwa 50 Jahren als Phase des Aufschwungs und Aufbruchs von etwa zwei bis drei Jahrzehnten, die nach dem Höhepunkt sich stabilisiert und auf höherem Niveau einschwingt.`
+  - `Der Aufschwung eines Kondratieff-Zyklus wird durch die breite Nutzung einiger großer, , sogenannter fundamentaler Innovationen geprägt, die über ein Netzwerk Breitenwirkung erlangen.`
+  - `In Stichworten: (1) Dampfmaschine; (2) Eisenbahn; (3) Elektrifizierung; (4) Auto und Elektronisierung; (5) Wissen und Information, Ökologie.`
+  - `Fundamentale Innovationen sind dadurch charakterisiert, daß zu Beginn des Zyklus die Vorstellungen zu möglichen Applikationen noch vage sind, ein Markt erschlossen werden muß und auch technisch neue Kombinationen - weitgehend jedoch auf bekannten Erfindungen basiert - erprobt werden müssen.`
+  - `Gefragt ist der Unternehmer, der bahnbrechende Erfindungen aufspürt, für große Applikationen zu nutzen und umzusetzen versteht (kurz: Erfinderunternehmer).`
+  - `In der Konsolidierungsphase dominiert eher der Manager-Unternehmer, der die Märkte ausschöpft und die Produkte durchrationalisiert.`
+  - `Diese Phase ist eher durch die inkrementalen Innovationen des Besser, Schneller, Kleiner und Billiger geprägt.`
+  - `Sie hat die Unternehmenskultur und Innovationskultur der letzten zwei Jahrzehnte geprägt und neigt sich dem Ende zu.`
+  - `Der bevorstehende Wechsel im Kondratieff-Zyklus ist während der Übergangsphase mit Risiken behaftet, bietet aber auch neue unternehmerische Chancen.`
+  - `Die Organisation muß sich dem "Wandel außen" durch "Wandel innen" anpassen (Unternehmenskultur).`
+  - `Die Erschließung fundamentaler Innovationen erfordert andere Methodiken und Systematiken als die Erarbeitung inkrementaler Innovationen (Innovationskultur).`
+  - `Der Unternehmer und Innovator muß von der Zukunft her in einem erweiterten Kontext denken und handeln.`
+  - `Deshalb ändert sich auch das Repertoire der Denk- und Arbeitsmethodiken.`
+  - `Der Unternehmer muß sich ein visionäres Vorfeld erschließen.`
+  - `Die Gesellschaften sind gut beraten, sich die Probleme, mit denen sie in den nächsten Jahrzehnten konfrontiert sein werden, in aller Eindringlichkeit vor Augen zu führen.`
+  - `Die Verantwortlichen müssen die Bevölkerung auch in verstärktem Umfange aufklären, damit unbequeme Wahrheiten verkraftet werden können.`
+  - `Eine deutliche Analyse zu den Herausforderungen der Zukunftsgestaltung hat Paul Kennedy mit seinem Buch "In Vorbereitung auf das 21.`
+  - `Jahrhundert" vorgelegt.`
+  - `Es lohnt, einigen seiner Gedankengänge zu folgen.`
+  - `Der Planet Erde, auf dem wir leben, ist von einer hauchdünnen Hülle umgeben.`
+  - `Sie ist durchlässig gegenüber den wärmenden Sonnenstrahlen und schütz zugleich vor unliebsamen Strahlungskomponenten.`
+  - `Abgesehen von dem damit verbundenen Wärmeaustausch ist die Erde ein geschlossenes System.`
+  - `Eine Beschädigung der Hülle gefährdet das Leben auf der Erde.`
+  - `Zt.`
+  - `etwa 5,6 Milliarden Menschen.`
+  - `Nach Schätzung der Wissenschaftler ist in den nächsten Jahrzehnten, etwa bis zum Jahr 2040, mit einem Anstieg auf 10 - 14 Milliarden Menschen zu rechnen.`
+  - `Bevölkerungsexplosion und Klima-/Umweltkatastrophe sind damit die größten Bedrohungen, denen die Menschheit je ausgesetzt war.`
+  - `Eine symbolische Veranschaulichung sagt mehr als Tausend Worte.`
+  - `Die Welt wird enger.`
+  - `Es müssen mehr Menschen auf dem gleichen Raum leben.`
+  - `Die Menschen kommen durch die technischen Entwicklungen auch in einen engeren Kontakt.`
+  - `Die bisher getrennt operierenden Regionen bilden "Eine Welt".`
+  - `Fehlentwicklungen in einer Region beschädigen auch das Leben in einer anderen.`
+  - `Unabhängig von unserem Wollen wird es "Eine Welt" werden.`
+  - `Unser Wollen ist jedoch ausschlaggebend dafür, ob es eine lebenswerte Welt bleibt, in vielen Regionen auch erst wird.`
+  - `Die Industrialisierung, die Entwicklung von der Manufaktur zur industriellen Produktion in rund 200 Jahren, etwa beginnend mit der Französischen Revolution, ging mit einem fundamentalen gesellschaftlichen Wandel einher.`
+  - `Die wirtschaftliche Entwicklung wurde durch vier große Innovationsschübe (Dampfmaschine, Eisenbahn, Elektrifizierung, Auto und Elektronik) mit einer Wirkung von jeweils etwa 50 Jahren, die sogenannten Kondratieff-Zyklen, geprägt, deren Übergang und Höhepunkt sich etwa zeitlich bestimmen lassen.`
+  - `Für die vier Zeiträume lassen sich korrespondierend wesentliche Konstellationen der gesellschaftlichen Entwicklung positionieren.`
+  - `Wirtschaftlicher Aufschwung und politische Aufbruchstimmung haben sich gegenseitig beeinflußt.`
+  - `Mit dem fünften Kondratieff-Zyklus setzt der Übergang zur Informationsgesellschaft ein, deren gesellschaftlicher Wandel sich auf der wirtschaftlichen Basis mit den Global Players schon in vollem Umfange entfaltet, aber noch andersartige gesellschaftliche Regulierungen nach sich ziehen wird.`
+  - `Aus der Vergangenheit lernen: Die langen Wellen der Wirtschaft Eine Analyse der bisher vier identifizierbaren Kondratieff-Zyklen zeigt, daß alle Zyklen durch eine Meta-Konstellation geprägt wurden, die den Beteiligten und Betroffenen auch bewußt wurde und zur Aufbruchstimmung beigetragen hat: - Prägende Applikationen: Einige wenige neue Applikationen haben mit Breitenwirkung ein fundamentales Bedürfnis befriedigt und den gesellschaftlichen Fortschritt geprägt (Dampfmaschine, Eisenbahn, Beleuchtung, Kino, Telefon, Auto, Fernsehen, Computer, Raketen).`
+  - `- Flächendeckendes Netzwerk: Die breite Anwendung erforderte mit der Schaffung eines Netzes ein erhebliches unternehmerisches Investment: das Eisenbahnnetz (2.`
+  - `Zyklus), das Elektrizitätsversorgungsnetz (3.`
+  - `Zyklus), das Autobahnennetz und das Kommunikationsnetz (4.`
+  - `Zyklus) - Neue Technologiekombinationen: Diese gingen teilweise auf Erfindungen älteren Datums zurück.`
+  - `- Befriedigung fundamentaler Bedürfnisse: Die neue Nutzanwendung führt zur Befriedigung fundamentaler Bedürfnisse.`
+  - `Erleichterung der Arbeit, weltweite Ressourcenverfügbarkeit, lebenswerte Urbanität, Förderung von Individualität und Mobilität.`
+  - `Es war jedesmal etwas völlig Neues, über das zu Beginn eines Zyklus nur wenige Beteiligte Vorstellungen hatten und was sich nicht aus Extrapolationen ableiten läßt.`
+  - `Projektionen für die Zukunft wagen: Aufschwung im fünften Kondratieff-Zyklus Die Annahme ist, daß eine derartige Meta-Konstellation auch im fünften Kondratieff-Zyklus prägend sein wird: - Befriedigung fundamentaler Bedürfnisse: Probleme heute bieten Chancen für morgen: Problemlösungsgeschäfte!`
+  - `Es lohnt, die eigene Zukunftsgestaltung an einem weitreichenden Erfordernis zu orientieren: Probleme für die Mitwelt lösem!`
+  - `[sic] - Flächendeckendes Netzwerk: Für diese Aufgabe wird Wissen nicht allein als Rohstoff, sondern in semantisch vernetzter Form - vergleichbar Halb- und Fertigfabrikaten - für die Erschließung, Aufbereitung und Vermittlung der Innovationen benötigt.`
+  - `- Prägende Applikationen: Die Problemlösungsgesellschaft muß sich für den Fortschritt geistig ertüchtigen: die Organisationen und Bürger müssen lebenslang lernen können.`
+  - `Es sind Technologien und Methodologien in neuen Kombinationen zu nutzen, die geeignet sind, die mentalen Fähigkeiten des Menschen zu fördern: Informationsanlagen, innovative Dienste, immaterielle Waren (Content-Business).`
+  - `Das erfordert die Mobilisierung unternehmerischer Kräfte, aber auch Aufklärung der Bevölkerung.`
+  - `Dazu kann ein Leitbild dienen: "Städte des Wissens als Stätten der Begegnung!"`
+  - `Den einzelnen Betrachtungspositionen, repräsentiert durch die Stadtviertel in Xenia, lassen sich spezifische Antriebskräfte der Gestaltung zuordnen.`
+  - `Es sind zugleich verschüttete Quellen, die es zu mobilisieren gilt.`
+  - `Die Zuordnungen charakterisieren gesellschaftliche Herausforderungen: - Nachhaltige Entwicklung für "Eine Welt" und Sicherung und Förderung der Wettbewerbsfähigkeit der Gesellschaften sind in Einklang zu bringen.`
+  - `- Grundlegende Orientierungen, ethische Ausprägungen in Übereinstimmung mit den Prinzipien der Evolution, werden gebraucht.`
+  - `- Jeder und jeder einzelne ist anzusprechen, um seine/ihre Wirkungskraft erfahren und gestaltend einsetzen zu können.`
+  - `- Wirtschaftliches Handeln zur Befriedigung von Bedürfnissen wird durch die Nutzung des menschlichen Potentials mitbestimmt.`
+  - `Die notwendige Entfaltung und Harmonisierung der Kräfte ist noch zu leisten.`
+  - `Die Erschließung, Aufbereitung und Vermittlung fundamentaler Innovationen braucht vielfältige Erfahrungsträger unterschiedlicher Mentalität.`
+  - `Was ein Erfinderunternehmer noch in sich personell vereinigt, muß im Team durch die verschiedenen Mitwirkenden repräsentiert werden: Trendanalysten versuchen, sich abzeichnende Entwicklungen zu deuten.`
+  - `Futuristen skizzieren langfristig realisierbare Systeme und ihre Applikationen (vgl.`
+  - `Delphi-Report).`
+  - `Mahner zeigen den Kontext auf und warnen vor unliebsamen Konsequenzen.`
+  - `Visionäre müssen den Brückenschlag zwischen den gesellschaftlichen Konstellationen und den Futurentwicklungen wagen.`
+  - `Erfinder sind die genialen Tüftler, die Ideen kombinieren und Innovationen den Weg bereiten.`
+  - `Zur Umsetzung der Erfindungen werden Unternehmer in der Rolle der Paradigmen-Pioniere gebraucht, die das neue Paradigma einer Erfindung erkennen und nicht zögern, ein unternehmerisches Engagement zu wagen.`
+  - `Wegbereiter sind vonnöten, um den neuen Markt zu erschließen und zu gestalten.`
+  - `"alte Hasen" sollen Bewährtes in den Prozeß einbringen und Neues in die Pflege des kollektiv-kulturellen Gedächtnisses einbeziehen.`
+  - `Das Zusammenwirken von Beteiligten und Betroffenen aus unterschiedlichen Wissenskukturen ist der beste Garant für den Durchbruch zu einer fundamentalen Innovation.`
+- `/kon/ewelt2g.html` → `abschnitt wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/antriebskraefte-der-gestaltung-und-verschuettete-quellen`: 6.5% Abdeckung, 100 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
   - `Güter und Leistungen, die von den Gesellschaften erbracht und gebraucht werden, lassen sich in aufsteigender Reihenfolge der Bedürfnisbefriedigung - in Orientierung an der Maslow-Pyramide - in einem Trapezschema anordnen.`
   - `Jede Positionierung kann in einer weitergehenden Betrachtung nach Produktangeboten im Low-end (links) bis zum High-end (rechts) differenziert werden.`
   - `Eine vertikale, von links nach rechts wandernde, ggf.`
@@ -2050,6 +1949,107 @@ None.
   - `Schicht erst gemacht werden müssen.`
   - `Das macht verständlich, daß es besonderer unternehmerischer Anreize bedarf, sich in der nächsten Schicht im 5.`
   - `Kondratieff-Zyklus zu engagieren.`
+  - `Die Erschließung, Aufbereitung und Vermittlung fundamentaler Innovationen braucht vielfältige Erfahrungsträger unterschiedlicher Mentalität.`
+  - `Was ein Erfinderunternehmer noch in sich personell vereinigt, muß im Team durch die verschiedenen Mitwirkenden repräsentiert werden: Trendanalysten versuchen, sich abzeichnende Entwicklungen zu deuten.`
+  - `Futuristen skizzieren langfristig realisierbare Systeme und ihre Applikationen (vgl.`
+  - `Delphi-Report).`
+  - `Mahner zeigen den Kontext auf und warnen vor unliebsamen Konsequenzen.`
+  - `Visionäre müssen den Brückenschlag zwischen den gesellschaftlichen Konstellationen und den Futurentwicklungen wagen.`
+  - `Erfinder sind die genialen Tüftler, die Ideen kombinieren und Innovationen den Weg bereiten.`
+  - `Zur Umsetzung der Erfindungen werden Unternehmer in der Rolle der Paradigmen-Pioniere gebraucht, die das neue Paradigma einer Erfindung erkennen und nicht zögern, ein unternehmerisches Engagement zu wagen.`
+  - `Wegbereiter sind vonnöten, um den neuen Markt zu erschließen und zu gestalten.`
+  - `"alte Hasen" sollen Bewährtes in den Prozeß einbringen und Neues in die Pflege des kollektiv-kulturellen Gedächtnisses einbeziehen.`
+  - `Das Zusammenwirken von Beteiligten und Betroffenen aus unterschiedlichen Wissenskukturen ist der beste Garant für den Durchbruch zu einer fundamentalen Innovation.`
+- `/kon/ewelt2h.html` → `abschnitt wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/das-team-das-wie-ein-erfinderunternehmer-handelt`: 10.3% Abdeckung, 96 von 107 Sätzen fehlen — Ausnahme: docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.
+  - `Güter und Leistungen, die von den Gesellschaften erbracht und gebraucht werden, lassen sich in aufsteigender Reihenfolge der Bedürfnisbefriedigung - in Orientierung an der Maslow-Pyramide - in einem Trapezschema anordnen.`
+  - `Jede Positionierung kann in einer weitergehenden Betrachtung nach Produktangeboten im Low-end (links) bis zum High-end (rechts) differenziert werden.`
+  - `Eine vertikale, von links nach rechts wandernde, ggf.`
+  - `gezackte Grenzlinie, symbolisiert dann den Wohlstand einzelner Regionen bis hin zu Nationen.`
+  - `Positionen links der Grenzlinie können Regionen selber produzieren, ggf.`
+  - `können sie sich einen Import leisten; rechts von der Grenzlinie liegt das Potential für Exportregionen.`
+  - `Mit zunehmender Globalisierung verschiebt sich die vertikale Grenzlinie: Immer mehr Schwellenländer können Produktionen und damit Positionen übernehmen, die bisher eine Domäne der reichen und entwickelten Industriegesellschaften gewesen sind.`
+  - `Letzere verlieren - im Sprachgebrauch der Nationalökonomie - ihre bisherigen komparativen Vorteile.`
+  - `Sie sind zu Innovationen gezwungen, um ihren Wettbewerbsstandard halten zu können.`
+  - `Die potentiellen Innovationen liegen einerseits in der Ausweitung des Highend-Bereichs eines Produkt- und Leistungsspektrums.`
+  - `Hier werden neue Produkte eher durch ständige kleine Verbesserungen, durch inkrementale Innovationen, geschaffen.`
+  - `Die Schaffung völlig neuer Produkte und Leistungen führt zu neuen Positionierungen in der Vertikalen.`
+  - `Es handelt sich jeweils um etwas völlig Neues, um fundamentale Innovationen.`
+  - `Diese fundamentalen Innovationen sind von höherer Komplexität und befriedigen damit auch komplexere Bedürfnisse.`
+  - `Als Zugkraft, sozusagen, um das Trapez weiter öffnen zu können, fungieren - im Schema oben angegeben - politische Gestaltungsleistungen, Grundlagenforschung und neue Aktivitäten der Markterschließung.`
+  - `Diese zeichnen sich ebenfalls durch eine zunehmende Komplexität aus.`
+  - `Für einen fundamentalen Aufschwung und Aufbruch im Kondratieff-Zyklus müssen daher die Rahmenbedingungen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industriellen Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.`
+  - `Ein Kondratieff-Zyklus - benannt nach dem russischen Ökonomen - beschreibt eine wirtschaftliche Entwicklung von etwa 50 Jahren als Phase des Aufschwungs und Aufbruchs von etwa zwei bis drei Jahrzehnten, die nach dem Höhepunkt sich stabilisiert und auf höherem Niveau einschwingt.`
+  - `Der Aufschwung eines Kondratieff-Zyklus wird durch die breite Nutzung einiger großer, , sogenannter fundamentaler Innovationen geprägt, die über ein Netzwerk Breitenwirkung erlangen.`
+  - `In Stichworten: (1) Dampfmaschine; (2) Eisenbahn; (3) Elektrifizierung; (4) Auto und Elektronisierung; (5) Wissen und Information, Ökologie.`
+  - `Fundamentale Innovationen sind dadurch charakterisiert, daß zu Beginn des Zyklus die Vorstellungen zu möglichen Applikationen noch vage sind, ein Markt erschlossen werden muß und auch technisch neue Kombinationen - weitgehend jedoch auf bekannten Erfindungen basiert - erprobt werden müssen.`
+  - `Gefragt ist der Unternehmer, der bahnbrechende Erfindungen aufspürt, für große Applikationen zu nutzen und umzusetzen versteht (kurz: Erfinderunternehmer).`
+  - `In der Konsolidierungsphase dominiert eher der Manager-Unternehmer, der die Märkte ausschöpft und die Produkte durchrationalisiert.`
+  - `Diese Phase ist eher durch die inkrementalen Innovationen des Besser, Schneller, Kleiner und Billiger geprägt.`
+  - `Sie hat die Unternehmenskultur und Innovationskultur der letzten zwei Jahrzehnte geprägt und neigt sich dem Ende zu.`
+  - `Der bevorstehende Wechsel im Kondratieff-Zyklus ist während der Übergangsphase mit Risiken behaftet, bietet aber auch neue unternehmerische Chancen.`
+  - `Die Organisation muß sich dem "Wandel außen" durch "Wandel innen" anpassen (Unternehmenskultur).`
+  - `Die Erschließung fundamentaler Innovationen erfordert andere Methodiken und Systematiken als die Erarbeitung inkrementaler Innovationen (Innovationskultur).`
+  - `Der Unternehmer und Innovator muß von der Zukunft her in einem erweiterten Kontext denken und handeln.`
+  - `Deshalb ändert sich auch das Repertoire der Denk- und Arbeitsmethodiken.`
+  - `Der Unternehmer muß sich ein visionäres Vorfeld erschließen.`
+  - `Die Gesellschaften sind gut beraten, sich die Probleme, mit denen sie in den nächsten Jahrzehnten konfrontiert sein werden, in aller Eindringlichkeit vor Augen zu führen.`
+  - `Die Verantwortlichen müssen die Bevölkerung auch in verstärktem Umfange aufklären, damit unbequeme Wahrheiten verkraftet werden können.`
+  - `Eine deutliche Analyse zu den Herausforderungen der Zukunftsgestaltung hat Paul Kennedy mit seinem Buch "In Vorbereitung auf das 21.`
+  - `Jahrhundert" vorgelegt.`
+  - `Es lohnt, einigen seiner Gedankengänge zu folgen.`
+  - `Der Planet Erde, auf dem wir leben, ist von einer hauchdünnen Hülle umgeben.`
+  - `Sie ist durchlässig gegenüber den wärmenden Sonnenstrahlen und schütz zugleich vor unliebsamen Strahlungskomponenten.`
+  - `Abgesehen von dem damit verbundenen Wärmeaustausch ist die Erde ein geschlossenes System.`
+  - `Eine Beschädigung der Hülle gefährdet das Leben auf der Erde.`
+  - `Zt.`
+  - `etwa 5,6 Milliarden Menschen.`
+  - `Nach Schätzung der Wissenschaftler ist in den nächsten Jahrzehnten, etwa bis zum Jahr 2040, mit einem Anstieg auf 10 - 14 Milliarden Menschen zu rechnen.`
+  - `Bevölkerungsexplosion und Klima-/Umweltkatastrophe sind damit die größten Bedrohungen, denen die Menschheit je ausgesetzt war.`
+  - `Eine symbolische Veranschaulichung sagt mehr als Tausend Worte.`
+  - `Die Welt wird enger.`
+  - `Es müssen mehr Menschen auf dem gleichen Raum leben.`
+  - `Die Menschen kommen durch die technischen Entwicklungen auch in einen engeren Kontakt.`
+  - `Die bisher getrennt operierenden Regionen bilden "Eine Welt".`
+  - `Fehlentwicklungen in einer Region beschädigen auch das Leben in einer anderen.`
+  - `Unabhängig von unserem Wollen wird es "Eine Welt" werden.`
+  - `Unser Wollen ist jedoch ausschlaggebend dafür, ob es eine lebenswerte Welt bleibt, in vielen Regionen auch erst wird.`
+  - `Die Industrialisierung, die Entwicklung von der Manufaktur zur industriellen Produktion in rund 200 Jahren, etwa beginnend mit der Französischen Revolution, ging mit einem fundamentalen gesellschaftlichen Wandel einher.`
+  - `Die wirtschaftliche Entwicklung wurde durch vier große Innovationsschübe (Dampfmaschine, Eisenbahn, Elektrifizierung, Auto und Elektronik) mit einer Wirkung von jeweils etwa 50 Jahren, die sogenannten Kondratieff-Zyklen, geprägt, deren Übergang und Höhepunkt sich etwa zeitlich bestimmen lassen.`
+  - `Für die vier Zeiträume lassen sich korrespondierend wesentliche Konstellationen der gesellschaftlichen Entwicklung positionieren.`
+  - `Wirtschaftlicher Aufschwung und politische Aufbruchstimmung haben sich gegenseitig beeinflußt.`
+  - `Mit dem fünften Kondratieff-Zyklus setzt der Übergang zur Informationsgesellschaft ein, deren gesellschaftlicher Wandel sich auf der wirtschaftlichen Basis mit den Global Players schon in vollem Umfange entfaltet, aber noch andersartige gesellschaftliche Regulierungen nach sich ziehen wird.`
+  - `Aus der Vergangenheit lernen: Die langen Wellen der Wirtschaft Eine Analyse der bisher vier identifizierbaren Kondratieff-Zyklen zeigt, daß alle Zyklen durch eine Meta-Konstellation geprägt wurden, die den Beteiligten und Betroffenen auch bewußt wurde und zur Aufbruchstimmung beigetragen hat: - Prägende Applikationen: Einige wenige neue Applikationen haben mit Breitenwirkung ein fundamentales Bedürfnis befriedigt und den gesellschaftlichen Fortschritt geprägt (Dampfmaschine, Eisenbahn, Beleuchtung, Kino, Telefon, Auto, Fernsehen, Computer, Raketen).`
+  - `- Flächendeckendes Netzwerk: Die breite Anwendung erforderte mit der Schaffung eines Netzes ein erhebliches unternehmerisches Investment: das Eisenbahnnetz (2.`
+  - `Zyklus), das Elektrizitätsversorgungsnetz (3.`
+  - `Zyklus), das Autobahnennetz und das Kommunikationsnetz (4.`
+  - `Zyklus) - Neue Technologiekombinationen: Diese gingen teilweise auf Erfindungen älteren Datums zurück.`
+  - `- Befriedigung fundamentaler Bedürfnisse: Die neue Nutzanwendung führt zur Befriedigung fundamentaler Bedürfnisse.`
+  - `Erleichterung der Arbeit, weltweite Ressourcenverfügbarkeit, lebenswerte Urbanität, Förderung von Individualität und Mobilität.`
+  - `Es war jedesmal etwas völlig Neues, über das zu Beginn eines Zyklus nur wenige Beteiligte Vorstellungen hatten und was sich nicht aus Extrapolationen ableiten läßt.`
+  - `Projektionen für die Zukunft wagen: Aufschwung im fünften Kondratieff-Zyklus Die Annahme ist, daß eine derartige Meta-Konstellation auch im fünften Kondratieff-Zyklus prägend sein wird: - Befriedigung fundamentaler Bedürfnisse: Probleme heute bieten Chancen für morgen: Problemlösungsgeschäfte!`
+  - `Es lohnt, die eigene Zukunftsgestaltung an einem weitreichenden Erfordernis zu orientieren: Probleme für die Mitwelt lösem!`
+  - `[sic] - Flächendeckendes Netzwerk: Für diese Aufgabe wird Wissen nicht allein als Rohstoff, sondern in semantisch vernetzter Form - vergleichbar Halb- und Fertigfabrikaten - für die Erschließung, Aufbereitung und Vermittlung der Innovationen benötigt.`
+  - `- Prägende Applikationen: Die Problemlösungsgesellschaft muß sich für den Fortschritt geistig ertüchtigen: die Organisationen und Bürger müssen lebenslang lernen können.`
+  - `Es sind Technologien und Methodologien in neuen Kombinationen zu nutzen, die geeignet sind, die mentalen Fähigkeiten des Menschen zu fördern: Informationsanlagen, innovative Dienste, immaterielle Waren (Content-Business).`
+  - `Das erfordert die Mobilisierung unternehmerischer Kräfte, aber auch Aufklärung der Bevölkerung.`
+  - `Dazu kann ein Leitbild dienen: "Städte des Wissens als Stätten der Begegnung!"`
+  - `Mit jedem Kondratieff-Zyklus entsteht eine neue Schicht wirtschaftlicher Betätigung zur weiteren Befriedigung menschlicher Bedürfnisse, die alle bisherigen Schichten überwölbt.`
+  - `Die wirtschaftlichen Aktivitäten entwickeln sich in jeder Schicht vom low end des Produktspektrums zum high end weiter.`
+  - `Eine neue Schicht wirkt auch auf die vorherigen zurück: - Die Elektrifizierung (3.`
+  - `Schicht) hat die Weiterentwicklung der Verkehrssysteme (2.`
+  - `Schicht) und Systeme der Arbeitsunterstützung und Automatisierung (1.`
+  - `Schicht) befruchtet.`
+  - `- Die Informatisierung und Telematisierung, basierend auf Elektronik, (4.`
+  - `Schicht) hat neue Perspektiven der Gestaltung in der Energieerzeugung und -verteilung, im Verkehrswesen (Leitsysteme) und in der Produktionsgestaltung (Robotik!)`
+  - `eröffnet.`
+  - `Aller Wahrscheinlichkeit nach wird auch die erweiterte Nutzung von Information und Wissen in der 5.`
+  - `Schicht auf alle anderen Systeme weitere Auswirkungen haben.`
+  - `Die Devise lautet: Mehrwert durch mehr Wissen schaffen!`
+  - `Aber die großen und prägenden Applikationen werden noch gesucht.`
+  - `Die Märkte in den etablierten Schichten werden weltweit weiter wachsen, während sie für die 5.`
+  - `Schicht erst gemacht werden müssen.`
+  - `Das macht verständlich, daß es besonderer unternehmerischer Anreize bedarf, sich in der nächsten Schicht im 5.`
+  - `Kondratieff-Zyklus zu engagieren.`
   - `Den einzelnen Betrachtungspositionen, repräsentiert durch die Stadtviertel in Xenia, lassen sich spezifische Antriebskräfte der Gestaltung zuordnen.`
   - `Es sind zugleich verschüttete Quellen, die es zu mobilisieren gilt.`
   - `Die Zuordnungen charakterisieren gesellschaftliche Herausforderungen: - Nachhaltige Entwicklung für "Eine Welt" und Sicherung und Förderung der Wettbewerbsfähigkeit der Gesellschaften sind in Einklang zu bringen.`
@@ -2057,38 +2057,38 @@ None.
   - `- Jeder und jeder einzelne ist anzusprechen, um seine/ihre Wirkungskraft erfahren und gestaltend einsetzen zu können.`
   - `- Wirtschaftliches Handeln zur Befriedigung von Bedürfnissen wird durch die Nutzung des menschlichen Potentials mitbestimmt.`
   - `Die notwendige Entfaltung und Harmonisierung der Kräfte ist noch zu leisten.`
-- `/kon/ewelt6.html` → `kapitel leitthema/xenia-system-und-atelier-fuer-innovatoren`: 50% Abdeckung, 1 von 2 Sätzen fehlen — Ausnahme: Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden. Die Zeile über der Linkliste nennt das Viertel des Kapitels; im Ziel steht es als Frontmatter-Feld viertelId, die Zeile lautet: »Stadtviertel der Wertschöpfung«
+- `/kon/ewelt6.html` → `kapitel wissensstadt/leitthema/xenia-system-und-atelier-fuer-innovatoren`: 50% Abdeckung, 1 von 2 Sätzen fehlen — Ausnahme: Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden. Die Zeile über der Linkliste nennt das Viertel des Kapitels; im Ziel steht es als Frontmatter-Feld viertelId, die Zeile lautet: »Stadtviertel der Wertschöpfung«
   - `Stadtviertel der Wertschöpfung`
-- `/kon/ewelt7.html` → `kapitel leitthema/xenia-selbst-eine-fundamentale-innovation`: 50% Abdeckung, 1 von 2 Sätzen fehlen — Ausnahme: Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden. Die Zeile über der Linkliste nennt das Viertel des Kapitels; im Ziel steht es als Frontmatter-Feld viertelId, die Zeile lautet: »Stadtviertel der Potentiale«
+- `/kon/ewelt7.html` → `kapitel wissensstadt/leitthema/xenia-selbst-eine-fundamentale-innovation`: 50% Abdeckung, 1 von 2 Sätzen fehlen — Ausnahme: Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden. Die Zeile über der Linkliste nennt das Viertel des Kapitels; im Ziel steht es als Frontmatter-Feld viertelId, die Zeile lautet: »Stadtviertel der Potentiale«
   - `Stadtviertel der Potentiale`
-- `/kon/ewelt8.html` → `kapitel leitthema/perspektiven-fuer-ein-netzwerk`: 50% Abdeckung, 1 von 2 Sätzen fehlen — Ausnahme: Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden. Die Zeile über der Linkliste nennt das Viertel des Kapitels; im Ziel steht es als Frontmatter-Feld viertelId, die Zeile lautet: »Stadtviertel der Führung«
+- `/kon/ewelt8.html` → `kapitel wissensstadt/leitthema/perspektiven-fuer-ein-netzwerk`: 50% Abdeckung, 1 von 2 Sätzen fehlen — Ausnahme: Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden. Die Zeile über der Linkliste nennt das Viertel des Kapitels; im Ziel steht es als Frontmatter-Feld viertelId, die Zeile lautet: »Stadtviertel der Führung«
   - `Stadtviertel der Führung`
-- `/kon/konstart.html` → `viertel stadt/kontexte`: 92.3% Abdeckung, 2 von 26 Sätzen fehlen — Ausnahme: Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich eine Gliederung der Themenschwerpunkte als Linkliste zu den Leitthema-Kapiteln – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Die Gliederung der Themenschwerpunkte ist eine reine Linkliste auf die Kapitel des Leitthemas und steht nicht im Textkörper: »- Einstimmung zur Zukunftsgestaltung - Konstellationen beim Übergang zur Informationsgesellschaft - "Eine Welt" im Wandel - Die Wiederbelebung der Polis - Wandel: Chaos und Chance - XENIA-Konzept und Atelier für Innovatoren - Xenia, selbst eine fundamentale Innovation - Perspektiven für ein Netzwerk Nichts bewirkt mehr als menschliche Begegnung!«
+- `/kon/konstart.html` → `viertel wissensstadt/stadt/kontexte`: 92.3% Abdeckung, 2 von 26 Sätzen fehlen — Ausnahme: Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich eine Gliederung der Themenschwerpunkte als Linkliste zu den Leitthema-Kapiteln – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Die Gliederung der Themenschwerpunkte ist eine reine Linkliste auf die Kapitel des Leitthemas und steht nicht im Textkörper: »- Einstimmung zur Zukunftsgestaltung - Konstellationen beim Übergang zur Informationsgesellschaft - "Eine Welt" im Wandel - Die Wiederbelebung der Polis - Wandel: Chaos und Chance - XENIA-Konzept und Atelier für Innovatoren - Xenia, selbst eine fundamentale Innovation - Perspektiven für ein Netzwerk Nichts bewirkt mehr als menschliche Begegnung!«
   - `Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt: Eine Welt für morgen gestalten: Mehr Lebensqualität durch Innovation schaffen!`
   - `- Einstimmung zur Zukunftsgestaltung - Konstellationen beim Übergang zur Informationsgesellschaft - "Eine Welt" im Wandel - Die Wiederbelebung der Polis - Wandel: Chaos und Chance - XENIA-Konzept und Atelier für Innovatoren - Xenia, selbst eine fundamentale Innovation - Perspektiven für ein Netzwerk Nichts bewirkt mehr als menschliche Begegnung!`
-- `/pot/potstart.html` → `viertel stadt/potenziale`: 91.7% Abdeckung, 3 von 36 Sätzen fehlen — Ausnahme: Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich die MOSAIK-Bausteine als Linkliste und ein Inhaltsverzeichnis der Webseite – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Das Inhaltsverzeichnis der Webseite samt Vorspann ist reine Navigation und steht nicht im Textkörper: »Innovationsmanagement Methodik Wagnis-Ideen Lernen Ateliers für Innovatoren Kondrantieff's [sic] Zyklen Lebensqualität Gesellschaft Gruppe Fokus und Kontext Technologien Urbanität Polis Leitbild SATORI Wissensstadt Erfinderunternehmer Bausteine einer Idee Xenia, die Wissensstadt am Wege zur Informationsgesellschaft, repräsentiert mit seinen aufbereiteten Wissensbausteinen zu Themen und Methoden, teilweise klassisch textuell und graphisch, teilweise in urbanem Ambiente hergerichtet, ein kollektiv-kulturelles Gedächtnis.« »Eine alphabetisch geordnete Übersicht über diese Webseite.«
+- `/pot/potstart.html` → `viertel wissensstadt/stadt/potenziale`: 91.7% Abdeckung, 3 von 36 Sätzen fehlen — Ausnahme: Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich die MOSAIK-Bausteine als Linkliste und ein Inhaltsverzeichnis der Webseite – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Das Inhaltsverzeichnis der Webseite samt Vorspann ist reine Navigation und steht nicht im Textkörper: »Innovationsmanagement Methodik Wagnis-Ideen Lernen Ateliers für Innovatoren Kondrantieff's [sic] Zyklen Lebensqualität Gesellschaft Gruppe Fokus und Kontext Technologien Urbanität Polis Leitbild SATORI Wissensstadt Erfinderunternehmer Bausteine einer Idee Xenia, die Wissensstadt am Wege zur Informationsgesellschaft, repräsentiert mit seinen aufbereiteten Wissensbausteinen zu Themen und Methoden, teilweise klassisch textuell und graphisch, teilweise in urbanem Ambiente hergerichtet, ein kollektiv-kulturelles Gedächtnis.« »Eine alphabetisch geordnete Übersicht über diese Webseite.«
   - `Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt: Potentiale nutzen!`
   - `Innovationsmanagement Methodik Wagnis-Ideen Lernen Ateliers für Innovatoren Kondrantieff's [sic] Zyklen Lebensqualität Gesellschaft Gruppe Fokus und Kontext Technologien Urbanität Polis Leitbild SATORI Wissensstadt Erfinderunternehmer Bausteine einer Idee Xenia, die Wissensstadt am Wege zur Informationsgesellschaft, repräsentiert mit seinen aufbereiteten Wissensbausteinen zu Themen und Methoden, teilweise klassisch textuell und graphisch, teilweise in urbanem Ambiente hergerichtet, ein kollektiv-kulturelles Gedächtnis.`
   - `Eine alphabetisch geordnete Übersicht über diese Webseite.`
-- `/telepol/1.htm` → `dossierEintrag bibliothek/dossiers/xenia-in-telepolis-95/nachbildungen-von-gestalten`: 66.7% Abdeckung, 1 von 3 Sätzen fehlen — Ausnahme: Die Quelle vermerkt selbst, dass ihr Bild auf xeniapolis.de nicht abrufbar ist; dieser Hinweis auf die alte Quelle selbst ist keine XENIA-Prosa von 1996 und wird nicht in den Textkörper übernommen (das Dossier nennt das fehlende Bild bereits in seiner eigenen Übersicht).
+- `/telepol/1.htm` → `dossierEintrag wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/nachbildungen-von-gestalten`: 66.7% Abdeckung, 1 von 3 Sätzen fehlen — Ausnahme: Die Quelle vermerkt selbst, dass ihr Bild auf xeniapolis.de nicht abrufbar ist; dieser Hinweis auf die alte Quelle selbst ist keine XENIA-Prosa von 1996 und wird nicht in den Textkörper übernommen (das Dossier nennt das fehlende Bild bereits in seiner eigenen Übersicht).
   - `de nicht abrufbar.`
-- `/telepol/2.htm` → `dossierEintrag bibliothek/dossiers/xenia-in-telepolis-95/flaechenhafte-darstellungen`: 66.7% Abdeckung, 1 von 3 Sätzen fehlen — Ausnahme: Die Quelle vermerkt selbst, dass ihr Bild auf xeniapolis.de nicht abrufbar ist; dieser Hinweis auf die alte Quelle selbst ist keine XENIA-Prosa von 1996 und wird nicht in den Textkörper übernommen (das Dossier nennt das fehlende Bild bereits in seiner eigenen Übersicht).
+- `/telepol/2.htm` → `dossierEintrag wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/flaechenhafte-darstellungen`: 66.7% Abdeckung, 1 von 3 Sätzen fehlen — Ausnahme: Die Quelle vermerkt selbst, dass ihr Bild auf xeniapolis.de nicht abrufbar ist; dieser Hinweis auf die alte Quelle selbst ist keine XENIA-Prosa von 1996 und wird nicht in den Textkörper übernommen (das Dossier nennt das fehlende Bild bereits in seiner eigenen Übersicht).
   - `de nicht abrufbar.`
-- `/telepol/koo.htm` → `dossierEintrag bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-kooperation`: 80% Abdeckung, 1 von 5 Sätzen fehlen — Ausnahme: Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst. Die Quelle vermerkt zudem, dass sie an dieser Stelle dasselbe Bild zeigt wie die Seite zum Stadtviertel der Kontexte — ebenfalls ein Hinweis auf die alte Quelle selbst, keine XENIA-Prosa von 1996, darum ebenfalls nicht in den Textkörper übernommen. Der Vermerk der Quelle zum Bild lautet: »Die Quellseite zeigt an dieser Stelle dasselbe Bild wie die Seite zum Stadtviertel der Kontexte.«
+- `/telepol/koo.htm` → `dossierEintrag wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-kooperation`: 80% Abdeckung, 1 von 5 Sätzen fehlen — Ausnahme: Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst. Die Quelle vermerkt zudem, dass sie an dieser Stelle dasselbe Bild zeigt wie die Seite zum Stadtviertel der Kontexte — ebenfalls ein Hinweis auf die alte Quelle selbst, keine XENIA-Prosa von 1996, darum ebenfalls nicht in den Textkörper übernommen. Der Vermerk der Quelle zum Bild lautet: »Die Quellseite zeigt an dieser Stelle dasselbe Bild wie die Seite zum Stadtviertel der Kontexte.«
   - `Prozeßdokumement: [sic] Handlungsszenario mit dem Handlungspotential und Handlungsalternativen, ermittelt nach der klassischen Szenariotechnik Nutzungs- und Gestaltungspotential Einen Handel mit mehrfach verwendbarem Wissen mit Halb- und Fertigfabrikaten über den Rohstoff Information hinaus erschließen Partizipation der Betroffenen Sitz der Redaktion zum Themenschwerpunkt "Netzwerk für Innovatoren" Die Quellseite zeigt an dieser Stelle dasselbe Bild wie die Seite zum Stadtviertel der Kontexte.`
-- `/telepol/leitbild.htm` → `station rundgaenge/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen`: 94.5% Abdeckung, 4 von 73 Sätzen fehlen — Ausnahme: Der Quelltext trägt eigene [sic]-Marken, Fußnotenziffern und Großschreibung „XENIA“, die die bereits migrierte Station des Rundgangs nicht wiederholt (#177); kein zweiter Textkörper. Die Station korrigiert die Tippfehler und die Zeichensetzung der Quelle; die Sätze mit ihrer Fassung einzeln: »Dort werden sie weitere Rettungshilfen finden: den Aufklärer, den Satelliten zum Empfang weicher Signale , alles Hilfen, um den Kontinent der Lösungen zu entdecken.« »Es kommt ein bichen [sic] auf deren persönliche Veranlagung an."« »"Wie meint Ihr dasß [sic]" fragte der andere.« »Und der erste fuhr fort: "Möglicherweise sind Kinder die ersten G Gründer [sic] der Wissensstädte, weil sie die Erwachsenen, die ihr Wissen anhäufen und in sinnentleerten Zusammenhängen artikulieren , nicht mehr verstehen.«
+- `/telepol/leitbild.htm` → `station wissensstadt/rundgaenge/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen`: 94.5% Abdeckung, 4 von 73 Sätzen fehlen — Ausnahme: Der Quelltext trägt eigene [sic]-Marken, Fußnotenziffern und Großschreibung „XENIA“, die die bereits migrierte Station des Rundgangs nicht wiederholt (#177); kein zweiter Textkörper. Die Station korrigiert die Tippfehler und die Zeichensetzung der Quelle; die Sätze mit ihrer Fassung einzeln: »Dort werden sie weitere Rettungshilfen finden: den Aufklärer, den Satelliten zum Empfang weicher Signale , alles Hilfen, um den Kontinent der Lösungen zu entdecken.« »Es kommt ein bichen [sic] auf deren persönliche Veranlagung an."« »"Wie meint Ihr dasß [sic]" fragte der andere.« »Und der erste fuhr fort: "Möglicherweise sind Kinder die ersten G Gründer [sic] der Wissensstädte, weil sie die Erwachsenen, die ihr Wissen anhäufen und in sinnentleerten Zusammenhängen artikulieren , nicht mehr verstehen.«
   - `Dort werden sie weitere Rettungshilfen finden: den Aufklärer, den Satelliten zum Empfang weicher Signale , alles Hilfen, um den Kontinent der Lösungen zu entdecken.`
   - `Es kommt ein bichen [sic] auf deren persönliche Veranlagung an."`
   - `"Wie meint Ihr dasß [sic]" fragte der andere.`
   - `Und der erste fuhr fort: "Möglicherweise sind Kinder die ersten G Gründer [sic] der Wissensstädte, weil sie die Erwachsenen, die ihr Wissen anhäufen und in sinnentleerten Zusammenhängen artikulieren , nicht mehr verstehen.`
-- `/telepol/mr12.htm` → `dossierEintrag bibliothek/dossiers/xenia-in-telepolis-95/eckhart-bartels`: 50% Abdeckung, 1 von 2 Sätzen fehlen — Ausnahme: Die Quelle vermerkt selbst, dass ihr Bild auf xeniapolis.de nicht abrufbar ist; dieser Hinweis auf die alte Quelle selbst ist keine XENIA-Prosa von 1996 und wird nicht in den Textkörper übernommen (das Dossier nennt das fehlende Bild bereits in seiner eigenen Übersicht).
+- `/telepol/mr12.htm` → `dossierEintrag wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/eckhart-bartels`: 50% Abdeckung, 1 von 2 Sätzen fehlen — Ausnahme: Die Quelle vermerkt selbst, dass ihr Bild auf xeniapolis.de nicht abrufbar ist; dieser Hinweis auf die alte Quelle selbst ist keine XENIA-Prosa von 1996 und wird nicht in den Textkörper übernommen (das Dossier nennt das fehlende Bild bereits in seiner eigenen Übersicht).
   - `de nicht abrufbar.`
-- `/telepol/mr3.htm` → `dossierEintrag bibliothek/dossiers/xenia-in-telepolis-95/franz-alt`: 75% Abdeckung, 1 von 4 Sätzen fehlen — Ausnahme: Die Quelle vermerkt selbst, dass ihr Bild auf xeniapolis.de nicht abrufbar ist; dieser Hinweis auf die alte Quelle selbst ist keine XENIA-Prosa von 1996 und wird nicht in den Textkörper übernommen (das Dossier nennt das fehlende Bild bereits in seiner eigenen Übersicht).
+- `/telepol/mr3.htm` → `dossierEintrag wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/franz-alt`: 75% Abdeckung, 1 von 4 Sätzen fehlen — Ausnahme: Die Quelle vermerkt selbst, dass ihr Bild auf xeniapolis.de nicht abrufbar ist; dieser Hinweis auf die alte Quelle selbst ist keine XENIA-Prosa von 1996 und wird nicht in den Textkörper übernommen (das Dossier nennt das fehlende Bild bereits in seiner eigenen Übersicht).
   - `de nicht abrufbar.`
-- `/telepol/skizze.htm` → `station rundgaenge/erste-annaeherung/kondratieffs-zyklen`: 90.5% Abdeckung, 2 von 21 Sätzen fehlen — Ausnahme: Der Quelltext trägt eigene [sic]-Marken, Fußnotenziffern und Großschreibung „XENIA“, die die bereits migrierte Station des Rundgangs nicht wiederholt (#177); kein zweiter Textkörper. Die Station setzt Überschriften und Schreibweise der Quelle anders; die betroffenen Sätze einzeln: »Kondratieff´s Zyklen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industrielien [sic] Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.« »Programmatische Skizzierung Die entwickelten Industriegesellschaften müssen etwas völlig Neues wagen.«
+- `/telepol/skizze.htm` → `station wissensstadt/rundgaenge/erste-annaeherung/kondratieffs-zyklen`: 90.5% Abdeckung, 2 von 21 Sätzen fehlen — Ausnahme: Der Quelltext trägt eigene [sic]-Marken, Fußnotenziffern und Großschreibung „XENIA“, die die bereits migrierte Station des Rundgangs nicht wiederholt (#177); kein zweiter Textkörper. Die Station setzt Überschriften und Schreibweise der Quelle anders; die betroffenen Sätze einzeln: »Kondratieff´s Zyklen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industrielien [sic] Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.« »Programmatische Skizzierung Die entwickelten Industriegesellschaften müssen etwas völlig Neues wagen.«
   - `Kondratieff´s Zyklen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industrielien [sic] Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.`
   - `Programmatische Skizzierung Die entwickelten Industriegesellschaften müssen etwas völlig Neues wagen.`
-- `/wer/werstart.html` → `viertel stadt/wertschoepfung`: 68.2% Abdeckung, 7 von 22 Sätzen fehlen — Ausnahme: Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich Projektfragen ("Wie entstand Xenia?", "Was ist bisher geschehen?", "Was wird gemacht?", "Wie geht es weiter?", "Wer ist Xenia?") als Linkliste zu anderen Seiten – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Die Projektfragen und ihre Teaser sind eine Linkliste zu anderen Seiten und stehen nicht im Textkörper, einzeln: »Zur Enstehung [sic] der Idee von der Wissensstadt Was ist bisher geschehen?« »Eine kleine Projektgeschichte zur Idee und Arbeit an Xenia Was wird gemacht?« »Aktuelle Arbeiten zur Wissenstadt in der Zentralabteilung Forschung und Entwicklung der Siemens AG Wie geht es weiter?« »Ziele, Pläne und Vorhaben für die Wissensstadt Wer ist Xenia?« »Mitwirkende und Partner«
+- `/wer/werstart.html` → `viertel wissensstadt/stadt/wertschoepfung`: 68.2% Abdeckung, 7 von 22 Sätzen fehlen — Ausnahme: Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich Projektfragen ("Wie entstand Xenia?", "Was ist bisher geschehen?", "Was wird gemacht?", "Wie geht es weiter?", "Wer ist Xenia?") als Linkliste zu anderen Seiten – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Die Projektfragen und ihre Teaser sind eine Linkliste zu anderen Seiten und stehen nicht im Textkörper, einzeln: »Zur Enstehung [sic] der Idee von der Wissensstadt Was ist bisher geschehen?« »Eine kleine Projektgeschichte zur Idee und Arbeit an Xenia Was wird gemacht?« »Aktuelle Arbeiten zur Wissenstadt in der Zentralabteilung Forschung und Entwicklung der Siemens AG Wie geht es weiter?« »Ziele, Pläne und Vorhaben für die Wissensstadt Wer ist Xenia?« »Mitwirkende und Partner«
   - `Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt: Chaos-Chancen und Forschungsarbeit Xenia, Stadt des Wissens und Städte der Begegnung, wurde als Projekt im Frühjahr 1993 begründet.`
   - `Wie entstand Xenia?`
   - `Zur Enstehung [sic] der Idee von der Wissensstadt Was ist bisher geschehen?`
@@ -2096,7 +2096,7 @@ None.
   - `Aktuelle Arbeiten zur Wissenstadt in der Zentralabteilung Forschung und Entwicklung der Siemens AG Wie geht es weiter?`
   - `Ziele, Pläne und Vorhaben für die Wissensstadt Wer ist Xenia?`
   - `Mitwirkende und Partner`
-- `/zuk/zukstart.html` → `viertel stadt/zukunft`: 90% Abdeckung, 3 von 30 Sätzen fehlen — Ausnahme: Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung verweist außerdem auf "Das XENIA-System" und "Der Arbeitsprozeß" – laut Kopie nie mit eigenem Inhalt gefüllte Baustelle-Seiten (vgl. deren "Nicht migrierte Unterseiten"), darum nicht übernommen. Der Vermerk der Quellkopie zu den nicht migrierten Seiten ist ein Hinweis der Migration, die Teaser der beiden Links sind Navigation; beides steht nicht im Textkörper, einzeln: »html verwies auf zwei vertiefende Seiten, "Das XENIA-System" und "Der Arbeitsprozeß".« »html hinterlegt — die geteilte "Baustelle"-Platzhalterseite ohne eigenen Inhalt — und sind daher nicht migriert.« »Einführung zur Anwendung und Nutzung der XENIA-Systematik für vernetztes Arbeiten von Großgruppen zu einer Thematik in einem Atelier für Innovatoren Eine Skizzierung der XENIA-Prozeß-Dynamik und des Arbeitsablaufs nach dem SATORI-Prinzip innerhalb des XENIA-Systems«
+- `/zuk/zukstart.html` → `viertel wissensstadt/stadt/zukunft`: 90% Abdeckung, 3 von 30 Sätzen fehlen — Ausnahme: Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung verweist außerdem auf "Das XENIA-System" und "Der Arbeitsprozeß" – laut Kopie nie mit eigenem Inhalt gefüllte Baustelle-Seiten (vgl. deren "Nicht migrierte Unterseiten"), darum nicht übernommen. Der Vermerk der Quellkopie zu den nicht migrierten Seiten ist ein Hinweis der Migration, die Teaser der beiden Links sind Navigation; beides steht nicht im Textkörper, einzeln: »html verwies auf zwei vertiefende Seiten, "Das XENIA-System" und "Der Arbeitsprozeß".« »html hinterlegt — die geteilte "Baustelle"-Platzhalterseite ohne eigenen Inhalt — und sind daher nicht migriert.« »Einführung zur Anwendung und Nutzung der XENIA-Systematik für vernetztes Arbeiten von Großgruppen zu einer Thematik in einem Atelier für Innovatoren Eine Skizzierung der XENIA-Prozeß-Dynamik und des Arbeitsablaufs nach dem SATORI-Prinzip innerhalb des XENIA-Systems«
   - `html verwies auf zwei vertiefende Seiten, "Das XENIA-System" und "Der Arbeitsprozeß".`
   - `html hinterlegt — die geteilte "Baustelle"-Platzhalterseite ohne eigenen Inhalt — und sind daher nicht migriert.`
   - `Einführung zur Anwendung und Nutzung der XENIA-Systematik für vernetztes Arbeiten von Großgruppen zu einer Thematik in einem Atelier für Innovatoren Eine Skizzierung der XENIA-Prozeß-Dynamik und des Arbeitsablaufs nach dem SATORI-Prinzip innerhalb des XENIA-Systems`

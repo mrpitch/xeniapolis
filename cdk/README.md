@@ -8,7 +8,7 @@ Hosting for `atelier-fuer-innovationen.mrpitch.rocks` as two stacks. An own pnpm
 The stack has two phases, picked with the CDK context `phase`:
 
 - `-c phase=import` reproduces the live configuration (old Function, no default root object, no error responses, no response-headers policy attached), so `cdk import` and the `cdk diff` after it show no drift.
-- `converged`, the default, is the target: flat-file Function, default root object `index.html`, 403 and 404 mapped to `/404.html` with status 404, response-headers policy attached. CI always deploys this phase.
+- `converged`, the default, is the target: Function with the redirects of [ADR-0007](../docs/adr/adr-0007-two-straenge-under-one-brand.md) and flat-file URLs (`lib/url-function.ts`), default root object `index.html`, 403 and 404 mapped to `/404.html` with status 404, response-headers policy attached. CI always deploys this phase.
 
 The production cutover runs both in order: [How to run the production cutover](../docs/how-to/how-to-run-the-production-cutover.md).
 
@@ -16,7 +16,7 @@ The production cutover runs both in order: [How to run the production cutover](.
 cd cdk
 pnpm install
 cp .env.cdk.example .env.cdk   # CI reads the same names from repository variables
-pnpm test                      # Jest on the synthesized templates, no AWS credentials
+pnpm test                      # Jest on the templates and the Function, no AWS credentials
 pnpm typecheck
 pnpm cdk synth
 ```

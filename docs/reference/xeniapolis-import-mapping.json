@@ -21,7 +21,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/index.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/annaeherung"
+				"id": "wissensstadt/stadt/annaeherung"
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
@@ -33,7 +33,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/in-der-annaeherung"
+				"id": "wissensstadt/rundgaenge/besuch-im-zentrum/in-der-annaeherung"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -45,7 +45,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/maerkte-kooperation"
+				"id": "wissensstadt/rundgaenge/besuch-im-zentrum/maerkte-kooperation"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -57,7 +57,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/kontexte"
+				"id": "wissensstadt/rundgaenge/besuch-im-zentrum/kontexte"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -69,7 +69,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/in-der-inszenierung"
+				"id": "wissensstadt/rundgaenge/besuch-im-zentrum/in-der-inszenierung"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -81,7 +81,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/zukunft"
+				"id": "wissensstadt/rundgaenge/besuch-im-zentrum/zukunft"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -93,7 +93,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/wertschoepfung"
+				"id": "wissensstadt/rundgaenge/besuch-im-zentrum/wertschoepfung"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -105,7 +105,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/potenziale"
+				"id": "wissensstadt/rundgaenge/besuch-im-zentrum/potenziale"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -117,7 +117,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/fuehrung"
+				"id": "wissensstadt/rundgaenge/besuch-im-zentrum/fuehrung"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -129,7 +129,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "rundgang",
-				"id": "rundgaenge/besuch-im-zentrum"
+				"id": "wissensstadt/rundgaenge/besuch-im-zentrum"
 			},
 			"viertel": null,
 			"note": "Überblick des Rundgangs.",
@@ -141,7 +141,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/staetten-der-begegnung.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/erste-annaeherung/staetten-der-begegnung"
+				"id": "wissensstadt/rundgaenge/erste-annaeherung/staetten-der-begegnung"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Erste Annäherung.",
@@ -153,7 +153,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/kondratieffs-zyklen.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/erste-annaeherung/kondratieffs-zyklen"
+				"id": "wissensstadt/rundgaenge/erste-annaeherung/kondratieffs-zyklen"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Erste Annäherung.",
@@ -165,7 +165,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/aufbruch-zum-kontinent-der-loesungen.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen"
+				"id": "wissensstadt/rundgaenge/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Erste Annäherung.",
@@ -177,7 +177,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/fuehrung/ateliers-fuer-innovatoren.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/erste-annaeherung/ateliers-fuer-innovatoren"
+				"id": "wissensstadt/rundgaenge/erste-annaeherung/ateliers-fuer-innovatoren"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Erste Annäherung.",
@@ -189,7 +189,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/fuehrung/xenia-im-netzwerk-der-wissensstaedte.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/erste-annaeherung/netzwerk-der-wissensstaedte"
+				"id": "wissensstadt/rundgaenge/erste-annaeherung/netzwerk-der-wissensstaedte"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Erste Annäherung.",
@@ -201,7 +201,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/umgebung.mdx",
 			"target": {
 				"kind": "rundgang",
-				"id": "rundgaenge/besuch-in-der-umgebung"
+				"id": "wissensstadt/rundgaenge/besuch-in-der-umgebung"
 			},
 			"viertel": null,
 			"note": "Überblick des Rundgangs Besuch in der Umgebung.",
@@ -213,7 +213,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "zentrum",
-				"id": "stadt/zentrum"
+				"id": "wissensstadt/stadt/zentrum"
 			},
 			"viertel": null,
 			"note": "Zentrum. Quelle der Steckbrief-Felder des Zentrums (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
@@ -225,7 +225,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/annaeherung"
+				"id": "wissensstadt/stadt/annaeherung"
 			},
 			"viertel": null,
 			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
@@ -237,7 +237,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/maerkte-kooperation"
+				"id": "wissensstadt/stadt/maerkte-kooperation"
 			},
 			"viertel": null,
 			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
@@ -249,7 +249,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/kontexte"
+				"id": "wissensstadt/stadt/kontexte"
 			},
 			"viertel": null,
 			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
@@ -261,7 +261,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/inszenierung"
+				"id": "wissensstadt/stadt/inszenierung"
 			},
 			"viertel": null,
 			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
@@ -273,7 +273,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/zukunft"
+				"id": "wissensstadt/stadt/zukunft"
 			},
 			"viertel": null,
 			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
@@ -285,7 +285,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/wertschoepfung"
+				"id": "wissensstadt/stadt/wertschoepfung"
 			},
 			"viertel": null,
 			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
@@ -297,7 +297,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/potenziale"
+				"id": "wissensstadt/stadt/potenziale"
 			},
 			"viertel": null,
 			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
@@ -309,7 +309,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/fuehrung"
+				"id": "wissensstadt/stadt/fuehrung"
 			},
 			"viertel": null,
 			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
@@ -321,7 +321,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "seite",
-				"id": "stadt"
+				"id": "wissensstadt/stadt"
 			},
 			"viertel": null,
 			"note": "Überblick über die Stadtviertel: Startseite des Stadt-Bereichs.",
@@ -360,7 +360,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/fuehrung/index.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/fuehrung"
+				"id": "wissensstadt/stadt/fuehrung"
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
@@ -372,7 +372,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/fuehrung/netzwerk-der-innovatoren.mdx",
 			"target": {
 				"kind": "ereignis",
-				"id": "chronik/erlangen-1997"
+				"id": "wissensstadt/chronik/erlangen-1997"
 			},
 			"viertel": null,
 			"note": "Xenia-Partner im Netzwerk für Innovatoren: Ereignis Erlangen 1997 der Chronik.",
@@ -411,7 +411,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/praesentationen.mdx",
 			"target": {
 				"kind": "dossier",
-				"id": "bibliothek/dossiers/praesentationen"
+				"id": "wissensstadt/bibliothek/dossiers/praesentationen"
 			},
 			"viertel": null,
 			"note": "Präsentationen: Veröffentlichungsübersicht als Dossier „Präsentationen“.",
@@ -423,9 +423,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/01-staedte-erleben-und-wissen-gewinnen.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/staedte-erleben-und-wissen-gewinnen"
+				"id": "wissensstadt/bibliothek/aufsaetze/staedte-erleben-und-wissen-gewinnen"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -435,9 +435,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/02-impressionen-zum-leitbild.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/impressionen-zum-leitbild-staedte-des-wissens-als-staetten-der-begegnung"
+				"id": "wissensstadt/bibliothek/aufsaetze/impressionen-zum-leitbild-staedte-des-wissens-als-staetten-der-begegnung"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -447,9 +447,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/03-ueber-datenautobahnen-spricht-man-nicht.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/ueber-datenautobahnen-spricht-man-nicht-man-benutzt-sie"
+				"id": "wissensstadt/bibliothek/aufsaetze/ueber-datenautobahnen-spricht-man-nicht-man-benutzt-sie"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -459,9 +459,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/04-wandel-der-innovationskultur.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/wandel-der-innovationskultur-mit-der-stadt-des-wissens-als-staette-der-begegnung"
+				"id": "wissensstadt/bibliothek/aufsaetze/wandel-der-innovationskultur-mit-der-stadt-des-wissens-als-staette-der-begegnung"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -471,9 +471,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/05-staedte-des-wissens-metropolen-der-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/staedte-des-wissens-metropolen-der-informationsgesellschaft"
+				"id": "wissensstadt/bibliothek/aufsaetze/staedte-des-wissens-metropolen-der-informationsgesellschaft"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -483,9 +483,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/06-zukunft-und-kulturelles-gedaechtnis.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/zukunft-und-kulturelles-gedaechtnis-staedte-des-wissens-als-staetten-der-begegnung"
+				"id": "wissensstadt/bibliothek/aufsaetze/zukunft-und-kulturelles-gedaechtnis-staedte-des-wissens-als-staetten-der-begegnung"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -495,9 +495,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/08-der-grosse-basar.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/der-grosse-basar"
+				"id": "wissensstadt/bibliothek/aufsaetze/der-grosse-basar"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -507,9 +507,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/09-die-stadt-des-wissens-als-staette-der-begegnung.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/die-stadt-des-wissens-als-staette-der-begegnung"
+				"id": "wissensstadt/bibliothek/aufsaetze/die-stadt-des-wissens-als-staette-der-begegnung"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -519,9 +519,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/10-die-wiederbelebung-der-polis-mit-den-staedten-des-wissens.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/die-wiederbelebung-der-polis-mit-den-staedten-des-wissens-als-staetten-der-begegnung"
+				"id": "wissensstadt/bibliothek/aufsaetze/die-wiederbelebung-der-polis-mit-den-staedten-des-wissens-als-staetten-der-begegnung"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -531,9 +531,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/11-die-polis-als-leitbild-fuer-den-wandel-der-innovationskultur.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/die-polis-als-leitbild-fuer-den-wandel-der-innovationskultur"
+				"id": "wissensstadt/bibliothek/aufsaetze/die-polis-als-leitbild-fuer-den-wandel-der-innovationskultur"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -543,9 +543,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/12-aufbruch-zum-kontinent-der-loesungen.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/aufbruch-zum-kontinent-der-loesungen"
+				"id": "wissensstadt/bibliothek/aufsaetze/aufbruch-zum-kontinent-der-loesungen"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -555,9 +555,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/13-technologiemanagement-in-der-informationsindustrie.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/technologiemanagement-in-der-informationsindustrie"
+				"id": "wissensstadt/bibliothek/aufsaetze/technologiemanagement-in-der-informationsindustrie"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -567,9 +567,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/14-wieviel-umweltschutz-braucht-die-wirtschaft.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/wieviel-umweltschutz-braucht-die-wirtschaft"
+				"id": "wissensstadt/bibliothek/aufsaetze/wieviel-umweltschutz-braucht-die-wirtschaft"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -579,9 +579,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/15-die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen-im-gemeinsamen-diskurs"
+				"id": "wissensstadt/bibliothek/aufsaetze/die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen-im-gemeinsamen-diskurs"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -591,9 +591,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/17-die-zukunft-unternehmen.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/die-zukunft-unternehmen"
+				"id": "wissensstadt/bibliothek/aufsaetze/die-zukunft-unternehmen"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -603,9 +603,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/18-verantwortung-im-umgang-mit-technologie.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/verantwortung-im-umgang-mit-technologie"
+				"id": "wissensstadt/bibliothek/aufsaetze/verantwortung-im-umgang-mit-technologie"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -615,9 +615,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/19-gefragt-sind-visionen-keine-ideologien.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/gefragt-sind-visionen-keine-ideologien"
+				"id": "wissensstadt/bibliothek/aufsaetze/gefragt-sind-visionen-keine-ideologien"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -627,9 +627,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/20-vom-nutzen-der-zukunftsforschung.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/vom-nutzen-der-zukunftsforschung"
+				"id": "wissensstadt/bibliothek/aufsaetze/vom-nutzen-der-zukunftsforschung"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -639,9 +639,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/21-mehr-als-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/mehr-als-informationsgesellschaft"
+				"id": "wissensstadt/bibliothek/aufsaetze/mehr-als-informationsgesellschaft"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -651,9 +651,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/23-die-gastgeschenke.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/die-gastgeschenke"
+				"id": "wissensstadt/bibliothek/aufsaetze/die-gastgeschenke"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -663,9 +663,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/24-die-wiederbelebung-der-polis-manuskript.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen-im-gemeinsamen-diskurs"
+				"id": "wissensstadt/bibliothek/aufsaetze/die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen-im-gemeinsamen-diskurs"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz, wortgleich mit aufstz15.",
 			"unclear": "aufstz24 und aufstz15 sind textlich wortgleich (gleiche Satzzahl, byte-gleicher Textkörper bis auf Titel/Beschreibung): die veröffentlichte Fassung und ihr unveröffentlichtes Manuskript. Kein zweiter Textkörper."
 		},
@@ -675,9 +675,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/25-information-als-wertschoepfungs-gestaltungs-und-operationsfaktor.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/information-als-wertschoepfungs-gestaltungs-und-operationsfaktor"
+				"id": "wissensstadt/bibliothek/aufsaetze/information-als-wertschoepfungs-gestaltungs-und-operationsfaktor"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -687,9 +687,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/26-chancen-denken-lernen.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/chancen-denken-lernen"
+				"id": "wissensstadt/bibliothek/aufsaetze/chancen-denken-lernen"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -699,9 +699,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/abakus.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/der-strategische-abakus"
+				"id": "wissensstadt/bibliothek/aufsaetze/der-strategische-abakus"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -711,9 +711,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/informationsmarkt.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/der-informationsmarkt"
+				"id": "wissensstadt/bibliothek/aufsaetze/der-informationsmarkt"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -723,9 +723,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/cities-of-knowledge.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/cities-of-knowledge"
+				"id": "wissensstadt/bibliothek/aufsaetze/cities-of-knowledge"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
@@ -735,7 +735,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit-95.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95/cebit0"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-auf-der-cebit-95/cebit0"
 			},
 			"viertel": null,
 			"note": "Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
@@ -747,7 +747,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/01-die-ausstellung.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95/cebit1"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-auf-der-cebit-95/cebit1"
 			},
 			"viertel": null,
 			"note": "Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
@@ -759,7 +759,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/02-impressionen.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95/cebit2"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-auf-der-cebit-95/cebit2"
 			},
 			"viertel": null,
 			"note": "Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
@@ -771,7 +771,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/03-stimmen-zu-xenia.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95/cebit3"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-auf-der-cebit-95/cebit3"
 			},
 			"viertel": null,
 			"note": "Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
@@ -792,7 +792,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/05-rueckblick-zfe-aktuell.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95/cebit5"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-auf-der-cebit-95/cebit5"
 			},
 			"viertel": null,
 			"note": "Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
@@ -813,7 +813,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/inszenierung/index.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/inszenierung"
+				"id": "wissensstadt/stadt/inszenierung"
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
@@ -825,7 +825,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/meilen0"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/meilen0"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -837,7 +837,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/radio0"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/radio0"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -849,7 +849,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/index.mdx",
 			"target": {
 				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95"
 			},
 			"viertel": null,
 			"note": "Telepolis: Übersichtstext als Dossier „Xenia in Telepolis ’95“.",
@@ -861,7 +861,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/web0"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/web0"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -873,7 +873,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun0"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun0"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -885,7 +885,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/01-tempo-spinner-vom-dienst.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun01"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun01"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -897,7 +897,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/02-manager-magazin-das-letzte-experiment.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun02"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun02"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -909,7 +909,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/03-manager-magazin-lizenz-zum-spinnen.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun03"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun03"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -921,7 +921,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/04-merchants-of-vision.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun04"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun04"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -933,7 +933,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/05-hannoversche-allgemeine-der-hauptberufliche-visionaer.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun05"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun05"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -945,7 +945,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/06-sueddeutsche-orakel-und-navigation.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun06"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun06"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -957,7 +957,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/07-sni-in-nrw-staedte-des-wissens.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun07a"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun07a"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -969,7 +969,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/08-handelsblatt-stadt-der-1000-kreuzungen.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun08"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun08"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -981,7 +981,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/09-hannoversche-allgemeine-wissensstadt-zur-expo-2000.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun09"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun09"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -993,7 +993,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/10-hannoversche-allgemeine-chancen-2000.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun10"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun10"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -1005,7 +1005,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/11-neue-presse-in-der-stadt-des-wissens-lernen.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun11"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun11"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -1017,7 +1017,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/12-neue-presse-xenia-soll-bleiben.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun12"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun12"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -1029,7 +1029,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/13-neue-presse-frust-ueber-expo-zankerei.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun13"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun13"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -1041,7 +1041,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/15-screen-multimedia-allgegenwaertiger-campus.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun15"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun15"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -1053,7 +1053,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/18-spiegel-meine-chaos-chance.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun18"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun18"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -1065,7 +1065,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/19-spiegel-editorial.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun19"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun19"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -1077,7 +1077,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/20-spiegel-hochdotiertes-missverstaendnis.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun20"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun20"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -1089,7 +1089,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/21-muenchner-merkur-mit-bauklotzen-aus-der-krise.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun21"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun21"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -1101,7 +1101,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/22-wiener-kurier-ich-bin-hier-der-spinner.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun22"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun22"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -1113,7 +1113,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/23-badische-zeitung-ergebnis-von-zehn-jahren-denkarbeit.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun23"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun23"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -1125,7 +1125,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/24-kleine-zeitung-spinner-vom-dienst.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun24"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun24"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -1137,7 +1137,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/25-sueddeutsche-ein-mann-spinnt.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun25"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun25"
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
@@ -1176,9 +1176,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1.mdx",
 			"target": {
 				"kind": "kapitel",
-				"id": "leitthema/einstimmung-zur-zukunftsgestaltung"
+				"id": "wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung"
 			},
-			"viertel": "stadt/annaeherung",
+			"viertel": "wissensstadt/stadt/annaeherung",
 			"note": "Kapitel 1 des Leitthemas, gesetzt im Viertel annaeherung.",
 			"unclear": "Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden."
 		},
@@ -1188,9 +1188,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1a.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/wandel-der-beschaeftigungsstruktur"
+				"id": "wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung/wandel-der-beschaeftigungsstruktur"
 			},
-			"viertel": "stadt/annaeherung",
+			"viertel": "wissensstadt/stadt/annaeherung",
 			"note": "Abschnitt 1.1 des Leitthemas.",
 			"unclear": null
 		},
@@ -1200,9 +1200,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1b.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/das-informationale-babylon"
+				"id": "wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung/das-informationale-babylon"
 			},
-			"viertel": "stadt/annaeherung",
+			"viertel": "wissensstadt/stadt/annaeherung",
 			"note": "Abschnitt 1.2 des Leitthemas.",
 			"unclear": null
 		},
@@ -1212,9 +1212,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1c.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/beschuetzte-weisheit-geordnetes-staatswesen"
+				"id": "wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung/beschuetzte-weisheit-geordnetes-staatswesen"
 			},
-			"viertel": "stadt/annaeherung",
+			"viertel": "wissensstadt/stadt/annaeherung",
 			"note": "Abschnitt 1.3 des Leitthemas.",
 			"unclear": null
 		},
@@ -1224,9 +1224,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1d.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/die-mission-des-hl-franziskus"
+				"id": "wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung/die-mission-des-hl-franziskus"
 			},
-			"viertel": "stadt/annaeherung",
+			"viertel": "wissensstadt/stadt/annaeherung",
 			"note": "Abschnitt 1.4 des Leitthemas.",
 			"unclear": null
 		},
@@ -1236,9 +1236,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1e.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/unternehmerische-engagements-im-visionaeren-vorfeld"
+				"id": "wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung/unternehmerische-engagements-im-visionaeren-vorfeld"
 			},
-			"viertel": "stadt/annaeherung",
+			"viertel": "wissensstadt/stadt/annaeherung",
 			"note": "Abschnitt 1.5 des Leitthemas.",
 			"unclear": null
 		},
@@ -1248,9 +1248,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1f.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/xenia-stadt-des-wissens-und-staette-der-begegnung"
+				"id": "wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung/xenia-stadt-des-wissens-und-staette-der-begegnung"
 			},
-			"viertel": "stadt/annaeherung",
+			"viertel": "wissensstadt/stadt/annaeherung",
 			"note": "Abschnitt 1.6 des Leitthemas.",
 			"unclear": null
 		},
@@ -1260,9 +1260,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1g.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/potentiale-einer-stadt-des-wissens-nutzen"
+				"id": "wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung/potentiale-einer-stadt-des-wissens-nutzen"
 			},
-			"viertel": "stadt/annaeherung",
+			"viertel": "wissensstadt/stadt/annaeherung",
 			"note": "Abschnitt 1.7 des Leitthemas.",
 			"unclear": null
 		},
@@ -1272,9 +1272,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1h.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/das-vor-bild-der-erfinderunternehmer"
+				"id": "wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung/das-vor-bild-der-erfinderunternehmer"
 			},
-			"viertel": "stadt/annaeherung",
+			"viertel": "wissensstadt/stadt/annaeherung",
 			"note": "Abschnitt 1.8 des Leitthemas.",
 			"unclear": null
 		},
@@ -1284,9 +1284,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "kapitel",
-				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft"
+				"id": "wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft"
 			},
-			"viertel": "stadt/maerkte-kooperation",
+			"viertel": "wissensstadt/stadt/maerkte-kooperation",
 			"note": "Kapitel 2 des Leitthemas, gesetzt im Viertel maerkte-kooperation.",
 			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
@@ -1296,9 +1296,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/spektrum-von-guetern-und-leistungen-in-der-gesellschaftlichen-entwicklung"
+				"id": "wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/spektrum-von-guetern-und-leistungen-in-der-gesellschaftlichen-entwicklung"
 			},
-			"viertel": "stadt/maerkte-kooperation",
+			"viertel": "wissensstadt/stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.1 des Leitthemas.",
 			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
@@ -1308,9 +1308,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/innovative-durchbrueche-fuer-komparative-vorteile"
+				"id": "wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/innovative-durchbrueche-fuer-komparative-vorteile"
 			},
-			"viertel": "stadt/maerkte-kooperation",
+			"viertel": "wissensstadt/stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.2 des Leitthemas.",
 			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
@@ -1320,9 +1320,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/eine-welt-und-ihre-probleme"
+				"id": "wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/eine-welt-und-ihre-probleme"
 			},
-			"viertel": "stadt/maerkte-kooperation",
+			"viertel": "wissensstadt/stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.3 des Leitthemas.",
 			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
@@ -1332,9 +1332,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/der-wandel-der-gesellschaft-im-zeitalter-der-industrialisierung"
+				"id": "wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/der-wandel-der-gesellschaft-im-zeitalter-der-industrialisierung"
 			},
-			"viertel": "stadt/maerkte-kooperation",
+			"viertel": "wissensstadt/stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.4 des Leitthemas.",
 			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
@@ -1344,9 +1344,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/kondratieff-zyklen-analyse-und-projektion"
+				"id": "wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/kondratieff-zyklen-analyse-und-projektion"
 			},
-			"viertel": "stadt/maerkte-kooperation",
+			"viertel": "wissensstadt/stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.5 des Leitthemas.",
 			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
@@ -1356,9 +1356,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/die-schichten-der-wirtschaftlichen-entwicklung"
+				"id": "wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/die-schichten-der-wirtschaftlichen-entwicklung"
 			},
-			"viertel": "stadt/maerkte-kooperation",
+			"viertel": "wissensstadt/stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.6 des Leitthemas.",
 			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
@@ -1368,9 +1368,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/antriebskraefte-der-gestaltung-und-verschuettete-quellen"
+				"id": "wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/antriebskraefte-der-gestaltung-und-verschuettete-quellen"
 			},
-			"viertel": "stadt/maerkte-kooperation",
+			"viertel": "wissensstadt/stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.7 des Leitthemas.",
 			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
@@ -1380,9 +1380,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/das-team-das-wie-ein-erfinderunternehmer-handelt"
+				"id": "wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/das-team-das-wie-ein-erfinderunternehmer-handelt"
 			},
-			"viertel": "stadt/maerkte-kooperation",
+			"viertel": "wissensstadt/stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.8 des Leitthemas.",
 			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
@@ -1392,9 +1392,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3.mdx",
 			"target": {
 				"kind": "kapitel",
-				"id": "leitthema/eine-welt-im-wandel"
+				"id": "wissensstadt/leitthema/eine-welt-im-wandel"
 			},
-			"viertel": "stadt/kontexte",
+			"viertel": "wissensstadt/stadt/kontexte",
 			"note": "Kapitel 3 des Leitthemas, gesetzt im Viertel kontexte.",
 			"unclear": "Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden."
 		},
@@ -1404,9 +1404,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3a.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/eine-welt-im-wandel/das-satori-konzept"
+				"id": "wissensstadt/leitthema/eine-welt-im-wandel/das-satori-konzept"
 			},
-			"viertel": "stadt/kontexte",
+			"viertel": "wissensstadt/stadt/kontexte",
 			"note": "Abschnitt 3.1 des Leitthemas.",
 			"unclear": null
 		},
@@ -1416,9 +1416,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3b.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/eine-welt-im-wandel/eine-welt-der-probleme-und-revolutionen"
+				"id": "wissensstadt/leitthema/eine-welt-im-wandel/eine-welt-der-probleme-und-revolutionen"
 			},
-			"viertel": "stadt/kontexte",
+			"viertel": "wissensstadt/stadt/kontexte",
 			"note": "Abschnitt 3.2 des Leitthemas.",
 			"unclear": null
 		},
@@ -1428,9 +1428,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3c.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/eine-welt-im-wandel/die-gestaltungsfelder-der-problemloesungsgesellschaft"
+				"id": "wissensstadt/leitthema/eine-welt-im-wandel/die-gestaltungsfelder-der-problemloesungsgesellschaft"
 			},
-			"viertel": "stadt/kontexte",
+			"viertel": "wissensstadt/stadt/kontexte",
 			"note": "Abschnitt 3.3 des Leitthemas.",
 			"unclear": null
 		},
@@ -1440,9 +1440,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3d.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/eine-welt-im-wandel/aufbruch-zum-kontinent-der-loesungen"
+				"id": "wissensstadt/leitthema/eine-welt-im-wandel/aufbruch-zum-kontinent-der-loesungen"
 			},
-			"viertel": "stadt/kontexte",
+			"viertel": "wissensstadt/stadt/kontexte",
 			"note": "Abschnitt 3.4 des Leitthemas.",
 			"unclear": null
 		},
@@ -1452,9 +1452,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3e.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/eine-welt-im-wandel/die-erste-globale-revolution"
+				"id": "wissensstadt/leitthema/eine-welt-im-wandel/die-erste-globale-revolution"
 			},
-			"viertel": "stadt/kontexte",
+			"viertel": "wissensstadt/stadt/kontexte",
 			"note": "Abschnitt 3.5 des Leitthemas.",
 			"unclear": null
 		},
@@ -1464,9 +1464,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3f.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/eine-welt-im-wandel/megatrends-der-erfordernisse"
+				"id": "wissensstadt/leitthema/eine-welt-im-wandel/megatrends-der-erfordernisse"
 			},
-			"viertel": "stadt/kontexte",
+			"viertel": "wissensstadt/stadt/kontexte",
 			"note": "Abschnitt 3.6 des Leitthemas.",
 			"unclear": null
 		},
@@ -1476,9 +1476,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3g.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/eine-welt-im-wandel/gedanken"
+				"id": "wissensstadt/leitthema/eine-welt-im-wandel/gedanken"
 			},
-			"viertel": "stadt/kontexte",
+			"viertel": "wissensstadt/stadt/kontexte",
 			"note": "Abschnitt 3.7 des Leitthemas.",
 			"unclear": null
 		},
@@ -1488,9 +1488,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3h.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/eine-welt-im-wandel/eine-programmatische-skizzierung"
+				"id": "wissensstadt/leitthema/eine-welt-im-wandel/eine-programmatische-skizzierung"
 			},
-			"viertel": "stadt/kontexte",
+			"viertel": "wissensstadt/stadt/kontexte",
 			"note": "Abschnitt 3.8 des Leitthemas.",
 			"unclear": null
 		},
@@ -1500,9 +1500,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4.mdx",
 			"target": {
 				"kind": "kapitel",
-				"id": "leitthema/die-wiederbelebung-der-polis"
+				"id": "wissensstadt/leitthema/die-wiederbelebung-der-polis"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Kapitel 4 des Leitthemas, gesetzt im Viertel inszenierung.",
 			"unclear": "Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden."
 		},
@@ -1512,9 +1512,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4a.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/die-wiederbelebung-der-polis/lebensqualitaet-skala-der-beduerfnisse-und-der-beduerfnisbefriedigung"
+				"id": "wissensstadt/leitthema/die-wiederbelebung-der-polis/lebensqualitaet-skala-der-beduerfnisse-und-der-beduerfnisbefriedigung"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Abschnitt 4.1 des Leitthemas.",
 			"unclear": null
 		},
@@ -1524,9 +1524,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4b.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/die-wiederbelebung-der-polis/staedte-potentiale-und-probleme"
+				"id": "wissensstadt/leitthema/die-wiederbelebung-der-polis/staedte-potentiale-und-probleme"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Abschnitt 4.2 des Leitthemas.",
 			"unclear": null
 		},
@@ -1536,9 +1536,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4c.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/die-wiederbelebung-der-polis/die-wiederbelebung-der-polis"
+				"id": "wissensstadt/leitthema/die-wiederbelebung-der-polis/die-wiederbelebung-der-polis"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Abschnitt 4.3 des Leitthemas.",
 			"unclear": null
 		},
@@ -1548,9 +1548,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4d.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/die-wiederbelebung-der-polis/xenia-platz-der-zukunft"
+				"id": "wissensstadt/leitthema/die-wiederbelebung-der-polis/xenia-platz-der-zukunft"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Abschnitt 4.4 des Leitthemas.",
 			"unclear": null
 		},
@@ -1560,9 +1560,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4e.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/die-wiederbelebung-der-polis/visionen-innovationen-paradigmen"
+				"id": "wissensstadt/leitthema/die-wiederbelebung-der-polis/visionen-innovationen-paradigmen"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Abschnitt 4.5 des Leitthemas.",
 			"unclear": null
 		},
@@ -1572,9 +1572,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4f.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/die-wiederbelebung-der-polis/gedankenkreise-fuer-eine-heisse-kreative-mischung"
+				"id": "wissensstadt/leitthema/die-wiederbelebung-der-polis/gedankenkreise-fuer-eine-heisse-kreative-mischung"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Abschnitt 4.6 des Leitthemas.",
 			"unclear": null
 		},
@@ -1584,9 +1584,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4g.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/die-wiederbelebung-der-polis/potential-defizit-balance-rechnung"
+				"id": "wissensstadt/leitthema/die-wiederbelebung-der-polis/potential-defizit-balance-rechnung"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Abschnitt 4.7 des Leitthemas.",
 			"unclear": null
 		},
@@ -1596,9 +1596,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4h.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/die-wiederbelebung-der-polis/eine-welt-kommt-in-bewegung"
+				"id": "wissensstadt/leitthema/die-wiederbelebung-der-polis/eine-welt-kommt-in-bewegung"
 			},
-			"viertel": "stadt/inszenierung",
+			"viertel": "wissensstadt/stadt/inszenierung",
 			"note": "Abschnitt 4.8 des Leitthemas.",
 			"unclear": null
 		},
@@ -1608,9 +1608,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5.mdx",
 			"target": {
 				"kind": "kapitel",
-				"id": "leitthema/wandel-chaos-und-chance"
+				"id": "wissensstadt/leitthema/wandel-chaos-und-chance"
 			},
-			"viertel": "stadt/zukunft",
+			"viertel": "wissensstadt/stadt/zukunft",
 			"note": "Kapitel 5 des Leitthemas, gesetzt im Viertel zukunft.",
 			"unclear": "Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden."
 		},
@@ -1620,9 +1620,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5a.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/wandel-chaos-und-chance/das-individuum-in-der-gemeinschaft"
+				"id": "wissensstadt/leitthema/wandel-chaos-und-chance/das-individuum-in-der-gemeinschaft"
 			},
-			"viertel": "stadt/zukunft",
+			"viertel": "wissensstadt/stadt/zukunft",
 			"note": "Abschnitt 5.1 des Leitthemas.",
 			"unclear": null
 		},
@@ -1632,9 +1632,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5b.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/wandel-chaos-und-chance/verantwortungsstrategien-auspraegungen-und-wirkungen"
+				"id": "wissensstadt/leitthema/wandel-chaos-und-chance/verantwortungsstrategien-auspraegungen-und-wirkungen"
 			},
-			"viertel": "stadt/zukunft",
+			"viertel": "wissensstadt/stadt/zukunft",
 			"note": "Abschnitt 5.2 des Leitthemas.",
 			"unclear": null
 		},
@@ -1644,9 +1644,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5c.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/wandel-chaos-und-chance/bifurkationen-bei-alternativen-weltmodellen"
+				"id": "wissensstadt/leitthema/wandel-chaos-und-chance/bifurkationen-bei-alternativen-weltmodellen"
 			},
-			"viertel": "stadt/zukunft",
+			"viertel": "wissensstadt/stadt/zukunft",
 			"note": "Abschnitt 5.3 des Leitthemas.",
 			"unclear": null
 		},
@@ -1656,9 +1656,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5d.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/wandel-chaos-und-chance/der-weg-ist-das-ziel"
+				"id": "wissensstadt/leitthema/wandel-chaos-und-chance/der-weg-ist-das-ziel"
 			},
-			"viertel": "stadt/zukunft",
+			"viertel": "wissensstadt/stadt/zukunft",
 			"note": "Abschnitt 5.4 des Leitthemas.",
 			"unclear": null
 		},
@@ -1668,9 +1668,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5e.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/wandel-chaos-und-chance/xenia-stadtplan-der-modernen-viertel"
+				"id": "wissensstadt/leitthema/wandel-chaos-und-chance/xenia-stadtplan-der-modernen-viertel"
 			},
-			"viertel": "stadt/zukunft",
+			"viertel": "wissensstadt/stadt/zukunft",
 			"note": "Abschnitt 5.5 des Leitthemas.",
 			"unclear": null
 		},
@@ -1680,9 +1680,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5f.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/wandel-chaos-und-chance/gestaltungsfelder-und-leitvorhaben"
+				"id": "wissensstadt/leitthema/wandel-chaos-und-chance/gestaltungsfelder-und-leitvorhaben"
 			},
-			"viertel": "stadt/zukunft",
+			"viertel": "wissensstadt/stadt/zukunft",
 			"note": "Abschnitt 5.6 des Leitthemas.",
 			"unclear": null
 		},
@@ -1692,9 +1692,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5g.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/wandel-chaos-und-chance/kontextwissen-und-faktenwissen"
+				"id": "wissensstadt/leitthema/wandel-chaos-und-chance/kontextwissen-und-faktenwissen"
 			},
-			"viertel": "stadt/zukunft",
+			"viertel": "wissensstadt/stadt/zukunft",
 			"note": "Abschnitt 5.7 des Leitthemas.",
 			"unclear": null
 		},
@@ -1704,9 +1704,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5h.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/wandel-chaos-und-chance/das-xenia-konzept"
+				"id": "wissensstadt/leitthema/wandel-chaos-und-chance/das-xenia-konzept"
 			},
-			"viertel": "stadt/zukunft",
+			"viertel": "wissensstadt/stadt/zukunft",
 			"note": "Abschnitt 5.8 des Leitthemas.",
 			"unclear": null
 		},
@@ -1716,9 +1716,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6.mdx",
 			"target": {
 				"kind": "kapitel",
-				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren"
+				"id": "wissensstadt/leitthema/xenia-system-und-atelier-fuer-innovatoren"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": "wissensstadt/stadt/wertschoepfung",
 			"note": "Kapitel 6 des Leitthemas, gesetzt im Viertel wertschoepfung.",
 			"unclear": "Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden. Die Zeile über der Linkliste nennt das Viertel des Kapitels; im Ziel steht es als Frontmatter-Feld viertelId, die Zeile lautet: »Stadtviertel der Wertschöpfung«"
 		},
@@ -1728,9 +1728,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6a.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/xenia-system-im-ueberblick"
+				"id": "wissensstadt/leitthema/xenia-system-und-atelier-fuer-innovatoren/xenia-system-im-ueberblick"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": "wissensstadt/stadt/wertschoepfung",
 			"note": "Abschnitt 6.1 des Leitthemas.",
 			"unclear": null
 		},
@@ -1740,9 +1740,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6b.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/wissensrepraesentation-in-urbanem-ambiente"
+				"id": "wissensstadt/leitthema/xenia-system-und-atelier-fuer-innovatoren/wissensrepraesentation-in-urbanem-ambiente"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": "wissensstadt/stadt/wertschoepfung",
 			"note": "Abschnitt 6.2 des Leitthemas.",
 			"unclear": null
 		},
@@ -1752,9 +1752,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6c.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/kontext-und-fokus-als-komplementaere-regulatoren"
+				"id": "wissensstadt/leitthema/xenia-system-und-atelier-fuer-innovatoren/kontext-und-fokus-als-komplementaere-regulatoren"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": "wissensstadt/stadt/wertschoepfung",
 			"note": "Abschnitt 6.3 des Leitthemas.",
 			"unclear": null
 		},
@@ -1764,9 +1764,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6d.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/die-thematisch-methodische-inszenierung"
+				"id": "wissensstadt/leitthema/xenia-system-und-atelier-fuer-innovatoren/die-thematisch-methodische-inszenierung"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": "wissensstadt/stadt/wertschoepfung",
 			"note": "Abschnitt 6.4 des Leitthemas.",
 			"unclear": null
 		},
@@ -1776,9 +1776,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6e.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/das-fokusthema"
+				"id": "wissensstadt/leitthema/xenia-system-und-atelier-fuer-innovatoren/das-fokusthema"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": "wissensstadt/stadt/wertschoepfung",
 			"note": "Abschnitt 6.5 des Leitthemas.",
 			"unclear": null
 		},
@@ -1788,9 +1788,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6f.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/der-innovative-support"
+				"id": "wissensstadt/leitthema/xenia-system-und-atelier-fuer-innovatoren/der-innovative-support"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": "wissensstadt/stadt/wertschoepfung",
 			"note": "Abschnitt 6.6 des Leitthemas.",
 			"unclear": null
 		},
@@ -1800,9 +1800,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6g.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/mehrfach-weiterverwendbare-wissensbausteine"
+				"id": "wissensstadt/leitthema/xenia-system-und-atelier-fuer-innovatoren/mehrfach-weiterverwendbare-wissensbausteine"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": "wissensstadt/stadt/wertschoepfung",
 			"note": "Abschnitt 6.7 des Leitthemas.",
 			"unclear": null
 		},
@@ -1812,9 +1812,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6h.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/das-netzwerk-fuer-innovatoren"
+				"id": "wissensstadt/leitthema/xenia-system-und-atelier-fuer-innovatoren/das-netzwerk-fuer-innovatoren"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": "wissensstadt/stadt/wertschoepfung",
 			"note": "Abschnitt 6.8 des Leitthemas.",
 			"unclear": null
 		},
@@ -1824,9 +1824,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7.mdx",
 			"target": {
 				"kind": "kapitel",
-				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation"
+				"id": "wissensstadt/leitthema/xenia-selbst-eine-fundamentale-innovation"
 			},
-			"viertel": "stadt/potenziale",
+			"viertel": "wissensstadt/stadt/potenziale",
 			"note": "Kapitel 7 des Leitthemas, gesetzt im Viertel potenziale.",
 			"unclear": "Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden. Die Zeile über der Linkliste nennt das Viertel des Kapitels; im Ziel steht es als Frontmatter-Feld viertelId, die Zeile lautet: »Stadtviertel der Potentiale«"
 		},
@@ -1836,9 +1836,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7a.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-xenia-konzept-vorbereitete-komplexe"
+				"id": "wissensstadt/leitthema/xenia-selbst-eine-fundamentale-innovation/das-xenia-konzept-vorbereitete-komplexe"
 			},
-			"viertel": "stadt/potenziale",
+			"viertel": "wissensstadt/stadt/potenziale",
 			"note": "Abschnitt 7.1 des Leitthemas.",
 			"unclear": null
 		},
@@ -1848,9 +1848,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7b.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/handlungsszenario-wissensstaedte-und-oder-datenautobahnen"
+				"id": "wissensstadt/leitthema/xenia-selbst-eine-fundamentale-innovation/handlungsszenario-wissensstaedte-und-oder-datenautobahnen"
 			},
-			"viertel": "stadt/potenziale",
+			"viertel": "wissensstadt/stadt/potenziale",
 			"note": "Abschnitt 7.2 des Leitthemas.",
 			"unclear": null
 		},
@@ -1860,9 +1860,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7c.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/kontextszenario-die-leerstelle"
+				"id": "wissensstadt/leitthema/xenia-selbst-eine-fundamentale-innovation/kontextszenario-die-leerstelle"
 			},
-			"viertel": "stadt/potenziale",
+			"viertel": "wissensstadt/stadt/potenziale",
 			"note": "Abschnitt 7.3 des Leitthemas.",
 			"unclear": null
 		},
@@ -1872,9 +1872,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7d.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-leitbild-entstehung-und-perspektiven-der-erweiterung"
+				"id": "wissensstadt/leitthema/xenia-selbst-eine-fundamentale-innovation/das-leitbild-entstehung-und-perspektiven-der-erweiterung"
 			},
-			"viertel": "stadt/potenziale",
+			"viertel": "wissensstadt/stadt/potenziale",
 			"note": "Abschnitt 7.4 des Leitthemas.",
 			"unclear": null
 		},
@@ -1884,9 +1884,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7e.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-applikationenszenario"
+				"id": "wissensstadt/leitthema/xenia-selbst-eine-fundamentale-innovation/das-applikationenszenario"
 			},
-			"viertel": "stadt/potenziale",
+			"viertel": "wissensstadt/stadt/potenziale",
 			"note": "Abschnitt 7.5 des Leitthemas.",
 			"unclear": null
 		},
@@ -1896,9 +1896,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7f.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-portfolio-fuer-innovationen"
+				"id": "wissensstadt/leitthema/xenia-selbst-eine-fundamentale-innovation/das-portfolio-fuer-innovationen"
 			},
-			"viertel": "stadt/potenziale",
+			"viertel": "wissensstadt/stadt/potenziale",
 			"note": "Abschnitt 7.6 des Leitthemas.",
 			"unclear": null
 		},
@@ -1908,9 +1908,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7g.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-potentialeportfolio"
+				"id": "wissensstadt/leitthema/xenia-selbst-eine-fundamentale-innovation/das-potentialeportfolio"
 			},
-			"viertel": "stadt/potenziale",
+			"viertel": "wissensstadt/stadt/potenziale",
 			"note": "Abschnitt 7.7 des Leitthemas.",
 			"unclear": null
 		},
@@ -1920,9 +1920,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7h.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-unternehmerische-programm"
+				"id": "wissensstadt/leitthema/xenia-selbst-eine-fundamentale-innovation/das-unternehmerische-programm"
 			},
-			"viertel": "stadt/potenziale",
+			"viertel": "wissensstadt/stadt/potenziale",
 			"note": "Abschnitt 7.8 des Leitthemas.",
 			"unclear": null
 		},
@@ -1932,9 +1932,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8.mdx",
 			"target": {
 				"kind": "kapitel",
-				"id": "leitthema/perspektiven-fuer-ein-netzwerk"
+				"id": "wissensstadt/leitthema/perspektiven-fuer-ein-netzwerk"
 			},
-			"viertel": "stadt/fuehrung",
+			"viertel": "wissensstadt/stadt/fuehrung",
 			"note": "Kapitel 8 des Leitthemas, gesetzt im Viertel fuehrung.",
 			"unclear": "Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden. Die Zeile über der Linkliste nennt das Viertel des Kapitels; im Ziel steht es als Frontmatter-Feld viertelId, die Zeile lautet: »Stadtviertel der Führung«"
 		},
@@ -1944,9 +1944,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8a.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/perspektiven-fuer-ein-netzwerk/innovative-herausforderungen-aus-sicht-der-fuehrung"
+				"id": "wissensstadt/leitthema/perspektiven-fuer-ein-netzwerk/innovative-herausforderungen-aus-sicht-der-fuehrung"
 			},
-			"viertel": "stadt/fuehrung",
+			"viertel": "wissensstadt/stadt/fuehrung",
 			"note": "Abschnitt 8.1 des Leitthemas.",
 			"unclear": null
 		},
@@ -1956,9 +1956,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8b.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/perspektiven-fuer-ein-netzwerk/expo-2000-mehr-markttransparenz-fuer-innovationen"
+				"id": "wissensstadt/leitthema/perspektiven-fuer-ein-netzwerk/expo-2000-mehr-markttransparenz-fuer-innovationen"
 			},
-			"viertel": "stadt/fuehrung",
+			"viertel": "wissensstadt/stadt/fuehrung",
 			"note": "Abschnitt 8.2 des Leitthemas.",
 			"unclear": null
 		},
@@ -1968,9 +1968,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8c.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/perspektiven-fuer-ein-netzwerk/kybernetischer-ansatz-zur-systembeherrschung"
+				"id": "wissensstadt/leitthema/perspektiven-fuer-ein-netzwerk/kybernetischer-ansatz-zur-systembeherrschung"
 			},
-			"viertel": "stadt/fuehrung",
+			"viertel": "wissensstadt/stadt/fuehrung",
 			"note": "Abschnitt 8.3 des Leitthemas.",
 			"unclear": null
 		},
@@ -1980,9 +1980,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8d.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/perspektiven-fuer-ein-netzwerk/xenia-festival-futur"
+				"id": "wissensstadt/leitthema/perspektiven-fuer-ein-netzwerk/xenia-festival-futur"
 			},
-			"viertel": "stadt/fuehrung",
+			"viertel": "wissensstadt/stadt/fuehrung",
 			"note": "Abschnitt 8.4 des Leitthemas.",
 			"unclear": null
 		},
@@ -1992,9 +1992,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8e.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/perspektiven-fuer-ein-netzwerk/wege-zur-informationsgesellschaft"
+				"id": "wissensstadt/leitthema/perspektiven-fuer-ein-netzwerk/wege-zur-informationsgesellschaft"
 			},
-			"viertel": "stadt/fuehrung",
+			"viertel": "wissensstadt/stadt/fuehrung",
 			"note": "Abschnitt 8.5 des Leitthemas.",
 			"unclear": null
 		},
@@ -2004,9 +2004,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8f.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/perspektiven-fuer-ein-netzwerk/makro-gestaltungspotentiale-des-wandels"
+				"id": "wissensstadt/leitthema/perspektiven-fuer-ein-netzwerk/makro-gestaltungspotentiale-des-wandels"
 			},
-			"viertel": "stadt/fuehrung",
+			"viertel": "wissensstadt/stadt/fuehrung",
 			"note": "Abschnitt 8.6 des Leitthemas.",
 			"unclear": null
 		},
@@ -2016,9 +2016,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8g.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/perspektiven-fuer-ein-netzwerk/halb-voll-oder-halb-leer"
+				"id": "wissensstadt/leitthema/perspektiven-fuer-ein-netzwerk/halb-voll-oder-halb-leer"
 			},
-			"viertel": "stadt/fuehrung",
+			"viertel": "wissensstadt/stadt/fuehrung",
 			"note": "Abschnitt 8.7 des Leitthemas.",
 			"unclear": null
 		},
@@ -2028,9 +2028,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8h.mdx",
 			"target": {
 				"kind": "abschnitt",
-				"id": "leitthema/perspektiven-fuer-ein-netzwerk/unternehmerische-perspektiven-mit-xenia"
+				"id": "wissensstadt/leitthema/perspektiven-fuer-ein-netzwerk/unternehmerische-perspektiven-mit-xenia"
 			},
-			"viertel": "stadt/fuehrung",
+			"viertel": "wissensstadt/stadt/fuehrung",
 			"note": "Abschnitt 8.8 des Leitthemas.",
 			"unclear": null
 		},
@@ -2211,7 +2211,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/kontexte/index.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/kontexte"
+				"id": "wissensstadt/stadt/kontexte"
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
@@ -2286,7 +2286,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/maerkte/idee-kontakt-begegnungen.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/maerkte-kooperation"
+				"id": "wissensstadt/stadt/maerkte-kooperation"
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
@@ -2325,7 +2325,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/register.mdx",
 			"target": {
 				"kind": "seite",
-				"id": "bibliothek/mosaik-register"
+				"id": "wissensstadt/bibliothek/mosaik-register"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Inhaltsverzeichnis als Seite im Bibliothek-Bereich.",
@@ -2337,7 +2337,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/literatur.mdx",
 			"target": {
 				"kind": "seite",
-				"id": "bibliothek/mosaik-literatur"
+				"id": "wissensstadt/bibliothek/mosaik-literatur"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Literaturverzeichnis als Seite im Bibliothek-Bereich.",
@@ -2349,7 +2349,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-01.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/innovationsmanagement"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/innovationsmanagement"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2361,7 +2361,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-02.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/kondratieff-zyklen"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/kondratieff-zyklen"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2373,7 +2373,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-03.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/technologien"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/technologien"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2385,7 +2385,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-04.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/methodik"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/methodik"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2397,7 +2397,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-05.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/lebensqualitaet"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/lebensqualitaet"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2409,7 +2409,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-06.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/urbanitaet"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/urbanitaet"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2421,7 +2421,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-07.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/wagnis-ideen"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/wagnis-ideen"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2433,7 +2433,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-08.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/gesellschaft"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/gesellschaft"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2445,7 +2445,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-09.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/polis"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/polis"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2457,7 +2457,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-10.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/lernen"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/lernen"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2469,7 +2469,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-11.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/gruppe"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/gruppe"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2481,7 +2481,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-12.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/leitbild"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/leitbild"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2493,7 +2493,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-13.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/ateliers-fuer-innovatoren"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/ateliers-fuer-innovatoren"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2505,7 +2505,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-14.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/fokus-und-kontext"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/fokus-und-kontext"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2517,7 +2517,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-15.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/satori"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/satori"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2529,7 +2529,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-16.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/wissensstadt"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/wissensstadt"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2541,7 +2541,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-17.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/erfinderunternehmer"
+				"id": "wissensstadt/bibliothek/mosaik-bausteine/erfinderunternehmer"
 			},
 			"viertel": null,
 			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
@@ -2553,7 +2553,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/index.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/potenziale"
+				"id": "wissensstadt/stadt/potenziale"
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
@@ -2583,7 +2583,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/01-nachbildungen-von-gestalten.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/nachbildungen-von-gestalten"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/nachbildungen-von-gestalten"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2595,7 +2595,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/10-abstrakte-gestaltgebung.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/abstrakte-gestaltgebung"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/abstrakte-gestaltgebung"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2607,7 +2607,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/11-abstrakte-vernetzung.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/abstrakte-vernetzung"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/abstrakte-vernetzung"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2619,7 +2619,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/12-abstrakte-ensembles.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/abstrakte-ensembles"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/abstrakte-ensembles"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2631,7 +2631,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/02-flaechenhafte-darstellungen.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/flaechenhafte-darstellungen"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/flaechenhafte-darstellungen"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2643,7 +2643,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/03-referentielle-strukturierungen.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/referentielle-strukturierungen"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/referentielle-strukturierungen"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2655,7 +2655,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/04-behaelterartige-anordnungsformen.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/behaelterartige-anordnungsformen"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/behaelterartige-anordnungsformen"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2667,7 +2667,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/05-aussenarchitektur.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/aussenarchitektur"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/aussenarchitektur"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2679,7 +2679,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/06-bauliche-ensembles.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/bauliche-ensembles"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/bauliche-ensembles"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2691,7 +2691,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/07-strassen-und-plaetze.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/strassen-und-plaetze"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/strassen-und-plaetze"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2703,7 +2703,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/08-landschaften-und-parkanlagen.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/landschaften-und-parkanlagen"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/landschaften-und-parkanlagen"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2715,7 +2715,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/09-kontextfirmament.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/kontextfirmament"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/kontextfirmament"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2781,7 +2781,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/annaeherung.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-annaeherung"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-annaeherung"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2793,7 +2793,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/atelier-fuer-innovatoren.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/atelier-fuer-innovatoren"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/atelier-fuer-innovatoren"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2814,7 +2814,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/gaestebuch.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/gaestebuch"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/gaestebuch"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2826,7 +2826,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/fuehrung.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-fuehrung"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-fuehrung"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2838,7 +2838,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/projekthistorie.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/projekthistorie"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/projekthistorie"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2850,7 +2850,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/index.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/netzwerk-fuer-innovatoren"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/netzwerk-fuer-innovatoren"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2871,7 +2871,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/inszenierung.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-inszenierung"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-inszenierung"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2883,7 +2883,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/kontext.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-kontext"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-kontext"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2895,7 +2895,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/kooperation.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-kooperation"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-kooperation"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2907,7 +2907,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/kulturen-des-wissens.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/kulturen-des-wissens"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/kulturen-des-wissens"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2928,7 +2928,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/leitbild.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen"
+				"id": "wissensstadt/rundgaenge/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“, verlinkt statt doppelt übernommen.",
@@ -2949,7 +2949,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/01-platz-der-zukunft.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/platz-der-zukunft"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/platz-der-zukunft"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2961,7 +2961,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/10-braess.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/braess"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/braess"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2973,7 +2973,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/11-hiltrud-schroeder.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/hiltrud-schroeder"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/hiltrud-schroeder"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2985,7 +2985,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/12-eckhart-bartels.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/eckhart-bartels"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/eckhart-bartels"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -2997,7 +2997,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/13-junge-besucher.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/junge-besucher"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/junge-besucher"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3009,7 +3009,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/14-engelbert-und-volkmann.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/engelbert-und-volkmann"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/engelbert-und-volkmann"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3021,7 +3021,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/15-messeigel.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/messeigel"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/messeigel"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3033,7 +3033,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/02-besucher-chancen-2000.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/besucher-chancen-2000"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/besucher-chancen-2000"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3045,7 +3045,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/03-franz-alt.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/franz-alt"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/franz-alt"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3057,7 +3057,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/04-rita-suessmuth.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/rita-suessmuth"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/rita-suessmuth"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3069,7 +3069,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/05-ruettgers.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/ruettgers"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/ruettgers"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3081,7 +3081,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/06-willy-leonhard.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/willy-leonhard"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/willy-leonhard"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3093,7 +3093,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/07-mediencafe-halle-15.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/mediencafe-halle-15"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/mediencafe-halle-15"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3105,7 +3105,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/08-chinesische-wissenschaftsdelegation.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/chinesische-wissenschaftsdelegation"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/chinesische-wissenschaftsdelegation"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3117,7 +3117,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/09-ensemble-der-medien.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/ensemble-der-medien"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/ensemble-der-medien"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3129,7 +3129,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-der-staedte-des-wissens.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/erste-annaeherung/netzwerk-der-wissensstaedte"
+				"id": "wissensstadt/rundgaenge/erste-annaeherung/netzwerk-der-wissensstaedte"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“, verlinkt statt doppelt übernommen.",
@@ -3150,7 +3150,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/kooperationspartner.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/kooperationspartner"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/kooperationspartner"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3162,7 +3162,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/publikationen.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/publikationen"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/publikationen"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3183,7 +3183,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/ressourcen.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-ressourcen"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-ressourcen"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3195,7 +3195,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/01-xenia-wissensstadt.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/xenia-wissensstadt"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/xenia-wissensstadt"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3207,7 +3207,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/02-netzwerk-der-innovatoren.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/netzwerk-der-innovatoren"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/netzwerk-der-innovatoren"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3219,7 +3219,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/03-staedte-des-wissens.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/staedte-des-wissens"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/staedte-des-wissens"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3231,7 +3231,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/04-wiederbelebung-der-polis.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/wiederbelebung-der-polis"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/wiederbelebung-der-polis"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3243,7 +3243,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/05-gestaltungsfelder.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/gestaltungsfelder"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/gestaltungsfelder"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3255,7 +3255,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/06-leitvorhaben-und-projekte.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/leitvorhaben-und-projekte"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/leitvorhaben-und-projekte"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3267,7 +3267,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/07-ressourcen-der-zukunftsgestaltung.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/ressourcen-der-zukunftsgestaltung"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/ressourcen-der-zukunftsgestaltung"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3279,7 +3279,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/08-unternehmerische-herausforderungen.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/unternehmerische-herausforderungen"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/unternehmerische-herausforderungen"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3291,7 +3291,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/09-arbeiten-im-atelier.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/arbeiten-im-atelier"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/arbeiten-im-atelier"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3303,7 +3303,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/index.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/themenschwerpunkte"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/themenschwerpunkte"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3324,7 +3324,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/programmatische-skizzierung.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/erste-annaeherung/kondratieffs-zyklen"
+				"id": "wissensstadt/rundgaenge/erste-annaeherung/kondratieffs-zyklen"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“, verlinkt statt doppelt übernommen.",
@@ -3336,7 +3336,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/wertschoepfung.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-wertschoepfung"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-wertschoepfung"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3357,7 +3357,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/index.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/wissensarchitekturen"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/wissensarchitekturen"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3378,7 +3378,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensstadt-am-wege-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/wissensstadt-am-wege-zur-informationsgesellschaft"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/wissensstadt-am-wege-zur-informationsgesellschaft"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3408,7 +3408,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/willkommen.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/willkommen"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/willkommen"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3429,7 +3429,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/uebersicht.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/uebersicht"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/uebersicht"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3450,7 +3450,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/zentrum.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-zentrum"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-zentrum"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3462,7 +3462,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/zukunft.mdx",
 			"target": {
 				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-zukunft"
+				"id": "wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-zukunft"
 			},
 			"viertel": null,
 			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
@@ -3474,9 +3474,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/forschungsarbeit.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/forschungsarbeit"
+				"id": "wissensstadt/bibliothek/aufsaetze/forschungsarbeit"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": "wissensstadt/stadt/wertschoepfung",
 			"note": "Essay des Viertels Wertschöpfung.",
 			"unclear": null
 		},
@@ -3486,9 +3486,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/projektgeschichte.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/projektgeschichte"
+				"id": "wissensstadt/bibliothek/aufsaetze/projektgeschichte"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": "wissensstadt/stadt/wertschoepfung",
 			"note": "Essay des Viertels Wertschöpfung.",
 			"unclear": null
 		},
@@ -3507,7 +3507,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/palfred.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/alfred-born"
+				"id": "wissensstadt/mitwirkende/alfred-born"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3519,7 +3519,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pallcad.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/all-cad-computergrafik"
+				"id": "wissensstadt/mitwirkende/all-cad-computergrafik"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3531,7 +3531,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/parch.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/maria-laurent-und-ralf-feldmeier"
+				"id": "wissensstadt/mitwirkende/maria-laurent-und-ralf-feldmeier"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3543,7 +3543,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/parno.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/arno-evers-und-team"
+				"id": "wissensstadt/mitwirkende/arno-evers-und-team"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3555,7 +3555,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/parthur.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/arthur-engelbert-und-team"
+				"id": "wissensstadt/mitwirkende/arthur-engelbert-und-team"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3567,7 +3567,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pegloff.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/egloff-schwaiger"
+				"id": "wissensstadt/mitwirkende/egloff-schwaiger"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3579,7 +3579,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pfrank.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/hans-juergen-frank-und-mediahouse"
+				"id": "wissensstadt/mitwirkende/hans-juergen-frank-und-mediahouse"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3591,7 +3591,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pgabi.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/gabi-brunner"
+				"id": "wissensstadt/mitwirkende/gabi-brunner"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3603,9 +3603,9 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/forschungsarbeit.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/forschungsarbeit"
+				"id": "wissensstadt/bibliothek/aufsaetze/forschungsarbeit"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": "wissensstadt/stadt/wertschoepfung",
 			"note": "Essay des Viertels Wertschöpfung.",
 			"unclear": null
 		},
@@ -3615,7 +3615,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pmath.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/mathias-neidhart"
+				"id": "wissensstadt/mitwirkende/mathias-neidhart"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3627,7 +3627,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pmedinst.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/medieninstitut-muenchen"
+				"id": "wissensstadt/mitwirkende/medieninstitut-muenchen"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3639,7 +3639,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pmicha.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/michael-grueter-und-klipp-holzmontage"
+				"id": "wissensstadt/mitwirkende/michael-grueter-und-klipp-holzmontage"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3651,7 +3651,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pscanl.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/scanline-muenchen"
+				"id": "wissensstadt/mitwirkende/scanline-muenchen"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3663,7 +3663,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/walex.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/alexander-volkmann"
+				"id": "wissensstadt/mitwirkende/alexander-volkmann"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3675,7 +3675,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wcaro.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/carolin-lasse"
+				"id": "wissensstadt/mitwirkende/carolin-lasse"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3687,7 +3687,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/mitwirkende.mdx",
 			"target": {
 				"kind": "seite",
-				"id": "mitwirkende"
+				"id": "wissensstadt/mitwirkende"
 			},
 			"viertel": null,
 			"note": "Übersicht der Mitwirkenden, Einstieg in die Bios.",
@@ -3699,7 +3699,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/index.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/wertschoepfung"
+				"id": "wissensstadt/stadt/wertschoepfung"
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
@@ -3711,7 +3711,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wflo.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/florian-berwig"
+				"id": "wissensstadt/mitwirkende/florian-berwig"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3723,7 +3723,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wfrei.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/brigitte-freytag-schoenwalde"
+				"id": "wissensstadt/mitwirkende/brigitte-freytag-schoenwalde"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3735,7 +3735,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wmagn.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/magnus-volkmann"
+				"id": "wissensstadt/mitwirkende/magnus-volkmann"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3747,7 +3747,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wrein.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/rainer-michelis"
+				"id": "wissensstadt/mitwirkende/rainer-michelis"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3759,7 +3759,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wsusa.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/susann-ritter"
+				"id": "wissensstadt/mitwirkende/susann-ritter"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3771,7 +3771,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wthl.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/thomas-lauxmann"
+				"id": "wissensstadt/mitwirkende/thomas-lauxmann"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3783,7 +3783,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wudo.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/udo-fleckenstein"
+				"id": "wissensstadt/mitwirkende/udo-fleckenstein"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3795,7 +3795,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wuli.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/uli-preiser"
+				"id": "wissensstadt/mitwirkende/uli-preiser"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3807,7 +3807,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wvolk.mdx",
 			"target": {
 				"kind": "person",
-				"id": "mitwirkende/helmut-volkmann"
+				"id": "wissensstadt/mitwirkende/helmut-volkmann"
 			},
 			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
@@ -3846,7 +3846,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/index.mdx",
 			"target": {
 				"kind": "zentrum",
-				"id": "stadt/zentrum"
+				"id": "wissensstadt/stadt/zentrum"
 			},
 			"viertel": null,
 			"note": "Zentrum.",
@@ -3858,7 +3858,7 @@
 			"sourceFile": "docs/reference/xeniapolis-source/zukunft/index.mdx",
 			"target": {
 				"kind": "viertel",
-				"id": "stadt/zukunft"
+				"id": "wissensstadt/stadt/zukunft"
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",

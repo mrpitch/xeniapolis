@@ -4,13 +4,29 @@ title: Glossary
 description: Canonical definitions for domain terms — the shared vocabulary used by the codebase, docs, and AI agents.
 tags: [glossary, domain, language]
 status: stable
-last_reviewed: 2026-11-29
+last_reviewed: 2026-12-23
 authoritative: true
 ---
 
 # Glossary
 
 ## Site structure
+
+**Strang**
+One of the two bodies of work under the Xeniapolis brand: Städte des Wissens (`/wissensstadt`) and Atelier für Innovationen (`/atelier-fuer-innovationen`). Each has its own front page, tagline and header Menu. A document's top folder decides its Strang; a document in neither is shared, such as the Impressum ([ADR-0007](../adr/adr-0007-two-straenge-under-one-brand.md)).
+_Avoid_: Bereich, section, sub-site
+
+**Landingpage**
+The page at `/` that introduces Xeniapolis and leads to both Stränge. It belongs to neither.
+_Avoid_: Startseite (for this page), home
+
+**Startseite**
+The front page of the Städte des Wissens (`/wissensstadt`). Not the Landingpage.
+_Avoid_: Landingpage, homepage
+
+**Einstieg**
+The front page of the Atelier für Innovationen (`/atelier-fuer-innovationen`).
+_Avoid_: Startseite, Landingpage (for this page)
 
 **Navigation**
 The hierarchy of content as it sits in the site: parents, children, siblings and their order. Sidebars, breadcrumbs and previous/next links are views of it; nobody writes it down separately.
@@ -37,7 +53,7 @@ An optional shorter name a document carries for places where space is tight: Men
 _Avoid_: nav title, menu label
 
 **Seite**
-A plain standalone page outside the Wissensstadt model, such as Start, Impressum or Datenschutz.
+A plain page without a content type of its own, such as the Startseite, an area's landing page, Impressum or Datenschutz.
 _Avoid_: page (for the Wissensstadt types), Artikel
 
 **Draft**
@@ -63,7 +79,7 @@ The arrangement of the Zentrum and the eight Viertel on a 3×3 grid, the Zentrum
 _Avoid_: map, city map
 
 **Stadtplan-Hub**
-The `/stadt` page: the Stadtplan with its overview table, the landing page of the Stadt area. Not the Stadtplan itself (code: `StadtplanHub` vs `Stadtplan`).
+The `/wissensstadt/stadt` page: the Stadtplan with its overview table, the landing page of the Stadt area. Not the Stadtplan itself (code: `StadtplanHub` vs `Stadtplan`).
 _Avoid_: Stadtplan (for the page)
 
 **Leitsatz**
@@ -95,7 +111,7 @@ One place on a Rundgang, with the city guide's text for that place. It usually s
 _Avoid_: stop, step
 
 **Rundgänge-Hub**
-The landing Seite of the Rundgänge area (`/rundgaenge`): all Rundgänge in their order, each with its route, and a short explanation of how a Rundgang works. It is a Seite with its own layout.
+The landing Seite of the Rundgänge area (`/wissensstadt/rundgaenge`): all Rundgänge in their order, each with its route, and a short explanation of how a Rundgang works. It is a Seite with its own layout.
 _Avoid_: Rundgänge-Liste, Rundgang overview (that is a single Rundgang's page)
 
 **Rundgang-Leiste**
@@ -135,7 +151,7 @@ A Thema presented as a single place instead of a walk. It branches off from one 
 _Avoid_: Abzweig, Themenseite
 
 **Themen-Hub**
-The `/themen` page: the landing page of the Themen area, showing the Themen-Triptychon and the Rundgänge-Hinweis. Not the Thema pages it links to (code: `ThemenHub`).
+The `/wissensstadt/themen` page: the landing page of the Themen area, showing the Themen-Triptychon and the Rundgänge-Hinweis. Not the Thema pages it links to (code: `ThemenHub`).
 _Avoid_: Themen-Übersicht (the Figma name), Themen-Liste
 
 **Themen-Triptychon**

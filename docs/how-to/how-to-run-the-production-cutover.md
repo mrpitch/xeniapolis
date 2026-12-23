@@ -4,7 +4,7 @@ title: How to run the production cutover
 description: Import the live bucket and distribution into CDK, converge the distribution and publish the new site's first build, then retire the old repository's deploy job. Run once, with a human present.
 tags: [cdk, cloudfront, s3, cutover, aws, deploy]
 status: draft
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-23
 ---
 
 # How to run the production cutover
@@ -48,7 +48,7 @@ Prerequisites: AWS credentials for account `890179951921` with CDK bootstrap in 
 for p in / /<a-nested-page> /no-such-page; do curl -sI "https://atelier-fuer-innovationen.mrpitch.rocks$p" | head -n 20; done
 ```
 
-- `/` and the nested page answer 200 with HTML.
+- `/` answers 302 to `/wissensstadt`; the nested page answers 200 with HTML.
 - The unknown path answers 404 with the 404 page body.
 - Headers carry `strict-transport-security`, `content-security-policy`, `x-content-type-options`, `x-frame-options`, `referrer-policy` and `permissions-policy`.
 - The deploy role exists (`aws iam get-role --role-name xeniapolis-github-deploy`) and a manual run of the Deploy workflow (mode `next`) from `main` assumes it through the OIDC provider.
@@ -57,4 +57,4 @@ for p in / /<a-nested-page> /no-such-page; do curl -sI "https://atelier-fuer-inn
 
 - **`cdk diff` after import shows changes:** the stack's import phase no longer matches the live resource. Fix the code in `cdk/lib/cdk-stack.ts`, not the live resource.
 - **Old pages 404 after converge:** the publish step did not run or the invalidation is pending.
-- **Roll back:** `pnpm cdk deploy --all -c phase=import`, then re-sync the old site's build.
+- **Roll back:** `pnpm cdk deploy --all -c phase=import`, then re-sync the old site's build. Browsers that already received one of the new 301 redirects (old addresses to `/wissensstadt/…`) remember it and keep following it without asking the server. If the old site has no page at the target, those visitors get a 404 until they clear their browser cache.

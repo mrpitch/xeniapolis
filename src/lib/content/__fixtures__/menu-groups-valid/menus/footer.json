@@ -2,9 +2,9 @@
 	{
 		"label": "Entdecken",
 		"entries": [
-			{ "id": "mit-kurztitel" },
+			{ "id": "wissensstadt/mit-kurztitel" },
 			{ "url": "https://extern.example.com", "label": "Extern" }
 		]
 	},
-	{ "label": "Lesen", "entries": [{ "id": "ohne-kurztitel" }] }
+	{ "label": "Lesen", "entries": [{ "id": "wissensstadt/ohne-kurztitel" }] }
 ]

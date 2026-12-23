@@ -36,7 +36,7 @@ export interface BaseDocument {
 }
 
 // `tagline`, `heading`, `intro` and `zitat` (issue #129, epic #128) are the
-// Start document's own Hero copy and testimonial — optional on every Seite
+// Startseite's own Hero copy and testimonial — optional on every Seite
 // (schemas.ts), since the schema can't tell one Seite from another by its
 // frontmatter alone. Only the Startseite reads `heading`, `intro` and
 // `zitat`; the Sitemap Seite's own Seitenkopf (issue #136) reads `tagline`
@@ -145,7 +145,7 @@ export interface DossierEintrag extends BaseDocument {
 // Dossier-Einträge (dossier.ts, issue #230): `inhalt` is their published
 // list, never frontmatter; `umfang` is a display string ("6 Originalseiten ·
 // 2 Presseartikel · ca. 20 Min."), also never written in frontmatter.
-// `number` is its 1-based position in bibliothek/dossiers/meta.json when
+// `number` is its 1-based position in wissensstadt/bibliothek/dossiers/meta.json when
 // editors set one, or the loader's own read order otherwise (dossier.ts,
 // issue #184) — never written in frontmatter either, the same rule as a
 // Viertel's number.
@@ -165,7 +165,7 @@ export interface Dossier extends BaseDocument {
 // checked and its label and Viertel derived from them (mosaik-baustein.ts),
 // from its first named Abschnitt's own Kapitel and Viertel — neither written
 // in frontmatter. `quelle` is its own free-standing source label. `number`
-// (issue #185) is its 1-based position in bibliothek/mosaik-bausteine/meta.json
+// (issue #185) is its 1-based position in wissensstadt/bibliothek/mosaik-bausteine/meta.json
 // when editors set one, or the loader's own read order otherwise
 // (mosaik-baustein.ts), the same optional-order rule a Dossier's own
 // `number` follows — never written in frontmatter either.
@@ -177,12 +177,12 @@ export interface MosaikBaustein extends BaseDocument {
 	readonly number: number
 }
 
-// One row of the Bibliothek-Liste (`/bibliothek`, issue #182): an Aufsatz,
+// One row of the Bibliothek-Liste (`/wissensstadt/bibliothek`, issue #182): an Aufsatz,
 // Dossier or Mosaik-Baustein tagged by `kind` for a caller to narrow on, with
 // its `nummer` — its 1-based position across all three kinds together, in
-// bibliothek/meta.json order (bibliothek.ts's orderBibliothekEintraege),
+// wissensstadt/bibliothek/meta.json order (bibliothek.ts's orderBibliothekEintraege),
 // gaps a Draft neighbour leaves collapsed once only published documents
-// remain, the same numbering rule Viertel's own stadt/meta.json order uses.
+// remain, the same numbering rule Viertel's own wissensstadt/stadt/meta.json order uses.
 export type BibliothekEintrag =
 	| { readonly nummer: number; readonly kind: 'aufsatz'; readonly document: Aufsatz }
 	| { readonly nummer: number; readonly kind: 'dossier'; readonly document: Dossier }
@@ -206,7 +206,7 @@ export interface Ereignis extends BaseDocument {
 }
 
 // A Person (glossary): someone who worked on the project, with their own page
-// under `/mitwirkende/{slug}`. `gruppe` splits the credits page into the Team
+// under `/wissensstadt/mitwirkende/{slug}`. `gruppe` splits the credits page into the Team
 // and the Partner; `aufgabe` is their task, shown beside the name there.
 export type PersonGruppe = 'team' | 'partner'
 
@@ -302,7 +302,7 @@ export type ThemenOrt = Thema & { readonly kapitelId: string }
 // and badge text; `themaId` optionally names the Thema it tells (checked
 // against the actual Thema by references.ts, not here — a published Rundgang
 // naming a missing or Draft Thema fails). `number` is its 1-based position in
-// rundgaenge/meta.json, never written in frontmatter. `routeOrte` (issue
+// wissensstadt/rundgaenge/meta.json, never written in frontmatter. `routeOrte` (issue
 // #131) is the Ort of each Stationen that stands at one, in Station order —
 // a Station standing at none contributes nothing, so a Rundgang whose
 // Stationen stand at no Ort at all is an empty list, not a gap-filled one.

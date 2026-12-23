@@ -5,7 +5,7 @@ import { PageSection } from '@/components/layout/page-section'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { MonoLabel } from '@/components/ui/mono-label'
 import type { Seite } from '@/lib/content'
-import { contentGraph, RUNDGAENGE_SEITE_ID, shortTitleOrTitle } from '@/lib/content'
+import { contentGraph, shortTitleOrTitle } from '@/lib/content'
 import { pluralForm, t } from '@/lib/dictionary'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 import { bodyImageComponents } from '@/mdx-components'
@@ -35,7 +35,7 @@ function eyebrowThemenOrtFragment(n: number): string {
 		: t('themen.hub.eyebrowThemenOrt.other', { n })
 }
 
-// /themen, the Themen-Hub (Figma T10 "Themen-Übersicht", issue #149): an
+// /wissensstadt/themen, the Themen-Hub (Figma T10 "Themen-Übersicht", issue #149): an
 // Ortsleiste, a Seitenkopf (mono eyebrow, title, introduction) and the
 // Themen-Triptychon of three Thema-Kacheln, closed by the Rundgänge-Hinweis —
 // the Themen area's landing Seite, replacing the placeholder ThemenListe.
@@ -48,8 +48,8 @@ async function ThemenHub({ seite, locale, className, ...props }: ThemenHubProps)
 
 	const { leitthema } = graph
 	if (!leitthema) throw new Error('ThemenHub: content graph has no Leitthema')
-	const rundgaengeHub = graph.getSeite(RUNDGAENGE_SEITE_ID)
-	if (!rundgaengeHub) throw new Error(`ThemenHub: unknown Seite ID: ${RUNDGAENGE_SEITE_ID}`)
+	const rundgaengeHub = graph.getSeite(graph.areaIds.rundgaenge)
+	if (!rundgaengeHub) throw new Error(`ThemenHub: unknown Seite ID: ${graph.areaIds.rundgaenge}`)
 	// "Themen-Weg beginnen" goes to Kapitel 1 (ADR-0003: "Kapitel n = Viertel
 	// n"), the same helper the Stadtplan-Hub's and the Leitthema hero's own
 	// actions use.

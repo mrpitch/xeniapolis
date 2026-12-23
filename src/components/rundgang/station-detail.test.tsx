@@ -27,7 +27,7 @@ async function render(stationId: string) {
 
 describe('StationDetail', () => {
 	it('renders the Rundgang-Leiste, the Stadtführer text and the Stationsnavigation', async () => {
-		const html = await render('rundgaenge/besuch-im-zentrum/im-ersten-viertel')
+		const html = await render('wissensstadt/rundgaenge/besuch-im-zentrum/im-ersten-viertel')
 
 		expect(html).toContain('data-slot="station-detail"')
 		expect(html).toContain('data-slot="rundgang-leiste"')
@@ -37,7 +37,7 @@ describe('StationDetail', () => {
 	})
 
 	it('ends in the site Footer, below the Stationsnavigation, and has no site Header', async () => {
-		const html = await render('rundgaenge/besuch-im-zentrum/im-ersten-viertel')
+		const html = await render('wissensstadt/rundgaenge/besuch-im-zentrum/im-ersten-viertel')
 
 		expect(html).toContain('data-slot="footer"')
 		expect(html.indexOf('data-slot="footer"')).toBeGreaterThan(
@@ -47,7 +47,7 @@ describe('StationDetail', () => {
 	})
 
 	it('renders the Erstbesuch markup: only the current Station "aktuell", every other one "offen" (issue #196)', async () => {
-		const html = await render('rundgaenge/besuch-im-zentrum/im-ersten-viertel')
+		const html = await render('wissensstadt/rundgaenge/besuch-im-zentrum/im-ersten-viertel')
 		const nav = html.slice(html.indexOf('data-slot="stationsnavigation"'))
 
 		expect(nav.match(/data-status="gelesen"/g)).toBeNull()
@@ -56,7 +56,7 @@ describe('StationDetail', () => {
 	})
 
 	it('shows a Stopp for a Station at an Ort and a Routen-Stopp for one without', async () => {
-		const html = await render('rundgaenge/besuch-im-zentrum/ohne-ort-eins')
+		const html = await render('wissensstadt/rundgaenge/besuch-im-zentrum/ohne-ort-eins')
 		const nav = html.slice(html.indexOf('data-slot="stationsnavigation"'))
 
 		expect(nav.match(/data-slot="stopp"/g)).toHaveLength(2)
@@ -64,8 +64,8 @@ describe('StationDetail', () => {
 	})
 
 	it('has no previous Station at the start of the Rundgang and no next at its end', async () => {
-		const first = await render('rundgaenge/besuch-im-zentrum/am-zentrum')
-		const last = await render('rundgaenge/besuch-im-zentrum/ohne-ort-zwei')
+		const first = await render('wissensstadt/rundgaenge/besuch-im-zentrum/am-zentrum')
+		const last = await render('wissensstadt/rundgaenge/besuch-im-zentrum/ohne-ort-zwei')
 
 		expect(
 			first.slice(first.indexOf('data-slot="stationsnavigation"')).match(/data-slot="item"/g),
@@ -76,7 +76,7 @@ describe('StationDetail', () => {
 	})
 
 	it('shows the Stations-Bühne, the Gangart item and the Viertel link for a Station at a Viertel', async () => {
-		const html = await render('rundgaenge/besuch-im-zentrum/im-ersten-viertel')
+		const html = await render('wissensstadt/rundgaenge/besuch-im-zentrum/im-ersten-viertel')
 
 		expect(html).toContain('data-slot="stations-buehne"')
 		expect(html).toContain('data-slot="mini-stadtplan"')
@@ -86,7 +86,7 @@ describe('StationDetail', () => {
 	})
 
 	it("shows the Zentrum's own Gangart item and Zentrum link for a Station at the Zentrum", async () => {
-		const html = await render('rundgaenge/besuch-im-zentrum/am-zentrum')
+		const html = await render('wissensstadt/rundgaenge/besuch-im-zentrum/am-zentrum')
 
 		expect(html).toContain('ZENTRUM')
 		expect(html).toContain('Einführung lesen')
@@ -94,7 +94,7 @@ describe('StationDetail', () => {
 	})
 
 	it('shows the Viertel link but omits the Kapitel-lesen item for a Viertel-Ort Station with no Kapitel of its own', async () => {
-		const html = await render('rundgaenge/ohne-kapitel-rundgang/ohne-kapitel-station')
+		const html = await render('wissensstadt/rundgaenge/ohne-kapitel-rundgang/ohne-kapitel-station')
 
 		expect(html).toContain('VIERTEL 02')
 		expect(html).not.toContain('Gangart wechseln')
@@ -103,7 +103,7 @@ describe('StationDetail', () => {
 	})
 
 	it('omits the Mini-Stadtplan, the Ort label and the Gangart switch for a Station without an Ort', async () => {
-		const html = await render('rundgaenge/besuch-im-zentrum/ohne-ort-zwei')
+		const html = await render('wissensstadt/rundgaenge/besuch-im-zentrum/ohne-ort-zwei')
 
 		expect(html).toContain('data-slot="stations-buehne"')
 		expect(html).not.toContain('data-slot="mini-stadtplan"')

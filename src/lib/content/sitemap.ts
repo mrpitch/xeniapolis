@@ -1,4 +1,4 @@
-import { parentId } from './locations'
+import { AREA_IDS, parentId } from './locations'
 import { toLink } from './presentation'
 import type {
 	Abschnitt,
@@ -26,10 +26,9 @@ export const SITEMAP_SEITE_ID = 'sitemap'
 // documents only (issue #60). Seite is the Navigation tree itself (issue
 // #34); each other type hangs off the Seite of its own area.
 export interface SitemapInput {
+	// Built from the published Seiten alone, in or out of development. Only its
+	// root may be a Draft, in development when no published Seite can be it.
 	readonly tree: NavigationNode
-	// A Seite that is a Draft is left out of the list, its published children
-	// kept — only a development graph's tree contains one.
-	readonly draftSeitenIds: ReadonlySet<string>
 	// Stadt: the Zentrum, then every Viertel in number order.
 	readonly zentrum: Zentrum | undefined
 	readonly viertel: readonly Viertel[]
@@ -79,29 +78,20 @@ function node(document: Parameters<typeof toLink>[0], children: MutableNode[] = 
 //     Chronik     → Ereignisse (issue #190)
 //     Mitwirkende → Personen
 //
-// An area is the folder its type's documents sit in (stadt, bibliothek,
-// leitthema, themen, rundgaenge, chronik). With no published Seite at that
-// folder — real content has none for Bibliothek or Leitthema — the documents
-// attach to the nearest published ancestor folder's Seite, the root at
-// worst.
+// An area is the folder its type's documents sit in (AREA_IDS, locations.ts).
+// With no published Seite at that folder — real content has none for the
+// Leitthema — the documents attach to the nearest published ancestor folder's
+// Seite, the root at worst.
 export function listSitemap(input: SitemapInput): NavigationNode {
 	const nodesById = new Map<string, MutableNode>()
 
-	// A Draft Seite's own entry is left out; its published children, if any,
-	// attach to its parent instead.
-	function fromTree(treeNode: NavigationNode): MutableNode[] {
-		const { children, ...link } = treeNode
-		const descendants = children.flatMap(fromTree)
-		if (input.draftSeitenIds.has(link.id)) return descendants
-
-		const sitemapNode: MutableNode = { ...link, children: descendants }
+	function fromTree({ children, ...link }: NavigationNode): MutableNode {
+		const sitemapNode: MutableNode = { ...link, children: children.map(fromTree) }
 		nodesById.set(link.id, sitemapNode)
-		return [sitemapNode]
+		return sitemapNode
 	}
 
-	const { children: rootChildren, ...rootLink } = input.tree
-	const root: MutableNode = { ...rootLink, children: rootChildren.flatMap(fromTree) }
-	nodesById.set(rootLink.id, root)
+	const root = fromTree(input.tree)
 
 	// Attaches an area's documents to the Seite at the area's folder, or, when
 	// none is published there, to the nearest published ancestor folder's.
@@ -118,11 +108,11 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 		root.children.push(...children)
 	}
 
-	attach('stadt', [
+	attach(AREA_IDS.stadt, [
 		...(input.zentrum ? [node(input.zentrum)] : []),
 		...input.viertel.map((item) => node(item)),
 	])
-	attach('bibliothek', [
+	attach(AREA_IDS.bibliothek, [
 		...input.aufsaetze.map((item) => node(item)),
 		...input.dossiers.map((dossier) =>
 			node(
@@ -135,7 +125,7 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 		...input.mosaikBausteine.map((item) => node(item)),
 	])
 	attach(
-		'leitthema',
+		AREA_IDS.leitthema,
 		input.kapitel.map((kapitel) =>
 			node(
 				kapitel,
@@ -146,11 +136,11 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 		),
 	)
 	attach(
-		'themen',
+		AREA_IDS.themen,
 		input.themen.map((item) => node(item)),
 	)
 	attach(
-		'rundgaenge',
+		AREA_IDS.rundgaenge,
 		input.rundgaenge.map((rundgang) =>
 			node(
 				rundgang,
@@ -161,11 +151,11 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 		),
 	)
 	attach(
-		'chronik',
+		AREA_IDS.chronik,
 		input.ereignisse.map((item) => node(item)),
 	)
 	attach(
-		'mitwirkende',
+		AREA_IDS.mitwirkende,
 		input.personen.map((item) => node(item)),
 	)
 

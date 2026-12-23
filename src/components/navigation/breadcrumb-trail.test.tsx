@@ -15,7 +15,7 @@ const trail: readonly NavigationLink[] = [
 ]
 
 describe('BreadcrumbTrail', () => {
-	it('drops the root Seite and links every item but the last', () => {
+	it('drops the front page and links every item but the last', () => {
 		const html = renderToStaticMarkup(<BreadcrumbTrail breadcrumbs={trail} />)
 
 		expect(html).not.toContain('Start')

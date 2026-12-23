@@ -2,17 +2,18 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { buildContentGraph } from '@/lib/content'
 
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
 
 const graph = buildContentGraph(path.join(fixturesDir, 'sitemap-list-valid'))
+let currentGraph = graph
 
 vi.mock('@/lib/content', async (importOriginal) => ({
 	...(await importOriginal<typeof import('@/lib/content')>()),
-	contentGraph: () => graph,
+	contentGraph: () => currentGraph,
 }))
 
 const { SitemapList } = await import('./sitemap-list')
@@ -22,6 +23,20 @@ function render() {
 }
 
 describe('SitemapList', () => {
+	afterEach(() => {
+		currentGraph = graph
+	})
+
+	it.each(['sitemap-list-with-root', 'sitemap-list-without-root'])(
+		'lists the front page of the Wissensstadt first and no other front page: %s',
+		(fixture) => {
+			currentGraph = buildContentGraph(path.join(fixturesDir, fixture))
+			const hrefs = [...render().matchAll(/href="([^"]*)"/g)].map((match) => match[1])
+
+			expect(hrefs).toEqual(['/wissensstadt', '/wissensstadt/eine-seite', '/impressum'])
+		},
+	)
+
 	it('names the whole nav "Sitemap"', () => {
 		const html = render()
 
@@ -49,9 +64,9 @@ describe('SitemapList', () => {
 		const html = render()
 		const entdecken = html.slice(html.indexOf('>Entdecken<'), html.indexOf('>Projekt<'))
 
-		expect(entdecken.indexOf('href="/"')).toBeGreaterThan(-1)
-		expect(entdecken.indexOf('href="/"')).toBeLessThan(entdecken.indexOf('>Stadtplan<'))
-		expect(html.match(/href="\/idee"/g)).toHaveLength(1)
+		expect(entdecken.indexOf('href="/wissensstadt"')).toBeGreaterThan(-1)
+		expect(entdecken.indexOf('href="/wissensstadt"')).toBeLessThan(entdecken.indexOf('>Stadtplan<'))
+		expect(html.match(/href="\/wissensstadt\/idee"/g)).toHaveLength(1)
 	})
 
 	it('places a Kapitel by its own Menu entry, since the Leitthema has no Seite', () => {
@@ -83,13 +98,13 @@ describe('SitemapList', () => {
 
 	it('links every Menu-listed page once', () => {
 		const html = render()
-		const kapitel = graph.getKapitel('leitthema/ein-kapitel')
-		const abschnitt = graph.getAbschnitt('leitthema/ein-kapitel/ein-abschnitt')
+		const kapitel = graph.getKapitel('wissensstadt/leitthema/ein-kapitel')
+		const abschnitt = graph.getAbschnitt('wissensstadt/leitthema/ein-kapitel/ein-abschnitt')
 		if (!kapitel || !abschnitt) throw new Error('fixture missing an expected document')
 
-		expect(html.match(/href="\/idee"/g)).toHaveLength(1)
-		expect(html).toContain('href="/stadt/zentrum"')
-		expect(html).toContain('href="/stadt/ein-viertel"')
+		expect(html.match(/href="\/wissensstadt\/idee"/g)).toHaveLength(1)
+		expect(html).toContain('href="/wissensstadt/stadt/zentrum"')
+		expect(html).toContain('href="/wissensstadt/stadt/ein-viertel"')
 		expect(html).toContain(`href="${kapitel.url}"`)
 		expect(html).toContain(`href="${abschnitt.url}"`)
 	})

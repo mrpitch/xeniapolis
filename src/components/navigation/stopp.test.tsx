@@ -13,8 +13,8 @@ const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__f
 describe('Stopp', () => {
 	it('shows its Nummer, links to its place and marks its status as a data attribute', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'weg-leiste-valid'))
-		const kontexte = graph.viertel.find((viertel) => viertel.id === 'stadt/kontexte')
-		if (!kontexte) throw new Error('fixture missing stadt/kontexte')
+		const kontexte = graph.viertel.find((viertel) => viertel.id === 'wissensstadt/stadt/kontexte')
+		if (!kontexte) throw new Error('fixture missing wissensstadt/stadt/kontexte')
 
 		const html = renderToStaticMarkup(
 			<Stopp
@@ -56,8 +56,8 @@ describe('Stopp', () => {
 
 	it('marks a Stopp already gelesen, in words, at full opacity and with no aria-current', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'weg-leiste-valid'))
-		const kontexte = graph.viertel.find((viertel) => viertel.id === 'stadt/kontexte')
-		if (!kontexte) throw new Error('fixture missing stadt/kontexte')
+		const kontexte = graph.viertel.find((viertel) => viertel.id === 'wissensstadt/stadt/kontexte')
+		if (!kontexte) throw new Error('fixture missing wissensstadt/stadt/kontexte')
 
 		const html = renderToStaticMarkup(
 			<Stopp
@@ -77,8 +77,8 @@ describe('Stopp', () => {
 
 	it('defaults to "offen" when no status is given', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'weg-leiste-valid'))
-		const kontexte = graph.viertel.find((viertel) => viertel.id === 'stadt/kontexte')
-		if (!kontexte) throw new Error('fixture missing stadt/kontexte')
+		const kontexte = graph.viertel.find((viertel) => viertel.id === 'wissensstadt/stadt/kontexte')
+		if (!kontexte) throw new Error('fixture missing wissensstadt/stadt/kontexte')
 
 		const html = renderToStaticMarkup(
 			<Stopp

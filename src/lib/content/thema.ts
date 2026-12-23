@@ -21,7 +21,7 @@ function toWeiterfuehrend(aufsatz: Loaded<'aufsatz'>): Weiterfuehrend {
 // Draft target of either fails (issue #33). The Leitthema carries no
 // `kapitelId`, so it's simply not checked — a Thema without one lists every
 // Kapitel on its own landing page instead of branching off a single one. A
-// Thema's URL is its folder path, `/themen/{slug}` (ADR-0003).
+// Thema's URL is its folder path, `/wissensstadt/themen/{slug}` (ADR-0003).
 export function resolveThemen(
 	documents: readonly Loaded<'thema'>[],
 	kapitel: readonly Loaded<'kapitel'>[],
