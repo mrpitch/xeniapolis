@@ -1,4 +1,4 @@
-import type { NavigationLink, Site } from './types'
+import type { NavigationLink } from './types'
 
 // A document carrying a title and an optional Short title: every content
 // type satisfies this, without the helpers below claiming any one of them
@@ -30,7 +30,8 @@ export function toLink(
 	return { id: document.id, url: document.url, title: shortTitleOrTitle(document) }
 }
 
-// The brand wordmark (PRODUCT.md): the site name and tagline together.
-export function siteWordmark(site: Site): string {
-	return `${site.name} · ${site.tagline}`
+// The brand wordmark (PRODUCT.md): the site name and the tagline of a
+// Strang together.
+export function siteWordmark(siteName: string, tagline: string): string {
+	return `${siteName} · ${tagline}`
 }

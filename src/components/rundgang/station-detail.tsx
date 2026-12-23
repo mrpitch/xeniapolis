@@ -79,7 +79,7 @@ async function StationDetail({ station, locale, ...props }: StationDetailProps) 
 				</div>
 				<StationsnavigationStatus rundgang={rundgang} stationen={stationen} current={station} />
 			</div>
-			<SiteFooter />
+			<SiteFooter documentId={station.id} />
 		</div>
 	)
 }

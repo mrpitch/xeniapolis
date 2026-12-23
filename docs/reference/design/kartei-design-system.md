@@ -97,7 +97,7 @@ Sizes per screen are in Figma; the roles decide which face a text gets.
 - **Body** (Schibsted Grotesk 400): introductions and interface prose.
 - **UI** (Schibsted Grotesk 500): nav items, buttons, section labels and list item titles; meta lines in 400. The Themen-Weg sidebar lists chapters in SemiBold.
 - **Label** (DM Mono 500, 12px, uppercase as typed): eyebrows such as "VIERTEL 03", "PROZESSANSATZ", "GANGART WECHSELN". Mono 400 carries mixed-case meta lines, counts and routes ("5 Stationen · 15 Min.", "Annäherung → Kontexte → Zukunft").
-- **Wordmark**: the Marke, then "Xeniapolis" in Instrument Serif (28px) with "Städte des Wissens" in DM Mono (12px, Bleigrau) directly below. The Marke is Variante B "Grundriss" (Figma `Xeniapolis / Logo / Marke` 37035:8037, `src/components/ui/logo-marke.tsx`): token colours, so it follows Light and Dark. The Favicon (`src/app/icon.svg`, Figma `Xeniapolis / Logo / Favicon` 37035:8048) is always Light, with fixed hex colours, no ground line and heavier strokes (readable at 16px). The header is 80px tall (navbar 80px on mobile) to hold the two-line Wortmarke.
+- **Wordmark**: the Marke, then "Xeniapolis" in Instrument Serif (28px) with the tagline of the Strang ("Städte des Wissens" in the Wissensstadt) in DM Mono (12px, Bleigrau) directly below. The Marke is Variante B "Grundriss" (Figma `Xeniapolis / Logo / Marke` 37035:8037, `src/components/ui/logo-marke.tsx`): token colours, so it follows Light and Dark. The Favicon (`src/app/icon.svg`, Figma `Xeniapolis / Logo / Favicon` 37035:8048) is always Light, with fixed hex colours, no ground line and heavier strokes (readable at 16px). The header is 80px tall (navbar 80px on mobile) to hold the two-line Wortmarke.
 
 ### Typography rules
 
