@@ -11,7 +11,8 @@ interface WortmarkeProps extends Omit<React.ComponentProps<typeof Link>, 'href'>
 	// The Rundgang-Leiste's own "Marke" (Figma 36625:9356, issue #120) passes no
 	// tagline, unlike every other caller: its "Xenia" stands beside the
 	// Rundgang's own name instead, so the tagline would repeat site context
-	// the Rundgang-Leiste no longer needs.
+	// the Rundgang-Leiste no longer needs. Whether it is set also sizes the
+	// Marke and the name: smaller without it.
 	tagline?: string
 }
 
