@@ -33,12 +33,8 @@ The hierarchy of content as it sits in the site: parents, children, siblings and
 _Avoid_: sitemap (for this meaning), menu
 
 **Menu**
-A hand-curated, ordered list of links, such as the header or footer links. It points at content or external addresses and takes titles and addresses from its targets instead of restating them. A Menu may instead hold labelled Menu groups, never a mix of the two.
+A hand-curated, ordered list of links, such as the header links of a Strang or the legal pages. It points at content or external addresses and takes titles and addresses from its targets instead of restating them.
 _Avoid_: navigation, nav
-
-**Menu group**
-A labelled, ordered set of Menu entries inside a Menu, such as a footer column. A Menu holds either entries or groups, never both.
-_Avoid_: column, section
 
 **Werkzeugleiste**
 The icon buttons in the header that call a site service — such as choosing the Darstellung — or leave the site for a service link, such as the GitHub link, rather than lead to content. Not a Menu, which points at content, and not Navigation.
@@ -61,7 +57,7 @@ A document that is written and checked but not yet published.
 _Avoid_: Entwurf, unpublished, hidden
 
 **Sitemap**
-A generated page and `sitemap.xml` file that list every published document in Navigation order, derived from the content graph. Distinct from Navigation, which is the hierarchy itself.
+A generated page and `sitemap.xml` file that list every published document in Navigation order, derived from the content graph; the page groups them by Strang. Distinct from Navigation, which is the hierarchy itself.
 _Avoid_: site map
 
 ## The Wissensstadt

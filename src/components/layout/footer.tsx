@@ -6,21 +6,26 @@ import { useId } from 'react'
 import { Container } from '@/components/layout/container'
 import { buttonVariants } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
-import type { MenuGroupLink, MenuLink } from '@/lib/content'
+import type { MenuLink } from '@/lib/content'
 import { t } from '@/lib/dictionary'
+
+interface FooterColumn {
+	label: string
+	links: readonly MenuLink[]
+}
 
 interface FooterProps extends React.ComponentProps<'footer'> {
 	wortmarke: React.ReactNode
 	copyright: string
 	repositoryUrl: string
-	groups: readonly MenuGroupLink[]
-	legalMenu: readonly MenuLink[]
+	columns: readonly FooterColumn[]
 }
 
-// A footer link is a Button link instance, size sm (Kartei design system, Navigation;
-// Figma 36694:29802), in the muted foreground the Figma footer sets. `external`
-// opens the GitHub link (issue #164) in a new tab, since it leaves the site —
-// no footer Menu entry does that today.
+// A footer link is a Button link instance, size sm (Kartei design system,
+// Navigation; Figma 36694:29802), at the 14px, in the muted foreground and
+// without the side padding the Figma footer sets. `external` opens the GitHub
+// link (issue #164) in a new tab, since it leaves the site; no other footer
+// link does.
 function FooterLink({
 	url,
 	label,
@@ -37,7 +42,7 @@ function FooterLink({
 			rel={external ? 'noopener noreferrer' : undefined}
 			className={cn(
 				buttonVariants({ variant: 'link', size: 'sm' }),
-				'text-muted-foreground hover:text-foreground',
+				'px-0 text-sm text-muted-foreground hover:text-foreground',
 			)}
 		>
 			{label}
@@ -45,18 +50,15 @@ function FooterLink({
 	)
 }
 
-// Xenia / Site / Footer (Figma 36622:8814): the Wortmarke, a Separator, the
-// footer Menu's groups as labelled columns and footer-legal as the bottom
-// row. Pro Blocks Footer / 4, Kartei-adapted — flex columns instead of the
-// block's fixed-count grid, so a group the footer Menu gains later doesn't
-// need a layout change. Below 640px everything stacks left-aligned, the groups in
-// three columns under the Wortmarke; from 640px the Wortmarke sits beside the groups in a row.
+// Xenia / Site / Footer (Figma 36622:8814): the Wortmarke and the columns, a
+// Separator, then the copyright line. From `lg` the Wortmarke and the columns
+// share the row in equal parts, however many there are; below that everything
+// is stacked and centred.
 function Footer({
 	wortmarke,
 	copyright,
 	repositoryUrl,
-	groups,
-	legalMenu,
+	columns,
 	className,
 	...props
 }: FooterProps) {
@@ -68,56 +70,42 @@ function Footer({
 			className={cn('section-padding-y bg-background text-sm', className)}
 			{...props}
 		>
-			<Container className="flex flex-col gap-12 sm:gap-16">
-				<div className="flex flex-col items-start gap-12 sm:flex-row sm:justify-between">
-					{wortmarke}
-					<nav
-						data-slot="footer-menu"
-						aria-label={t('layout.footerMenu')}
-						className="grid grid-cols-3 gap-x-6 sm:flex sm:flex-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
-					>
-						{groups.map((group, index) => (
-							<div
-								data-slot="footer-menu-group"
-								key={group.label}
-								className="flex flex-col items-start gap-4"
+			<Container className="flex flex-col gap-12 lg:gap-16">
+				<nav
+					data-slot="footer-menu"
+					aria-label={t('layout.footerMenu')}
+					className="flex flex-col items-center gap-12 lg:grid lg:auto-cols-fr lg:grid-flow-col lg:items-start lg:gap-6"
+				>
+					<div>{wortmarke}</div>
+					{columns.map((column, index) => (
+						<div
+							data-slot="footer-column"
+							key={column.label}
+							className="flex flex-col items-center gap-4 lg:items-start"
+						>
+							<p id={`${id}-${index}`} className="text-base font-medium text-foreground">
+								{column.label}
+							</p>
+							<ul
+								aria-labelledby={`${id}-${index}`}
+								className="flex flex-col items-center gap-1 lg:items-start"
 							>
-								<p id={`${id}-${index}`} className="text-base font-medium text-foreground">
-									{group.label}
-								</p>
-								<ul aria-labelledby={`${id}-${index}`} className="flex flex-col items-start gap-4">
-									{group.links.map((item) => (
-										<li key={item.url}>
-											<FooterLink url={item.url} label={item.label} />
-										</li>
-									))}
-								</ul>
-							</div>
-						))}
-					</nav>
-				</div>
+								{column.links.map((link) => (
+									<li key={link.url}>
+										<FooterLink url={link.url} label={link.label} />
+									</li>
+								))}
+							</ul>
+						</div>
+					))}
+				</nav>
 				<Separator
 					role="presentation"
 					className="relative left-1/2 -translate-x-1/2 bg-secondary data-horizontal:h-1 data-horizontal:w-screen"
 				/>
-				<div className="flex flex-col-reverse items-start gap-12 sm:flex-row sm:items-center sm:justify-between">
-					<div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-8">
-						<p className="text-muted-foreground">{copyright}</p>
-						<FooterLink url={repositoryUrl} label={t('layout.github.label')} external />
-					</div>
-					<nav
-						data-slot="footer-legal-menu"
-						aria-label={t('layout.footerLegalMenu')}
-						className="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:gap-8"
-					>
-						<ul className="flex flex-row flex-wrap gap-x-6 gap-y-2 sm:gap-8">
-							{legalMenu.map((item) => (
-								<li key={item.url}>
-									<FooterLink url={item.url} label={item.label} />
-								</li>
-							))}
-						</ul>
-					</nav>
+				<div className="flex flex-col items-center gap-4 text-center lg:flex-row lg:gap-8 lg:text-left">
+					<p className="text-muted-foreground">{copyright}</p>
+					<FooterLink url={repositoryUrl} label={t('layout.github.label')} external />
 				</div>
 			</Container>
 		</footer>
