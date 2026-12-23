@@ -40,10 +40,10 @@ export function resolveAufsaetze(
 			return document
 		})
 		.filter(isVisible)
-		.map(({ file: _file, ...document }) => ({
+		.map(({ file, ...document }) => ({
 			...document,
 			url: bibliothekUrl(document.id),
 			readingTimeMinutes: computeReadingTime(document.body),
-			toc: extractToc(document.body),
+			toc: extractToc(file, document.body),
 		}))
 }

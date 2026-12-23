@@ -87,6 +87,9 @@ export const metaSchema = z.array(z.string().min(1))
 // no Station has nowhere to start ("Rundgang starten") and no Route.
 export const stationOrderSchema = metaSchema.min(1, 'lists no Station')
 
+// A Werk's Teil order, never empty either: a Werk has at least one Teil (ADR-0008).
+export const teilOrderSchema = metaSchema.min(1, 'lists no Teil')
+
 // What the site configures per Strang (glossary, issue #301): its tagline and
 // the ID of its front page, `""` for the document at `/`. front-page.ts checks
 // the ID against the loaded documents and says when a Strang can go without one.
@@ -410,6 +413,38 @@ export const stationFrontmatterSchema = z.object({
 })
 
 export type StationFrontmatter = z.infer<typeof stationFrontmatterSchema>
+
+// A Werk (glossary, ADR-0008): `zaehlung` is its numbering style, set once for
+// all its Teile. Their numbers come from the Werk's order file (werk.ts).
+export const werkFrontmatterSchema = z.object({
+	...baseShape,
+	zaehlung: z.enum(['arabisch', 'roemisch']),
+})
+
+export type WerkZaehlung = z.infer<typeof werkFrontmatterSchema>['zaehlung']
+
+// A Teil (glossary, ADR-0008) belongs to its Werk by folder location. `rolle`
+// says where it stands in the Werk, `zustand` what to know about its
+// manuscript as a whole. A Teil that was never worked into the series is always
+// an Anhang.
+export const teilFrontmatterSchema = z
+	.object({
+		...baseShape,
+		rolle: z.enum(['prolog', 'teil', 'anhang']),
+		zustand: z.enum(['vollstaendig', 'luecke', 'nicht-eingearbeitet']),
+	})
+	.superRefine((teil, ctx) => {
+		if (teil.zustand === 'nicht-eingearbeitet' && teil.rolle !== 'anhang') {
+			ctx.addIssue({
+				code: 'custom',
+				path: ['rolle'],
+				message: 'a Teil in the state "nicht-eingearbeitet" has the role "anhang"',
+			})
+		}
+	})
+
+export type TeilRolle = z.infer<typeof teilFrontmatterSchema>['rolle']
+export type TeilZustand = z.infer<typeof teilFrontmatterSchema>['zustand']
 
 // A translation file's frontmatter (issue #36, ADR-0001): every field is
 // optional, since a translation need not repeat one it doesn't change.

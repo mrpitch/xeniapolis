@@ -93,6 +93,25 @@ export const DOSSIER_EINTRAG_ORDER_FIELD = '(dossier-eintrag-order)'
 // order file gets.
 export const MOSAIK_BAUSTEIN_ORDER_FIELD = '(mosaik-baustein-order)'
 
+// The field name when the Werk order file (atelier-fuer-innovationen/meta.json)
+// or a Werk's own Teil order file isn't tied to one listed ID (issue #312): the
+// file is missing, invalid JSON, or a schema issue with no path of its own. The
+// second also names a published Werk without a published Teil.
+export const WERK_ORDER_FIELD = '(werk-order)'
+export const TEIL_ORDER_FIELD = '(teil-order)'
+
+// The field name when a Werk sits in the folder reserved for the Werkgeschichte
+// (ADR-0008).
+export const WERK_SLUG_FIELD = '(werk-slug)'
+
+// The field name when a link in a body leads to an address of the Atelier that
+// no document has, or to an anchor its Teil doesn't have (issue #312).
+export const BODY_LINK_FIELD = '(body-link)'
+
+// The field name when a body isn't valid MDX, or holds a literal `<h2>` or `<h3>`
+// in a Teil (issue #312).
+export const BODY_FIELD = '(body)'
+
 // The field name when a translation file's problem isn't tied to one
 // frontmatter key: it sits next to no document of the configured locale's
 // own type (issue #36).

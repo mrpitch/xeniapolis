@@ -10,6 +10,7 @@
 		]
 	},
 	{ "label": "Lesen", "entries": [{ "id": "wissensstadt/bibliothek" }] },
+	{ "label": "Atelier", "entries": [{ "id": "atelier-fuer-innovationen" }] },
 	{
 		"label": "Projekt",
 		"entries": [{ "id": "wissensstadt/chronik" }, { "id": "wissensstadt/mitwirkende" }]
