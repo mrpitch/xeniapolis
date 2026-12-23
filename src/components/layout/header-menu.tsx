@@ -32,8 +32,7 @@ function isCurrentMenuLink(url: string, currentPath: string): boolean {
 }
 
 // The header Menu as a NavigationMenu (Kartei design system, Navigation): a flat list
-// of areas (menu.ts's FLAT_MENU_NAMES guarantees the header Menu never
-// groups), with the current one marked. Takes `currentPath` as a prop
+// of areas, with the current one marked. Takes `currentPath` as a prop
 // instead of reading the router itself, so it stays usable from a Server
 // Component and testable without a router context; HeaderNav is the thin
 // Client Component that supplies the prop.

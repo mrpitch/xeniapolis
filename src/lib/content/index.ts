@@ -32,7 +32,7 @@ export type {
 export { buildContentGraph, contentGraph } from './graph'
 export { FRONTMATTER_SCHEMAS } from './loader'
 export { deriveId, kindOfPath, WERKGESCHICHTE_ID } from './locations'
-export type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
+export type { MenuLink, MenuName } from './menu'
 export { sortPersonen } from './mitwirkende'
 export { placeOf } from './place'
 export type { ShortTitled } from './presentation'

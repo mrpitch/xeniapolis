@@ -256,6 +256,63 @@ describe('buildContentGraph', () => {
 			])
 		})
 
+		it.each([
+			['with', withRoot, ['', 'datenschutz', 'impressum', 'wissensstadt-archiv', 'sitemap']],
+			['without', withoutRoot, ['datenschutz', 'impressum', 'sitemap']],
+		])(
+			'groups the Sitemap by Strang, front page first, the shared pages last: %s a document at "/"',
+			(_, graph, shared) => {
+				expect(
+					graph.sitemapGroups.map(({ strang, nodes }) => [strang, nodes.map(({ id }) => id)]),
+				).toEqual([
+					[
+						'wissensstadt',
+						[
+							'wissensstadt',
+							'wissensstadt/eine-seite',
+							'wissensstadt/zweite-seite',
+							'wissensstadt/stadt/zentrum',
+						],
+					],
+					[
+						'atelier-fuer-innovationen',
+						['atelier-fuer-innovationen', 'atelier-fuer-innovationen/ein-werk'],
+					],
+					['shared', shared],
+				])
+			},
+		)
+
+		it('lists every page of the Sitemap once in its groups, under its own Strang', () => {
+			for (const graph of [withRoot, withoutRoot]) {
+				const listed = graph.sitemapGroups.flatMap(({ strang, nodes }) =>
+					nodes.flatMap(flattenNavigation).map(({ id }) => ({ id, strang })),
+				)
+
+				expect(listed.map(({ id }) => id).toSorted()).toEqual(
+					flattenNavigation(graph.sitemap)
+						.map(({ id }) => id)
+						.toSorted(),
+				)
+				for (const { id, strang } of listed) expect(graph.getStrang(id)).toBe(strang)
+			}
+		})
+
+		it('has a Menu per Strang, labelled with its tagline', () => {
+			expect(withRoot.strangMenus).toEqual([
+				{
+					strang: 'wissensstadt',
+					label: 'Test-Tagline',
+					links: [expect.objectContaining({ url: '/wissensstadt/eine-seite' })],
+				},
+				{
+					strang: 'atelier-fuer-innovationen',
+					label: 'Atelier-Tagline',
+					links: [expect.objectContaining({ url: '/atelier-fuer-innovationen/ein-werk' })],
+				},
+			])
+		})
+
 		it('treats a Draft at "/" as no document there, and keeps it out of the Sitemap in dev', () => {
 			const directory = path.join(fixturesDir, 'straenge-draft-root')
 			const production = buildContentGraph(directory)
@@ -711,7 +768,7 @@ describe('buildContentGraph', () => {
 		it('returns an empty list for a Menu with no file', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'menu-valid'))
 
-			expect(graph.getMenu('footer')).toEqual([])
+			expect(graph.getMenu('footer-legal')).toEqual([])
 		})
 
 		it('fails when a Menu lists an unknown ID, naming the Menu file and the ID', () => {
@@ -728,88 +785,16 @@ describe('buildContentGraph', () => {
 			}
 		})
 
-		it('resolves a grouped Menu to labelled groups of links', () => {
-			const graph = buildContentGraph(path.join(fixturesDir, 'menu-groups-valid'))
-
-			expect(graph.getMenu('footer')).toEqual([
-				{
-					label: 'Entdecken',
-					links: [
-						{ url: '/wissensstadt/mit-kurztitel', label: 'Kurz' },
-						{ url: 'https://extern.example.com', label: 'Extern' },
-					],
-				},
-				{
-					label: 'Lesen',
-					links: [{ url: '/wissensstadt/ohne-kurztitel', label: 'Testseite ohne Kurztitel' }],
-				},
-			])
-		})
-
-		it('fails when a Menu mixes Menu entries and Menu groups', () => {
+		it('fails when a Menu groups its entries', () => {
 			expect.assertions(3)
 
 			try {
-				buildContentGraph(path.join(fixturesDir, 'menu-groups-mixed'))
+				buildContentGraph(path.join(fixturesDir, 'menu-grouped'))
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
 				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
-				expect(validationError.reason).toMatch(/mix/i)
-			}
-		})
-
-		it('fails when a Menu group is empty', () => {
-			expect.assertions(3)
-
-			try {
-				buildContentGraph(path.join(fixturesDir, 'menu-groups-empty'))
-			} catch (error) {
-				expect(error).toBeInstanceOf(ContentValidationError)
-				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
-				expect(validationError.reason).toMatch(/no entries/i)
-			}
-		})
-
-		it('fails when a Menu group entry lists an unknown ID, the same way a flat entry does', () => {
-			expect.assertions(4)
-
-			try {
-				buildContentGraph(path.join(fixturesDir, 'menu-groups-unknown-id'))
-			} catch (error) {
-				expect(error).toBeInstanceOf(ContentValidationError)
-				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
-				expect(validationError.field).toBe('nichtvorhanden')
-				expect(validationError.reason).toMatch(/unknown|no matching/i)
-			}
-		})
-
-		it('fails when a Menu group entry references a Draft in production, the same way a flat entry does', () => {
-			expect.assertions(4)
-
-			try {
-				buildContentGraph(path.join(fixturesDir, 'menu-groups-draft'))
-			} catch (error) {
-				expect(error).toBeInstanceOf(ContentValidationError)
-				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
-				expect(validationError.field).toBe('wissensstadt/entwurf')
-				expect(validationError.reason).toContain(path.join('wissensstadt', 'entwurf', 'index.mdx'))
-			}
-		})
-
-		it('fails when header, which must resolve flat, is grouped instead', () => {
-			expect.assertions(3)
-
-			try {
-				buildContentGraph(path.join(fixturesDir, 'menu-shape-mismatch'))
-			} catch (error) {
-				expect(error).toBeInstanceOf(ContentValidationError)
-				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
-				expect(validationError.reason).toMatch(/flat/i)
+				expect(validationError.field).toBe('(menu)')
 			}
 		})
 	})
@@ -3455,8 +3440,14 @@ describe('buildContentGraph', () => {
 				'wissensstadt/stadt/zentrum',
 			])
 			expect(withoutWerk.getMenu(`header-${atelier}`)).toEqual([])
-			expect(withoutWerk.getMenu('sitemap')).toEqual([
-				{ label: 'Wissensstadt', links: [{ url: '/wissensstadt', label: 'Start' }] },
+			expect(withoutWerk.sitemapGroups.map(({ strang }) => strang)).toEqual(['wissensstadt'])
+			// It has no header Menu, so its one link is its front page.
+			expect(withoutWerk.strangMenus).toEqual([
+				{
+					strang: 'wissensstadt',
+					label: withoutWerk.site.straenge.wissensstadt.tagline,
+					links: [{ url: '/wissensstadt', label: 'Start' }],
+				},
 			])
 		})
 
@@ -3466,7 +3457,8 @@ describe('buildContentGraph', () => {
 			})
 
 			expect(development.resolveUrl(`/${atelier}`)?.kind).toBe('seite')
-			expect(development.getMenu('sitemap')).toHaveLength(2)
+			expect(development.getMenu(`header-${atelier}`)).not.toEqual([])
+			expect(development.sitemapGroups.map(({ strang }) => strang)).toEqual(['wissensstadt'])
 			expect(flattenNavigation(development.sitemap).map(({ id }) => id)).not.toContain(atelier)
 		})
 

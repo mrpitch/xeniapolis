@@ -6,7 +6,8 @@
 			"frontPageId": "wissensstadt"
 		},
 		"atelier-fuer-innovationen": {
-			"tagline": "Atelier-Tagline"
+			"tagline": "Atelier-Tagline",
+			"frontPageId": "atelier-fuer-innovationen"
 		}
 	},
 	"baseUrl": "https://example.com",
