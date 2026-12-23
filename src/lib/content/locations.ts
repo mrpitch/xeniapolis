@@ -51,8 +51,9 @@ function relativeDir(relativePath: string): string {
 	return path.dirname(relativePath).split(path.sep).join('/')
 }
 
-// The top folder of each Strang (ADR-0007), which is also its name in code.
 const WISSENSSTADT = 'wissensstadt'
+
+// The top folder of each Strang (ADR-0007), which is also its name in code.
 export const STRAENGE = [WISSENSSTADT, 'atelier-fuer-innovationen'] as const
 
 export type Strang = (typeof STRAENGE)[number]
