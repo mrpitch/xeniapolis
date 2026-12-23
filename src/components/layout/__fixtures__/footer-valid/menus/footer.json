@@ -1,4 +1,7 @@
 [
-	{ "label": "Entdecken", "entries": [{ "id": "idee" }, { "id": "ueber" }] },
-	{ "label": "Lesen", "entries": [{ "id": "buch" }] }
+	{
+		"label": "Entdecken",
+		"entries": [{ "id": "wissensstadt/idee" }, { "id": "wissensstadt/ueber" }]
+	},
+	{ "label": "Lesen", "entries": [{ "id": "wissensstadt/buch" }] }
 ]

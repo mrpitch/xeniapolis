@@ -35,7 +35,7 @@ function eyebrowThemenOrtFragment(n: number): string {
 		: t('themen.hub.eyebrowThemenOrt.other', { n })
 }
 
-// /themen, the Themen-Hub (Figma T10 "Themen-Übersicht", issue #149): an
+// /wissensstadt/themen, the Themen-Hub (Figma T10 "Themen-Übersicht", issue #149): an
 // Ortsleiste, a Seitenkopf (mono eyebrow, title, introduction) and the
 // Themen-Triptychon of three Thema-Kacheln, closed by the Rundgänge-Hinweis —
 // the Themen area's landing Seite, replacing the placeholder ThemenListe.

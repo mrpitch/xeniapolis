@@ -12,12 +12,12 @@ const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__f
 describe('buildSchauenGangart', () => {
 	it('builds the Schauen Gangart-Karte for a Viertel on a Schauen Rundgang', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'gangarten-valid'))
-		const viertel = graph.viertel.find((item) => item.id === 'stadt/mit-allem')
-		if (!viertel) throw new Error('fixture missing stadt/mit-allem')
+		const viertel = graph.viertel.find((item) => item.id === 'wissensstadt/stadt/mit-allem')
+		if (!viertel) throw new Error('fixture missing wissensstadt/stadt/mit-allem')
 
 		const gangart = buildSchauenGangart(graph, viertel)
-		const station = graph.getStation('rundgaenge/rundgang-a/station-mit-allem')
-		const erste = graph.getStation('rundgaenge/rundgang-a/station-zentrum')
+		const station = graph.getStation('wissensstadt/rundgaenge/rundgang-a/station-mit-allem')
+		const erste = graph.getStation('wissensstadt/rundgaenge/rundgang-a/station-zentrum')
 
 		expect(gangart?.badge).toContain('Testrundgang A')
 		// "Station n · <Viertel>" names the Viertel ("Mit Allem"), not the
@@ -32,8 +32,8 @@ describe('buildSchauenGangart', () => {
 
 	it('drops out when no Rundgang visits the Viertel', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'gangarten-valid'))
-		const viertel = graph.viertel.find((item) => item.id === 'stadt/ohne-beides')
-		if (!viertel) throw new Error('fixture missing stadt/ohne-beides')
+		const viertel = graph.viertel.find((item) => item.id === 'wissensstadt/stadt/ohne-beides')
+		if (!viertel) throw new Error('fixture missing wissensstadt/stadt/ohne-beides')
 
 		expect(buildSchauenGangart(graph, viertel)).toBeUndefined()
 	})
@@ -43,8 +43,8 @@ describe('buildSchauenGangart', () => {
 		if (!graph.zentrum) throw new Error('fixture missing the Zentrum')
 
 		const gangart = buildSchauenGangart(graph, graph.zentrum)
-		const station = graph.getStation('rundgaenge/rundgang-a/station-zentrum')
-		const naechste = graph.getStation('rundgaenge/rundgang-a/station-mit-allem')
+		const station = graph.getStation('wissensstadt/rundgaenge/rundgang-a/station-zentrum')
+		const naechste = graph.getStation('wissensstadt/rundgaenge/rundgang-a/station-mit-allem')
 
 		expect(gangart?.title).toBe('Station 0 · Testzentrum')
 		expect(gangart?.primary.href).toBe(station?.url)
@@ -56,8 +56,8 @@ describe('buildSchauenGangart', () => {
 describe('buildLesenGangart', () => {
 	it('builds the Lesen Gangart-Karte for a Viertel with a Kapitel', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'gangarten-valid'))
-		const viertel = graph.viertel.find((item) => item.id === 'stadt/mit-allem')
-		if (!viertel) throw new Error('fixture missing stadt/mit-allem')
+		const viertel = graph.viertel.find((item) => item.id === 'wissensstadt/stadt/mit-allem')
+		if (!viertel) throw new Error('fixture missing wissensstadt/stadt/mit-allem')
 
 		const gangart = buildLesenGangart(graph, viertel)
 		const kapitel = graph.getKapitelByViertel(viertel.id)
@@ -72,8 +72,8 @@ describe('buildLesenGangart', () => {
 
 	it('drops out when the Viertel has no Kapitel', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'gangarten-valid'))
-		const viertel = graph.viertel.find((item) => item.id === 'stadt/ohne-beides')
-		if (!viertel) throw new Error('fixture missing stadt/ohne-beides')
+		const viertel = graph.viertel.find((item) => item.id === 'wissensstadt/stadt/ohne-beides')
+		if (!viertel) throw new Error('fixture missing wissensstadt/stadt/ohne-beides')
 
 		expect(buildLesenGangart(graph, viertel)).toBeUndefined()
 	})

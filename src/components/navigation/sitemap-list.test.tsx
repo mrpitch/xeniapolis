@@ -64,9 +64,9 @@ describe('SitemapList', () => {
 		const html = render()
 		const entdecken = html.slice(html.indexOf('>Entdecken<'), html.indexOf('>Projekt<'))
 
-		expect(entdecken.indexOf('href="/"')).toBeGreaterThan(-1)
-		expect(entdecken.indexOf('href="/"')).toBeLessThan(entdecken.indexOf('>Stadtplan<'))
-		expect(html.match(/href="\/idee"/g)).toHaveLength(1)
+		expect(entdecken.indexOf('href="/wissensstadt"')).toBeGreaterThan(-1)
+		expect(entdecken.indexOf('href="/wissensstadt"')).toBeLessThan(entdecken.indexOf('>Stadtplan<'))
+		expect(html.match(/href="\/wissensstadt\/idee"/g)).toHaveLength(1)
 	})
 
 	it('places a Kapitel by its own Menu entry, since the Leitthema has no Seite', () => {
@@ -98,13 +98,13 @@ describe('SitemapList', () => {
 
 	it('links every Menu-listed page once', () => {
 		const html = render()
-		const kapitel = graph.getKapitel('leitthema/ein-kapitel')
-		const abschnitt = graph.getAbschnitt('leitthema/ein-kapitel/ein-abschnitt')
+		const kapitel = graph.getKapitel('wissensstadt/leitthema/ein-kapitel')
+		const abschnitt = graph.getAbschnitt('wissensstadt/leitthema/ein-kapitel/ein-abschnitt')
 		if (!kapitel || !abschnitt) throw new Error('fixture missing an expected document')
 
-		expect(html.match(/href="\/idee"/g)).toHaveLength(1)
-		expect(html).toContain('href="/stadt/zentrum"')
-		expect(html).toContain('href="/stadt/ein-viertel"')
+		expect(html.match(/href="\/wissensstadt\/idee"/g)).toHaveLength(1)
+		expect(html).toContain('href="/wissensstadt/stadt/zentrum"')
+		expect(html).toContain('href="/wissensstadt/stadt/ein-viertel"')
 		expect(html).toContain(`href="${kapitel.url}"`)
 		expect(html).toContain(`href="${abschnitt.url}"`)
 	})

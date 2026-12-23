@@ -8,7 +8,7 @@ import { ortIsViertel, stadtplanOrdnung } from './stadtplan-ordnung'
 import { ViertelFeld } from './viertel-feld'
 
 interface MiniStadtplanProps extends React.ComponentProps<'div'> {
-	// The 8 Viertel, in `stadt/meta.json` number order (ADR-0003), the same
+	// The 8 Viertel, in `wissensstadt/stadt/meta.json` number order (ADR-0003), the same
 	// shape Stadtplan takes.
 	viertel: readonly Viertel[]
 	zentrum: Zentrum | undefined

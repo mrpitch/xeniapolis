@@ -28,7 +28,7 @@ function getEreignis(id: string) {
 describe('EreignisDetail', () => {
 	it('renders the eyebrow from typ, zeitraum and ort, the title and the lead', async () => {
 		const html = renderToStaticMarkup(
-			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-voll') }),
+			await EreignisDetail({ ereignis: getEreignis('wissensstadt/chronik/ereignis-voll') }),
 		)
 
 		expect(html).toContain('Ausstellung · Platzhalter-Zeitraum voll. · Platzhalter-Ort voll.')
@@ -38,7 +38,7 @@ describe('EreignisDetail', () => {
 
 	it('shows every set Steckbrief-Fakt, Veranstalter and Anlass included', async () => {
 		const html = renderToStaticMarkup(
-			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-voll') }),
+			await EreignisDetail({ ereignis: getEreignis('wissensstadt/chronik/ereignis-voll') }),
 		)
 
 		expect(html).toContain('Veranstalter')
@@ -49,7 +49,7 @@ describe('EreignisDetail', () => {
 
 	it('leaves Veranstalter and Anlass out for an Ereignis that does not set them', async () => {
 		const html = renderToStaticMarkup(
-			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-minimal') }),
+			await EreignisDetail({ ereignis: getEreignis('wissensstadt/chronik/ereignis-minimal') }),
 		)
 
 		expect(html).not.toContain('Veranstalter')
@@ -58,7 +58,7 @@ describe('EreignisDetail', () => {
 
 	it('shows Veranstalter without Anlass for an Ereignis that sets only one of them', async () => {
 		const html = renderToStaticMarkup(
-			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-andere-art') }),
+			await EreignisDetail({ ereignis: getEreignis('wissensstadt/chronik/ereignis-andere-art') }),
 		)
 
 		expect(html).toContain('Veranstalter')
@@ -68,7 +68,7 @@ describe('EreignisDetail', () => {
 
 	it('renders the Zum Thema section with the Themen-Ort for an Ereignis that sets themaId', async () => {
 		const html = renderToStaticMarkup(
-			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-voll') }),
+			await EreignisDetail({ ereignis: getEreignis('wissensstadt/chronik/ereignis-voll') }),
 		)
 
 		expect(html).toContain('data-slot="zum-thema"')
@@ -78,7 +78,7 @@ describe('EreignisDetail', () => {
 
 	it('leaves the whole Zum Thema section out for an Ereignis without a themaId', async () => {
 		const html = renderToStaticMarkup(
-			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-minimal') }),
+			await EreignisDetail({ ereignis: getEreignis('wissensstadt/chronik/ereignis-minimal') }),
 		)
 
 		expect(html).not.toContain('data-slot="zum-thema"')
@@ -87,54 +87,54 @@ describe('EreignisDetail', () => {
 
 	it('shows the Themen-Ort card in the right rail only when themaId is set', async () => {
 		const htmlVoll = renderToStaticMarkup(
-			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-voll') }),
+			await EreignisDetail({ ereignis: getEreignis('wissensstadt/chronik/ereignis-voll') }),
 		)
 		expect(htmlVoll).toContain('Themen-Ort im Viertel 01 · Ein Viertel')
 
 		const htmlMinimal = renderToStaticMarkup(
-			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-minimal') }),
+			await EreignisDetail({ ereignis: getEreignis('wissensstadt/chronik/ereignis-minimal') }),
 		)
 		expect(htmlMinimal).not.toContain('Themen-Ort im Viertel')
 	})
 
 	it('shows the Dossier card in the right rail only when a Dossier names the Ereignis', async () => {
 		const htmlVoll = renderToStaticMarkup(
-			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-voll') }),
+			await EreignisDetail({ ereignis: getEreignis('wissensstadt/chronik/ereignis-voll') }),
 		)
 		expect(htmlVoll).toContain('Ein Dossier')
 
 		const htmlMinimal = renderToStaticMarkup(
-			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-minimal') }),
+			await EreignisDetail({ ereignis: getEreignis('wissensstadt/chronik/ereignis-minimal') }),
 		)
 		expect(htmlMinimal).not.toContain('Ein Dossier')
 	})
 
 	it('shows the Im Original card only when originalUrl is set', async () => {
 		const htmlVoll = renderToStaticMarkup(
-			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-voll') }),
+			await EreignisDetail({ ereignis: getEreignis('wissensstadt/chronik/ereignis-voll') }),
 		)
 		expect(htmlVoll).toContain('Im Original')
 		expect(htmlVoll).toContain('example.com/original')
 
 		const htmlMinimal = renderToStaticMarkup(
-			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-minimal') }),
+			await EreignisDetail({ ereignis: getEreignis('wissensstadt/chronik/ereignis-minimal') }),
 		)
 		expect(htmlMinimal).not.toContain('Im Original')
 	})
 
 	it('always shows the Chronik-year card in the right rail, linking to the Chronik Seite', async () => {
 		const html = renderToStaticMarkup(
-			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-minimal') }),
+			await EreignisDetail({ ereignis: getEreignis('wissensstadt/chronik/ereignis-minimal') }),
 		)
 
 		expect(html).toContain('1995 in der Chronik')
 		expect(html).toContain('Projektgeschichte')
-		expect(html).toContain('href="/chronik"')
+		expect(html).toContain('href="/wissensstadt/chronik"')
 	})
 
 	it('lists only Ereignisse of the same typ in the left rail, sorted by jahr', async () => {
 		const html = renderToStaticMarkup(
-			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-voll') }),
+			await EreignisDetail({ ereignis: getEreignis('wissensstadt/chronik/ereignis-voll') }),
 		)
 		const leftRail = html.slice(
 			html.indexOf('data-slot="inhaltsseite-left-rail"'),
@@ -151,7 +151,7 @@ describe('EreignisDetail', () => {
 
 	it('offers the previous Ereignis of the same typ as a neighbour in the Ortsleiste', async () => {
 		const html = renderToStaticMarkup(
-			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-voll') }),
+			await EreignisDetail({ ereignis: getEreignis('wissensstadt/chronik/ereignis-voll') }),
 		)
 		const ortsleiste = html.slice(0, html.indexOf('data-slot="inhaltsseite-layout"'))
 

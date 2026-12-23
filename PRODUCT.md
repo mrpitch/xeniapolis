@@ -26,7 +26,7 @@ The content is laid out as a **Wissensstadt** the visitor walks through: one Zen
 - German only, for UI copy and content. Domain terms stay German and follow the project glossary (Zentrum, Stadtviertel, Gestaltungsschwerpunkt, Stadtrundgang, MOSAIK, Medienspiegel and so on).
 - The original Xenia texts are reproduced verbatim. Protected copy is never rewritten, summarised, split or merged.
 - UI labels spell the Stadtviertel "Potenziale". Original texts keep their own spelling.
-- A Kapitel has one canonical home, read inside its Viertel: `/stadt/<viertel>/kapitel-<n>/<m>` ([ADR-0003](docs/adr/adr-0003-urls-from-content-graph-rules.md)). Its files sit under the Leitthema, not under the Viertel; the Viertel page links to it and doesn't host a second copy.
+- A Kapitel has one canonical home, read inside its Viertel: `/wissensstadt/stadt/<viertel>/kapitel-<n>/<m>` ([ADR-0007](docs/adr/adr-0007-two-straenge-under-one-brand.md)). Its files sit under the Leitthema, not under the Viertel; the Viertel page links to it and doesn't host a second copy.
 - Static site (Next.js static export). No server features and no search backend.
 - Light and dark mode.
 - Copyright in the original material: VIP Verbundforschung GmbH / Dr. Helmut Volkmann, Magnus Volkmann.

@@ -2,11 +2,11 @@ import type { Area } from './locations'
 import { AREA_IDS } from './locations'
 import type { ContentKind } from './types'
 
-// URL rules (ADR-0001, ADR-0003), one place for German and localized URLs.
+// URL rules (ADR-0001, ADR-0003, table in ADR-0007), one place for German and localized URLs.
 // Every function is pure. A document's URL is its parent's URL plus its own
 // segment: a translation's `slug` replaces that final segment, and wherever a
-// URL contains an ancestor Seite's folder name (/stadt/…, /themen/…), the
-// ancestor's translated slug takes its place.
+// URL contains an ancestor Seite's folder name (/wissensstadt/stadt/…,
+// /wissensstadt/themen/…), the ancestor's translated slug takes its place.
 
 export interface UrlScope {
 	// Set for a configured locale: every URL gets a `/<locale>` prefix. German,
@@ -110,8 +110,8 @@ function areaChildUrl(
 
 // Aufsatz, Dossier and Mosaik-Baustein: the Bibliothek area's own URL plus
 // the document's own folder slug — not the subfolder its location rule puts
-// it in (bibliothek/aufsaetze/, bibliothek/dossiers/,
-// bibliothek/mosaik-bausteine/), which only disambiguates the type on disk.
+// it in (wissensstadt/bibliothek/aufsaetze/, wissensstadt/bibliothek/dossiers/,
+// wissensstadt/bibliothek/mosaik-bausteine/), which only disambiguates the type on disk.
 export function bibliothekUrl(id: string, scope: UrlScope = {}, slug?: string): string {
 	return areaChildUrl('aufsatz', id, scope, slug)
 }

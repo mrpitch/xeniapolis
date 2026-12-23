@@ -30,14 +30,14 @@ describe('pages:check', () => {
 
 	it('exits non-zero, naming the page, when a built page is missing from sitemap.xml', () => {
 		expect(stderrOfFailingRun(path.join(fixturesDir, 'missing-page'))).toContain(
-			'/stadt/ein-viertel is a built page but missing from sitemap.xml',
+			'/wissensstadt/stadt/ein-viertel is a built page but missing from sitemap.xml',
 		)
 	})
 
 	it('exits non-zero, naming the page and tag, when a built page has no Open Graph tags', () => {
 		const stderr = stderrOfFailingRun(path.join(fixturesDir, 'missing-og'))
 
-		expect(stderr).toContain('/stadt has no og:url')
+		expect(stderr).toContain('/wissensstadt/stadt has no og:url')
 		expect(stderr).not.toContain('pages:check: / has')
 	})
 })

@@ -10,17 +10,17 @@ import { ContentValidationError } from './errors'
 
 describe('validateViertelTeaserReferences', () => {
 	const viertel = [
-		{ id: 'stadt/annaeherung', draft: false },
-		{ id: 'stadt/zukunft', draft: false },
-		{ id: 'stadt/entwurf', draft: true },
+		{ id: 'wissensstadt/stadt/annaeherung', draft: false },
+		{ id: 'wissensstadt/stadt/zukunft', draft: false },
+		{ id: 'wissensstadt/stadt/entwurf', draft: true },
 	]
-	const idee = { file: 'idee/index.mdx', draft: false }
+	const idee = { file: 'wissensstadt/idee/index.mdx', draft: false }
 	function production(document: { readonly draft: boolean }) {
 		return !document.draft
 	}
 
 	it('passes every <ViertelTeaser id> that matches the Viertel list', () => {
-		const body = `Text.\n\n<ViertelTeaser id="stadt/annaeherung" />\n\n<ViertelTeaser id='stadt/zukunft' />`
+		const body = `Text.\n\n<ViertelTeaser id="wissensstadt/stadt/annaeherung" />\n\n<ViertelTeaser id='wissensstadt/stadt/zukunft' />`
 		expect(() => validateViertelTeaserReferences(idee, body, viertel, production)).not.toThrow()
 	})
 
@@ -30,7 +30,7 @@ describe('validateViertelTeaserReferences', () => {
 	})
 
 	it('fails on an unknown ID, naming the file and the ID', () => {
-		const body = '<ViertelTeaser id="stadt/nichtvorhanden" />'
+		const body = '<ViertelTeaser id="wissensstadt/stadt/nichtvorhanden" />'
 
 		expect.assertions(4)
 		try {
@@ -38,38 +38,38 @@ describe('validateViertelTeaserReferences', () => {
 		} catch (error) {
 			expect(error).toBeInstanceOf(ContentValidationError)
 			const validationError = error as ContentValidationError
-			expect(validationError.file).toBe('idee/index.mdx')
+			expect(validationError.file).toBe('wissensstadt/idee/index.mdx')
 			expect(validationError.field).toBe('ViertelTeaser.id')
-			expect(validationError.reason).toMatch(/unknown ID: stadt\/nichtvorhanden/)
+			expect(validationError.reason).toMatch(/unknown ID: wissensstadt\/stadt\/nichtvorhanden/)
 		}
 	})
 })
 
 describe('validateViertelTeaserReferences and Drafts', () => {
-	const viertel = [{ id: 'stadt/entwurf', draft: true }]
-	const body = '<ViertelTeaser id="stadt/entwurf" />'
+	const viertel = [{ id: 'wissensstadt/stadt/entwurf', draft: true }]
+	const body = '<ViertelTeaser id="wissensstadt/stadt/entwurf" />'
 
 	it('fails a published body naming a Draft Viertel, naming the body file and the Draft', () => {
 		expect.assertions(3)
 		try {
 			validateViertelTeaserReferences(
-				{ file: 'idee/index.mdx', draft: false },
+				{ file: 'wissensstadt/idee/index.mdx', draft: false },
 				body,
 				viertel,
 				(document) => !document.draft,
 			)
 		} catch (error) {
 			const validationError = error as ContentValidationError
-			expect(validationError.file).toBe('idee/index.mdx')
+			expect(validationError.file).toBe('wissensstadt/idee/index.mdx')
 			expect(validationError.field).toBe('ViertelTeaser.id')
-			expect(validationError.reason).toContain('stadt/entwurf/index.mdx')
+			expect(validationError.reason).toContain('wissensstadt/stadt/entwurf/index.mdx')
 		}
 	})
 
 	it('allows a Draft body to name a Draft Viertel', () => {
 		expect(() =>
 			validateViertelTeaserReferences(
-				{ file: 'idee/index.mdx', draft: true },
+				{ file: 'wissensstadt/idee/index.mdx', draft: true },
 				body,
 				viertel,
 				(document) => !document.draft,
@@ -80,7 +80,7 @@ describe('validateViertelTeaserReferences and Drafts', () => {
 	it('allows any body to name a Draft Viertel when Drafts are visible', () => {
 		expect(() =>
 			validateViertelTeaserReferences(
-				{ file: 'idee/index.mdx', draft: false },
+				{ file: 'wissensstadt/idee/index.mdx', draft: false },
 				body,
 				viertel,
 				() => true,
@@ -126,9 +126,11 @@ describe('extractBodyImages', () => {
 
 describe('resolveBodyAssetPath', () => {
 	it("resolves against the document's own folder", () => {
-		expect(resolveBodyAssetPath('idee', './foto.jpg')).toBe('idee/foto.jpg')
-		expect(resolveBodyAssetPath('stadt/annaeherung', 'unterordner/foto.jpg')).toBe(
-			'stadt/annaeherung/unterordner/foto.jpg',
+		expect(resolveBodyAssetPath('wissensstadt/idee', './foto.jpg')).toBe(
+			'wissensstadt/idee/foto.jpg',
+		)
+		expect(resolveBodyAssetPath('wissensstadt/stadt/annaeherung', 'unterordner/foto.jpg')).toBe(
+			'wissensstadt/stadt/annaeherung/unterordner/foto.jpg',
 		)
 	})
 

@@ -66,7 +66,7 @@ function LeftRail({ siblings, aktuellId }: { siblings: readonly Ereignis[]; aktu
 // Seitenkopf, "Auf einen Blick" (its set Steckbrief-Fakten), "Zum Thema" (its
 // Themen-Ort, when it has one), a left rail of every Ereignis of its own
 // `typ` and a right "Zur Ausstellung" rail — shared between its dedicated
-// German route (src/app/(site)/chronik/[slug]/page.tsx) and the catch-all route's
+// German route (src/app/(site)/wissensstadt/chronik/[slug]/page.tsx) and the catch-all route's
 // prefixed, localized rendering (issue #36), the same split the Aufsatz page
 // makes.
 async function EreignisDetail({ ereignis, locale, ...props }: EreignisDetailProps) {

@@ -5,9 +5,9 @@
 			"source": "/ins/aufstz01.html",
 			"status": "deferred",
 			"sourceFile": null,
-			"target": { "kind": "aufsatz", "id": "bibliothek/aufsaetze/beispiel" },
-			"viertel": "stadt/wertschoepfung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/beispiel.",
+			"target": { "kind": "aufsatz", "id": "wissensstadt/bibliothek/aufsaetze/beispiel" },
+			"viertel": "wissensstadt/stadt/wertschoepfung",
+			"note": "Zielvorschlag: aufsatz wissensstadt/bibliothek/aufsaetze/beispiel.",
 			"unclear": null
 		}
 	]

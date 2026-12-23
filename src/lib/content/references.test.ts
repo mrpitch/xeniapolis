@@ -64,18 +64,18 @@ describe('resolveReference', () => {
 	})
 
 	describe('Drafts (issue #33)', () => {
-		const targets = [{ id: 'stadt/entwurf', draft: true }]
+		const targets = [{ id: 'wissensstadt/stadt/entwurf', draft: true }]
 
 		it('fails a published referrer naming a Draft, naming both files', () => {
 			expect.assertions(3)
 
 			try {
-				resolveReference(referrer, 'viertelId', 'stadt/entwurf', targets, production)
+				resolveReference(referrer, 'viertelId', 'wissensstadt/stadt/entwurf', targets, production)
 			} catch (error) {
 				const validationError = error as ContentValidationError
 				expect(validationError.file).toBe('doc.mdx')
 				expect(validationError.field).toBe('viertelId')
-				expect(validationError.reason).toContain('stadt/entwurf/index.mdx')
+				expect(validationError.reason).toContain('wissensstadt/stadt/entwurf/index.mdx')
 			}
 		})
 
@@ -84,7 +84,7 @@ describe('resolveReference', () => {
 				resolveReference(
 					{ file: 'doc.mdx', draft: true },
 					'viertelId',
-					'stadt/entwurf',
+					'wissensstadt/stadt/entwurf',
 					targets,
 					production,
 				),
@@ -92,9 +92,9 @@ describe('resolveReference', () => {
 		})
 
 		it('lets any referrer name a Draft when Drafts are visible', () => {
-			expect(resolveReference(referrer, 'viertelId', 'stadt/entwurf', targets, development)).toBe(
-				targets[0],
-			)
+			expect(
+				resolveReference(referrer, 'viertelId', 'wissensstadt/stadt/entwurf', targets, development),
+			).toBe(targets[0])
 		})
 	})
 })
@@ -110,17 +110,21 @@ function seite(id: string, url: string): ContentDocument {
 // Hinweis (issue #93) both reuse, as opposed to resolveReference's single
 // same-type collection.
 describe('resolveAnyReference', () => {
-	const idee = seite('idee', '/idee')
+	const idee = seite('wissensstadt/idee', '/wissensstadt/idee')
 	// entwurf is known but never put in `visible` — a Draft, the same shape a
 	// production graph gives a Draft target.
 	const targets = {
-		known: new Set(['idee', 'entwurf']),
-		visible: new Map([['idee', idee]]),
+		known: new Set(['wissensstadt/idee', 'entwurf']),
+		visible: new Map([['wissensstadt/idee', idee]]),
 	}
 
 	it('returns the matching visible target', () => {
-		expect(resolveAnyReference('doc.mdx', 'hinweisId', 'idee', targets, true)).toBe(idee)
-		expect(resolveAnyReference('doc.mdx', 'hinweisId', 'idee', targets, false)).toBe(idee)
+		expect(resolveAnyReference('doc.mdx', 'hinweisId', 'wissensstadt/idee', targets, true)).toBe(
+			idee,
+		)
+		expect(resolveAnyReference('doc.mdx', 'hinweisId', 'wissensstadt/idee', targets, false)).toBe(
+			idee,
+		)
 	})
 
 	it('fails naming the referring file, the field and an unknown ID, strict or not', () => {

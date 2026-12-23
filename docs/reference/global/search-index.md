@@ -79,6 +79,6 @@ pnpm build
 pnpm serve:out
 ```
 
-`serve:out` serves `out/` on port 3000 the way the host does, with `/pagefind/pagefind.js` available to the page. The e2e suite works the same way.
+`serve:out` serves `out/` on port 3000 the way the host does, including the temporary redirect from `/` to `/wissensstadt`, with `/pagefind/pagefind.js` available to the page. The e2e suite works the same way.
 
 To rebuild only the index after a build, run `pnpm search:index`.

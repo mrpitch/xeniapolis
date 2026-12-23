@@ -23,20 +23,20 @@ function renderFor(id: string) {
 
 describe('Ortsleiste', () => {
 	it('renders the breadcrumb trail without the root Seite, and both neighbours for a middle place', () => {
-		const html = renderFor('stadt/zweites-viertel')
+		const html = renderFor('wissensstadt/stadt/zweites-viertel')
 
 		expect(html).toContain('data-slot="ortsleiste"')
 		expect(html).not.toContain('Start')
 		expect(html).toContain('Stadtplan')
-		expect(html).toContain('href="/stadt"')
+		expect(html).toContain('href="/wissensstadt/stadt"')
 		expect(html).toContain('← 01 Erstes')
-		expect(html).toContain('href="/stadt/erstes-viertel"')
+		expect(html).toContain('href="/wissensstadt/stadt/erstes-viertel"')
 		expect(html).toContain('03 Drittes →')
-		expect(html).toContain('href="/stadt/drittes-viertel"')
+		expect(html).toContain('href="/wissensstadt/stadt/drittes-viertel"')
 	})
 
 	it('keeps the neighbour links out of the search index', () => {
-		const html = renderFor('stadt/zweites-viertel')
+		const html = renderFor('wissensstadt/stadt/zweites-viertel')
 
 		const neighbours = html.slice(html.indexOf('data-pagefind-ignore=""'))
 
@@ -46,25 +46,25 @@ describe('Ortsleiste', () => {
 	})
 
 	it('renders only the next neighbour for the first place, named by number and Short title', () => {
-		const html = renderFor('stadt/erstes-viertel')
+		const html = renderFor('wissensstadt/stadt/erstes-viertel')
 
 		expect(html).not.toContain('←')
 		expect(html).toContain('02 Zweites →')
-		expect(html).toContain('href="/stadt/zweites-viertel"')
+		expect(html).toContain('href="/wissensstadt/stadt/zweites-viertel"')
 	})
 
 	it('stays stacked up to 1279px and becomes a row at xl (issue #110)', () => {
-		const html = renderFor('stadt/zweites-viertel')
+		const html = renderFor('wissensstadt/stadt/zweites-viertel')
 
 		expect(html).toContain('data-switch-at="xl"')
 	})
 
 	it('renders only the previous neighbour for the last place', () => {
-		const html = renderFor('stadt/drittes-viertel')
+		const html = renderFor('wissensstadt/stadt/drittes-viertel')
 
 		expect(html).not.toContain('→')
 		expect(html).toContain('← 02 Zweites')
-		expect(html).toContain('href="/stadt/zweites-viertel"')
+		expect(html).toContain('href="/wissensstadt/stadt/zweites-viertel"')
 	})
 
 	it('renders the other footer-legal pages as actions, excluding the current page and any Kontakt link', () => {

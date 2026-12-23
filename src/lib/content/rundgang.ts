@@ -22,7 +22,7 @@ function routeOrte(
 
 const THEMA_ID_FIELD = 'themaId'
 
-// Orders every Rundgang by rundgaenge/meta.json (issue #116): strict like
+// Orders every Rundgang by wissensstadt/rundgaenge/meta.json (issue #116): strict like
 // orderViertel, against every Rundgang document, Drafts included — a
 // Rundgang's own number, previous/next and the Schauen Gangart
 // (graph.ts's schauenRundgangFor) all follow this order. A Rundgang's

@@ -23,8 +23,8 @@ const graph = contentGraph()
 
 describe('RundgangDetail against the real content graph (issue #118)', () => {
 	it("shows Besuch im Zentrum's route as nine Stopps with their Orte's illustrations", async () => {
-		const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
-		if (!rundgang) throw new Error('missing rundgaenge/besuch-im-zentrum')
+		const rundgang = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
+		if (!rundgang) throw new Error('missing wissensstadt/rundgaenge/besuch-im-zentrum')
 
 		const html = renderToStaticMarkup(await RundgangDetail({ rundgang }))
 
@@ -33,8 +33,8 @@ describe('RundgangDetail against the real content graph (issue #118)', () => {
 	})
 
 	it("shows Erste Annäherung's route as five Routen-Stopps", async () => {
-		const rundgang = graph.getRundgang('rundgaenge/erste-annaeherung')
-		if (!rundgang) throw new Error('missing rundgaenge/erste-annaeherung')
+		const rundgang = graph.getRundgang('wissensstadt/rundgaenge/erste-annaeherung')
+		if (!rundgang) throw new Error('missing wissensstadt/rundgaenge/erste-annaeherung')
 
 		const html = renderToStaticMarkup(await RundgangDetail({ rundgang }))
 
@@ -43,9 +43,9 @@ describe('RundgangDetail against the real content graph (issue #118)', () => {
 	})
 
 	it('shows "Nach dem Rundgang" with only the Bibliothek link on the last Rundgang with no Thema (issue #189)', async () => {
-		const rundgang = graph.getRundgang('rundgaenge/besuch-in-der-umgebung')
-		if (!rundgang) throw new Error('missing rundgaenge/besuch-in-der-umgebung')
-		const bibliothek = graph.getSeite('bibliothek')
+		const rundgang = graph.getRundgang('wissensstadt/rundgaenge/besuch-in-der-umgebung')
+		if (!rundgang) throw new Error('missing wissensstadt/rundgaenge/besuch-in-der-umgebung')
+		const bibliothek = graph.getSeite('wissensstadt/bibliothek')
 		if (!bibliothek) throw new Error('missing the Bibliothek Seite')
 
 		const html = renderToStaticMarkup(await RundgangDetail({ rundgang }))

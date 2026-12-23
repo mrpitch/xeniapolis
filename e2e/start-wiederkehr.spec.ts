@@ -9,7 +9,7 @@ import { STORAGE_KEY, VERSION } from '../src/lib/reading-state/store'
 // `pnpm serve:out` (playwright.config.ts starts it as the webServer). Run
 // with `pnpm build` done first: `pnpm build && pnpm test:e2e`. The real
 // content graph's own IDs, not a fixture: a static export has only the one
-// content tree, the same the first-paint spec's own `stadt/annaeherung` id
+// content tree, the same the first-paint spec's own `wissensstadt/stadt/annaeherung` id
 // already relies on.
 
 async function seedVisits(page: Page, visits: Readonly<Record<string, number>>): Promise<void> {
@@ -35,11 +35,11 @@ test('resumes the newest Lesezeichen in the hero and lists the others under "Wei
 }) => {
 	const now = Date.now()
 	await seedVisits(page, {
-		'rundgaenge/besuch-im-zentrum/am-zentrum': now - 3 * DAY,
-		'leitthema/einstimmung-zur-zukunftsgestaltung': now - 1 * DAY,
+		'wissensstadt/rundgaenge/besuch-im-zentrum/am-zentrum': now - 3 * DAY,
+		'wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung': now - 1 * DAY,
 	})
 
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 
 	// The Themen-Weg was opened last, so the hero resumes it.
 	await expect(startHero(page).getByRole('link', { name: 'Weiterlesen' })).toBeVisible()
@@ -59,11 +59,11 @@ test('resumes the newest Lesezeichen in the hero and lists the others under "Wei
 test('lists every started Weg under "Ihre Wege" in the header, on any page', async ({ page }) => {
 	const now = Date.now()
 	await seedVisits(page, {
-		'rundgaenge/besuch-im-zentrum/am-zentrum': now - 3 * DAY,
-		'leitthema/einstimmung-zur-zukunftsgestaltung': now - 1 * DAY,
+		'wissensstadt/rundgaenge/besuch-im-zentrum/am-zentrum': now - 3 * DAY,
+		'wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung': now - 1 * DAY,
 	})
 
-	await page.goto('/stadt')
+	await page.goto('/wissensstadt/stadt')
 
 	await page.getByRole('button', { name: /Ihre Wege/ }).click()
 	await expect(page.getByRole('link', { name: /Fortsetzen/ })).toBeVisible()
@@ -73,7 +73,7 @@ test('lists every started Weg under "Ihre Wege" in the header, on any page', asy
 test('is the plain Erstbesuch, with no "Ihre Wege" and no layout shift, without progress', async ({
 	page,
 }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	const firstHeight = await page.evaluate(() => document.body.getBoundingClientRect().height)
 	await expect(startHero(page).getByRole('link', { name: 'Rundgang starten' })).toBeVisible()
 	await expect(page.getByRole('button', { name: /Ihre Wege/ })).not.toBeVisible()
@@ -81,7 +81,7 @@ test('is the plain Erstbesuch, with no "Ihre Wege" and no layout shift, without 
 	// A second, independent load of the same no-progress state: `localStorage`
 	// persists across navigations in the same browser context, so seeding a
 	// Lesezeichen in between would carry into it.
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	const secondHeight = await page.evaluate(() => document.body.getBoundingClientRect().height)
 
 	expect(secondHeight).toBe(firstHeight)
@@ -92,9 +92,9 @@ test('stays Erstbesuch for a Viertel-only visitor: no Lesezeichen, no "Ihre Wege
 }) => {
 	// A stored visit to a page that is neither a Rundgang Station nor a
 	// Themen-Weg Kapitel (a Viertel, here).
-	await seedVisits(page, { 'stadt/annaeherung': Date.now() })
+	await seedVisits(page, { 'wissensstadt/stadt/annaeherung': Date.now() })
 
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 
 	await expect(startHero(page).getByRole('link', { name: 'Rundgang starten' })).toBeVisible()
 	await expect(page.getByRole('button', { name: /Ihre Wege/ })).not.toBeVisible()

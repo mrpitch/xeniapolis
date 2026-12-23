@@ -162,7 +162,7 @@ function kebabToCamel(name: string): string {
 
 // The module is named after the content ID it's registered under (issue #87:
 // "each in its own module named after the ID"), never after the Figma layer:
-// `stadt/maerkte-kooperation` becomes maerkte-kooperation.tsx exporting
+// `wissensstadt/stadt/maerkte-kooperation` becomes maerkte-kooperation.tsx exporting
 // MaerkteKooperation.
 function moduleNames(contentId: string): { name: string; slug: string } {
 	const slug = contentId.split('/').pop() ?? ''
