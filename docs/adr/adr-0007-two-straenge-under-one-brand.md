@@ -1,7 +1,7 @@
 ---
 type: adr
 title: 'ADR-0007: Two Stränge under one brand, each with its own URL prefix'
-description: Xeniapolis holds two Stränge, /wissensstadt and /atelier-fuer-innovationen; a document's top folder decides its Strang, and old paths and the old domain redirect in one hop.
+description: Xeniapolis holds two Stränge, /wissensstadt and /atelier-fuer-innovationen; a document's top folder decides its Strang, and old paths redirect in one hop.
 tags: [adr, content, routing, urls, redirects, branding]
 status: accepted
 date: 2026-12-23
@@ -13,7 +13,7 @@ date: 2026-12-23
 
 The site publishes one body of work, the Städte des Wissens, and gives it the whole address space: its Startseite is `/`, its areas sit at the root, and the site has one tagline and one header Menu. A second body of work, the Werke of the Atelier für Innovationen, is joining it (issue #297). It needs its own front page and Menu, while search, design system, footer and legal pages stay shared.
 
-The site also moves from `atelier-fuer-innovationen.mrpitch.rocks` to `xeniapolis.mrpitch.rocks` (issue #262). Both changes break published links, so they are decided and released together (issue #296).
+The new addresses break published links, so all of them change in one release (issue #296). The domain stays `atelier-fuer-innovationen.mrpitch.rocks`. A move to `xeniapolis.mrpitch.rocks` (issue #262) is a later decision of its own.
 
 ## Decision
 
@@ -49,11 +49,10 @@ The site also moves from `atelier-fuer-innovationen.mrpitch.rocks` to `xeniapoli
 
 `werkgeschichte` is reserved and can't be the slug of a Werk. A locale prefix ([ADR-0001](adr-0001-unprefixed-default-locale-urls.md)) comes before the Strang.
 
-**Redirects.** One CloudFront Function handles host and path together, so an old link needs one hop.
+**Redirects.** One CloudFront Function answers with the final address, so an old link needs one hop. If the domain moves later, the same Function decides host and path together, which keeps it at one hop.
 
 | Request                                                                                 | Answer                                      |
 | --------------------------------------------------------------------------------------- | ------------------------------------------- |
-| old domain, any path                                                                    | 301 to the new domain at the new path       |
 | first segment `stadt`, `rundgaenge`, `themen`, `bibliothek`, `chronik` or `mitwirkende` | 301 to the same path behind `/wissensstadt` |
 | `/wissenstadt` (one s) and everything below                                             | 301 to the same path under `/wissensstadt`  |
 | `/`, until the Landingpage is released                                                  | 302 to `/wissensstadt`                      |
@@ -68,7 +67,7 @@ The redirect on `/` is temporary because browsers and search engines keep a 301 
 - Bad: Every published address except the legal pages and the Sitemap changes, and the 301s have to stay for good.
 - Bad: "stadt" repeats in `/wissensstadt/stadt/…`, and the addresses get longer.
 - Bad: Document IDs contain the new folder. Reference fields, order files, Menus and root links in MDX all have to be rewritten once.
-- Bad: The reading state is lost. It is stored per domain and keyed by document ID, and both change.
+- Bad: The reading state is lost. It is keyed by document ID, and the IDs change.
 - Bad: A text about a Werk sits in the Bibliothek, so a reader who follows it from the Atelier changes Strang, with a different header and Menu.
 
 ## Considered Options
