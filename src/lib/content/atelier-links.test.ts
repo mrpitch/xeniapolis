@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { validateAtelierLinks } from './atelier-links'
 
 const WERK = 'atelier-fuer-innovationen/ein-werk'
-const outline = [{ id: 'anfang', title: 'Anfang', level: 2 }] as const
+const outline = [{ id: 'anfang', title: 'Anfang', level: 2, hasGap: false }] as const
 const targets = new Map(
 	[
 		{ id: WERK, draft: false, outline: [] },

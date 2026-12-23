@@ -1,4 +1,5 @@
-import { listNodes, parseBody, textOf } from './body-tree'
+import type { BodyNode } from './body-tree'
+import { isGap, listNodes, parseBody, textOf } from './body-tree'
 
 export interface TocEintrag {
 	readonly id: string
@@ -6,8 +7,10 @@ export interface TocEintrag {
 }
 
 // One entry of a Teil's outline (issue #312): its chapters are H2, their parts H3.
+// `hasGap` says that a gap is marked between this heading and the next one.
 export interface OutlineEintrag extends TocEintrag {
 	readonly level: 2 | 3
+	readonly hasGap: boolean
 }
 
 // A slug good enough for an in-page `#fragment` jump link, not a URL
@@ -33,17 +36,30 @@ function uniqueId(base: string, used: Set<string>): string {
 	return id
 }
 
-function extractHeadings(
-	file: string,
-	body: string,
-	levels: readonly OutlineEintrag['level'][],
-): OutlineEintrag[] {
+type Levels = readonly OutlineEintrag['level'][]
+
+// A Teil's chapters and their parts.
+const OUTLINE_LEVELS: Levels = [2, 3]
+
+function levelIn(levels: Levels, node: BodyNode) {
+	return levels.find((item) => node.type === 'heading' && node.depth === item)
+}
+
+// Whether a gap is marked in `nodes` before their first heading of these levels.
+function gapBeforeHeading(nodes: readonly BodyNode[], levels: Levels): boolean {
+	const end = nodes.findIndex((node) => levelIn(levels, node) !== undefined)
+	return (end === -1 ? nodes : nodes.slice(0, end)).some(isGap)
+}
+
+function extractHeadings(file: string, body: string, levels: Levels): OutlineEintrag[] {
 	const used = new Set<string>()
-	return listNodes(parseBody(file, body)).flatMap((node) => {
-		const level = levels.find((item) => node.type === 'heading' && node.depth === item)
+	const nodes = listNodes(parseBody(file, body))
+	return nodes.flatMap((node, index) => {
+		const level = levelIn(levels, node)
 		if (level === undefined) return []
 		const title = textOf(node).replace(/\s+/g, ' ').trim()
-		return [{ id: uniqueId(slugify(title), used), title, level }]
+		const hasGap = gapBeforeHeading(nodes.slice(index + 1), levels)
+		return [{ id: uniqueId(slugify(title), used), title, level, hasGap }]
 	})
 }
 
@@ -57,5 +73,11 @@ export function extractToc(file: string, body: string): TocEintrag[] {
 
 // A Teil's outline (issue #312): every H2 and H3, in document order.
 export function extractOutline(file: string, body: string): OutlineEintrag[] {
-	return extractHeadings(file, body, [2, 3])
+	return extractHeadings(file, body, OUTLINE_LEVELS)
+}
+
+// Whether a gap is marked before the first entry of a Teil's outline, where no
+// entry can carry it (issue #314). Without a heading, that is the whole text.
+export function hasOpeningGap(file: string, body: string): boolean {
+	return gapBeforeHeading(listNodes(parseBody(file, body)), OUTLINE_LEVELS)
 }
