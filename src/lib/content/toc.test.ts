@@ -31,6 +31,20 @@ describe('extractOutline', () => {
 	})
 })
 
+describe('extractOutline: gaps', () => {
+	it('marks the last heading before a gap, or the one it stands in', () => {
+		const body =
+			'<Luecke />\n\n## Eins\n\n### Darunter\n\nText <Luecke /> weiter.\n\n## Zwei\n\nText.\n\n## Drei <Luecke />\n'
+
+		expect(extractOutline(FILE, body).map(({ title, hasGap }) => [title, hasGap])).toEqual([
+			['Eins', false],
+			['Darunter', true],
+			['Zwei', false],
+			['Drei', true],
+		])
+	})
+})
+
 describe('extractToc', () => {
 	it('lists the H2 headings alone', () => {
 		expect(extractToc(FILE, '## Eins\n\n### Darunter\n\n## Zwei\n')).toEqual([

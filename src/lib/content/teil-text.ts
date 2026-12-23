@@ -1,5 +1,5 @@
 import { extractRelativeImages, isRelativeImagePath } from './body'
-import { listNodes, parseBody, textOf } from './body-tree'
+import { isGap, listNodes, parseBody, textOf } from './body-tree'
 import { BODY_FIELD, BODY_IMAGE_FIELD, ContentValidationError } from './errors'
 import { readingTimeOf } from './reading-time'
 import { extractOutline } from './toc'
@@ -17,7 +17,7 @@ export function measureTeilText(file: string, body: string): TeilText {
 		wordCount,
 		readingTimeMinutes: readingTimeOf(wordCount),
 		outline: extractOutline(file, body),
-		gapCount: listNodes(tree).filter(({ name }) => name === 'Luecke').length,
+		gapCount: listNodes(tree).filter(isGap).length,
 	}
 }
 
