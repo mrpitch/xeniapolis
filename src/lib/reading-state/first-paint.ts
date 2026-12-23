@@ -17,15 +17,16 @@ interface FirstPaintAreas {
 // out by hand — it must stay self-contained, since toString() captures only its
 // own source, never this module's closure. That also means it can't call
 // store.ts's isStoredState/isVisitTime, so it mirrors their checks (version
-// match, a visit time between the epoch and now) by hand; keep the two in sync if the stored
-// shape ever changes. The one difference is the older version below, which only
-// this script accepts.
+// match, a visit time between the epoch and now) by hand; keep the two in sync
+// if the stored shape ever changes. The one difference is the older version
+// below, which only this script accepts.
 //
 // It can't import the content graph either, so "a visit that gives Wiederkehr
 // content" is decided from the page id's shape alone: a Rundgang Station is two
 // levels below the Rundgänge's folder, a Themen-Weg Kapitel one level below the
 // Leitthema's (an Abschnitt, a Viertel and a Themen-Ort give none). The caller
-// passes the folders in, from the graph's `areaIds`.
+// passes the folders in, from the graph's `areaIds`. So a removed page's ID still
+// sets data-returning; the components, which know the documents, show Erstbesuch.
 //
 // An entry of the version before the Stränge (issue #302) is rewritten first,
 // once: its IDs get the Wissensstadt's folder in front, which is where every

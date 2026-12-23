@@ -21,6 +21,7 @@ const { URL_FUNCTION } = await import('../cdk/lib/url-function')
 // Next's own pages for a static export, not content — never expected in the Sitemap.
 // Only their links are checked.
 const EXEMPT_NAMES = new Set(['404.html', '_not-found.html'])
+const isExempt = (file: string) => EXEMPT_NAMES.has(path.basename(file))
 
 const REQUIRED_OPEN_GRAPH = ['og:title', 'og:description', 'og:url', 'og:site_name']
 
@@ -80,10 +81,13 @@ function headProblems(html: string, url: string): string[] {
 	const canonical = tags.find((tag) => tag.get('rel') === 'canonical')?.get('href')
 	if (canonical === undefined) {
 		problems.push('has no canonical link')
-	} else if (isOldAddress(new URL(canonical).pathname)) {
-		problems.push(`has a canonical link to the old address ${new URL(canonical).pathname}`)
-	} else if (new URL(canonical).pathname !== url) {
-		problems.push(`has a canonical link to ${new URL(canonical).pathname}`)
+	} else {
+		const canonicalPath = new URL(canonical).pathname
+		if (isOldAddress(canonicalPath)) {
+			problems.push(`has a canonical link to the old address ${canonicalPath}`)
+		} else if (canonicalPath !== url) {
+			problems.push(`has a canonical link to ${canonicalPath}`)
+		}
 	}
 
 	for (const property of REQUIRED_OPEN_GRAPH) {
@@ -99,22 +103,23 @@ function headProblems(html: string, url: string): string[] {
 }
 
 // Every link of a page that stays on the site: root-relative, relative or with
-// the site's own origin.
-function linkProblems(html: string, url: string, siteOrigin: string): string[] {
+// the site's own host, over http too.
+function linkProblems(html: string, url: string, site: URL): string[] {
 	const oldAddresses = new Set<string>()
 	for (const tag of tagAttributes(html, ['a', 'area'])) {
-		const link = URL.parse(tag.get('href') ?? '', new URL(url, siteOrigin))
-		if (link?.origin === siteOrigin && isOldAddress(link.pathname)) oldAddresses.add(link.pathname)
+		const link = URL.parse(tag.get('href') ?? '', new URL(url, site))
+		if (link?.host === site.host && isOldAddress(link.pathname)) oldAddresses.add(link.pathname)
 	}
 	return [...oldAddresses].map((address) => `links to the old address ${address}`)
 }
 
 const htmlFiles = listHtmlFiles(outDir)
-const pages = htmlFiles.filter((file) => !EXEMPT_NAMES.has(path.basename(file)))
+const pages = htmlFiles.filter((file) => !isExempt(file))
 const sitemapEntries = listSitemapEntries(path.join(outDir, 'sitemap.xml'))
 const sitemapUrls = new Set(sitemapEntries.map((entry) => entry.pathname))
-const [firstEntry] = sitemapEntries
-if (!firstEntry) {
+// Any entry names the site's own host.
+const [site] = sitemapEntries
+if (!site) {
 	console.error('pages:check: sitemap.xml has no entries')
 	process.exit(1)
 }
@@ -122,8 +127,8 @@ if (!firstEntry) {
 const pageProblems = htmlFiles.flatMap((file) => {
 	const url = urlForPage(file)
 	const html = fs.readFileSync(path.join(outDir, file), 'utf8')
-	const problems = linkProblems(html, url, firstEntry.origin)
-	if (pages.includes(file)) {
+	const problems = linkProblems(html, url, site)
+	if (!isExempt(file)) {
 		if (isOldAddress(url)) problems.push('is built at an old address')
 		if (!sitemapUrls.has(url)) problems.push('is a built page but missing from sitemap.xml')
 		problems.push(...headProblems(html, url))
