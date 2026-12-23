@@ -175,7 +175,7 @@ The closing box of the Themen-Hub ("Lieber geführt als selbst gewählt?") with 
 _Avoid_: Hinweis (for this box)
 
 **Aufsatz**
-A self-contained essay belonging to either a Viertel or a Werk, never both. It is read in the Bibliothek in both cases ([ADR-0008](../adr/adr-0008-werk-teil-and-werkgeschichte.md)).
+A self-contained essay belonging to a Viertel or a Werk, at least one of them. It is always read in the Bibliothek ([ADR-0008](../adr/adr-0008-werk-teil-and-werkgeschichte.md)).
 _Avoid_: article, Artikel, Text
 
 ## The Atelier
@@ -193,7 +193,7 @@ Where a Teil stands in its Werk: Prolog before the numbered series, Teil in it, 
 _Avoid_: type, kind
 
 **State (of a Teil)**
-What to know about the manuscript of a Teil as a whole: vollständig, Lücke (text is missing), Titel fehlt (the manuscript gives no title) or nicht eingearbeitet (belongs to the Werk, but was never worked into its series). A Teil has one state; single gaps are marked in its text as well. Not Draft: a Teil in any of these states can be published.
+What to know about the manuscript of a Teil as a whole: vollständig, Lücke (text is missing) or nicht eingearbeitet (belongs to the Werk, but was never worked into its series). A Teil has one state; single gaps are marked in its text as well. Not Draft: a Teil in any of these states can be published.
 _Avoid_: status, Draft (for an incomplete manuscript), Stand (the date of a text)
 
 **Numbering style**
