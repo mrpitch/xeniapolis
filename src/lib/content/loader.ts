@@ -416,7 +416,7 @@ export interface Translation {
 
 // Every document's sibling translation file for each configured locale
 // (issue #36, ADR-0001): wissensstadt/idee/index.mdx's translation for locale "xx" is
-// wissensstadt/idee/index.xx.mdx, the root Seite's is index.xx.mdx — for a document of
+// wissensstadt/idee/index.xx.mdx, the root Seite's is wissensstadt/index.xx.mdx — for a document of
 // any type. Keyed by locale, then by the document's ID; a locale without a
 // translation for a document has no entry, and the fallback to the German
 // document is translation.ts's job. A translation file is validated with its
