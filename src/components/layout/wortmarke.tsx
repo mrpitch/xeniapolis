@@ -5,15 +5,16 @@ import type * as React from 'react'
 
 import { LogoMarke } from '@/components/ui/logo-marke'
 
+// A size sets the Marke and the site name; the tagline is always 12px.
 const wortmarkeVariants = cva('inline-flex items-center', {
 	variants: {
 		size: {
 			// The desktop header and the footer (Figma 36577:16140).
-			default: 'gap-3 [&_[data-slot=logo-marke]]:size-12',
+			default: 'gap-3 text-[28px] *:data-[slot=logo-marke]:size-12',
 			// The mobile header (Figma 37181:51184): leaves room for the Strang switcher at 390px.
-			kompakt: 'gap-2 [&_[data-slot=logo-marke]]:size-8',
+			kompakt: 'gap-2 text-[28px] *:data-[slot=logo-marke]:size-8',
 			// The Rundgang-Leiste's "Marke" (Figma 36625:9356).
-			leiste: 'gap-3 [&_[data-slot=logo-marke]]:size-8',
+			leiste: 'gap-3 text-2xl *:data-[slot=logo-marke]:size-8',
 		},
 	},
 	defaultVariants: { size: 'default' },
@@ -43,14 +44,7 @@ function Wortmarke({ name, homeUrl, tagline, size, className, ...props }: Wortma
 		>
 			<LogoMarke className="shrink-0" />
 			<span className="flex flex-col">
-				<span
-					className={cn(
-						'font-heading leading-none tracking-[-0.01em] text-foreground',
-						size === 'leiste' ? 'text-2xl' : 'text-[28px]',
-					)}
-				>
-					{name}
-				</span>
+				<span className="font-heading leading-none tracking-[-0.01em] text-foreground">{name}</span>
 				{tagline && <span className="font-mono text-xs text-muted-foreground">{tagline}</span>}
 			</span>
 		</Link>

@@ -28,11 +28,9 @@ export type {
 	LesenGangart,
 	SchauenGangart,
 	StrangHeader,
-	StrangLink,
 } from './graph'
 export { buildContentGraph, contentGraph } from './graph'
 export { FRONTMATTER_SCHEMAS } from './loader'
-export type { Strang } from './locations'
 export { deriveId, kindOfPath, WERKGESCHICHTE_ID } from './locations'
 export type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
 export { sortPersonen } from './mitwirkende'
