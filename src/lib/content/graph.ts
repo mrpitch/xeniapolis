@@ -37,8 +37,14 @@ import {
 	loadTranslations,
 	validateBodyImages,
 } from './loader'
-import type { Area } from './locations'
-import { AREA_IDS, BIBLIOTHEK_DOSSIERS_DIR, BIBLIOTHEK_MOSAIK_DIR, parentId } from './locations'
+import type { Area, StrangOrShared } from './locations'
+import {
+	AREA_IDS,
+	BIBLIOTHEK_DOSSIERS_DIR,
+	BIBLIOTHEK_MOSAIK_DIR,
+	parentId,
+	strangOfId,
+} from './locations'
 import type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
 import { resolveMenus } from './menu'
 import { resolveMosaikBausteine } from './mosaik-baustein'
@@ -134,6 +140,10 @@ export interface ContentGraph {
 	// (locations.ts; the Kapitel's `leitthema` has none): how everything outside the content layer names an area, instead of a literal
 	// folder. `getSeite(areaIds.stadt)` is the Stadtplan-Hub's Seite.
 	readonly areaIds: Readonly<Record<Area, string>>
+	// The Strang (glossary) a document of any type belongs to, or 'shared' for
+	// one in neither, such as the Impressum. The top folder decides (ADR-0007).
+	// Undefined for an unknown or hidden ID.
+	getStrang(id: string): StrangOrShared | undefined
 
 	// Compiles a document's MDX body. With a configured locale whose
 	// translation file for this document exists, that file's body; the German
@@ -594,6 +604,7 @@ export function buildContentGraph(
 	}
 	const entries = flattenSet(set)
 	const lookup = lookupSet(set)
+	const strangById = new Map(entries.map(({ document: { id } }) => [id, strangOfId(id)]))
 	// Every Ort (Viertel or Zentrum) by id, for graph.getOrt — built once from
 	// the exposed set.viertel/zentrum above instead of each caller comparing
 	// an id against `zentrum?.id` by hand (issue #140).
@@ -674,6 +685,7 @@ export function buildContentGraph(
 		seiten: seitenMitBibliothek,
 		getSeite: (id, locale) => find('seite', id, locale),
 		areaIds: AREA_IDS,
+		getStrang: (id) => strangById.get(id),
 		getBody(id, locale) {
 			const translated = locale !== undefined && translations.get(locale)?.has(id)
 			return importBody(id, translated ? locale : undefined)

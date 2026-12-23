@@ -64,6 +64,60 @@ describe('buildContentGraph', () => {
 		})
 	})
 
+	describe('Strang', () => {
+		const graph = buildContentGraph(path.join(fixturesDir, 'straenge'))
+
+		it.each([
+			['wissensstadt', 'wissensstadt'],
+			['wissensstadt/eine-seite', 'wissensstadt'],
+			['atelier-fuer-innovationen', 'atelier-fuer-innovationen'],
+			['atelier-fuer-innovationen/ein-werk', 'atelier-fuer-innovationen'],
+			['', 'shared'],
+			['impressum', 'shared'],
+			['impressum/wissensstadt', 'shared'],
+			['wissensstadt-archiv', 'shared'],
+		])('decides by the top folder alone: "%s" is %s', (id, strang) => {
+			expect(graph.getStrang(id)).toBe(strang)
+		})
+
+		it.each([
+			['sitemap-all-types', 'stadt/ein-viertel'],
+			['sitemap-all-types', 'stadt/zentrum'],
+			['sitemap-all-types', 'leitthema/ein-kapitel'],
+			['sitemap-all-types', 'leitthema/ein-kapitel/ein-abschnitt'],
+			['sitemap-all-types', 'rundgaenge/ein-rundgang'],
+			['sitemap-all-types', 'rundgaenge/ein-rundgang/eine-station'],
+			['sitemap-all-types', 'themen/ein-thema'],
+			['sitemap-all-types', 'bibliothek/aufsaetze/ein-aufsatz'],
+			['sitemap-all-types', 'bibliothek/dossiers/ein-dossier'],
+			['sitemap-all-types', 'bibliothek/mosaik-bausteine/ein-baustein'],
+			['sitemap-all-types', 'chronik/ein-ereignis'],
+			['bibliothek-valid', 'mitwirkende/eine-person'],
+			['dossier-eintrag-order-valid', 'bibliothek/dossiers/ein-dossier/zweiter'],
+		])('answers for every content type: %s, %s', (fixture, id) => {
+			const ofType = buildContentGraph(path.join(fixturesDir, fixture))
+
+			expect(ofType.getStrang(id)).toBe('shared')
+		})
+
+		it('has no answer for an unknown document, nor for a Draft in a production graph', () => {
+			const development = buildContentGraph(path.join(fixturesDir, 'straenge'), {
+				development: true,
+			})
+
+			expect(graph.getStrang('wissensstadt/unbekannt')).toBeUndefined()
+			expect(graph.getStrang('wissensstadt/ein-entwurf')).toBeUndefined()
+			expect(development.getStrang('wissensstadt/ein-entwurf')).toBe('wissensstadt')
+		})
+
+		it('keeps a document in the Atelier folder a plain Seite at its folder path', () => {
+			expect(graph.resolveUrl('/atelier-fuer-innovationen/ein-werk')).toMatchObject({
+				kind: 'seite',
+				document: { id: 'atelier-fuer-innovationen/ein-werk' },
+			})
+		})
+	})
+
 	describe('Navigation', () => {
 		it('orders children by meta.json, builds the tree and resolves breadcrumbs and previous/next, preferring the Short title', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'navigation-ordered'))
