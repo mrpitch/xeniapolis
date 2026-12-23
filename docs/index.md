@@ -75,3 +75,4 @@ re-run `docs index` after adding or moving files.
 - [ADR-0005: Bibliothek and Chronik URL rules](adr/adr-0005-bibliothek-chronik-url-rules.md)
 - [ADR-0006: Search with Pagefind over the built HTML and our own UI](adr/adr-0006-search-with-pagefind-and-own-ui.md)
 - [ADR-0007: Two Stränge under one brand, each with its own URL prefix](adr/adr-0007-two-straenge-under-one-brand.md)
+- [ADR-0008: Werk, Teil and Werkgeschichte as the content model of the Atelier](adr/adr-0008-werk-teil-and-werkgeschichte.md)
