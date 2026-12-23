@@ -84,7 +84,15 @@ An area folder outside its Strang (`src/content/stadt/`, `src/content/atelier-fu
 
 ## Strang
 
-A document's top folder decides its Strang (glossary, [ADR-0007](../../adr/adr-0007-two-straenge-under-one-brand.md)): `wissensstadt` is Städte des Wissens, `atelier-fuer-innovationen` is Atelier für Innovationen, and a document in any other folder is shared. `graph.getStrang(id)` answers for a document of every type with the folder name or `'shared'`, and with `undefined` for an unknown or hidden ID. No frontmatter field names the Strang, and no component reads it off an ID or a URL. A document in the `atelier-fuer-innovationen` folder is a plain Seite.
+A document's top folder decides its Strang (glossary, [ADR-0007](../../adr/adr-0007-two-straenge-under-one-brand.md)):
+
+| Folder under `src/content`      | Strang                   | Address                                           |
+| ------------------------------- | ------------------------ | ------------------------------------------------- |
+| `wissensstadt/`                 | Städte des Wissens       | `/wissensstadt` and everything below              |
+| `atelier-fuer-innovationen/`    | Atelier für Innovationen | `/atelier-fuer-innovationen` and everything below |
+| any other, such as `impressum/` | shared                   | its folder path, `/impressum`                     |
+
+`graph.getStrang(id)` answers for a document of every type with the folder name or `'shared'`, and with `undefined` for an unknown or hidden ID. No frontmatter field names the Strang, and no component reads it off an ID or a URL. The `atelier-fuer-innovationen` folder doesn't exist yet. Until issue #297 adds the types Werk, Teil and Werkgeschichte, a document in it is a plain Seite.
 
 ## URLs
 
@@ -92,8 +100,8 @@ Each type has exactly one URL rule, in `src/lib/content/urls.ts` (ADR-0003; [ADR
 
 - Seite, Viertel, Zentrum, Rundgang, Thema: the folder path (`''` is `/`, `wissensstadt/stadt/kontexte` is `/wissensstadt/stadt/kontexte`).
 - Kapitel: its Viertel's URL plus `kapitel-{n}`. Abschnitt: its Kapitel's URL plus its position. Station: its Rundgang's URL plus its number. Dossier-Eintrag (issue #230): its Dossier's URL plus its own slug, or its number when it sets none — the same shape as a Station's URL off its Rundgang.
-- Aufsatz, Dossier, Mosaik-Baustein (issue #190, ADR-0005): the Bibliothek area's own URL plus the document's own folder slug — not its own Bibliothek subfolder (`aufsaetze/`, `dossiers/`, `mosaik-bausteine/`), which only disambiguates the type on disk.
-- Ereignis (issue #190, ADR-0005): the Chronik area's own URL plus its own folder slug, the same shape.
+- Aufsatz, Dossier, Mosaik-Baustein (issue #190): the Bibliothek area's own URL plus the document's own folder slug — not its own Bibliothek subfolder (`aufsaetze/`, `dossiers/`, `mosaik-bausteine/`), which only disambiguates the type on disk.
+- Ereignis (issue #190): the Chronik area's own URL plus its own folder slug, the same shape.
 - Person: the Mitwirkende area's own URL plus its own folder slug, the same shape.
 
 A URL is built from these rules and parsed in one place, `graph.resolveUrl`, which returns the document and its `kind`. A dedicated route asks `findDocument` with its type and its params, and gets the params from `routeSegments`; both add or drop the area's own address, so a route doesn't name it. Routes never parse IDs or URL segments themselves, and no code outside the graph writes an internal path by hand.

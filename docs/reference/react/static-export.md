@@ -1,10 +1,10 @@
 ---
 type: reference
 title: Static export
-description: What the static export (output 'export') allows, which Next.js features it rules out, and which check catches a violation.
-tags: [nextjs, static-export, routing, build, server-components, eslint]
+description: What the static export (output 'export') allows, which Next.js features it rules out, which files the addresses become and who redirects, and which check catches a violation.
+tags: [nextjs, static-export, routing, urls, redirects, build, server-components, eslint]
 status: stable
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-23
 authoritative: true
 ---
 
@@ -32,7 +32,7 @@ Each of these fails `pnpm lint` and the pre-commit hook, on its own `restriction
 | `export const revalidate`                                | `restrictions/revalidate-syntax`           | None. There is no incremental regeneration; a content change needs a new build         |
 | `export const dynamicParams = true`                      | `restrictions/dynamic-params-syntax`       | Every dynamic segment exports `generateStaticParams()` from the content graph          |
 | `'use client'` on a route's own `page` or `layout` file  | `restrictions/use-client-route-syntax`     | Put it on the smallest component that needs interaction, so the page stays static HTML |
-| `rewrites`, `redirects`, `headers` in `next.config.ts`   | `restrictions/static-export-config-syntax` | URLs come from the content graph (ADR-0003); hosting handles redirects                 |
+| `rewrites`, `redirects`, `headers` in `next.config.ts`   | `restrictions/static-export-config-syntax` | URLs come from the content graph (ADR-0003); hosting handles [redirects](#addresses)   |
 
 ## Not available
 
@@ -45,6 +45,25 @@ From the Next.js static export guide (`node_modules/next/dist/docs/01-app/02-gui
 | Proxy                                           | Hosting handles redirects                                                     |
 | Image Optimization with the default loader      | `next/image` with `unoptimized: true` (already set)                           |
 | Intercepting Routes                             | Plain routes                                                                  |
+
+## Addresses
+
+One export holds both Stränge ([ADR-0007](../../adr/adr-0007-two-straenge-under-one-brand.md)). The files are flat: an address becomes `<address>.html`, never `<address>/index.html`.
+
+| Address                                  | File in `out/`                                                             |
+| ---------------------------------------- | -------------------------------------------------------------------------- |
+| `/wissensstadt`                          | `wissensstadt.html`                                                        |
+| `/wissensstadt/stadt/zentrum`            | `wissensstadt/stadt/zentrum.html`                                          |
+| `/atelier-fuer-innovationen`             | `atelier-fuer-innovationen.html`, once the Strang has content (issue #297) |
+| `/impressum`, `/datenschutz`, `/sitemap` | `impressum.html`, `datenschutz.html`, `sitemap.html`                       |
+| `/`                                      | none until the Landingpage exists (issue #297), then `index.html`          |
+
+The export can't redirect. The CloudFront Function in `cdk/lib/url-function.ts` does it:
+
+- `/` answers 302 to `/wissensstadt` until the Landingpage exists.
+- An address from before the move, such as `/stadt/zentrum`, answers 301 to the same path below `/wissensstadt`. The misspelled `/wissenstadt` and everything below it answer 301 to the correct spelling.
+
+`pnpm serve:out` copies only the redirect on `/`, so an old address is a 404 locally. `pnpm pages:check`, part of `pnpm build`, fails when a built page, link, canonical link or `sitemap.xml` entry uses an old address.
 
 ## Static files
 
