@@ -146,7 +146,8 @@ export interface ContentGraph {
 	// undefined for an unconfigured locale, the same as an unknown `id`.
 	getSeite(id: string, locale?: string): Seite | undefined
 	// Each area's folder, which is its landing Seite's ID where it has one
-	// (locations.ts; the Kapitel's `leitthema` has none): how everything outside the content layer names an area, instead of a literal
+	// (locations.ts; the Kapitel's `leitthema` has none): how everything outside
+	// the content layer names an area, instead of a literal
 	// folder. `getSeite(areaIds.stadt)` is the Stadtplan-Hub's Seite.
 	readonly areaIds: Readonly<Record<Area, string>>
 	// The Strang (glossary) a document of any type belongs to, or 'shared' for
