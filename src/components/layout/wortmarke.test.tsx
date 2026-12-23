@@ -16,7 +16,7 @@ describe('Wortmarke', () => {
 		expect(html).toContain('data-slot="logo-marke"')
 	})
 
-	it('omits the tagline when it gets none (the Rundgang-Leiste, issue #120)', () => {
+	it('omits the tagline when it gets none (outside the Stränge, in the Rundgang-Leiste)', () => {
 		const html = renderToStaticMarkup(<Wortmarke name={brand.name} homeUrl="/" />)
 
 		expect(html).toContain(brand.name)

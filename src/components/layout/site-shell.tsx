@@ -2,7 +2,6 @@ import type * as React from 'react'
 
 import { Header } from '@/components/layout/header'
 import { SiteFooter } from '@/components/layout/site-footer'
-import { Wortmarke } from '@/components/layout/wortmarke'
 import {
 	resolveOrtTitelByStationId,
 	resolveRundgaengeMitStationen,
@@ -12,8 +11,7 @@ import { SearchDialog } from '@/components/search/search-dialog'
 import { contentGraph } from '@/lib/content'
 
 interface SiteShellProps {
-	// The page's document, whose Strang decides the Wortmarke and the header
-	// Menu; undefined for a page without one, the 404 (graph.getHeader).
+	// The page's document, whose Strang decides the header; undefined for a page without one, the 404 (graph.getHeader).
 	documentId: string | undefined
 	children: React.ReactNode
 }
@@ -26,11 +24,11 @@ interface SiteShellProps {
 // alike.
 function SiteShell({ documentId, children }: SiteShellProps) {
 	const graph = contentGraph()
-	const { tagline, homeUrl, menu } = graph.getHeader(documentId)
-	const wortmarke = <Wortmarke name={graph.site.name} tagline={tagline} homeUrl={homeUrl} />
+	const strangHeader = graph.getHeader(documentId)
 
-	// For "Ihre Wege": resolved once here, a ContentGraph can't cross into the
-	// Client Component.
+	// For "Ihre Wege", which leads through the Wissensstadt and shows only there:
+	// resolved once here, a ContentGraph can't cross into the Client Component.
+	const hasWege = strangHeader.strang === 'wissensstadt'
 	const rundgaenge = resolveRundgaengeMitStationen(graph)
 	const wegeDaten = {
 		rundgaenge,
@@ -42,11 +40,13 @@ function SiteShell({ documentId, children }: SiteShellProps) {
 	return (
 		<>
 			<Header
-				wortmarke={wortmarke}
-				menu={menu}
+				siteName={graph.site.name}
+				strangHeader={strangHeader}
 				repositoryUrl={graph.site.repository}
-				wege={<WegeMenuStatus daten={wegeDaten} />}
-				wegeMobile={<WegeMenuStatus daten={wegeDaten} className="mb-2 w-full justify-start" />}
+				wege={hasWege && <WegeMenuStatus daten={wegeDaten} />}
+				wegeMobile={
+					hasWege && <WegeMenuStatus daten={wegeDaten} className="mb-2 w-full justify-start px-2" />
+				}
 			/>
 			<div data-slot="site-content" className="mx-auto w-full max-w-7xl">
 				{children}
