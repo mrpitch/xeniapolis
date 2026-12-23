@@ -39,6 +39,20 @@ describe('content:images', () => {
 		expect(fs.existsSync(path.join(publicDir, 'wissensstadt', 'foto.svg'))).toBe(false)
 	})
 
+	it('removes the images of an earlier build from another content directory', () => {
+		const publicDir = makeTempDir()
+		const handAuthored = path.join(publicDir, 'robots.txt')
+		const leftover = path.join(publicDir, 'content', 'entwurf', 'foto.svg')
+		fs.mkdirSync(path.dirname(leftover), { recursive: true })
+		fs.writeFileSync(leftover, '')
+		fs.writeFileSync(handAuthored, '')
+
+		runContentImages(path.join(fixturesDir, 'body-valid'), publicDir)
+
+		expect(fs.existsSync(leftover)).toBe(false)
+		expect(fs.existsSync(handAuthored)).toBe(true)
+	})
+
 	it('exits non-zero on a missing body image, naming the file and the path', () => {
 		const publicDir = makeTempDir()
 		expect.assertions(3)

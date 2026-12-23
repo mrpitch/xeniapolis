@@ -43,6 +43,10 @@ jobs:
       # headless shell, in the version the lockfile's playwright expects.
       - run: pnpm exec playwright install --with-deps --only-shell chromium
       - run: pnpm test:e2e
+      # The same again for the fixture content directory. It overwrites out/, so it comes last.
+      - run: pnpm build:fixture
+      - run: pnpm links:check
+      - run: pnpm test:e2e:fixture
 
   cdk:
     name: CDK tests

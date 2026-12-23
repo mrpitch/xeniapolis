@@ -1,0 +1,16 @@
+[
+	{
+		"label": "Entdecken",
+		"entries": [
+			{ "id": "wissensstadt/stadt" },
+			{ "id": "wissensstadt/rundgaenge" },
+			{ "id": "wissensstadt/themen" },
+			{ "id": "wissensstadt/bibliothek" }
+		]
+	},
+	{ "label": "Lesen", "entries": [{ "id": "wissensstadt/bibliothek" }] },
+	{
+		"label": "Projekt",
+		"entries": [{ "id": "wissensstadt/chronik" }, { "id": "wissensstadt/mitwirkende" }]
+	}
+]
