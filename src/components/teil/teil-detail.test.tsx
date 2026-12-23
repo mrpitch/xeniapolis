@@ -35,7 +35,7 @@ describe('TeilDetail', () => {
 		expect(html).toContain('href="/atelier-fuer-innovationen/ein-werk/prolog"')
 		expect(html).toContain('← Prolog')
 		expect(html).toContain('In diesem Teil fehlt Text.')
-		expect(html).toContain('1 Wort · 1 Min.')
+		expect(html).toContain('1\u00a0Wort · 1 Min.')
 	})
 
 	it('gives a Prolog no number and says nothing about a complete manuscript', async () => {

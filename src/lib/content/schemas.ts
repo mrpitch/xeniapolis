@@ -108,7 +108,8 @@ export type FassungFrontmatter = z.infer<typeof fassungSchema>
 // (bibliothek.ts's resolveStartBibliothekIds) — optional for the same reason,
 // and left empty to leave the section out entirely. Only the Startseite sets
 // it. `fassungen` (issue #321) is the Werkgeschichte's own; on any other Seite it
-// fails (werkgeschichte.ts).
+// fails (werkgeschichte.ts). `zurPerson` (issue #313) is the Einstieg's own short
+// note on the author of the Werke, with a reference to that Person.
 export const seiteFrontmatterSchema = z.object({
 	...baseShape,
 	tagline: z.string().min(1).optional(),
@@ -118,6 +119,7 @@ export const seiteFrontmatterSchema = z.object({
 	eintraege: z.array(chronikEintragSchema).optional(),
 	bibliothekIds: z.array(z.string().min(1)).max(3).optional(),
 	fassungen: z.array(fassungSchema).optional(),
+	zurPerson: z.object({ personId: z.string().min(1), text: z.string().min(1) }).optional(),
 })
 
 export type SeiteFrontmatter = z.infer<typeof seiteFrontmatterSchema>
@@ -461,16 +463,19 @@ export type StationFrontmatter = z.infer<typeof stationFrontmatterSchema>
 
 // A Werk (glossary, ADR-0008): `zaehlung` is its numbering style, set once for
 // all its Teile. Their numbers come from the Werk's order file (werk.ts). The
-// next four stand in the head of its page (issue #314): `entstehung` is a line
-// on its years ("Entstanden 2019 bis 2025"), `stand` the date of the text, which
-// can carry a note ("1998, unvollendet"). `vorstufen` says that earlier versions
-// of it are told in the Werkgeschichte.
+// others are written as they read. `untertitel`, `autor`, `entstehung` and
+// `stand` stand in the head of its page (issue #314): `entstehung` is a line on
+// its years ("Entstanden 2019 bis 2025"), `stand` the date of the text, which can
+// carry a note ("1998, unvollendet"). `jahre` is the years alone ("2019 bis
+// 2025"), for its entry on the Einstieg (issue #313). `vorstufen` says that
+// earlier versions of it are told in the Werkgeschichte.
 export const werkFrontmatterSchema = z.object({
 	...baseShape,
 	zaehlung: z.enum(['arabisch', 'roemisch']),
 	untertitel: z.string().min(1),
 	autor: z.string().min(1),
 	entstehung: z.string().min(1),
+	jahre: z.string().min(1),
 	stand: z.string().min(1),
 	vorstufen: z.boolean().optional(),
 })
@@ -542,11 +547,12 @@ export const abschnittTranslationFrontmatterSchema = translationFrontmatterSchem
 	jahr: z.number().int().optional(),
 })
 
-// A Werk additionally translates the lines in the head of its page, but not its
+// A Werk additionally translates its subtitle, years and Stand, but not its
 // author, and a Teil its Vermerk (issue #314).
 export const werkTranslationFrontmatterSchema = translationFrontmatterSchema.extend({
 	untertitel: z.string().min(1).optional(),
 	entstehung: z.string().min(1).optional(),
+	jahre: z.string().min(1).optional(),
 	stand: z.string().min(1).optional(),
 })
 

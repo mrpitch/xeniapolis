@@ -1,4 +1,4 @@
-import type { Teil } from '@/lib/content'
+import type { Teil, Werk } from '@/lib/content'
 import { pluralForm, t } from '@/lib/dictionary'
 import { formatNumber } from '@/lib/utils/format-number'
 
@@ -35,12 +35,31 @@ function formatAufbau(teile: readonly Teil[]): string {
 	].reduce((liste, eintrag) => t('werk.aufzaehlung', { liste, eintrag }))
 }
 
-// "Stand: 22. Januar 2025 · 8 Teile · 88.079 Wörter". The length is that of
-// every published Teil, the Anhang included.
+// The length of every published Teil together, the Anhang included.
+function formatLaenge(teile: readonly Teil[]): string {
+	return formatWoerter(teile.reduce((sum, { wordCount }) => sum + wordCount, 0))
+}
+
+// "Stand: 22. Januar 2025 · 8 Teile · 88.079 Wörter", on the page of the Werk.
+// With one Teil it leaves the count out.
 function formatStand(stand: string, teile: readonly Teil[]): string {
-	const woerter = formatWoerter(teile.reduce((sum, { wordCount }) => sum + wordCount, 0))
+	const woerter = formatLaenge(teile)
 	if (teile.length === 1) return t('werk.standEinTeil', { stand, woerter })
 	return t('werk.stand', { stand, teile: formatAufbau(teile), woerter })
 }
 
-export { formatEyebrow, formatStand, formatWoerter }
+// The same line on the Einstieg (issue #313), as Figma draws it there: it also
+// counts a single Teil ("1 Teil") and ends with the gaps, if there are any.
+function formatUmfang(
+	{ stand, gapCount }: Pick<Werk, 'stand' | 'gapCount'>,
+	teile: readonly Teil[],
+): string {
+	const line = t('werk.stand', { stand, teile: formatAufbau(teile), woerter: formatLaenge(teile) })
+	if (gapCount === 0) return line
+	return t('werk.standMitLuecken', {
+		stand: line,
+		luecken: t(`werk.luecken.${pluralForm(gapCount)}`, { n: gapCount }),
+	})
+}
+
+export { formatEyebrow, formatStand, formatUmfang, formatWoerter }

@@ -7,6 +7,7 @@ import { BibliothekListe } from '@/components/bibliothek/bibliothek-liste'
 import { ChronikDetail } from '@/components/chronik/chronik-detail'
 import { DossierDetail } from '@/components/dossier/dossier-detail'
 import { DossierEintragDetail } from '@/components/dossier-eintrag/dossier-eintrag-detail'
+import { EinstiegDetail } from '@/components/einstieg/einstieg-detail'
 import { EreignisDetail } from '@/components/ereignis/ereignis-detail'
 import { KapitelDetail } from '@/components/kapitel/kapitel-detail'
 import { SiteShell } from '@/components/layout/site-shell'
@@ -31,6 +32,7 @@ import { WerkgeschichteDetail } from '@/components/werkgeschichte/werkgeschichte
 import { ZentrumDetail } from '@/components/zentrum/zentrum-detail'
 import type { Seite } from '@/lib/content'
 import {
+	ATELIER_ID,
 	contentGraph,
 	placeOf,
 	SITEMAP_SEITE_ID,
@@ -181,6 +183,17 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 			<SiteShell documentId={seite.id}>
 				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
 					<MitwirkendeDetail seite={seite} locale={locale} />
+				</main>
+			</SiteShell>
+		)
+	}
+
+	// The Einstieg (issue #313), the front page of the Atelier: the list of the Werke.
+	if (seite.id === ATELIER_ID) {
+		return (
+			<SiteShell documentId={seite.id}>
+				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
+					<EinstiegDetail seite={seite} locale={locale} />
 				</main>
 			</SiteShell>
 		)
