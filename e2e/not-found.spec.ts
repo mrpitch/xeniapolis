@@ -1,7 +1,7 @@
 import { expect, test } from 'playwright/test'
 
-// An address that never existed, at the root, inside each Strang and below a
-// numbered page. The local server answers an unknown path with 404.html, as the
+// An address that never existed, at the root, inside each Strang, and at a
+// Station number the Rundgang doesn't have. The local server answers an unknown path with 404.html, as the
 // host does (`errorResponses` in cdk/lib/cdk-stack.ts).
 for (const address of [
 	'/gibt-es-nicht',

@@ -41,6 +41,12 @@ describe('pages:check', () => {
 		expect(stderr).not.toContain('pages:check: / has')
 	})
 
+	it('exits non-zero when sitemap.xml has no entries', () => {
+		expect(stderrOfFailingRun(path.join(fixturesDir, 'empty-sitemap'))).toContain(
+			'sitemap.xml has no entries',
+		)
+	})
+
 	describe('at an old address (ADR-0007)', () => {
 		it('exits non-zero, naming the page, when a built page sits there', () => {
 			expect(stderrOfFailingRun(path.join(fixturesDir, 'old-page'))).toContain(
@@ -64,6 +70,10 @@ describe('pages:check', () => {
 			['a root path', '/wissensstadt/stadt links to the old address /stadt/zentrum'],
 			['the misspelled prefix', '/wissensstadt/stadt links to the old address /wissenstadt/'],
 			['the site’s full URL', '/wissensstadt/stadt links to the old address /chronik'],
+			[
+				'the site’s full URL over http',
+				'/wissensstadt/stadt links to the old address /mitwirkende',
+			],
 			['a relative path', '/wissensstadt/stadt links to the old address /themen/xenia'],
 			['a file', '/wissensstadt/stadt links to the old address /bibliothek/plan.svg'],
 			['the 404 page', '/404 links to the old address /rundgaenge'],
