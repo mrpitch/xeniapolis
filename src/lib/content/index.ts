@@ -7,6 +7,12 @@ import 'server-only'
 export type { BodyImage } from './body'
 export { extractBodyImages, isRelativeImagePath, resolveBodyAssetPath } from './body'
 export {
+	CONTENT_DIR_META_NAME,
+	REAL_CONTENT_DIR,
+	rejectContentDirInEnvFile,
+	resolveContentDir,
+} from './content-dir'
+export {
 	findDocument,
 	resolveInAreaOf,
 	routeSegments,

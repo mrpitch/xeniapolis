@@ -48,3 +48,13 @@ Keep a fixture tree minimal: enough documents to prove the rule under test, not 
 A behaviour that only exists in a real browser against the static export — first paint before any client script runs, no-JS fallbacks — isn't something Vitest's jsdom environment can exercise, so it gets a Playwright spec in the root `e2e/` folder instead, next to `playwright.config.ts`. `pnpm test:e2e` (`playwright test`) runs them; `playwright.config.ts`'s `webServer` starts `pnpm serve:out`, so `pnpm build` has to run first (`pnpm build && pnpm test:e2e`). A spec opens the Startseite at `/wissensstadt`; `/` only redirects there. Not part of `pnpm check`: it needs the built `out/` directory and a browser, neither available to every check run. CI's `Check and build` job (`.github/workflows/ci.yml`) installs Chromium and runs the specs after `pnpm build`, and a failing spec fails the job.
 
 A locator that means one section of a page is scoped to that section, for example by its `data-slot`: labels such as "Rundgang starten" repeat across a page, and Playwright rejects a locator that matches several elements.
+
+### Specs for the fixture build
+
+Specs in `e2e/fixture-build/` run against an export of the fixture content directory, `e2e/__fixtures__/content/` ([Building another content directory](../content/content-layer.md#building-another-content-directory)). Put a spec there when its page has no released text yet, and add the fixture documents it needs.
+
+```bash
+pnpm build:fixture && pnpm test:e2e:fixture
+```
+
+`playwright.fixture.config.ts` runs only this folder, and `playwright.config.ts` skips it, because both builds write to `out/` and each set of specs fails against the other's export. CI runs the specs for the real content first, then builds the fixtures and runs these.

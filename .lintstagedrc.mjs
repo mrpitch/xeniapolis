@@ -13,7 +13,7 @@ const config = {
 	// Every staged .mdx, content and fixtures alike (content-layer.md): Prettier excludes
 	// *.mdx (.prettierignore), so ESLint and cspell are its only pre-commit checks.
 	// The source texts under docs/reference/xeniapolis-source/ are verbatim copies, old spelling
-	// included (issue #241), so cspell skips them; the content spellcheck covers src/content only.
+	// included (issue #241), so cspell skips them; `pnpm spellcheck` doesn't cover them either.
 	'*.mdx': (files) => {
 		const checked = files.filter((file) => !file.includes('docs/reference/xeniapolis-source/'))
 		if (checked.length === 0) return []

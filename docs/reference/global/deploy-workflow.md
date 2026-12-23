@@ -14,14 +14,14 @@ authoritative: true
 
 ## Jobs
 
-| Job             | Runs when                        | Does                                                                                                                                                     |
-| --------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `changes`       | always                           | Sets `cdk` and `site`. A push diffs `github.event.before..sha`; a dispatch maps the mode.                                                                |
-| `cdk`           | `cdk` is true                    | Runs the CDK tests, then `cdk deploy --all`.                                                                                                             |
-| `build`         | `site` is true                   | `pnpm build` (which ends in `pages:check`, `search:index`, `search:budget`, `search:check` and `export:flat-check`), then uploads `out/` as an artifact. |
-| `stack-outputs` | build passed, cdk passed/skipped | Reads `BucketName` and `DistributionId` from the `XeniapolisStack` outputs. Nothing is hardcoded.                                                        |
-| `publish`       | after `stack-outputs`            | Syncs to S3 and invalidates CloudFront.                                                                                                                  |
-| `failure`       | any job failed                   | Files a GitHub issue linking to the run.                                                                                                                 |
+| Job             | Runs when                        | Does                                                                                                                                                                                  |
+| --------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `changes`       | always                           | Sets `cdk` and `site`. A push diffs `github.event.before..sha`; a dispatch maps the mode.                                                                                             |
+| `cdk`           | `cdk` is true                    | Runs the CDK tests, then `cdk deploy --all`.                                                                                                                                          |
+| `build`         | `site` is true                   | `pnpm build` (which ends in `pages:check`, `search:index`, `search:budget`, `search:check` and `export:flat-check`), `pnpm export:content-check`, then uploads `out/` as an artifact. |
+| `stack-outputs` | build passed, cdk passed/skipped | Reads `BucketName` and `DistributionId` from the `XeniapolisStack` outputs. Nothing is hardcoded.                                                                                     |
+| `publish`       | after `stack-outputs`            | Syncs to S3 and invalidates CloudFront.                                                                                                                                               |
+| `failure`       | any job failed                   | Files a GitHub issue linking to the run.                                                                                                                                              |
 
 `site` is true when a push touches anything outside `cdk/`, `docs/`, `.github/`, `.epic-notes/` and root Markdown files. `cdk` is true when it touches `cdk/`. A push that touches neither deploys nothing.
 
@@ -38,6 +38,10 @@ The role to assume is the secret `AWS_DEPLOY_ROLE_ARN`. The repository variables
 ## Flat export
 
 The CloudFront Function serves clean URLs from flat files (`foo.html`). `pnpm export:flat-check` fails the build when `out/` holds a `foo/index.html`; only the root `index.html` may be called that.
+
+## Real content only
+
+A build with `CONTENT_DIR` set holds fixtures or unreleased texts ([Content layer](../content/content-layer.md#building-another-content-directory)). The root layout marks each of its pages with `<meta name="content-dir">`. `pnpm export:content-check` runs between the build and the upload and fails when a page has the mark, so `publish` never gets such an export. `scripts/export-content-check.test.ts` checks that the workflow keeps this order and that nothing else uploads an artifact.
 
 ## Redirects
 

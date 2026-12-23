@@ -103,16 +103,17 @@ A mode of `cdk` runs no `build`, so `stack-outputs` and `publish` are skipped. D
 
 ## Troubleshooting
 
-| Symptom                                                   | Cause and fix                                                                                                                          |
-| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `Missing env: <NAME>` in the `cdk` job                    | A repository variable is unset. Set it with `gh variable set` ([list](../reference/global/environment-variables.md)).                  |
-| `Not authorized to perform sts:AssumeRoleWithWebIdentity` | The run did not start from the ref in `DEPLOY_REPO_REF`, or `AWS_DEPLOY_ROLE_ARN` is wrong. Re-run from `main`.                        |
-| `EntityAlreadyExistsException` on the first deploy        | The role name is taken. Change `DEPLOY_ROLE_NAME` or remove the old role.                                                              |
-| The cert stack fails on the first deploy                  | `us-east-1` is not bootstrapped. Run the second `cdk bootstrap` above.                                                                 |
-| `stack-outputs` fails with a missing output               | `XeniapolisStack` has never deployed. Run the workflow in `cdk` or `full` mode.                                                        |
-| The `build` job fails in `export:flat-check`              | `out/` holds a `foo/index.html`. Only the root `index.html` may be called that ([Static export](../reference/react/static-export.md)). |
-| Moved addresses answer 404 right after a deploy           | The stacks deploy before the pages, so the redirects point at pages that are not published yet. Wait for the `publish` job to end.     |
-| A new site is slow to appear after the first deploy       | CloudFront needs 5 to 15 minutes to propagate.                                                                                         |
+| Symptom                                                   | Cause and fix                                                                                                                                           |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Missing env: <NAME>` in the `cdk` job                    | A repository variable is unset. Set it with `gh variable set` ([list](../reference/global/environment-variables.md)).                                   |
+| `Not authorized to perform sts:AssumeRoleWithWebIdentity` | The run did not start from the ref in `DEPLOY_REPO_REF`, or `AWS_DEPLOY_ROLE_ARN` is wrong. Re-run from `main`.                                         |
+| `EntityAlreadyExistsException` on the first deploy        | The role name is taken. Change `DEPLOY_ROLE_NAME` or remove the old role.                                                                               |
+| The cert stack fails on the first deploy                  | `us-east-1` is not bootstrapped. Run the second `cdk bootstrap` above.                                                                                  |
+| `stack-outputs` fails with a missing output               | `XeniapolisStack` has never deployed. Run the workflow in `cdk` or `full` mode.                                                                         |
+| The `build` job fails in `export:content-check`           | The export was built with `CONTENT_DIR` set. Remove it from the workflow ([Deploy workflow](../reference/global/deploy-workflow.md#real-content-only)). |
+| The `build` job fails in `export:flat-check`              | `out/` holds a `foo/index.html`. Only the root `index.html` may be called that ([Static export](../reference/react/static-export.md)).                  |
+| Moved addresses answer 404 right after a deploy           | The stacks deploy before the pages, so the redirects point at pages that are not published yet. Wait for the `publish` job to end.                      |
+| A new site is slow to appear after the first deploy       | CloudFront needs 5 to 15 minutes to propagate.                                                                                                          |
 
 ## See also
 
