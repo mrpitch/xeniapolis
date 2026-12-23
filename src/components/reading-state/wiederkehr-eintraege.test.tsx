@@ -8,8 +8,8 @@ import { createFakeStorage, recordVisit } from '@/lib/reading-state'
 
 import { buildWiederkehrEintraege } from './wiederkehr-eintraege'
 
-// Real Illustration registry IDs, not placeholders: a Lesezeichen renders an
-// `Illustration`, a fixed map keyed by the real places' folder names.
+// The real places' folder names, not placeholders: a Lesezeichen renders an
+// `Illustration`, a fixed map keyed by those names.
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
 const graph = buildContentGraph(path.join(fixturesDir, 'start-wiederkehr-valid'))
 
