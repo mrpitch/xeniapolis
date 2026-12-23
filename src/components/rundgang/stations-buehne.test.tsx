@@ -32,7 +32,7 @@ function render(stationId: string) {
 
 describe('StationsBuehne', () => {
 	it('names the Ort, shows its illustration and places it "aktuell" on the Mini-Stadtplan, with the Station\'s own lage', () => {
-		const html = render('rundgaenge/besuch-im-zentrum/station-mit-lage')
+		const html = render('wissensstadt/rundgaenge/besuch-im-zentrum/station-mit-lage')
 
 		expect(html).toContain('data-slot="stations-buehne"')
 		expect(html).toContain('VIERTEL 01')
@@ -45,21 +45,21 @@ describe('StationsBuehne', () => {
 	})
 
 	it('names the Zentrum instead of a Viertel number for a Station at the Zentrum', () => {
-		const html = render('rundgaenge/besuch-im-zentrum/station-am-zentrum')
+		const html = render('wissensstadt/rundgaenge/besuch-im-zentrum/station-am-zentrum')
 
 		expect(html).toContain('ZENTRUM')
 		expect(html).toContain('data-slot="mini-stadtplan"')
 	})
 
 	it('omits "Sie sind hier" when the Station at an Ort has no lage', () => {
-		const html = render('rundgaenge/besuch-im-zentrum/station-ohne-lage')
+		const html = render('wissensstadt/rundgaenge/besuch-im-zentrum/station-ohne-lage')
 
 		expect(html).toContain('data-slot="mini-stadtplan"')
 		expect(html).not.toContain('Sie sind hier')
 	})
 
 	it('shows the Rundgang illustration, the lage text and no Mini-Stadtplan or Ort label for a Station without an Ort', () => {
-		const html = render('rundgaenge/besuch-im-zentrum/station-ohne-ort-mit-lage')
+		const html = render('wissensstadt/rundgaenge/besuch-im-zentrum/station-ohne-ort-mit-lage')
 
 		expect(html).not.toContain('data-slot="mini-stadtplan"')
 		expect(html).not.toContain('VIERTEL')
@@ -70,7 +70,7 @@ describe('StationsBuehne', () => {
 	})
 
 	it('shows neither the Mini-Stadtplan, the Ort label nor "Sie sind hier" for a Station without an Ort or a lage', () => {
-		const html = render('rundgaenge/besuch-im-zentrum/station-ohne-ort-ohne-lage')
+		const html = render('wissensstadt/rundgaenge/besuch-im-zentrum/station-ohne-ort-ohne-lage')
 
 		expect(html).not.toContain('data-slot="mini-stadtplan"')
 		expect(html).not.toContain('VIERTEL')

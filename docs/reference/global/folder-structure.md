@@ -1,10 +1,10 @@
 ---
 type: reference
 title: Folder structure
-description: Where code lives under src/ (app, components, lib, content), how files are named, and when a concern in src/lib gets its own domain folder.
-tags: [architecture, folder-structure, conventions, components, lib]
+description: Where code lives under src/ (app, components, lib, content), which folder belongs to which Strang, how files are named, and when a concern in src/lib gets its own domain folder.
+tags: [architecture, folder-structure, conventions, components, lib, content, strang]
 status: stable
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-23
 authoritative: true
 ---
 
@@ -20,7 +20,11 @@ src/
 │   ├── pro-blocks/      shadcndesign Pro Blocks, one folder per block category
 │   ├── utils/           providers without markup of their own (theme-provider.tsx)
 │   └── <feature>/       project components by feature: layout/, viertel/, rundgang/ …
-├── content/             MDX content (ADR-0002)
+├── content/             MDX content (ADR-0002), one top folder per Strang (ADR-0007)
+│   ├── wissensstadt/               Städte des Wissens
+│   ├── atelier-fuer-innovationen/  Atelier für Innovationen, from issue #297 on
+│   ├── <seite>/                    shared Seiten: impressum/, datenschutz/, sitemap/
+│   └── menus/, site.json           Menus and site data
 └── lib/
     ├── styles/          globals.css, theme.css, variables-<theme>.css, pro-blocks.css, fonts/
     ├── utils/           pure functions, one per file
@@ -28,16 +32,29 @@ src/
     └── <domain>/        a concern with internals of its own, such as content/ for the content graph
 ```
 
+## Strang folders
+
+A document's top folder under `src/content/` decides its Strang and the start of its address ([ADR-0007](../../adr/adr-0007-two-straenge-under-one-brand.md)).
+
+| Folder in `src/content/`     | Strang                   | Address                      | Routes in `src/app/`                                                                            |
+| ---------------------------- | ------------------------ | ---------------------------- | ----------------------------------------------------------------------------------------------- |
+| `wissensstadt/`              | Städte des Wissens       | `/wissensstadt`              | `(site)/wissensstadt/`, the Station pages in `wissensstadt/`, and `[[...slug]]/` for the Seiten |
+| `atelier-fuer-innovationen/` | Atelier für Innovationen | `/atelier-fuer-innovationen` | `[[...slug]]/`; dedicated routes, when issue #297 needs them, go outside `(site)/`              |
+| any other folder             | shared                   | `/<folder>`                  | `[[...slug]]/`                                                                                  |
+
+- `src/app/(site)/layout.tsx` gives every route in the group the header of the Wissensstadt, so only routes of that Strang go there. A Station page has the Rundgang-Leiste instead of the header and sits outside the group.
+- The areas of the Wissensstadt (`stadt/`, `leitthema/`, `themen/`, `rundgaenge/`, `bibliothek/`, `chronik/`, `mitwirkende/`) sit inside `wissensstadt/`. The build rejects them at the top of `src/content/`. What goes in each: [Content layer](../content/content-layer.md#content-types).
+
 ## cdk/
 
-`cdk/` holds the AWS CDK app that defines the hosting (issue #4). It is a separate pnpm package with its own `package.json`, lockfile and `pnpm-workspace.yaml`, independent of the Next.js app's dependency tree. The root ESLint config, `tsconfig.json` and `vitest.config.mts` exclude it, so `pnpm check` does not cover it. Its own `pnpm typecheck` and `pnpm test` run in the `cdk` job of the CI workflow. See `cdk/README.md`.
+`cdk/` holds the AWS CDK app that defines the hosting (issue #4). It is a separate pnpm package with its own `package.json`, lockfile and `pnpm-workspace.yaml`, independent of the Next.js app's dependency tree. The root ESLint config, `tsconfig.json` and `vitest.config.mts` exclude it, so `pnpm check` does not cover it. One file is shared: `scripts/pages-check.mts` imports `cdk/lib/url-function.ts` for the redirect rules, so that file must stay free of imports. Its own `pnpm typecheck` and `pnpm test` run in the `cdk` job of the CI workflow. See `cdk/README.md`.
 
-| Path                   | Contents                                                      |
-| ---------------------- | ------------------------------------------------------------- |
-| `cdk/bin/cdk.ts`       | App entry point, instantiates both stacks                     |
-| `cdk/lib/`             | `cert-stack.ts`, `cdk-stack.ts` (the main stack), `config.ts` |
-| `cdk/test/`            | Jest tests against the synthesized templates                  |
-| `cdk/.env.cdk.example` | Every environment variable; the real `.env.cdk` is gitignored |
+| Path                   | Contents                                                                                                   |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `cdk/bin/cdk.ts`       | App entry point, instantiates both stacks                                                                  |
+| `cdk/lib/`             | `cert-stack.ts`, `cdk-stack.ts` (the main stack), `url-function.ts` (the CloudFront Function), `config.ts` |
+| `cdk/test/`            | Jest tests against the synthesized templates and the CloudFront Function                                   |
+| `cdk/.env.cdk.example` | Every environment variable; the real `.env.cdk` is gitignored                                              |
 
 ## Files
 

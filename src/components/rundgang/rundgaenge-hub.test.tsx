@@ -20,8 +20,8 @@ vi.mock('@/lib/content', async (importOriginal) => ({
 const { RundgaengeHub } = await import('./rundgaenge-hub')
 
 async function render() {
-	const seite = graph.getSeite('')
-	if (!seite) throw new Error('fixture missing the root Seite')
+	const seite = graph.getSeite('wissensstadt')
+	if (!seite) throw new Error('fixture missing the front page')
 	return renderToStaticMarkup(await RundgaengeHub({ seite }))
 }
 
@@ -59,7 +59,7 @@ describe('RundgaengeHub', () => {
 	})
 
 	it('links the "Zu den Dossiers" Banner to the Bibliothek\'s Dossiers tab, by the graph\'s URL (issue #189)', async () => {
-		const bibliothek = graph.getSeite('bibliothek')
+		const bibliothek = graph.getSeite('wissensstadt/bibliothek')
 		if (!bibliothek) throw new Error('fixture missing bibliothek')
 
 		const html = await render()

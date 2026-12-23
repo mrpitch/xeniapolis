@@ -27,7 +27,7 @@ async function render(eintragId: string) {
 
 describe('DossierEintragDetail', () => {
 	it('shows the eyebrow with its Dossier title, title, Quelle lead, typ Badge and minutes', async () => {
-		const html = await render('bibliothek/dossiers/vollstaendig/erster-eintrag')
+		const html = await render('wissensstadt/bibliothek/dossiers/vollstaendig/erster-eintrag')
 
 		expect(html).toContain('Dossier-Eintrag 01 · Vollständiges Dossier')
 		expect(html).toContain('Erster Eintrag')
@@ -37,7 +37,7 @@ describe('DossierEintragDetail', () => {
 	})
 
 	it('omits the Quelle lead and the minutes when an Eintrag sets neither', async () => {
-		const html = await render('bibliothek/dossiers/vollstaendig/zweiter-eintrag')
+		const html = await render('wissensstadt/bibliothek/dossiers/vollstaendig/zweiter-eintrag')
 
 		expect(html).toContain('Zweiter Eintrag')
 		expect(html).not.toContain('Quelle:')
@@ -45,8 +45,8 @@ describe('DossierEintragDetail', () => {
 	})
 
 	it("links the right rail card back to the Eintrag's own Dossier (issue #230)", async () => {
-		const html = await render('bibliothek/dossiers/vollstaendig/erster-eintrag')
-		const dossier = graph.getDossier('bibliothek/dossiers/vollstaendig')
+		const html = await render('wissensstadt/bibliothek/dossiers/vollstaendig/erster-eintrag')
+		const dossier = graph.getDossier('wissensstadt/bibliothek/dossiers/vollstaendig')
 
 		expect(html).toContain('data-slot="inhaltsseite-right-rail"')
 		expect(html).toContain('Zum Dossier')
@@ -55,8 +55,8 @@ describe('DossierEintragDetail', () => {
 	})
 
 	it('walks breadcrumbs up to its own Dossier, not another one', async () => {
-		const html = await render('bibliothek/dossiers/schlicht/einziger-eintrag')
-		const dossier = graph.getDossier('bibliothek/dossiers/schlicht')
+		const html = await render('wissensstadt/bibliothek/dossiers/schlicht/einziger-eintrag')
+		const dossier = graph.getDossier('wissensstadt/bibliothek/dossiers/schlicht')
 
 		expect(html).toContain(`href="${dossier!.url}"`)
 		expect(html).not.toContain('Vollständiges Dossier')

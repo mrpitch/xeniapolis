@@ -11,8 +11,8 @@ import { Lesezeichen } from './lesezeichen'
 
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
 const graph = buildContentGraph(path.join(fixturesDir, 'rundgaenge-valid'))
-const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
-if (!rundgang) throw new Error('fixture missing rundgaenge/besuch-im-zentrum')
+const rundgang = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
+if (!rundgang) throw new Error('fixture missing wissensstadt/rundgaenge/besuch-im-zentrum')
 const [station] = graph.getStationenByRundgang(rundgang.id)
 if (!station) throw new Error('fixture missing a Station')
 

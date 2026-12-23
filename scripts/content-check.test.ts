@@ -38,7 +38,7 @@ describe('content:check', () => {
 			expect(execError.status).not.toBe(0)
 			expect(execError.stderr).toContain(path.join('aufsaetze', 'publiziert', 'index.mdx'))
 			expect(execError.stderr).toContain('viertelId')
-			expect(execError.stderr).toContain(path.join('stadt', 'entwurf', 'index.mdx'))
+			expect(execError.stderr).toContain(path.join('wissensstadt', 'stadt', 'entwurf', 'index.mdx'))
 		}
 	})
 

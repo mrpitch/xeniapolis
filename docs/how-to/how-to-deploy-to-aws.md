@@ -4,7 +4,7 @@ title: How to deploy to AWS
 description: Set up the repository variables and the role secret once, then deploy the static export and the CDK stacks with the Deploy workflow, on a push to main or by hand in next, cdk or full mode.
 tags: [deploy, aws, cdk, cloudfront, s3, github-actions, oidc]
 status: stable
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-23
 ---
 
 # How to deploy to AWS
@@ -99,7 +99,7 @@ A mode of `cdk` runs no `build`, so `stack-outputs` and `publish` are skipped. D
 
 1. Watch the run: `gh run watch`. Every job is green or skipped.
 2. The `publish` log lists the paths it invalidated. An asset-only change still invalidates `/pagefind/*`.
-3. Open `https://atelier-fuer-innovationen.mrpitch.rocks/` and one inner page without a trailing slash. Both load.
+3. Open `https://atelier-fuer-innovationen.mrpitch.rocks/` and one inner page without a trailing slash. `/` leads to `/wissensstadt`, and both pages load.
 
 ## Troubleshooting
 
@@ -111,6 +111,7 @@ A mode of `cdk` runs no `build`, so `stack-outputs` and `publish` are skipped. D
 | The cert stack fails on the first deploy                  | `us-east-1` is not bootstrapped. Run the second `cdk bootstrap` above.                                                                 |
 | `stack-outputs` fails with a missing output               | `XeniapolisStack` has never deployed. Run the workflow in `cdk` or `full` mode.                                                        |
 | The `build` job fails in `export:flat-check`              | `out/` holds a `foo/index.html`. Only the root `index.html` may be called that ([Static export](../reference/react/static-export.md)). |
+| Moved addresses answer 404 right after a deploy           | The stacks deploy before the pages, so the redirects point at pages that are not published yet. Wait for the `publish` job to end.     |
 | A new site is slow to appear after the first deploy       | CloudFront needs 5 to 15 minutes to propagate.                                                                                         |
 
 ## See also

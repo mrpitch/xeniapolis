@@ -5,8 +5,8 @@
 			"source": "/ins/aufstz01.html",
 			"status": "excluded",
 			"sourceFile": null,
-			"target": { "kind": "aufsatz", "id": "bibliothek/aufsaetze/beispiel" },
-			"viertel": "stadt/wertschoepfung",
+			"target": { "kind": "aufsatz", "id": "wissensstadt/bibliothek/aufsaetze/beispiel" },
+			"viertel": "wissensstadt/stadt/wertschoepfung",
 			"note": "Außerhalb von #170, trotzdem mit Ziel.",
 			"unclear": null
 		}

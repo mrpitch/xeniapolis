@@ -1,4 +1,7 @@
 [
-	{ "label": "Entdecken", "entries": [{ "id": "stadt" }, { "id": "leitthema/ein-kapitel" }] },
-	{ "label": "Projekt", "entries": [{ "id": "idee" }] }
+	{
+		"label": "Entdecken",
+		"entries": [{ "id": "wissensstadt/stadt" }, { "id": "wissensstadt/leitthema/ein-kapitel" }]
+	},
+	{ "label": "Projekt", "entries": [{ "id": "wissensstadt/idee" }] }
 ]

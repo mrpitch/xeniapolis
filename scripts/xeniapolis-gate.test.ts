@@ -66,7 +66,7 @@ describe('xeniapolis:check', () => {
 		)
 
 		expect(result.status).not.toBe(0)
-		expect(result.stderr).toContain('bibliothek/aufsaetze/beispiel')
+		expect(result.stderr).toContain('wissensstadt/bibliothek/aufsaetze/beispiel')
 	})
 
 	it('exits non-zero and names the target when an excluded page with a target was written', () => {
@@ -77,11 +77,11 @@ describe('xeniapolis:check', () => {
 		)
 
 		expect(result.status).not.toBe(0)
-		expect(result.stderr).toContain('bibliothek/aufsaetze/beispiel')
+		expect(result.stderr).toContain('wissensstadt/bibliothek/aufsaetze/beispiel')
 		expect(result.stderr).toContain('excluded')
 	})
 
-	it('exits non-zero for a deferred Mosaik Seite (bibliothek/mosaik-register), no longer out of scope (issue #239)', () => {
+	it('exits non-zero for a deferred Mosaik Seite (wissensstadt/bibliothek/mosaik-register), no longer out of scope (issue #239)', () => {
 		const result = runGate(
 			path.join(fixtures, 'mosaik-seite/content'),
 			path.join(fixtures, 'mosaik-seite/xeniapolis-import-mapping.json'),
@@ -91,7 +91,7 @@ describe('xeniapolis:check', () => {
 		expect(result.status).not.toBe(0)
 		expect(result.stderr).toContain('/pot/reg0.html: deferred')
 		expect(result.stderr).toContain(
-			'bibliothek/mosaik-register: deferred page is written into the content tree',
+			'wissensstadt/bibliothek/mosaik-register: deferred page is written into the content tree',
 		)
 	})
 
@@ -105,7 +105,7 @@ describe('xeniapolis:check', () => {
 		expect(result.status).not.toBe(0)
 		expect(result.stderr).toContain('/pot/msk01.html: deferred')
 		expect(result.stderr).toContain(
-			'bibliothek/mosaik-bausteine/beispiel: deferred page is written into the content tree',
+			'wissensstadt/bibliothek/mosaik-bausteine/beispiel: deferred page is written into the content tree',
 		)
 	})
 
@@ -128,7 +128,9 @@ describe('xeniapolis:check', () => {
 		)
 
 		expect(result.status).not.toBe(0)
-		expect(result.stderr).toContain('beispiel: migrated target still holds Platzhalter text')
+		expect(result.stderr).toContain(
+			'wissensstadt/beispiel: migrated target still holds Platzhalter text',
+		)
 	})
 
 	it('exits non-zero when the source-text gate reports a gap with no unclear exception (issue #239)', () => {
@@ -165,7 +167,9 @@ describe('xeniapolis:check', () => {
 		)
 
 		expect(result.status).not.toBe(0)
-		expect(result.stderr).toContain('/q/beispiel.html → beispiel: source-text gate reports a gap')
+		expect(result.stderr).toContain(
+			'/q/beispiel.html → wissensstadt/beispiel: source-text gate reports a gap',
+		)
 		const report = fs.readFileSync(sourceReportFile, 'utf8')
 		// The Treffer lists the sentence no note names, the Ausnahme list stays empty.
 		expect(report).toMatch(/## Treffer\n\n- `\/q\/beispiel.html`[^\n]*1 ohne Ausnahme/)
@@ -184,11 +188,11 @@ describe('xeniapolis:check', () => {
 
 		expect(result.status, result.stderr).toBe(0)
 		const report = fs.readFileSync(reportFile, 'utf8')
-		expect(report).toContain('entwurf-seite')
+		expect(report).toContain('wissensstadt/entwurf-seite')
 		expect(report).toContain('steckbrief.prozessansatz')
 		expect(report).toContain('description')
 		expect(report).toContain('./bild.gif')
-		expect(report).not.toMatch(/^- `\/`/m)
+		expect(report).not.toMatch(/^- `wissensstadt`/m)
 	})
 
 	it('lists a page that leaves a required field empty, apart from a Platzhalter field', () => {
@@ -202,7 +206,9 @@ describe('xeniapolis:check', () => {
 
 		expect(result.status, result.stderr).toBe(0)
 		const report = fs.readFileSync(reportFile, 'utf8')
-		expect(report).toMatch(/^- `leere-felder` \(seite\)\n {2}- missing field: `description`/m)
+		expect(report).toMatch(
+			/^- `wissensstadt\/leere-felder` \(seite\)\n {2}- missing field: `description`/m,
+		)
 		expect(report).toContain('- Platzhalter field: `description`')
 	})
 

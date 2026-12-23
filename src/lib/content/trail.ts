@@ -1,4 +1,5 @@
-import { parentId } from './locations'
+import { parentId, strangOfId } from './locations'
+import type { Navigation } from './navigation'
 import { toLink } from './presentation'
 import type { ContentDocument, ContentSet, NavigationLink, ThemenOrt } from './types'
 
@@ -53,12 +54,14 @@ function ortsleisteThemenOrder(set: ContentSet): ContentSet['thema'] {
 	})
 }
 
-// `entries` is every published document, one list across the types; `siblingsOf`
-// is Navigation's own sibling sequence for a Seite (navigation.ts).
+// `entries` is every published document, one list across the types;
+// `getSiblings` and `getFrontPage` are Navigation's own sibling sequence for a
+// Seite and front page of a Strang (navigation.ts).
 //
-// Previous/next walk a sequence per type: Seiten their Navigation siblings;
-// Viertel their stadt/meta.json number order; Rundgänge their own
-// rundgaenge/meta.json order (issue #116); Kapitel all Kapitel in number
+// Previous/next walk a sequence per type: Seiten their Navigation siblings
+// within their Strang, a front page excluded;
+// Viertel their wissensstadt/stadt/meta.json number order; Rundgänge their own
+// wissensstadt/rundgaenge/meta.json order (issue #116); Kapitel all Kapitel in number
 // order; Abschnitte every Abschnitt in Kapitel number order, crossing from
 // the last of one Kapitel to the first of the next; Stationen only their own
 // Rundgang's; Themen their own Ortsleiste order (issue #124, above);
@@ -68,7 +71,7 @@ function ortsleisteThemenOrder(set: ContentSet): ContentSet['thema'] {
 // the natural, alphabetical-by-path order `loadDocuments` reads them in —
 // an Aufsatz carries no `number` of its own to sort by (issue #183's own
 // "← Vorheriger Aufsatz"/"Nächster Aufsatz →" buttons walk this). Dossiers
-// walk their resolved `number` order (bibliothek/dossiers/meta.json, issue
+// walk their resolved `number` order (wissensstadt/bibliothek/dossiers/meta.json, issue
 // #184) — the Ortsleiste's "Xenia in Telepolis ’95 →" button on a Dossier
 // page walks this. Dossier-Einträge only their own Dossier's, the same split
 // Stationen make for their own Rundgang (issue #230). The Zentrum and every
@@ -77,7 +80,7 @@ function ortsleisteThemenOrder(set: ContentSet): ContentSet['thema'] {
 export function buildTrail(
 	set: ContentSet,
 	entries: readonly ContentDocument[],
-	siblingsOf: (seiteId: string) => readonly NavigationLink[] | undefined,
+	{ getSiblings, getFrontPage }: Pick<Navigation, 'getSiblings' | 'getFrontPage'>,
 ): Trail {
 	const byId = new Map(entries.map((entry) => [entry.document.id, entry]))
 
@@ -108,15 +111,16 @@ export function buildTrail(
 	}
 
 	function sequenceFor(id: string): readonly NavigationLink[] | undefined {
-		return byId.get(id)?.kind === 'seite' ? siblingsOf(id) : sequenceById.get(id)
+		return byId.get(id)?.kind === 'seite' ? getSiblings(id) : sequenceById.get(id)
 	}
 
 	// Walks up through hidden or folder-only ancestors (a Draft Seite, the
-	// bibliothek/aufsaetze folder) to the next published document.
-	function trailFor(id: string | undefined): NavigationLink[] {
-		if (id === undefined) return []
+	// wissensstadt/bibliothek/aufsaetze folder) to the next published document, and ends at
+	// the front page, which every trail starts with.
+	function trailFor(id: string | undefined, frontPage: NavigationLink): NavigationLink[] {
+		if (id === undefined || id === frontPage.id) return [frontPage]
 		const entry = byId.get(id)
-		const above = trailFor(entry ? logicalParent(entry) : parentId(id))
+		const above = trailFor(entry ? logicalParent(entry) : parentId(id), frontPage)
 		return entry ? [...above, toLink(entry.document)] : above
 	}
 
@@ -128,7 +132,7 @@ export function buildTrail(
 
 	return {
 		getBreadcrumbs(id) {
-			return byId.has(id) ? trailFor(id) : []
+			return byId.has(id) ? trailFor(id, getFrontPage(strangOfId(id))) : []
 		},
 		getPrevious(id) {
 			return neighbour(id, -1)

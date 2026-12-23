@@ -77,7 +77,9 @@ describe('xeniapolis:check source-text gate', () => {
 		const { result, sourceReport } = runGate('hit', path.join(fixtures, 'hit/old-repo'))
 
 		expect(result.status).not.toBe(0)
-		expect(result.stderr).toContain('/q/hit.html → beispiel-hit: source-text gate reports a gap')
+		expect(result.stderr).toContain(
+			'/q/hit.html → wissensstadt/beispiel-hit: source-text gate reports a gap',
+		)
 		expect(sourceReport).not.toBeNull()
 		expect(sourceReport).toMatch(/## Treffer\n\n- `\/q\/hit.html`/)
 		expect(sourceReport).toContain('Zweiter Satz fehlt im Ziel.')

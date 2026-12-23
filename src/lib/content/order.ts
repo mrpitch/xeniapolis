@@ -8,7 +8,7 @@ export interface Meta {
 }
 
 // The one strict order reconciliation behind every order file (issue #26):
-// Seite Navigation, the Viertel order (stadt/meta.json), a Kapitel's
+// Seite Navigation, the Viertel order (wissensstadt/stadt/meta.json), a Kapitel's
 // Abschnitt order and a Rundgang's Station order. Every listed ID must match
 // an actual document, and every actual document must be listed exactly once;
 // anything else throws naming the meta.json file and the ID. `label` names

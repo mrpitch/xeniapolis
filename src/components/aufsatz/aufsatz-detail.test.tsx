@@ -28,7 +28,7 @@ async function render(aufsatzId: string) {
 
 describe('AufsatzDetail', () => {
 	it('shows the eyebrow with jahr, the title, the author byline and the right rail cards', async () => {
-		const html = await render('bibliothek/aufsaetze/vollstaendig')
+		const html = await render('wissensstadt/bibliothek/aufsaetze/vollstaendig')
 
 		expect(html).toContain('Aufsatz · 1995 · ca. 1 Min. · Viertel 01 Kontexte')
 		expect(html).toMatch(/<h1[^>]*>Städte des Wissens<\/h1>/)
@@ -39,11 +39,11 @@ describe('AufsatzDetail', () => {
 		expect(html).toContain('Zum Aufsatz')
 		expect(html).toContain('Viertel 01 · Kontexte')
 		expect(html).toContain('Hier ist der Aufsatz verortet')
-		expect(html).toContain(`href="${graph.getViertel('stadt/kontexte')!.url}"`)
+		expect(html).toContain(`href="${graph.getViertel('wissensstadt/stadt/kontexte')!.url}"`)
 		expect(html).toContain('Cities of Knowledge')
 		expect(html).toContain('Englische Fassung')
 		expect(html).toContain(
-			`href="${graph.getAufsatz('bibliothek/aufsaetze/englische-fassung')!.url}"`,
+			`href="${graph.getAufsatz('wissensstadt/bibliothek/aufsaetze/englische-fassung')!.url}"`,
 		)
 		expect(html).toContain('Im Original')
 		expect(html).toContain('xeniapolis.de/ins/aufstz05.html')
@@ -51,11 +51,11 @@ describe('AufsatzDetail', () => {
 	})
 
 	it('lists the body\'s H2 headings as jump links in the "Inhalt" rail, in order', async () => {
-		const html = await render('bibliothek/aufsaetze/vollstaendig')
+		const html = await render('wissensstadt/bibliothek/aufsaetze/vollstaendig')
 
 		expect(html).toContain('data-slot="inhaltsseite-left-rail"')
 		expect(html).toContain('Inhalt')
-		const aufsatz = graph.getAufsatz('bibliothek/aufsaetze/vollstaendig')!
+		const aufsatz = graph.getAufsatz('wissensstadt/bibliothek/aufsaetze/vollstaendig')!
 		expect(aufsatz.toc).toEqual([
 			{
 				id: 'schauen-lernen-und-phantasie-entwickeln',
@@ -68,7 +68,7 @@ describe('AufsatzDetail', () => {
 	})
 
 	it('omits the jahr segment, the author byline, the "Inhalt" rail (no reserved track) and the English/Original cards when unset', async () => {
-		const html = await render('bibliothek/aufsaetze/schlicht')
+		const html = await render('wissensstadt/bibliothek/aufsaetze/schlicht')
 
 		expect(html).toContain('Aufsatz · ca. 1 Min. · Viertel 01 Kontexte')
 		expect(html).not.toContain('Aufsatz · 1995')

@@ -2,8 +2,9 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import type { ContentGraph } from '@/lib/content'
 import { buildContentGraph } from '@/lib/content'
 
 const pathname = vi.hoisted(() => ({ current: '/' }))
@@ -14,18 +15,74 @@ vi.mock('next/navigation', () => ({
 
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
 const fixtureGraph = buildContentGraph(path.join(fixturesDir, 'footer-valid'))
+const straengeGraph = buildContentGraph(path.join(fixturesDir, 'straenge'))
+const current = vi.hoisted(() => ({ graph: undefined as ContentGraph | undefined }))
 
 vi.mock('@/lib/content', async (importOriginal) => ({
 	...(await importOriginal<typeof import('@/lib/content')>()),
-	contentGraph: () => fixtureGraph,
+	contentGraph: () => current.graph ?? fixtureGraph,
 }))
 
 const { SiteShell } = await import('./site-shell')
 
 describe('SiteShell', () => {
+	afterEach(() => {
+		current.graph = undefined
+	})
+
+	it.each([
+		{
+			page: 'a page of the Atelier',
+			documentId: 'atelier-fuer-innovationen/ein-werk',
+			tagline: 'Atelier-Tagline',
+			homeUrl: '/atelier-fuer-innovationen',
+			menuUrl: '/atelier-fuer-innovationen/ein-werk',
+		},
+		{
+			page: 'a page of the Wissensstadt',
+			documentId: 'wissensstadt/zweite-seite',
+			tagline: 'Test-Tagline',
+			homeUrl: '/wissensstadt',
+			menuUrl: '/wissensstadt/eine-seite',
+		},
+		{
+			page: 'a shared page',
+			documentId: 'impressum',
+			tagline: 'Test-Tagline',
+			homeUrl: '/wissensstadt',
+			menuUrl: '/wissensstadt/eine-seite',
+		},
+	])(
+		'shows tagline, logo link and header Menu of the Strang on $page',
+		({ documentId, tagline, homeUrl, menuUrl }) => {
+			current.graph = straengeGraph
+
+			const html = renderToStaticMarkup(
+				<SiteShell documentId={documentId}>
+					<main>content</main>
+				</SiteShell>,
+			)
+			const wortmarken = [...html.matchAll(/<a[^>]*data-slot="wortmarke".*?<\/a>/g)].map(
+				(match) => match[0],
+			)
+			const menus = [...html.matchAll(/<nav[^>]*aria-label="Hauptnavigation".*?<\/nav>/g)].map(
+				(match) => [...match[0].matchAll(/href="([^"]*)"/g)].map((link) => link[1]),
+			)
+
+			// Desktop header, mobile header and footer.
+			expect(wortmarken).toHaveLength(3)
+			for (const wortmarke of wortmarken) {
+				expect(wortmarke).toContain(`href="${homeUrl}"`)
+				expect(wortmarke).toContain(`>${tagline}<`)
+			}
+			// Desktop header and mobile panel.
+			expect(menus).toEqual([[menuUrl], [menuUrl]])
+		},
+	)
+
 	it('wraps its children with the site Header and Footer, in that order', () => {
 		const html = renderToStaticMarkup(
-			<SiteShell>
+			<SiteShell documentId={undefined}>
 				<main data-testid="page-content">content</main>
 			</SiteShell>,
 		)
@@ -41,7 +98,7 @@ describe('SiteShell', () => {
 
 	it('shows the Werkzeugleiste and its Darstellung trigger in both the desktop and the mobile header', () => {
 		const html = renderToStaticMarkup(
-			<SiteShell>
+			<SiteShell documentId={undefined}>
 				<main>content</main>
 			</SiteShell>,
 		)
@@ -52,7 +109,7 @@ describe('SiteShell', () => {
 
 	it('links the Werkzeugleiste GitHub icon, the mobile panel fallback and the footer text link to the same repository address, each opening in a new tab', () => {
 		const html = renderToStaticMarkup(
-			<SiteShell>
+			<SiteShell documentId={undefined}>
 				<main>content</main>
 			</SiteShell>,
 		)

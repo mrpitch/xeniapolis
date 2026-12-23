@@ -14,7 +14,7 @@ import { expect, test } from 'playwright/test'
 test('Escape closes the dialog and returns focus to the Suche button that opened it', async ({
 	page,
 }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	const trigger = page.getByRole('button', { name: 'Suche öffnen' })
 	await trigger.click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
@@ -29,7 +29,7 @@ test('Escape closes the dialog and returns focus to the Suche button that opened
 test('Escape returns focus to the Suche button even when the Ctrl/Cmd+K shortcut opened it', async ({
 	page,
 }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.keyboard.press('ControlOrMeta+k')
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 	await expect(dialog).toBeVisible()
@@ -45,7 +45,7 @@ test('Escape returns focus to the Suche button even when the Ctrl/Cmd+K shortcut
 test('traps Tab inside the dialog: input, Leeren, Mehr anzeigen, then back to the input', async ({
 	page,
 }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 	const input = dialog.getByRole('combobox')
@@ -68,7 +68,7 @@ test('below 640, traps Tab through Schließen too: input, Leeren, Mehr anzeigen,
 	page,
 }) => {
 	await page.setViewportSize({ width: 390, height: 844 })
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 	const input = dialog.getByRole('combobox')
@@ -91,7 +91,7 @@ test('below 640, traps Tab through Schließen too: input, Leeren, Mehr anzeigen,
 })
 
 test('opens from the "/" shortcut when no field has focus', async ({ page }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 	await expect(dialog).not.toBeVisible()
 
@@ -104,7 +104,7 @@ test('opens from the "/" shortcut when no field has focus', async ({ page }) => 
 test('arrow keys move the active option and Enter opens it, with no pointer involved', async ({
 	page,
 }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.keyboard.press('ControlOrMeta+k')
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 	const input = dialog.getByRole('combobox')
@@ -128,7 +128,7 @@ test('arrow keys move the active option and Enter opens it, with no pointer invo
 test('result rows are not tab stops: arrow keys move aria-activedescendant while focus stays in the field', async ({
 	page,
 }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 	const input = dialog.getByRole('combobox')
@@ -148,7 +148,7 @@ test('result rows are not tab stops: arrow keys move aria-activedescendant while
 test('exposes roles and accessible names for the field, the list and the live region', async ({
 	page,
 }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 
@@ -169,7 +169,7 @@ test('exposes roles and accessible names for the field, the list and the live re
 })
 
 test('announces the result count and the empty state through the live region', async ({ page }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 	const status = dialog.getByRole('status')
@@ -186,7 +186,7 @@ test('the dialog animates by default, so the reduced-motion 0s below is a real o
 	page,
 }) => {
 	await page.emulateMedia({ reducedMotion: 'no-preference' })
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 	await expect(dialog).toBeVisible()
@@ -196,7 +196,7 @@ test('the dialog animates by default, so the reduced-motion 0s below is a real o
 
 test('opens and closes with no animation under prefers-reduced-motion', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' })
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
@@ -213,7 +213,7 @@ test('opens and closes with no animation under prefers-reduced-motion', async ({
 
 test('holds its layout at 390 with the on-screen keyboard open', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 })
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 	await expect(dialog).toBeVisible()
@@ -268,7 +268,7 @@ async function srgbOf(
 for (const colorScheme of ['light', 'dark'] as const) {
 	test(`meets WCAG AA text contrast in ${colorScheme} mode`, async ({ page }) => {
 		await page.emulateMedia({ colorScheme })
-		await page.goto('/')
+		await page.goto('/wissensstadt')
 		await page.getByRole('button', { name: 'Suche öffnen' }).click()
 		const dialog = page.getByRole('dialog', { name: 'Suche' })
 		await dialog.getByRole('combobox').fill('Begegnung')
@@ -315,7 +315,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 test('result option names carry type, place and title without leaking Pagefind meta syntax', async ({
 	page,
 }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 	await dialog.getByRole('combobox').fill('Inszenierung')
@@ -374,7 +374,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			page,
 		}) => {
 			await page.emulateMedia({ colorScheme })
-			await page.goto('/')
+			await page.goto('/wissensstadt')
 			await page.getByRole('button', { name: 'Suche öffnen' }).click()
 			const dialog = page.getByRole('dialog', { name: 'Suche' })
 			const input = dialog.getByRole('combobox')
@@ -402,7 +402,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 test('the accessibility tree of the open dialog matches the intended structure', async ({
 	page,
 }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 	await dialog.getByRole('combobox').fill('Inszenierung')

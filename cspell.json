@@ -10,7 +10,7 @@
 	"allowCompoundWords": true,
 	"overrides": [
 		{
-			"filename": "src/content/bibliothek/aufsaetze/cities-of-knowledge/index.mdx",
+			"filename": "src/content/wissensstadt/bibliothek/aufsaetze/cities-of-knowledge/index.mdx",
 			"language": "en,de"
 		}
 	],
@@ -66,13 +66,19 @@
 		// lowercase like every other one here.
 		"veranstalter",
 		"anlass",
-		// Frontmatter keys of a Person (mitwirkende/<slug>/), lowercase like every
+		// Frontmatter keys of a Person (wissensstadt/mitwirkende/<slug>/), lowercase like every
 		// other one here.
 		"gruppe",
 		"aufgabe",
 		// A frontmatter key (issue #129), lowercase like every other one here;
 		// first used in real content by issue #187's Chronik Seitenkopf.
 		"intro",
+		// A frontmatter key of a Station, lowercase like every other one here.
+		"lage",
+		// Placeholder words of the fixtures, which the commit hook checks and
+		// `spellcheck` doesn't.
+		"Testfixture",
+		"Testintro",
 		// Proper nouns (PRODUCT.md).
 		"Xenia",
 		"Xeniapolis",

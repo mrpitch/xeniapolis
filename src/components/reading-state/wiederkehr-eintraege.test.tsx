@@ -8,13 +8,13 @@ import { createFakeStorage, recordVisit } from '@/lib/reading-state'
 
 import { buildWiederkehrEintraege } from './wiederkehr-eintraege'
 
-// Real Illustration registry IDs, not placeholders: a Lesezeichen renders an
-// `Illustration`, a fixed map keyed by the real site's own IDs.
+// The real places' folder names, not placeholders: a Lesezeichen renders an
+// `Illustration`, a fixed map keyed by those names.
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
 const graph = buildContentGraph(path.join(fixturesDir, 'start-wiederkehr-valid'))
 
-const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
-if (!rundgang) throw new Error('fixture missing rundgaenge/besuch-im-zentrum')
+const rundgang = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
+if (!rundgang) throw new Error('fixture missing wissensstadt/rundgaenge/besuch-im-zentrum')
 const stationen = graph.getStationenByRundgang(rundgang.id)
 const [stationA, stationB, stationC] = stationen
 if (!stationA || !stationB || !stationC) throw new Error('fixture missing Stationen')
@@ -43,6 +43,14 @@ describe('buildWiederkehrEintraege', () => {
 
 	it('is empty without any visit', () => {
 		expect(buildWiederkehrEintraege(createFakeStorage(), daten)).toEqual([])
+	})
+
+	it('is empty when every visited document ID is unknown', () => {
+		const storage = createFakeStorage()
+		recordVisit(storage, `${rundgang.id}/entfernte-station`)
+		recordVisit(storage, 'wissensstadt/leitthema/entferntes-kapitel')
+
+		expect(buildWiederkehrEintraege(storage, daten)).toEqual([])
 	})
 
 	it('builds an Eintrag for a started Rundgang, resuming at the next unread Station', () => {
