@@ -27,6 +27,7 @@ import { ThemaDetail } from '@/components/thema/thema-detail'
 import { ThemenHub } from '@/components/thema/themen-hub'
 import { ViertelDetail } from '@/components/viertel/viertel-detail'
 import { WerkDetail } from '@/components/werk/werk-detail'
+import { WerkgeschichteDetail } from '@/components/werkgeschichte/werkgeschichte-detail'
 import { ZentrumDetail } from '@/components/zentrum/zentrum-detail'
 import type { Seite } from '@/lib/content'
 import {
@@ -35,6 +36,7 @@ import {
 	SITEMAP_SEITE_ID,
 	urlFromSegments,
 	urlSegments,
+	WERKGESCHICHTE_ID,
 } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { pagefindMeta } from '@/lib/search'
@@ -179,6 +181,17 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 			<SiteShell documentId={seite.id}>
 				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
 					<MitwirkendeDetail seite={seite} locale={locale} />
+				</main>
+			</SiteShell>
+		)
+	}
+
+	// The Werkgeschichte (issue #321) has its own layout: the timeline over every Werk.
+	if (seite.id === WERKGESCHICHTE_ID) {
+		return (
+			<SiteShell documentId={seite.id}>
+				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
+					<WerkgeschichteDetail seite={seite} locale={locale} />
 				</main>
 			</SiteShell>
 		)

@@ -3387,6 +3387,22 @@ describe('buildContentGraph', () => {
 			})
 		})
 
+		it("links a Werk to its place in the Werkgeschichte, by the page's address in the locale", () => {
+			const translated = buildContentGraph(directory, { locales: ['xx'] })
+
+			expect(translated.getWerkgeschichteUrl(roman)).toBe(`/${atelier}/werkgeschichte#xenia`)
+			expect(translated.getWerkgeschichteUrl(roman, 'xx')).toBe(`/xx/${atelier}/history#xenia`)
+			expect(graph.getFassungenByWerk(roman).map(({ datum }) => datum)).toEqual(['1999'])
+			expect(graph.getWerkgeschichteUrl(`${atelier}/vita`)).toBeUndefined()
+		})
+
+		it('has no Fassungen and no link without a published Werkgeschichte', () => {
+			const withoutWerk = buildContentGraph(path.join(fixturesDir, 'atelier-without-werk'))
+
+			expect(withoutWerk.fassungen).toEqual([])
+			expect(withoutWerk.getWerkgeschichteUrl(roman)).toBeUndefined()
+		})
+
 		it('hides a Strang without a published Werk: no page, no Menu entry, no Sitemap group', () => {
 			const withoutWerk = buildContentGraph(path.join(fixturesDir, 'atelier-without-werk'))
 

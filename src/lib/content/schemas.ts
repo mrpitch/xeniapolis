@@ -55,6 +55,49 @@ export const chronikEintragSchema = z.object({
 
 export type ChronikEintragFrontmatter = z.infer<typeof chronikEintragSchema>
 
+// A date as precise as it is known: a year, a month or a day ("1993", "2022-08",
+// "2015-09-05"). YAML reads a bare year as a number.
+const datumSchema = z
+	.union([z.number(), z.string()])
+	.transform(String)
+	.refine(
+		(datum) => {
+			if (!/^\d{4}(-\d{2}){0,2}$/.test(datum)) return false
+			const date = new Date(datum)
+			return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(datum)
+		},
+		{ message: 'expected a date as YYYY, YYYY-MM or YYYY-MM-DD' },
+	)
+
+// One version of a Werk (glossary: Fassung, issue #321), an entry of the
+// Werkgeschichte's own `fassungen` without a page of its own. `woerter` is the
+// length, if it is known. `aktuell` marks the published version. `gliederung` is
+// the outline of an earlier version whose text is not published.
+const fassungSchema = z
+	.object({
+		werkId: z.string().min(1),
+		datum: datumSchema,
+		titel: z.string().min(1),
+		text: z.string().min(1),
+		woerter: z.number().int().positive().optional(),
+		aktuell: z.boolean().default(false),
+		gliederung: z
+			.array(
+				z.object({
+					titel: z.string().min(1),
+					unterpunkte: z.array(z.string().min(1)).default([]),
+				}),
+			)
+			.min(1)
+			.optional(),
+	})
+	.refine(({ aktuell, gliederung }) => !(aktuell && gliederung), {
+		path: ['gliederung'],
+		message: 'only an earlier Fassung has an outline: the current one is published',
+	})
+
+export type FassungFrontmatter = z.infer<typeof fassungSchema>
+
 // `eintraege` (issue #190) is the Chronik Seite's own typed list of
 // Chronik-Einträge, optional on every Seite for the same reason `tagline`,
 // `heading`, `intro` and `zitat` are (above): the schema can't single out one
@@ -64,7 +107,8 @@ export type ChronikEintragFrontmatter = z.infer<typeof chronikEintragSchema>
 // resolved and checked for a missing or Draft target at build time
 // (bibliothek.ts's resolveStartBibliothekIds) — optional for the same reason,
 // and left empty to leave the section out entirely. Only the Startseite sets
-// it.
+// it. `fassungen` (issue #321) is the Werkgeschichte's own; on any other Seite it
+// fails (werkgeschichte.ts).
 export const seiteFrontmatterSchema = z.object({
 	...baseShape,
 	tagline: z.string().min(1).optional(),
@@ -73,6 +117,7 @@ export const seiteFrontmatterSchema = z.object({
 	zitat: zitatSchema.optional(),
 	eintraege: z.array(chronikEintragSchema).optional(),
 	bibliothekIds: z.array(z.string().min(1)).max(3).optional(),
+	fassungen: z.array(fassungSchema).optional(),
 })
 
 export type SeiteFrontmatter = z.infer<typeof seiteFrontmatterSchema>
