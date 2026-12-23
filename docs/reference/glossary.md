@@ -175,13 +175,39 @@ The closing box of the Themen-Hub ("Lieber geführt als selbst gewählt?") with 
 _Avoid_: Hinweis (for this box)
 
 **Aufsatz**
-A self-contained essay belonging to a Viertel.
+A self-contained essay belonging to a Viertel or a Werk, at least one of them. It is always read in the Bibliothek ([ADR-0008](../adr/adr-0008-werk-teil-and-werkgeschichte.md)).
 _Avoid_: article, Artikel, Text
+
+## The Atelier
+
+**Werk**
+One of the books published in the Atelier für Innovationen, such as VitaFutur or Xenia, made up of one or more Teile ([ADR-0008](../adr/adr-0008-werk-teil-and-werkgeschichte.md)).
+_Avoid_: Buch, Band, Publikation
+
+**Teil**
+One part of a Werk, read as a single page however long it is. Its chapters are headings on that page, not Kapitel, which belong to the Leitthema. A Teil has a role, a state and, in the role Teil, a number.
+_Avoid_: Kapitel, Abschnitt, Band
+
+**Role (of a Teil)**
+Where a Teil stands in its Werk: Prolog before the numbered series, Teil in it, Anhang after it. A Prolog and an Anhang have no number.
+_Avoid_: type, kind
+
+**State (of a Teil)**
+What to know about the manuscript of a Teil as a whole: vollständig, Lücke (text is missing) or nicht eingearbeitet (belongs to the Werk, but was never worked into its series). A Teil has one state; single gaps are marked in its text as well. Not Draft: a Teil in any of these states can be published.
+_Avoid_: status, Draft (for an incomplete manuscript), Stand (the date of a text)
+
+**Numbering style**
+How a Werk counts its Teile, following the manuscript: Arabic (1, 2, 3) or Roman (I, II, III). One Werk has one style.
+_Avoid_: number format
+
+**Werkgeschichte**
+The one page that tells how all the Werke came to be, as a timeline of their published and earlier versions. It gives no text of an earlier version. Not the Chronik, which tells the history of the Wissensstadt project.
+_Avoid_: Chronik (for the Werke), Versionsgeschichte, changelog
 
 ## Bibliothek and Chronik
 
 **Bibliothek**
-The site's archive of self-contained texts about the Wissensstadt — Aufsätze, Dossiers and Mosaik-Bausteine — read outside the guided Rundgang or the Leitthema walk.
+The site's archive of self-contained texts: Aufsätze, Dossiers and Mosaik-Bausteine. They are read outside the guided Rundgang or the Leitthema walk. It belongs to the Wissensstadt and also holds the Aufsätze related to the Werke, but not the Werke themselves.
 _Avoid_: library
 
 **Dossier**
