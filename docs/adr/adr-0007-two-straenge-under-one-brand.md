@@ -47,7 +47,7 @@ The new addresses break published links, so all of them change in one release (i
 | Werkgeschichte                    | `/atelier-fuer-innovationen/werkgeschichte`     |
 | Seite                             | its folder path                                 |
 
-`werkgeschichte` is reserved and can't be the slug of a Werk. A locale prefix ([ADR-0001](adr-0001-unprefixed-default-locale-urls.md)) comes before the Strang.
+`werkgeschichte` is reserved and can't be the slug of a Werk. Neither can the names of the Wissensstadt's area folders (`stadt`, `leitthema`, `themen`, `rundgaenge`, `bibliothek`, `chronik`, `mitwirkende`): the build rejects such a folder directly in `atelier-fuer-innovationen/`. A locale prefix ([ADR-0001](adr-0001-unprefixed-default-locale-urls.md)) comes before the Strang.
 
 **Redirects.** One CloudFront Function answers with the final address, so an old link needs one hop. If the domain moves later, the same Function decides host and path together, which keeps it at one hop.
 
