@@ -398,6 +398,12 @@ export const de = {
 	'teil.zustand.nichtEingearbeitet':
 		'Dieser Teil gehört zum Werk, wurde aber nie in seine Reihe eingearbeitet.',
 	'teil.luecke': '[Lücke im Manuskript]',
+	'teil.vermerk.luecke': 'Lücke',
+	'teil.vermerk.textFehlt': 'Hier fehlt Text in der Vorlage.',
+	'teil.vermerk.abbildungFehlt': 'Die Abbildung fehlt in der Vorlage.',
+	'teil.uebersicht': 'Übersicht des Autors',
+	'teil.matrix.ohneTitel': 'Tabelle',
+	'teil.matrix.verschieben': 'Tabelle seitlich verschieben',
 	'person.eyebrow.team': 'Mitwirkende · Team',
 	'person.eyebrow.partner': 'Mitwirkende · Partner',
 	'search.openSearch': 'Suche öffnen',
