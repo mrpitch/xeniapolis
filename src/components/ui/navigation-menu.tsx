@@ -1,8 +1,8 @@
 import { NavigationMenu as NavigationMenuPrimitive } from '@base-ui/react/navigation-menu'
 import { cn } from 'cn'
 
-// Only Root, List, Item and Link: the header Menu is flat (docs/reference/content/content-layer.md,
-// menu.ts's FLAT_MENU_NAMES), so the kit's Trigger/Content/Positioner/Indicator for submenus
+// Only Root, List, Item and Link: a Menu is a flat list (docs/reference/content/content-layer.md),
+// so the kit's Trigger/Content/Positioner/Indicator for submenus
 // are left uninstalled rather than kept as dead code.
 function NavigationMenu({ className, ...props }: NavigationMenuPrimitive.Root.Props) {
 	return (

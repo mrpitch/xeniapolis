@@ -2,9 +2,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { renderToStaticMarkup } from 'react-dom/server'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
-import type { ContentGraph } from '@/lib/content'
 import { buildContentGraph } from '@/lib/content'
 
 const pathname = vi.hoisted(() => ({ current: '/' }))
@@ -14,13 +13,11 @@ vi.mock('next/navigation', () => ({
 }))
 
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
-const fixtureGraph = buildContentGraph(path.join(fixturesDir, 'footer-valid'))
-const straengeGraph = buildContentGraph(path.join(fixturesDir, 'straenge'))
-const current = vi.hoisted(() => ({ graph: undefined as ContentGraph | undefined }))
+const graph = buildContentGraph(path.join(fixturesDir, 'straenge'))
 
 vi.mock('@/lib/content', async (importOriginal) => ({
 	...(await importOriginal<typeof import('@/lib/content')>()),
-	contentGraph: () => current.graph ?? fixtureGraph,
+	contentGraph: () => graph,
 }))
 
 // Renders nothing before the reader's own visits are known; here only its place counts.
@@ -31,10 +28,6 @@ vi.mock('@/components/reading-state/wege-menu-status', () => ({
 const { SiteShell } = await import('./site-shell')
 
 describe('SiteShell', () => {
-	afterEach(() => {
-		current.graph = undefined
-	})
-
 	it.each([
 		{
 			page: 'a page of the Atelier',
@@ -60,8 +53,6 @@ describe('SiteShell', () => {
 	])(
 		'shows tagline, logo link and header Menu of the Strang on $page',
 		({ documentId, tagline, homeUrl, menuUrls }) => {
-			current.graph = straengeGraph
-
 			const html = renderToStaticMarkup(
 				<SiteShell documentId={documentId}>
 					<main>content</main>
@@ -87,7 +78,6 @@ describe('SiteShell', () => {
 	)
 
 	it('offers "Ihre Wege" in the Wissensstadt only', () => {
-		current.graph = straengeGraph
 		function render(documentId: string | undefined) {
 			return renderToStaticMarkup(
 				<SiteShell documentId={documentId}>
@@ -137,7 +127,7 @@ describe('SiteShell', () => {
 			</SiteShell>,
 		)
 
-		const repositoryUrl = fixtureGraph.site.repository
+		const repositoryUrl = graph.site.repository
 		const links = [
 			...html.matchAll(new RegExp(`<a[^>]*href="${repositoryUrl}"[^>]*>.*?</a>`, 'g')),
 		].map((match) => match[0])

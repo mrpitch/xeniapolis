@@ -57,7 +57,7 @@ import {
 	strangOfId,
 	WERKGESCHICHTE_ID,
 } from './locations'
-import type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
+import type { MenuLink, MenuName } from './menu'
 import { headerMenuName, resolveMenus } from './menu'
 import { resolveMosaikBausteine } from './mosaik-baustein'
 import { buildNavigation, orderSeiten } from './navigation'
@@ -65,7 +65,8 @@ import { resolvePersonen, validateZurPerson } from './person'
 import { shortTitleOrTitle } from './presentation'
 import { orderRundgaenge, summarizeRundgang } from './rundgang'
 import { stationOrderSchema, teilOrderSchema } from './schemas'
-import { listSitemap, SITEMAP_SEITE_ID } from './sitemap'
+import type { SitemapGroup } from './sitemap'
+import { groupByStrang, listSitemap, SITEMAP_SEITE_ID } from './sitemap'
 import { orderStationen } from './station'
 import { findUnpublishedStraenge, holdBackSeiten } from './strang'
 import { validateTeilMarkup } from './teil-text'
@@ -141,6 +142,13 @@ export interface StrangLink extends MenuLink {
 	readonly strang: Strang
 }
 
+// A Strang's header Menu under its tagline: its column in the footer.
+export interface StrangMenu {
+	readonly strang: Strang
+	readonly label: string
+	readonly links: readonly MenuLink[]
+}
+
 // What a page's header shows (issue #301): the page's Strang and its tagline,
 // both undefined outside the two Stränge, the page the logo links to, the
 // header Menu, and the Stränge the switcher offers.
@@ -199,12 +207,15 @@ export interface ContentGraph {
 	// one at `/`, or the one at the top folder of the Wissensstadt in a tree
 	// without one (issue #331).
 	readonly navigation: NavigationNode
-	// The Sitemap page and sitemap.xml both read this instead of re-deriving
+	// What sitemap.xml and `sitemapGroups` read instead of re-deriving
 	// it: every published document of every type as a tree rooted at the root
 	// Seite, each type nested under its area's Seite (issue #34, #60);
 	// `flattenNavigation` turns it into the depth-first list sitemap.xml needs.
 	// Published only, in or out of development.
 	readonly sitemap: NavigationNode
+	// Every page of `sitemap` once, under its Strang: what the Sitemap page shows.
+	// The shared pages come last. A Strang without published content has no group.
+	readonly sitemapGroups: readonly SitemapGroup[]
 	// The front page of a Strang: the Seite `site.json` configures, or the root
 	// Seite for a Strang without one and for `'shared'`.
 	getFrontPage(strang: StrangOrShared): NavigationLink
@@ -230,16 +241,13 @@ export interface ContentGraph {
 	getNext(id: string): NavigationLink | undefined
 
 	readonly site: Site
-	// name is the Menu file's basename (footer, header-wissensstadt, …). An
+	// name is the Menu file's basename (footer-legal, header-wissensstadt, …). An
 	// unlisted Menu returns an empty list rather than throwing. An entry's ID may
-	// name a published document of any type. A grouped Menu resolves to labelled
-	// groups of links instead of a flat list (glossary: Menu group).
-	// The names SiteShell and SiteFooter read resolve to a known shape (menu.ts's
-	// FLAT_MENU_NAMES/GROUPED_MENU_NAMES, checked while the graph is built), so
-	// they type as that shape; any other name stays a ResolvedMenu.
-	getMenu(name: FlatMenuName): readonly MenuLink[]
-	getMenu(name: GroupedMenuName): readonly MenuGroupLink[]
-	getMenu(name: string): ResolvedMenu
+	// name a published document of any type.
+	getMenu(name: MenuName): readonly MenuLink[]
+	// The header Menu of each Strang in `getHeader`'s `straenge`; a link to its
+	// front page for a Strang without one.
+	readonly strangMenus: readonly StrangMenu[]
 
 	// The Viertel (glossary), ordered and numbered by wissensstadt/stadt/meta.json.
 	readonly viertel: readonly Viertel[]
@@ -812,7 +820,36 @@ export function buildContentGraph(
 		label: site.straenge[strang].tagline,
 	}))
 
-	const getMenu = ((name: string) => menus.get(name) ?? []) as ContentGraph['getMenu']
+	const sitemap = listSitemap({
+		tree: publishedNavigation.tree,
+		zentrum: zentrum?.draft ? undefined : zentrum,
+		viertel: published(viertel),
+		aufsaetze: published(aufsaetze),
+		dossiers: published(dossiers),
+		dossierEintraege: published(dossierEintraege),
+		mosaikBausteine: published(mosaikBausteine),
+		kapitel: published(kapitel),
+		abschnitte: published(abschnitte),
+		themen: published(themen),
+		rundgaenge: published(rundgaenge),
+		stationen: published(stationen),
+		ereignisse: published(ereignisse),
+		personen: published(personen),
+		werke: published(werke),
+		teile: published(teile),
+	})
+	function getMenu(name: MenuName) {
+		return menus.get(name) ?? []
+	}
+	const strangMenus = straenge.map(({ strang, label }) => {
+		const menu = getMenu(headerMenuName(strang))
+		const frontPage = navigation.getFrontPage(strang)
+		return {
+			strang,
+			label,
+			links: menu.length > 0 ? menu : [{ url: frontPage.url, label: frontPage.title }],
+		}
+	})
 
 	return {
 		locales,
@@ -827,24 +864,8 @@ export function buildContentGraph(
 		resolveUrl: (url) => urlIndex.get(url),
 		getLocalizedDocuments: (locale) => localized.get(locale)?.documents ?? [],
 		navigation: navigation.tree,
-		sitemap: listSitemap({
-			tree: publishedNavigation.tree,
-			zentrum: zentrum?.draft ? undefined : zentrum,
-			viertel: published(viertel),
-			aufsaetze: published(aufsaetze),
-			dossiers: published(dossiers),
-			dossierEintraege: published(dossierEintraege),
-			mosaikBausteine: published(mosaikBausteine),
-			kapitel: published(kapitel),
-			abschnitte: published(abschnitte),
-			themen: published(themen),
-			rundgaenge: published(rundgaenge),
-			stationen: published(stationen),
-			ereignisse: published(ereignisse),
-			personen: published(personen),
-			werke: published(werke),
-			teile: published(teile),
-		}),
+		sitemap,
+		sitemapGroups: groupByStrang(sitemap),
 		getFrontPage: navigation.getFrontPage,
 		getHeader(documentId) {
 			const ownStrang = documentId === undefined ? undefined : strangById.get(documentId)
@@ -862,6 +883,7 @@ export function buildContentGraph(
 		getNext: trail.getNext,
 		site,
 		getMenu,
+		strangMenus,
 		viertel: set.viertel,
 		getViertel: (id, locale) => find('viertel', id, locale),
 		zentrum,
