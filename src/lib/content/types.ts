@@ -361,11 +361,13 @@ export interface Werk extends BaseDocument {
 }
 
 // What is computed from a Teil's text (teil-text.ts): its length in words, the
-// reading time, its H2 and H3 with their anchors, and the gaps marked in it.
+// reading time, its H2 and H3 with their anchors, whether a gap is marked before
+// the first of them, and the number of gaps marked in it.
 export interface TeilText {
 	readonly wordCount: number
 	readonly readingTimeMinutes: number
 	readonly outline: readonly OutlineEintrag[]
+	readonly hasOpeningGap: boolean
 	readonly gapCount: number
 }
 

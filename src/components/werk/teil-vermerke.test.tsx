@@ -43,6 +43,24 @@ describe('TeilVermerke', () => {
 		expect(lines({ ...teilOf('erster-teil'), outline: [] })).toEqual(['Lücke'])
 	})
 
+	it('names a gap before the first chapter, whatever else the Teil says about itself', () => {
+		const opening = { hasOpeningGap: true }
+
+		expect(lines({ ...teilOf('zweiter-teil'), ...opening })).toEqual(['Lücke'])
+		expect(lines({ ...teilOf('erster-teil'), ...opening })).toEqual(['Lücke'])
+		expect(lines({ ...teilOf('bruchstueck'), ...opening })).toEqual([
+			'Zwei von drei Kapiteln fehlen',
+			'Lücke',
+		])
+		expect(lines({ ...teilOf('notizen'), ...opening })).toEqual(['Nicht eingearbeitet', 'Lücke'])
+	})
+
+	it('names that gap once when the Vermerk already says it', () => {
+		const teil = { ...teilOf('zweiter-teil'), vermerk: 'Lücke', hasOpeningGap: true }
+
+		expect(lines(teil)).toEqual(['Lücke'])
+	})
+
 	it('shows nothing for a complete Teil', () => {
 		expect(lines(teilOf('zweiter-teil'))).toEqual([])
 	})
