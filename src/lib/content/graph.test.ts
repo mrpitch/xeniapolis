@@ -120,9 +120,9 @@ describe('buildContentGraph', () => {
 			['bibliothek-valid', 'wissensstadt/mitwirkende/eine-person'],
 			['dossier-eintrag-order-valid', 'wissensstadt/bibliothek/dossiers/ein-dossier/zweiter'],
 		])('answers for every content type: %s, %s', (fixture, id) => {
-			const ofType = buildContentGraph(path.join(fixturesDir, fixture))
+			const fixtureGraph = buildContentGraph(path.join(fixturesDir, fixture))
 
-			expect(ofType.getStrang(id)).toBe('wissensstadt')
+			expect(fixtureGraph.getStrang(id)).toBe('wissensstadt')
 		})
 
 		it('has no answer for an unknown document, nor for a Draft in a production graph', () => {
