@@ -9,6 +9,8 @@ date: 2026-11-29
 
 # ADR-0005: Bibliothek and Chronik URL rules
 
+> The addresses below have changed: [ADR-0007](adr-0007-two-straenge-under-one-brand.md) puts them behind `/wissensstadt` and holds the current table. The rest of this decision stands.
+
 ## Context and Problem Statement
 
 Issue #190 (epic #180, Bibliothek & Chronik) adds two new content kinds to the Bibliothek area — Dossier and Mosaik-Baustein — alongside the existing Aufsatz, plus a new Ereignis kind for the Chronik area. ADR-0003 gave Aufsatz the URL `/bibliothek/aufsaetze/{slug}`, its folder path. A visitor reads the Bibliothek as one collection of texts, not three separate ones, so Dossier and Mosaik-Baustein following the same `/bibliothek/aufsaetze/…`-style pattern — each under its own path segment — would read as three sibling collections instead of one, and would need their own hub routes (`/bibliothek/dossiers`, `/bibliothek/mosaik-bausteine`) the design doesn't call for. The loader still needs the three kinds filed separately on disk, since a document's type is decided by its folder location, not a frontmatter field.
