@@ -255,8 +255,8 @@ export function loadMeta(contentDir: string): Map<string, Meta> {
 // An optional order file of non-Seite children (issue #182's Bibliothek
 // order, issue #184's Dossier number): the meta.json of one folder, read
 // directly by that folder's ID, or `undefined` when it doesn't exist — the
-// Bibliothek's own (`bibliothek/meta.json`) and the Dossiers' own
-// (`bibliothek/dossiers/meta.json`) are both optional, falling back to
+// Bibliothek's own (`wissensstadt/bibliothek/meta.json`) and the Dossiers' own
+// (`wissensstadt/bibliothek/dossiers/meta.json`) are both optional, falling back to
 // natural order (bibliothek.ts's orderBibliothekEintraege, dossier.ts's
 // resolveDossiers) instead of failing the build, since a content tree with
 // no curated order yet is still a valid one (every fixture that predates

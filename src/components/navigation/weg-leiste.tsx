@@ -10,7 +10,7 @@ import { Stopp, type StoppStatus } from './stopp'
 
 interface StadtModeProps {
 	mode?: 'stadt'
-	// The 8 Viertel, in `stadt/meta.json` number order (ADR-0003) — the same
+	// The 8 Viertel, in `wissensstadt/stadt/meta.json` number order (ADR-0003) — the same
 	// shape Stadtplan and MiniStadtplan take.
 	viertel: readonly Viertel[]
 	zentrum: Zentrum | undefined

@@ -81,7 +81,7 @@ export type SeiteFrontmatter = z.infer<typeof seiteFrontmatterSchema>
 // meta.json holds only an ordered list of child IDs (issue #26) — nothing else,
 // so the schema is the list itself, not a wrapping object. The same schema
 // reads every order file: a folder's Seite order, the Viertel order
-// (stadt/meta.json) and a Kapitel's Abschnitt order.
+// (wissensstadt/stadt/meta.json) and a Kapitel's Abschnitt order.
 export const metaSchema = z.array(z.string().min(1))
 
 // A Rundgang's Station order: the same list, but never empty. A Rundgang with
@@ -160,7 +160,7 @@ export const viertelSteckbriefSchema = z.object({
 
 export type ViertelSteckbrief = z.infer<typeof viertelSteckbriefSchema>
 
-// A Viertel's number comes from its position in stadt/meta.json
+// A Viertel's number comes from its position in wissensstadt/stadt/meta.json
 // (loader.ts), never from frontmatter — there is deliberately no `number`
 // field here, so one in a document's frontmatter is parsed and dropped.
 //
@@ -301,7 +301,7 @@ export const ereignisFrontmatterSchema = z.object({
 export type EreignisFrontmatter = z.infer<typeof ereignisFrontmatterSchema>
 
 // A Person (glossary) is someone who worked on the project: its own page
-// under `/mitwirkende/{slug}`, listed on the Mitwirkende credits page.
+// under `/wissensstadt/mitwirkende/{slug}`, listed on the Mitwirkende credits page.
 // `gruppe` splits that page into the Team and the Partner; `aufgabe` is the
 // task shown beside the name.
 export const personFrontmatterSchema = z.object({
@@ -384,7 +384,7 @@ export type AbschnittFrontmatter = z.infer<typeof abschnittFrontmatterSchema>
 // introduction — its body. Its Stationen sit in its own folder (issue #32),
 // ordered by their own meta.json; nothing here orders them, the same split
 // Kapitel/Abschnitt makes. Its own number and order come from
-// rundgaenge/meta.json instead (issue #116), also not read here.
+// wissensstadt/rundgaenge/meta.json instead (issue #116), also not read here.
 // `leitsatz` and `kennzeichen` are optional, free-standing fields (a pull
 // quote and a badge text); `themaId` is an optional reference to the Thema
 // this Rundgang tells, checked against the actual Thema by `references.ts`,

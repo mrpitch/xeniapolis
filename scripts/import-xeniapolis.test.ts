@@ -100,22 +100,25 @@ describe('import:xeniapolis dry run', () => {
 	it('maps Zentrum and the Viertel start pages, including the Märkte page with its old file name', () => {
 		const { byId } = runFixture()
 
-		expect(byId.get('/zen/zenstart.html')?.target).toEqual({ kind: 'zentrum', id: 'stadt/zentrum' })
+		expect(byId.get('/zen/zenstart.html')?.target).toEqual({
+			kind: 'zentrum',
+			id: 'wissensstadt/stadt/zentrum',
+		})
 		expect(byId.get('/ann/annstart.html')?.target).toEqual({
 			kind: 'viertel',
-			id: 'stadt/annaeherung',
+			id: 'wissensstadt/stadt/annaeherung',
 		})
 		expect(byId.get('/mar/marstart.html')?.target).toEqual({
 			kind: 'viertel',
-			id: 'stadt/maerkte-kooperation',
+			id: 'wissensstadt/stadt/maerkte-kooperation',
 		})
 		expect(byId.get('/kon/konstart.html')?.target).toEqual({
 			kind: 'viertel',
-			id: 'stadt/kontexte',
+			id: 'wissensstadt/stadt/kontexte',
 		})
 		expect(byId.get('/wer/werstart.html')?.target).toEqual({
 			kind: 'viertel',
-			id: 'stadt/wertschoepfung',
+			id: 'wissensstadt/stadt/wertschoepfung',
 		})
 	})
 
@@ -124,19 +127,22 @@ describe('import:xeniapolis dry run', () => {
 
 		expect(byId.get('/kon/ewelt1.html')).toMatchObject({
 			status: 'migrated',
-			target: { kind: 'kapitel', id: 'leitthema/einstimmung-zur-zukunftsgestaltung' },
-			viertel: 'stadt/annaeherung',
+			target: { kind: 'kapitel', id: 'wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung' },
+			viertel: 'wissensstadt/stadt/annaeherung',
 		})
 		expect(byId.get('/kon/ewelt1a.html')).toMatchObject({
 			target: {
 				kind: 'abschnitt',
-				id: 'leitthema/einstimmung-zur-zukunftsgestaltung/wandel-der-beschaeftigungsstruktur',
+				id: 'wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung/wandel-der-beschaeftigungsstruktur',
 			},
-			viertel: 'stadt/annaeherung',
+			viertel: 'wissensstadt/stadt/annaeherung',
 		})
 		expect(byId.get('/kon/ewelt3a.html')).toMatchObject({
-			target: { kind: 'abschnitt', id: 'leitthema/eine-welt-im-wandel/das-satori-konzept' },
-			viertel: 'stadt/kontexte',
+			target: {
+				kind: 'abschnitt',
+				id: 'wissensstadt/leitthema/eine-welt-im-wandel/das-satori-konzept',
+			},
+			viertel: 'wissensstadt/stadt/kontexte',
 		})
 	})
 
@@ -145,19 +151,19 @@ describe('import:xeniapolis dry run', () => {
 
 		expect(byId.get('/ann/besuch9.html')?.target).toEqual({
 			kind: 'rundgang',
-			id: 'rundgaenge/besuch-im-zentrum',
+			id: 'wissensstadt/rundgaenge/besuch-im-zentrum',
 		})
 		expect(byId.get('/ann/besuch1.html')?.target).toEqual({
 			kind: 'station',
-			id: 'rundgaenge/besuch-im-zentrum/in-der-annaeherung',
+			id: 'wissensstadt/rundgaenge/besuch-im-zentrum/in-der-annaeherung',
 		})
 		expect(byId.get('/ann/kurzueb2.html')?.target).toEqual({
 			kind: 'station',
-			id: 'rundgaenge/erste-annaeherung/kondratieffs-zyklen',
+			id: 'wissensstadt/rundgaenge/erste-annaeherung/kondratieffs-zyklen',
 		})
 		expect(byId.get('/ann/umgeb1.html')?.target).toEqual({
 			kind: 'rundgang',
-			id: 'rundgaenge/besuch-in-der-umgebung',
+			id: 'wissensstadt/rundgaenge/besuch-in-der-umgebung',
 		})
 	})
 
@@ -166,15 +172,18 @@ describe('import:xeniapolis dry run', () => {
 
 		expect(byId.get('/wer/palfred.html')).toMatchObject({
 			status: 'migrated',
-			target: { kind: 'person', id: 'mitwirkende/alfred-born' },
+			target: { kind: 'person', id: 'wissensstadt/mitwirkende/alfred-born' },
 			viertel: null,
 		})
-		expect(byId.get('/wer/wmagn.html')?.target?.id).toBe('mitwirkende/magnus-volkmann')
+		expect(byId.get('/wer/wmagn.html')?.target?.id).toBe('wissensstadt/mitwirkende/magnus-volkmann')
 		expect(byId.get('/wer/gesch0.html')).toMatchObject({
-			target: { kind: 'aufsatz', id: 'bibliothek/aufsaetze/projektgeschichte' },
-			viertel: 'stadt/wertschoepfung',
+			target: { kind: 'aufsatz', id: 'wissensstadt/bibliothek/aufsaetze/projektgeschichte' },
+			viertel: 'wissensstadt/stadt/wertschoepfung',
 		})
-		expect(byId.get('/wer/werist0.html')?.target).toEqual({ kind: 'seite', id: 'mitwirkende' })
+		expect(byId.get('/wer/werist0.html')?.target).toEqual({
+			kind: 'seite',
+			id: 'wissensstadt/mitwirkende',
+		})
 	})
 
 	it('defers an Aufsatz no rule has written yet with a target proposal and excludes the Idee page with a reason', () => {
@@ -197,14 +206,14 @@ describe('import:xeniapolis dry run', () => {
 			status: 'migrated',
 			target: {
 				kind: 'dossierEintrag',
-				id: 'bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-zukunft',
+				id: 'wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-zukunft',
 			},
 		})
 		expect(byId.get('/telepol/leitbild.htm')).toMatchObject({
 			status: 'migrated',
 			target: {
 				kind: 'station',
-				id: 'rundgaenge/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen',
+				id: 'wissensstadt/rundgaenge/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen',
 			},
 		})
 	})
@@ -214,7 +223,10 @@ describe('import:xeniapolis dry run', () => {
 
 		expect(byId.get('/pot/msk01.html')).toMatchObject({
 			status: 'migrated',
-			target: { kind: 'mosaikBaustein', id: 'bibliothek/mosaik-bausteine/platzhalter' },
+			target: {
+				kind: 'mosaikBaustein',
+				id: 'wissensstadt/bibliothek/mosaik-bausteine/platzhalter',
+			},
 		})
 	})
 
@@ -224,7 +236,7 @@ describe('import:xeniapolis dry run', () => {
 		const row = byId.get('/ann/viertel0.html')
 		expect(row).toMatchObject({
 			status: 'migrated',
-			target: { kind: 'zentrum', id: 'stadt/zentrum' },
+			target: { kind: 'zentrum', id: 'wissensstadt/stadt/zentrum' },
 			note: 'Zentrum. Quelle der Steckbrief-Felder des Zentrums (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).',
 			unclear:
 				'Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.',
@@ -235,7 +247,7 @@ describe('import:xeniapolis dry run', () => {
 		expect(row?.unclear).not.toContain('nicht übernommen')
 
 		expect(readReport(outDir)).toContain(
-			'/ann/viertel0.html` → `zentrum stadt/zentrum`: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums',
+			'/ann/viertel0.html` → `zentrum wissensstadt/stadt/zentrum`: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums',
 		)
 	})
 
@@ -263,7 +275,7 @@ describe('import:xeniapolis dry run', () => {
 		expect(report).toContain('/ann/besuch1.html')
 		expect(report).toContain('/ann/viertel1.html')
 		// A Rundgang whose own page has no source row.
-		expect(report).toContain('rundgaenge/erste-annaeherung')
+		expect(report).toContain('wissensstadt/rundgaenge/erste-annaeherung')
 	})
 
 	it('produces identical output on a second run', () => {

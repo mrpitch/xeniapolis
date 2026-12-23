@@ -47,7 +47,7 @@ export interface Row {
 	unclear: string | null
 }
 
-// Viertel in their `stadt/meta.json` order: Kapitel n of the Leitthema is set
+// Viertel in their `wissensstadt/stadt/meta.json` order: Kapitel n of the Leitthema is set
 // in Viertel n.
 const VIERTEL = [
 	{ code: 'ann', slug: 'annaeherung' },
@@ -62,10 +62,10 @@ const VIERTEL = [
 
 const LEITTHEMA_DIR = 'leitthema'
 const RUNDGAENGE_DIR = 'rundgaenge'
-const AUFSATZ_DIR = 'bibliothek/aufsaetze'
+const AUFSATZ_DIR = 'wissensstadt/bibliothek/aufsaetze'
 const PERSON_DIR = 'mitwirkende'
-const DOSSIER_DIR = 'bibliothek/dossiers'
-const MOSAIK_DIR = 'bibliothek/mosaik-bausteine'
+const DOSSIER_DIR = 'wissensstadt/bibliothek/dossiers'
+const MOSAIK_DIR = 'wissensstadt/bibliothek/mosaik-bausteine'
 
 const DOSSIER_PRESSE = `${DOSSIER_DIR}/xenia-im-spiegel-der-presse`
 const DOSSIER_CEBIT = `${DOSSIER_DIR}/xenia-auf-der-cebit-95`
@@ -74,7 +74,7 @@ const DOSSIER_PRAESENTATIONEN = `${DOSSIER_DIR}/praesentationen`
 
 // The written Stationen of "Besuch im Zentrum", one per Viertel in source
 // order (/ann/besuch1-8.html): their folder slugs are fixed by the content
-// tree and rundgaenge/besuch-im-zentrum/meta.json, not derived from the
+// tree and wissensstadt/rundgaenge/besuch-im-zentrum/meta.json, not derived from the
 // source section titles ("Das Viertel der Annäherung …").
 const BESUCH_STATION_SLUGS = [
 	'in-der-annaeherung',
@@ -174,7 +174,7 @@ function afterColon(title: string): string {
 }
 
 function viertelId(index: number): string {
-	return `stadt/${VIERTEL[index].slug}`
+	return `wissensstadt/stadt/${VIERTEL[index].slug}`
 }
 
 export function mapInventory(records: readonly InventoryRecord[], context: MapContext): Row[] {
@@ -273,7 +273,7 @@ function decideContent(
 	if (source === '/zen/zenstart.html') {
 		return {
 			status: 'migrated',
-			target: { kind: 'zentrum', id: 'stadt/zentrum' },
+			target: { kind: 'zentrum', id: 'wissensstadt/stadt/zentrum' },
 			note: 'Zentrum.',
 		}
 	}
@@ -387,7 +387,7 @@ function decideContent(
 		if (n === 0) {
 			return {
 				status: 'migrated',
-				target: { kind: 'zentrum', id: 'stadt/zentrum' },
+				target: { kind: 'zentrum', id: 'wissensstadt/stadt/zentrum' },
 				note: 'Zentrum. Quelle der Steckbrief-Felder des Zentrums (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).',
 				unclear: STECKBRIEF_UNCLEAR,
 			}
@@ -405,7 +405,7 @@ function decideContent(
 		}
 		return {
 			status: 'migrated',
-			target: { kind: 'seite', id: 'stadt' },
+			target: { kind: 'seite', id: 'wissensstadt/stadt' },
 			note: 'Überblick über die Stadtviertel: Startseite des Stadt-Bereichs.',
 		}
 	}
@@ -414,7 +414,7 @@ function decideContent(
 	if (source === '/wer/werist0.html') {
 		return {
 			status: 'migrated',
-			target: { kind: 'seite', id: 'mitwirkende' },
+			target: { kind: 'seite', id: 'wissensstadt/mitwirkende' },
 			note: 'Übersicht der Mitwirkenden, Einstieg in die Bios.',
 			unclear: 'Seite „Mitwirkende“ oder Aufsatz des Viertels Wertschöpfung.',
 		}
@@ -433,7 +433,7 @@ function decideContent(
 				kind: 'aufsatz',
 				id: `${AUFSATZ_DIR}/${slugs.claimOnce(sourceFile, 'bibliothek', baseName(sourceFile))}`,
 			},
-			viertel: 'stadt/wertschoepfung',
+			viertel: 'wissensstadt/stadt/wertschoepfung',
 			note: 'Essay des Viertels Wertschöpfung.',
 		}
 	}
@@ -454,7 +454,7 @@ function decideContent(
 	if (source === '/fue/netzw0.html') {
 		return {
 			status: 'migrated',
-			target: { kind: 'ereignis', id: 'chronik/erlangen-1997' },
+			target: { kind: 'ereignis', id: 'wissensstadt/chronik/erlangen-1997' },
 			note: 'Xenia-Partner im Netzwerk für Innovatoren: Ereignis Erlangen 1997 der Chronik.',
 			unclear:
 				'Die Quelle nennt Zeitraum, Ort und Anlass der Veranstaltung ("11.-30. Juni 1997 Heinrich-Lades-Halle Erlangen. Eine Veranstaltung der Siemens AG zur 150-Jahrfeier.") in einem Satz; im Ziel stehen dieselben Angaben strukturiert in den Frontmatter-Feldern zeitraum/ort/veranstalter/anlass, nicht im Textkörper.',
@@ -560,14 +560,14 @@ function decideContent(
 	if (source === '/pot/inh0.html') {
 		return {
 			status: 'migrated',
-			target: { kind: 'seite', id: 'bibliothek/mosaik-register' },
+			target: { kind: 'seite', id: 'wissensstadt/bibliothek/mosaik-register' },
 			note: 'MOSAIK-Inhaltsverzeichnis als Seite im Bibliothek-Bereich.',
 		}
 	}
 	if (source === '/pot/lit0.html') {
 		return {
 			status: 'migrated',
-			target: { kind: 'seite', id: 'bibliothek/mosaik-literatur' },
+			target: { kind: 'seite', id: 'wissensstadt/bibliothek/mosaik-literatur' },
 			note: 'MOSAIK-Literaturverzeichnis als Seite im Bibliothek-Bereich.',
 		}
 	}

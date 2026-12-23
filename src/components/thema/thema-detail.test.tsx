@@ -30,14 +30,14 @@ async function render(themaId: string) {
 // ThemaDetail's own job, deciding which of the two to render.
 describe('ThemaDetail', () => {
 	it('delegates the Leitthema to LeitthemaDetail', async () => {
-		const html = await render('themen/eine-welt-fuer-morgen')
+		const html = await render('wissensstadt/themen/eine-welt-fuer-morgen')
 
 		expect(html).toContain('data-slot="leitthema-detail"')
 		expect(html).not.toContain('data-slot="themen-ort-detail"')
 	})
 
 	it('delegates a Themen-Ort to ThemenOrtDetail', async () => {
-		const html = await render('themen/futursysteme')
+		const html = await render('wissensstadt/themen/futursysteme')
 
 		expect(html).toContain('data-slot="themen-ort-detail"')
 		expect(html).not.toContain('data-slot="leitthema-detail"')

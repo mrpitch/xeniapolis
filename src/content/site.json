@@ -1,7 +1,7 @@
 {
 	"name": "Xeniapolis",
 	"straenge": {
-		"wissensstadt": { "tagline": "Städte des Wissens", "frontPageId": "" },
+		"wissensstadt": { "tagline": "Städte des Wissens", "frontPageId": "wissensstadt" },
 		"atelier-fuer-innovationen": { "tagline": "Atelier für Innovationen" }
 	},
 	"baseUrl": "https://atelier-fuer-innovationen.mrpitch.rocks",

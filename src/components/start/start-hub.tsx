@@ -32,7 +32,7 @@ interface StartHubProps extends React.ComponentProps<'div'> {
 // `tagline`, `heading` and `intro` (Pro Blocks Hero Section 7, Figma T01
 // 36579:8663), the Stadtplan section reusing the Stadt epic's own Stadtplan
 // and Viertel-Kachel unchanged, the Rundgänge section (one Rundgang-Karte per
-// Rundgang in rundgaenge/meta.json order, Figma 36579:9420), an optional
+// Rundgang in wissensstadt/rundgaenge/meta.json order, Figma 36579:9420), an optional
 // testimonial from `zitat` — the same shared Zitat shape the Leitthema's own
 // reuses (TestimonialsSection1, issue #124) — the Drei Themen section (issue
 // #132) and "Aus der Bibliothek" (issue #192, epic #180's own leftover of
@@ -54,7 +54,7 @@ function StartHub({ seite, className, ...props }: StartHubProps) {
 	// and the Stadtplan-Hub use (leitthema-detail.tsx, stadtplan-hub.tsx).
 	const ersteStation = zentrum && graph.getSchauenStation(zentrum.id)
 	// The Hero's "Rundgang starten" opens the first Station of the first
-	// Rundgang in rundgaenge/meta.json, the same one the first Rundgang-Karte
+	// Rundgang in wissensstadt/rundgaenge/meta.json, the same one the first Rundgang-Karte
 	// starts.
 	const [ersterRundgang] = graph.rundgaenge
 	const [heroStation] = ersterRundgang ? graph.getStationenByRundgang(ersterRundgang.id) : []

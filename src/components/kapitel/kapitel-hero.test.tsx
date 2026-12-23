@@ -13,8 +13,8 @@ const graph = buildContentGraph(path.join(fixturesDir, 'kapitel-hero-valid'))
 
 describe('KapitelHero', () => {
 	it('shows the overline, title, untertitel, Ort and the hero actions', () => {
-		const kapitel = graph.getKapitel('leitthema/erstes-kapitel')
-		if (!kapitel) throw new Error('fixture content has no leitthema/erstes-kapitel')
+		const kapitel = graph.getKapitel('wissensstadt/leitthema/erstes-kapitel')
+		if (!kapitel) throw new Error('fixture content has no wissensstadt/leitthema/erstes-kapitel')
 		const viertel = graph.getViertel(kapitel.viertelId)
 		if (!viertel) throw new Error(`fixture content has no ${kapitel.viertelId}`)
 		const abschnitte = graph.getAbschnitteByKapitel(kapitel.id)
@@ -40,8 +40,8 @@ describe('KapitelHero', () => {
 	})
 
 	it('leaves out the Leitthema action and overline name when there is no Leitthema', () => {
-		const kapitel = graph.getKapitel('leitthema/erstes-kapitel')
-		if (!kapitel) throw new Error('fixture content has no leitthema/erstes-kapitel')
+		const kapitel = graph.getKapitel('wissensstadt/leitthema/erstes-kapitel')
+		if (!kapitel) throw new Error('fixture content has no wissensstadt/leitthema/erstes-kapitel')
 		const viertel = graph.getViertel(kapitel.viertelId)
 		if (!viertel) throw new Error(`fixture content has no ${kapitel.viertelId}`)
 
@@ -63,8 +63,8 @@ describe('KapitelHero', () => {
 	})
 
 	it('counts the way in Viertel and "Alle n Kapitel" in published Kapitel', () => {
-		const kapitel = graph.getKapitel('leitthema/erstes-kapitel')
-		if (!kapitel) throw new Error('fixture content has no leitthema/erstes-kapitel')
+		const kapitel = graph.getKapitel('wissensstadt/leitthema/erstes-kapitel')
+		if (!kapitel) throw new Error('fixture content has no wissensstadt/leitthema/erstes-kapitel')
 		const viertel = graph.getViertel(kapitel.viertelId)
 		if (!viertel) throw new Error(`fixture content has no ${kapitel.viertelId}`)
 

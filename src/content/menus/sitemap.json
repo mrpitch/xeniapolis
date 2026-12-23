@@ -2,23 +2,25 @@
 	{
 		"label": "Entdecken",
 		"entries": [
-			{ "id": "stadt" },
-			{ "id": "rundgaenge" },
-			{ "id": "themen" },
-			{ "id": "leitthema/einstimmung-zur-zukunftsgestaltung" },
-			{ "id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft" },
-			{ "id": "leitthema/eine-welt-im-wandel" },
-			{ "id": "leitthema/die-wiederbelebung-der-polis" },
-			{ "id": "leitthema/wandel-chaos-und-chance" },
-			{ "id": "leitthema/xenia-system-und-atelier-fuer-innovatoren" },
-			{ "id": "leitthema/xenia-selbst-eine-fundamentale-innovation" },
-			{ "id": "leitthema/perspektiven-fuer-ein-netzwerk" }
+			{ "id": "wissensstadt/stadt" },
+			{ "id": "wissensstadt/rundgaenge" },
+			{ "id": "wissensstadt/themen" },
+			{ "id": "wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung" },
+			{
+				"id": "wissensstadt/leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft"
+			},
+			{ "id": "wissensstadt/leitthema/eine-welt-im-wandel" },
+			{ "id": "wissensstadt/leitthema/die-wiederbelebung-der-polis" },
+			{ "id": "wissensstadt/leitthema/wandel-chaos-und-chance" },
+			{ "id": "wissensstadt/leitthema/xenia-system-und-atelier-fuer-innovatoren" },
+			{ "id": "wissensstadt/leitthema/xenia-selbst-eine-fundamentale-innovation" },
+			{ "id": "wissensstadt/leitthema/perspektiven-fuer-ein-netzwerk" }
 		]
 	},
-	{ "label": "Lesen", "entries": [{ "id": "bibliothek" }] },
+	{ "label": "Lesen", "entries": [{ "id": "wissensstadt/bibliothek" }] },
 	{
 		"label": "Projekt",
-		"entries": [{ "id": "chronik" }, { "id": "mitwirkende" }]
+		"entries": [{ "id": "wissensstadt/chronik" }, { "id": "wissensstadt/mitwirkende" }]
 	},
 	{
 		"label": "Service",

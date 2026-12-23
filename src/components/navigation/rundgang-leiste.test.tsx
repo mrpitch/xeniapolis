@@ -22,12 +22,12 @@ vi.mock('@/lib/content', async (importOriginal) => ({
 
 const { RundgangLeiste } = await import('./rundgang-leiste')
 
-const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
-if (!rundgang) throw new Error('fixture missing rundgaenge/besuch-im-zentrum')
-const station = graph.getStation('rundgaenge/besuch-im-zentrum/im-ersten-viertel')
+const rundgang = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
+if (!rundgang) throw new Error('fixture missing wissensstadt/rundgaenge/besuch-im-zentrum')
+const station = graph.getStation('wissensstadt/rundgaenge/besuch-im-zentrum/im-ersten-viertel')
 if (!station) throw new Error('fixture missing the Station')
 const stationen = graph.getStationenByRundgang(rundgang.id)
-const hub = graph.getSeite('rundgaenge')
+const hub = graph.getSeite('wissensstadt/rundgaenge')
 if (!hub) throw new Error('fixture missing the Rundgänge-Hub Seite')
 
 describe('RundgangLeiste', () => {

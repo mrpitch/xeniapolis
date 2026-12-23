@@ -13,8 +13,8 @@ const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__f
 describe('ViertelTeaserCard', () => {
 	it('renders a Viertel teaser with data resolved from the content graph', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'viertel-valid'))
-		const viertel = graph.getViertel('stadt/erste-viertel')
-		if (!viertel) throw new Error('fixture is missing stadt/erste-viertel')
+		const viertel = graph.getViertel('wissensstadt/stadt/erste-viertel')
+		if (!viertel) throw new Error('fixture is missing wissensstadt/stadt/erste-viertel')
 
 		const html = renderToStaticMarkup(<ViertelTeaserCard viertel={viertel} />)
 

@@ -12,9 +12,9 @@ const graph = buildContentGraph(path.join(fixturesDir, 'station-detail-valid'))
 
 describe('resolveOrt', () => {
 	it('resolves a Viertel ortId to that Viertel', () => {
-		const ort = resolveOrt(graph, 'stadt/kontexte')
+		const ort = resolveOrt(graph, 'wissensstadt/stadt/kontexte')
 
-		expect(ort?.id).toBe('stadt/kontexte')
+		expect(ort?.id).toBe('wissensstadt/stadt/kontexte')
 	})
 
 	it("resolves the Zentrum's own ortId to the Zentrum", () => {
@@ -30,8 +30,8 @@ describe('resolveOrt', () => {
 
 describe('buildStationGangart', () => {
 	it('builds "Kapitel n lesen" into the Viertel\'s own Kapitel, naming the Leitthema\'s illustration', () => {
-		const viertel = graph.viertel.find((item) => item.id === 'stadt/kontexte')
-		if (!viertel) throw new Error('fixture missing stadt/kontexte')
+		const viertel = graph.viertel.find((item) => item.id === 'wissensstadt/stadt/kontexte')
+		if (!viertel) throw new Error('fixture missing wissensstadt/stadt/kontexte')
 		const kapitel = graph.getKapitelByViertel(viertel.id)
 
 		const gangart = buildStationGangart(graph, viertel)
@@ -55,8 +55,8 @@ describe('buildStationGangart', () => {
 	})
 
 	it('omits only the aktion, not the Viertel link, for a Viertel with no Kapitel of its own', () => {
-		const viertel = graph.viertel.find((item) => item.id === 'stadt/fuehrung')
-		if (!viertel) throw new Error('fixture missing stadt/fuehrung')
+		const viertel = graph.viertel.find((item) => item.id === 'wissensstadt/stadt/fuehrung')
+		if (!viertel) throw new Error('fixture missing wissensstadt/stadt/fuehrung')
 		expect(graph.getKapitelByViertel(viertel.id)).toBeUndefined()
 
 		const gangart = buildStationGangart(graph, viertel)

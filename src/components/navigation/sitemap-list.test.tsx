@@ -98,13 +98,13 @@ describe('SitemapList', () => {
 
 	it('links every Menu-listed page once', () => {
 		const html = render()
-		const kapitel = graph.getKapitel('leitthema/ein-kapitel')
-		const abschnitt = graph.getAbschnitt('leitthema/ein-kapitel/ein-abschnitt')
+		const kapitel = graph.getKapitel('wissensstadt/leitthema/ein-kapitel')
+		const abschnitt = graph.getAbschnitt('wissensstadt/leitthema/ein-kapitel/ein-abschnitt')
 		if (!kapitel || !abschnitt) throw new Error('fixture missing an expected document')
 
 		expect(html.match(/href="\/idee"/g)).toHaveLength(1)
-		expect(html).toContain('href="/stadt/zentrum"')
-		expect(html).toContain('href="/stadt/ein-viertel"')
+		expect(html).toContain('href="/wissensstadt/stadt/zentrum"')
+		expect(html).toContain('href="/wissensstadt/stadt/ein-viertel"')
 		expect(html).toContain(`href="${kapitel.url}"`)
 		expect(html).toContain(`href="${abschnitt.url}"`)
 	})

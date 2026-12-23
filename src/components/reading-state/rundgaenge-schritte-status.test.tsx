@@ -40,8 +40,8 @@ function rundgangMitStationen(id: string) {
 	return { rundgang, stationen: graph.getStationenByRundgang(rundgang.id) }
 }
 
-const erste = rundgangMitStationen('rundgaenge/erste-annaeherung')
-const zentrum = rundgangMitStationen('rundgaenge/besuch-im-zentrum')
+const erste = rundgangMitStationen('wissensstadt/rundgaenge/erste-annaeherung')
+const zentrum = rundgangMitStationen('wissensstadt/rundgaenge/besuch-im-zentrum')
 const rundgaenge = [erste, zentrum]
 const [ersteEins] = erste.stationen
 if (!ersteEins) throw new Error('fixture missing a Station in erste-annaeherung')

@@ -1,8 +1,8 @@
 [
-	{ "id": "stadt" },
-	{ "id": "rundgaenge" },
-	{ "id": "themen" },
-	{ "id": "bibliothek" },
-	{ "id": "chronik" },
-	{ "id": "mitwirkende" }
+	{ "id": "wissensstadt/stadt" },
+	{ "id": "wissensstadt/rundgaenge" },
+	{ "id": "wissensstadt/themen" },
+	{ "id": "wissensstadt/bibliothek" },
+	{ "id": "wissensstadt/chronik" },
+	{ "id": "wissensstadt/mitwirkende" }
 ]

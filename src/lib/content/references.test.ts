@@ -64,18 +64,18 @@ describe('resolveReference', () => {
 	})
 
 	describe('Drafts (issue #33)', () => {
-		const targets = [{ id: 'stadt/entwurf', draft: true }]
+		const targets = [{ id: 'wissensstadt/stadt/entwurf', draft: true }]
 
 		it('fails a published referrer naming a Draft, naming both files', () => {
 			expect.assertions(3)
 
 			try {
-				resolveReference(referrer, 'viertelId', 'stadt/entwurf', targets, production)
+				resolveReference(referrer, 'viertelId', 'wissensstadt/stadt/entwurf', targets, production)
 			} catch (error) {
 				const validationError = error as ContentValidationError
 				expect(validationError.file).toBe('doc.mdx')
 				expect(validationError.field).toBe('viertelId')
-				expect(validationError.reason).toContain('stadt/entwurf/index.mdx')
+				expect(validationError.reason).toContain('wissensstadt/stadt/entwurf/index.mdx')
 			}
 		})
 
@@ -84,7 +84,7 @@ describe('resolveReference', () => {
 				resolveReference(
 					{ file: 'doc.mdx', draft: true },
 					'viertelId',
-					'stadt/entwurf',
+					'wissensstadt/stadt/entwurf',
 					targets,
 					production,
 				),
@@ -92,9 +92,9 @@ describe('resolveReference', () => {
 		})
 
 		it('lets any referrer name a Draft when Drafts are visible', () => {
-			expect(resolveReference(referrer, 'viertelId', 'stadt/entwurf', targets, development)).toBe(
-				targets[0],
-			)
+			expect(
+				resolveReference(referrer, 'viertelId', 'wissensstadt/stadt/entwurf', targets, development),
+			).toBe(targets[0])
 		})
 	})
 })

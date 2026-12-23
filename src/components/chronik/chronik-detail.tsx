@@ -54,7 +54,7 @@ function ChronikTimeline({ items }: { items: readonly ChronikTimelineItem[] }) {
 	)
 }
 
-// `/chronik`, the Chronik (Figma template C "Chronik", epic #180 issue
+// `/wissensstadt/chronik`, the Chronik (Figma template C "Chronik", epic #180 issue
 // #187): an Ortsleiste, a Seitenkopf (fixed eyebrow, since the epic's own
 // "CHRONIK · 1991–1999" is the Figma string, not computed from the actual
 // entries), the "Meilensteine" timeline (`graph.chronikTimeline`, issue

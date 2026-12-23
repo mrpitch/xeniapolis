@@ -193,7 +193,7 @@ export interface ContentGraph {
 	// hidden ID.
 	getBreadcrumbs(id: string): readonly NavigationLink[]
 	// Seiten walk Navigation, within their Strang or among the shared Seiten, a
-	// front page excluded; Viertel their stadt/meta.json number order (with
+	// front page excluded; Viertel their wissensstadt/stadt/meta.json number order (with
 	// a neighbour's `number` set, issue #82); Abschnitte all Abschnitte in
 	// Kapitel number order, across Kapitel; Kapitel all Kapitel in number
 	// order; Stationen their own Rundgang's; Rundgänge and Themen their own
@@ -214,7 +214,7 @@ export interface ContentGraph {
 	getMenu(name: GroupedMenuName): readonly MenuGroupLink[]
 	getMenu(name: string): ResolvedMenu
 
-	// The Viertel (glossary), ordered and numbered by stadt/meta.json.
+	// The Viertel (glossary), ordered and numbered by wissensstadt/stadt/meta.json.
 	readonly viertel: readonly Viertel[]
 	getViertel(id: string, locale?: string): Viertel | undefined
 	// The Zentrum (glossary): its own type, exactly one per site — undefined
@@ -258,9 +258,9 @@ export interface ContentGraph {
 	// same way getAufsaetzeByViertel is.
 	getMosaikBausteineByViertel(viertelId: string): readonly MosaikBaustein[]
 	// The Bibliothek-Liste's rows (issue #182): every published Aufsatz,
-	// Dossier and Mosaik-Baustein together, in bibliothek/meta.json order (or
+	// Dossier and Mosaik-Baustein together, in wissensstadt/bibliothek/meta.json order (or
 	// natural order without one) and numbered over what remains once Drafts
-	// are hidden — the one source for `/bibliothek`, never re-sorted by a page.
+	// are hidden — the one source for `/wissensstadt/bibliothek`, never re-sorted by a page.
 	readonly bibliothekEintraege: readonly BibliothekEintrag[]
 	// Every Kapitel of the Leitthema (issue #30), in Kapitel number order
 	// (ADR-0003: "Kapitel n = Viertel n"). A Viertel has at most one.
@@ -311,7 +311,7 @@ export interface ContentGraph {
 	// before this method existed.
 	getLesenGangart(viertelId: string): LesenGangart | undefined
 	// The three Themen (issue #31, ADR-0003): the Leitthema and each
-	// Themen-Ort, both documents at src/content/themen/<slug>/. The Leitthema
+	// Themen-Ort, both documents at src/content/wissensstadt/themen/<slug>/. The Leitthema
 	// has no kapitelId and lists every Kapitel on its own landing page; a
 	// Themen-Ort's kapitelId names the one Kapitel it branches off from.
 	readonly themen: readonly Thema[]
@@ -449,7 +449,7 @@ export function buildContentGraph(
 	// resolvers have no ordering dependency on each other either way.
 	// Mosaik-Baustein's label and Viertel come from the already-resolved
 	// Abschnitte and Kapitel above. Aufsatz, Dossier and Mosaik-Baustein all
-	// resolve to `/bibliothek/{slug}`, so their published slugs are checked
+	// resolve to `/wissensstadt/bibliothek/{slug}`, so their published slugs are checked
 	// together for a collision once every one of them has its own URL.
 	const ereignisse = resolveEreignisse(loaded.ereignis, loaded.thema, isVisible)
 	const personen = resolvePersonen(loaded.person, isVisible)

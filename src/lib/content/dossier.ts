@@ -37,7 +37,7 @@ function computeUmfang(inhalt: readonly DossierEintrag[]): string {
 // `viertelId` (issue #190, ADR-0005), each checked against the actual
 // Ereignis and Viertel the same way a single reference field is — a missing
 // or Draft target fails the build. `meta`, when editors set a
-// bibliothek/dossiers/meta.json, reconciles the order strictly (Drafts
+// wissensstadt/bibliothek/dossiers/meta.json, reconciles the order strictly (Drafts
 // included) the same way the Viertel order does; `undefined` keeps the
 // loader's own read order instead (issue #184: Dossier content is small and
 // curated enough that this one order file is optional, unlike the

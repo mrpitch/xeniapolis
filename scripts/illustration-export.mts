@@ -7,7 +7,7 @@
 //
 // Each <node-id> is a Figma node, e.g. 36474:7249, and must be in
 // ILLUSTRATION_NODES below. The module is named after the node's content ID
-// (stadt/maerkte-kooperation → maerkte-kooperation.tsx), so re-running the
+// (wissensstadt/stadt/maerkte-kooperation → maerkte-kooperation.tsx), so re-running the
 // export on the same node reproduces the same module. Registering the result
 // in illustration.tsx is the one manual step; the per-drawing test is written
 // next to the module.
@@ -25,21 +25,21 @@ const { transformIllustrationSvg } = await import('./illustration-transform')
 
 // The epic's node table (issue #87): page Illustrationen, 240 × 240 components.
 const ILLUSTRATION_NODES: Record<string, string> = {
-	'36474:7249': 'stadt/annaeherung',
-	'36474:7262': 'stadt/maerkte-kooperation',
-	'36474:7276': 'stadt/kontexte',
-	'36474:7294': 'stadt/inszenierung',
-	'36474:7306': 'stadt/zukunft',
-	'36474:7319': 'stadt/wertschoepfung',
-	'36474:7334': 'stadt/potenziale',
-	'36474:7350': 'stadt/fuehrung',
-	'36474:7364': 'stadt/zentrum',
-	'36474:7374': 'themen/eine-welt-fuer-morgen',
-	'36474:7385': 'themen/futursysteme',
-	'36474:7400': 'themen/netzwerk-der-innovatoren',
-	'36515:10960': 'rundgaenge/erste-annaeherung',
-	'36515:10973': 'rundgaenge/besuch-im-zentrum',
-	'36515:10986': 'rundgaenge/besuch-in-der-umgebung',
+	'36474:7249': 'wissensstadt/stadt/annaeherung',
+	'36474:7262': 'wissensstadt/stadt/maerkte-kooperation',
+	'36474:7276': 'wissensstadt/stadt/kontexte',
+	'36474:7294': 'wissensstadt/stadt/inszenierung',
+	'36474:7306': 'wissensstadt/stadt/zukunft',
+	'36474:7319': 'wissensstadt/stadt/wertschoepfung',
+	'36474:7334': 'wissensstadt/stadt/potenziale',
+	'36474:7350': 'wissensstadt/stadt/fuehrung',
+	'36474:7364': 'wissensstadt/stadt/zentrum',
+	'36474:7374': 'wissensstadt/themen/eine-welt-fuer-morgen',
+	'36474:7385': 'wissensstadt/themen/futursysteme',
+	'36474:7400': 'wissensstadt/themen/netzwerk-der-innovatoren',
+	'36515:10960': 'wissensstadt/rundgaenge/erste-annaeherung',
+	'36515:10973': 'wissensstadt/rundgaenge/besuch-im-zentrum',
+	'36515:10986': 'wissensstadt/rundgaenge/besuch-in-der-umgebung',
 }
 
 const scriptsDir = path.dirname(fileURLToPath(import.meta.url))

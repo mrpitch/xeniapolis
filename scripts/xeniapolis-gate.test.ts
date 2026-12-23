@@ -66,7 +66,7 @@ describe('xeniapolis:check', () => {
 		)
 
 		expect(result.status).not.toBe(0)
-		expect(result.stderr).toContain('bibliothek/aufsaetze/beispiel')
+		expect(result.stderr).toContain('wissensstadt/bibliothek/aufsaetze/beispiel')
 	})
 
 	it('exits non-zero and names the target when an excluded page with a target was written', () => {
@@ -77,11 +77,11 @@ describe('xeniapolis:check', () => {
 		)
 
 		expect(result.status).not.toBe(0)
-		expect(result.stderr).toContain('bibliothek/aufsaetze/beispiel')
+		expect(result.stderr).toContain('wissensstadt/bibliothek/aufsaetze/beispiel')
 		expect(result.stderr).toContain('excluded')
 	})
 
-	it('exits non-zero for a deferred Mosaik Seite (bibliothek/mosaik-register), no longer out of scope (issue #239)', () => {
+	it('exits non-zero for a deferred Mosaik Seite (wissensstadt/bibliothek/mosaik-register), no longer out of scope (issue #239)', () => {
 		const result = runGate(
 			path.join(fixtures, 'mosaik-seite/content'),
 			path.join(fixtures, 'mosaik-seite/xeniapolis-import-mapping.json'),
@@ -91,7 +91,7 @@ describe('xeniapolis:check', () => {
 		expect(result.status).not.toBe(0)
 		expect(result.stderr).toContain('/pot/reg0.html: deferred')
 		expect(result.stderr).toContain(
-			'bibliothek/mosaik-register: deferred page is written into the content tree',
+			'wissensstadt/bibliothek/mosaik-register: deferred page is written into the content tree',
 		)
 	})
 
@@ -105,7 +105,7 @@ describe('xeniapolis:check', () => {
 		expect(result.status).not.toBe(0)
 		expect(result.stderr).toContain('/pot/msk01.html: deferred')
 		expect(result.stderr).toContain(
-			'bibliothek/mosaik-bausteine/beispiel: deferred page is written into the content tree',
+			'wissensstadt/bibliothek/mosaik-bausteine/beispiel: deferred page is written into the content tree',
 		)
 	})
 

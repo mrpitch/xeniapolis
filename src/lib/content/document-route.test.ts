@@ -17,13 +17,17 @@ const { findDocument, resolveInAreaOf, routeSegments } = await import('./documen
 
 describe('findDocument', () => {
 	it.each([
-		['viertel', ['ein-viertel'], 'stadt/ein-viertel'],
-		['kapitel', ['ein-viertel', 'kapitel-1'], 'leitthema/ein-kapitel'],
-		['abschnitt', ['ein-viertel', 'kapitel-1', '1'], 'leitthema/ein-kapitel/ein-abschnitt'],
-		['thema', ['ein-thema'], 'themen/ein-thema'],
-		['rundgang', ['ein-rundgang'], 'rundgaenge/ein-rundgang'],
-		['station', ['ein-rundgang', '1'], 'rundgaenge/ein-rundgang/eine-station'],
-		['ereignis', ['ein-ereignis'], 'chronik/ein-ereignis'],
+		['viertel', ['ein-viertel'], 'wissensstadt/stadt/ein-viertel'],
+		['kapitel', ['ein-viertel', 'kapitel-1'], 'wissensstadt/leitthema/ein-kapitel'],
+		[
+			'abschnitt',
+			['ein-viertel', 'kapitel-1', '1'],
+			'wissensstadt/leitthema/ein-kapitel/ein-abschnitt',
+		],
+		['thema', ['ein-thema'], 'wissensstadt/themen/ein-thema'],
+		['rundgang', ['ein-rundgang'], 'wissensstadt/rundgaenge/ein-rundgang'],
+		['station', ['ein-rundgang', '1'], 'wissensstadt/rundgaenge/ein-rundgang/eine-station'],
+		['ereignis', ['ein-ereignis'], 'wissensstadt/chronik/ein-ereignis'],
 	] as const)('finds a %s by its segments below its area', (kind, segments, id) => {
 		expect(findDocument(kind, ...segments)?.id).toBe(id)
 	})
@@ -38,16 +42,16 @@ describe('resolveInAreaOf', () => {
 	it('finds a document of any type in the area the given type shares', () => {
 		expect(resolveInAreaOf('aufsatz', 'ein-dossier')).toMatchObject({
 			kind: 'dossier',
-			document: { id: 'bibliothek/dossiers/ein-dossier' },
+			document: { id: 'wissensstadt/bibliothek/dossiers/ein-dossier' },
 		})
 	})
 })
 
 describe('routeSegments', () => {
 	it.each([
-		['abschnitt', '/stadt/ein-viertel/kapitel-1/2', ['ein-viertel', 'kapitel-1', '2']],
-		['dossierEintrag', '/bibliothek/ein-dossier/3', ['ein-dossier', '3']],
-		['person', '/mitwirkende/eine-person', ['eine-person']],
+		['abschnitt', '/wissensstadt/stadt/ein-viertel/kapitel-1/2', ['ein-viertel', 'kapitel-1', '2']],
+		['dossierEintrag', '/wissensstadt/bibliothek/ein-dossier/3', ['ein-dossier', '3']],
+		['person', '/wissensstadt/mitwirkende/eine-person', ['eine-person']],
 	] as const)('gives a %s route the segments below its area', (kind, url, segments) => {
 		expect(routeSegments(kind, url)).toEqual(segments)
 	})

@@ -33,8 +33,8 @@ const { GangartBoxLesezeichenStatus } = await import('./gangart-box-lesezeichen-
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
 const graph = buildContentGraph(path.join(fixturesDir, 'gangart-valid'))
 const rundgang = (() => {
-	const item = graph.getRundgang('rundgaenge/rundgang-a')
-	if (!item) throw new Error('fixture missing rundgaenge/rundgang-a')
+	const item = graph.getRundgang('wissensstadt/rundgaenge/rundgang-a')
+	if (!item) throw new Error('fixture missing wissensstadt/rundgaenge/rundgang-a')
 	return item
 })()
 const stationen = graph.getStationenByRundgang(rundgang.id)

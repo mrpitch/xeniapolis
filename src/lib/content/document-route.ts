@@ -25,7 +25,7 @@ export function routeSegments(kind: AreaKind, url: string): string[] {
 
 // The reverse of routeSegments: the document of any type at these segments
 // below the area `kind` is addressed in, for a route that serves every type
-// sharing that area's address space (ADR-0005's `/bibliothek/{slug}`).
+// sharing that area's address space (ADR-0005's `/wissensstadt/bibliothek/{slug}`).
 export function resolveInAreaOf(
 	kind: AreaKind,
 	...segments: string[]

@@ -43,9 +43,9 @@ describe('buildContentGraph', () => {
 	describe('areaIds', () => {
 		it.each([
 			['start', '/'],
-			['stadt', '/stadt'],
-			['rundgaenge', '/rundgaenge'],
-			['themen', '/themen'],
+			['stadt', '/wissensstadt/stadt'],
+			['rundgaenge', '/wissensstadt/rundgaenge'],
+			['themen', '/wissensstadt/themen'],
 		] as const)('leads to the landing Seite of %s', (area, url) => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'drafts-all-types'))
 
@@ -82,19 +82,19 @@ describe('buildContentGraph', () => {
 		})
 
 		it.each([
-			['sitemap-all-types', 'stadt/ein-viertel'],
-			['sitemap-all-types', 'stadt/zentrum'],
-			['sitemap-all-types', 'leitthema/ein-kapitel'],
-			['sitemap-all-types', 'leitthema/ein-kapitel/ein-abschnitt'],
-			['sitemap-all-types', 'rundgaenge/ein-rundgang'],
-			['sitemap-all-types', 'rundgaenge/ein-rundgang/eine-station'],
-			['sitemap-all-types', 'themen/ein-thema'],
-			['sitemap-all-types', 'bibliothek/aufsaetze/ein-aufsatz'],
-			['sitemap-all-types', 'bibliothek/dossiers/ein-dossier'],
-			['sitemap-all-types', 'bibliothek/mosaik-bausteine/ein-baustein'],
-			['sitemap-all-types', 'chronik/ein-ereignis'],
-			['bibliothek-valid', 'mitwirkende/eine-person'],
-			['dossier-eintrag-order-valid', 'bibliothek/dossiers/ein-dossier/zweiter'],
+			['sitemap-all-types', 'wissensstadt/stadt/ein-viertel'],
+			['sitemap-all-types', 'wissensstadt/stadt/zentrum'],
+			['sitemap-all-types', 'wissensstadt/leitthema/ein-kapitel'],
+			['sitemap-all-types', 'wissensstadt/leitthema/ein-kapitel/ein-abschnitt'],
+			['sitemap-all-types', 'wissensstadt/rundgaenge/ein-rundgang'],
+			['sitemap-all-types', 'wissensstadt/rundgaenge/ein-rundgang/eine-station'],
+			['sitemap-all-types', 'wissensstadt/themen/ein-thema'],
+			['sitemap-all-types', 'wissensstadt/bibliothek/aufsaetze/ein-aufsatz'],
+			['sitemap-all-types', 'wissensstadt/bibliothek/dossiers/ein-dossier'],
+			['sitemap-all-types', 'wissensstadt/bibliothek/mosaik-bausteine/ein-baustein'],
+			['sitemap-all-types', 'wissensstadt/chronik/ein-ereignis'],
+			['bibliothek-valid', 'wissensstadt/mitwirkende/eine-person'],
+			['dossier-eintrag-order-valid', 'wissensstadt/bibliothek/dossiers/ein-dossier/zweiter'],
 		])('answers for every content type: %s, %s', (fixture, id) => {
 			const ofType = buildContentGraph(path.join(fixturesDir, fixture))
 
@@ -150,7 +150,10 @@ describe('buildContentGraph', () => {
 			'starts the breadcrumbs of a shared page at the root Seite, $tree a document at "/"',
 			({ graph, root }) => {
 				expect(trailIds(graph, 'impressum')).toEqual([root, 'impressum'])
-				expect(trailIds(graph, 'stadt/zentrum')).toEqual([root, 'stadt/zentrum'])
+				expect(trailIds(graph, 'wissensstadt/stadt/zentrum')).toEqual([
+					root,
+					'wissensstadt/stadt/zentrum',
+				])
 			},
 		)
 
@@ -196,7 +199,7 @@ describe('buildContentGraph', () => {
 				'wissensstadt',
 				'wissensstadt/eine-seite',
 				'wissensstadt/zweite-seite',
-				'stadt/zentrum',
+				'wissensstadt/stadt/zentrum',
 			])
 		})
 
@@ -210,7 +213,7 @@ describe('buildContentGraph', () => {
 				'datenschutz',
 				'impressum',
 				'sitemap',
-				'stadt/zentrum',
+				'wissensstadt/stadt/zentrum',
 			])
 		})
 
@@ -287,7 +290,10 @@ describe('buildContentGraph', () => {
 			})
 
 			expect(graph.navigation.url).toBe('/wissensstadt')
-			expect(graph.sitemap.children.map((link) => link.id)).toEqual(['impressum', 'stadt/zentrum'])
+			expect(graph.sitemap.children.map((link) => link.id)).toEqual([
+				'impressum',
+				'wissensstadt/stadt/zentrum',
+			])
 		})
 
 		it('fails without a published document at "/" or at the top folder of the Wissensstadt', () => {
@@ -436,7 +442,7 @@ describe('buildContentGraph', () => {
 				{ id: 'veroeffentlicht', url: '/veroeffentlicht', title: 'Veröffentlicht' },
 				// The fixture's mandatory Zentrum (#28): no Viertel here, so this is
 				// the whole Stadt block.
-				{ id: 'stadt/zentrum', url: '/stadt/zentrum', title: 'Zentrum' },
+				{ id: 'wissensstadt/stadt/zentrum', url: '/wissensstadt/stadt/zentrum', title: 'Zentrum' },
 			])
 		})
 
@@ -445,17 +451,17 @@ describe('buildContentGraph', () => {
 
 			expect(flattenNavigation(graph.sitemap).map((item) => item.id)).toEqual([
 				'',
-				'stadt/zentrum',
-				'stadt/ein-viertel',
-				'bibliothek/aufsaetze/ein-aufsatz',
-				'bibliothek/dossiers/ein-dossier',
-				'bibliothek/mosaik-bausteine/ein-baustein',
-				'leitthema/ein-kapitel',
-				'leitthema/ein-kapitel/ein-abschnitt',
-				'themen/ein-thema',
-				'rundgaenge/ein-rundgang',
-				'rundgaenge/ein-rundgang/eine-station',
-				'chronik/ein-ereignis',
+				'wissensstadt/stadt/zentrum',
+				'wissensstadt/stadt/ein-viertel',
+				'wissensstadt/bibliothek/aufsaetze/ein-aufsatz',
+				'wissensstadt/bibliothek/dossiers/ein-dossier',
+				'wissensstadt/bibliothek/mosaik-bausteine/ein-baustein',
+				'wissensstadt/leitthema/ein-kapitel',
+				'wissensstadt/leitthema/ein-kapitel/ein-abschnitt',
+				'wissensstadt/themen/ein-thema',
+				'wissensstadt/rundgaenge/ein-rundgang',
+				'wissensstadt/rundgaenge/ein-rundgang/eine-station',
+				'wissensstadt/chronik/ein-ereignis',
 			])
 		})
 
@@ -702,23 +708,23 @@ describe('buildContentGraph', () => {
 	})
 
 	describe('Viertel and Zentrum', () => {
-		it('numbers the Viertel by their position in stadt/meta.json, ignoring any frontmatter number', () => {
+		it('numbers the Viertel by their position in wissensstadt/stadt/meta.json, ignoring any frontmatter number', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'stadt-valid'))
 
 			expect(graph.viertel.map((viertel) => viertel.id)).toEqual([
-				'stadt/erste-viertel',
-				'stadt/zweite-viertel',
+				'wissensstadt/stadt/erste-viertel',
+				'wissensstadt/stadt/zweite-viertel',
 			])
 			expect(graph.viertel.map((viertel) => viertel.number)).toEqual([1, 2])
 			// erste-viertel's frontmatter sets `number: 99`; its real number still
 			// comes from its position (1), proving frontmatter can't set it.
-			expect(graph.getViertel('stadt/erste-viertel')?.number).toBe(1)
+			expect(graph.getViertel('wissensstadt/stadt/erste-viertel')?.number).toBe(1)
 		})
 
 		it('reads the Leitsatz and Steckbrief from structured frontmatter fields', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'stadt-valid'))
 
-			const viertel = graph.getViertel('stadt/erste-viertel')
+			const viertel = graph.getViertel('wissensstadt/stadt/erste-viertel')
 			expect(viertel?.leitsatz).toBe('Platzhalter-Leitsatz.')
 			expect(viertel?.steckbrief).toEqual({
 				prozessansatz: 'Platzhalter-Prozessansatz.',
@@ -731,27 +737,31 @@ describe('buildContentGraph', () => {
 		it('accepts an optional Untertitel, independent of its Hinweis', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'stadt-valid'))
 
-			expect(graph.getViertel('stadt/erste-viertel')?.untertitel).toBe('Platzhalter-Untertitel.')
+			expect(graph.getViertel('wissensstadt/stadt/erste-viertel')?.untertitel).toBe(
+				'Platzhalter-Untertitel.',
+			)
 			// zweite-viertel sets neither; both stay optional.
-			expect(graph.getViertel('stadt/zweite-viertel')?.untertitel).toBeUndefined()
+			expect(graph.getViertel('wissensstadt/stadt/zweite-viertel')?.untertitel).toBeUndefined()
 		})
 
 		it("resolves a Viertel's Hinweis to the target's Short title, falling back to its title, and its URL", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'stadt-valid'))
 
-			expect(graph.getViertel('stadt/erste-viertel')?.hinweis).toEqual({
+			expect(graph.getViertel('wissensstadt/stadt/erste-viertel')?.hinweis).toEqual({
 				shortTitle: 'Idee',
 				url: '/idee',
 			})
 			// zweite-viertel sets no hinweisId; it stays undefined rather than
 			// resolving to something.
-			expect(graph.getViertel('stadt/zweite-viertel')?.hinweis).toBeUndefined()
+			expect(graph.getViertel('wissensstadt/stadt/zweite-viertel')?.hinweis).toBeUndefined()
 		})
 
 		it('resolves the same Hinweis on graph.viertel, not only on getViertel (issue #95)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'stadt-valid'))
 
-			expect(graph.viertel.find((item) => item.id === 'stadt/erste-viertel')?.hinweis).toEqual({
+			expect(
+				graph.viertel.find((item) => item.id === 'wissensstadt/stadt/erste-viertel')?.hinweis,
+			).toEqual({
 				shortTitle: 'Idee',
 				url: '/idee',
 			})
@@ -760,8 +770,8 @@ describe('buildContentGraph', () => {
 		it('loads the Zentrum as its own type, not a Viertel and with no number', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'stadt-valid'))
 
-			expect(graph.zentrum?.id).toBe('stadt/zentrum')
-			expect(graph.zentrum?.url).toBe('/stadt/zentrum')
+			expect(graph.zentrum?.id).toBe('wissensstadt/stadt/zentrum')
+			expect(graph.zentrum?.url).toBe('/wissensstadt/stadt/zentrum')
 			expect(graph.zentrum?.title).toBe('Zentrum')
 			expect(graph.zentrum).not.toHaveProperty('number')
 		})
@@ -769,14 +779,16 @@ describe('buildContentGraph', () => {
 		it('tags every Viertel and the Zentrum with their own kind discriminant (issue #140)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'stadt-valid'))
 
-			expect(graph.getViertel('stadt/erste-viertel')?.kind).toBe('viertel')
+			expect(graph.getViertel('wissensstadt/stadt/erste-viertel')?.kind).toBe('viertel')
 			expect(graph.zentrum?.kind).toBe('zentrum')
 		})
 
 		it('getOrt resolves a Viertel or the Zentrum by id, undefined for anything else (issue #140)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'stadt-valid'))
 
-			expect(graph.getOrt('stadt/erste-viertel')).toBe(graph.getViertel('stadt/erste-viertel'))
+			expect(graph.getOrt('wissensstadt/stadt/erste-viertel')).toBe(
+				graph.getViertel('wissensstadt/stadt/erste-viertel'),
+			)
 			expect(graph.getOrt(graph.zentrum?.id ?? '')).toBe(graph.zentrum)
 			expect(graph.getOrt('unbekannt')).toBeUndefined()
 		})
@@ -798,8 +810,8 @@ describe('buildContentGraph', () => {
 		it('still loads the Stadt landing Seite itself as a plain Seite', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'stadt-valid'))
 
-			const stadt = graph.getSeite('stadt')
-			expect(stadt?.url).toBe('/stadt')
+			const stadt = graph.getSeite('wissensstadt/stadt')
+			expect(stadt?.url).toBe('/wissensstadt/stadt')
 			expect(stadt?.shortTitle).toBe('Stadtplan')
 		})
 
@@ -811,8 +823,8 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('stadt', 'meta.json'))
-				expect(validationError.field).toBe('stadt/nichtvorhanden')
+				expect(validationError.file).toBe(path.join('wissensstadt', 'stadt', 'meta.json'))
+				expect(validationError.field).toBe('wissensstadt/stadt/nichtvorhanden')
 				expect(validationError.reason).toMatch(/no matching/i)
 			}
 		})
@@ -825,8 +837,8 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('stadt', 'meta.json'))
-				expect(validationError.field).toBe('stadt/erste-viertel')
+				expect(validationError.file).toBe(path.join('wissensstadt', 'stadt', 'meta.json'))
+				expect(validationError.field).toBe('wissensstadt/stadt/erste-viertel')
 				expect(validationError.reason).toMatch(/missing/i)
 			}
 		})
@@ -839,7 +851,9 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('stadt', 'erste-viertel', 'index.mdx'))
+				expect(validationError.file).toBe(
+					path.join('wissensstadt', 'stadt', 'erste-viertel', 'index.mdx'),
+				)
 				expect(validationError.field).toBe('hinweisId')
 				expect(validationError.reason).toContain('nichtvorhanden')
 			}
@@ -853,7 +867,9 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('stadt', 'erste-viertel', 'index.mdx'))
+				expect(validationError.file).toBe(
+					path.join('wissensstadt', 'stadt', 'erste-viertel', 'index.mdx'),
+				)
 				expect(validationError.field).toBe('hinweisId')
 				expect(validationError.reason).toContain(path.join('entwurf', 'index.mdx'))
 			}
@@ -865,27 +881,27 @@ describe('buildContentGraph', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'aufsatz-valid'))
 
 			expect(graph.aufsaetze.map((aufsatz) => aufsatz.id)).toEqual([
-				'bibliothek/aufsaetze/erster-aufsatz',
-				'bibliothek/aufsaetze/zweiter-aufsatz',
+				'wissensstadt/bibliothek/aufsaetze/erster-aufsatz',
+				'wissensstadt/bibliothek/aufsaetze/zweiter-aufsatz',
 			])
 
-			const erster = graph.getAufsatz('bibliothek/aufsaetze/erster-aufsatz')
-			expect(erster?.url).toBe('/bibliothek/erster-aufsatz')
+			const erster = graph.getAufsatz('wissensstadt/bibliothek/aufsaetze/erster-aufsatz')
+			expect(erster?.url).toBe('/wissensstadt/bibliothek/erster-aufsatz')
 			expect(erster?.title).toBe('Erster Aufsatz')
-			expect(erster?.viertelId).toBe('stadt/erste-viertel')
+			expect(erster?.viertelId).toBe('wissensstadt/stadt/erste-viertel')
 		})
 
 		it('walks every Aufsatz as a previous/next sequence, in loader order (issue #183: the Ortsleiste\'s "Vorheriger/Nächster Aufsatz" buttons)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'aufsatz-valid'))
 
-			expect(graph.getNext('bibliothek/aufsaetze/erster-aufsatz')?.id).toBe(
-				'bibliothek/aufsaetze/zweiter-aufsatz',
+			expect(graph.getNext('wissensstadt/bibliothek/aufsaetze/erster-aufsatz')?.id).toBe(
+				'wissensstadt/bibliothek/aufsaetze/zweiter-aufsatz',
 			)
-			expect(graph.getPrevious('bibliothek/aufsaetze/zweiter-aufsatz')?.id).toBe(
-				'bibliothek/aufsaetze/erster-aufsatz',
+			expect(graph.getPrevious('wissensstadt/bibliothek/aufsaetze/zweiter-aufsatz')?.id).toBe(
+				'wissensstadt/bibliothek/aufsaetze/erster-aufsatz',
 			)
-			expect(graph.getPrevious('bibliothek/aufsaetze/erster-aufsatz')).toBeUndefined()
-			expect(graph.getNext('bibliothek/aufsaetze/zweiter-aufsatz')).toBeUndefined()
+			expect(graph.getPrevious('wissensstadt/bibliothek/aufsaetze/erster-aufsatz')).toBeUndefined()
+			expect(graph.getNext('wissensstadt/bibliothek/aufsaetze/zweiter-aufsatz')).toBeUndefined()
 		})
 
 		it('computes the reading time from the body word count', () => {
@@ -893,15 +909,19 @@ describe('buildContentGraph', () => {
 
 			// erster-aufsatz's body is 201 words; at 200 words/minute that rounds
 			// up to 2 minutes, proving it's computed, not a fixed value.
-			expect(graph.getAufsatz('bibliothek/aufsaetze/erster-aufsatz')?.readingTimeMinutes).toBe(2)
+			expect(
+				graph.getAufsatz('wissensstadt/bibliothek/aufsaetze/erster-aufsatz')?.readingTimeMinutes,
+			).toBe(2)
 			// zweiter-aufsatz's body is a few words; reading time floors at 1.
-			expect(graph.getAufsatz('bibliothek/aufsaetze/zweiter-aufsatz')?.readingTimeMinutes).toBe(1)
+			expect(
+				graph.getAufsatz('wissensstadt/bibliothek/aufsaetze/zweiter-aufsatz')?.readingTimeMinutes,
+			).toBe(1)
 		})
 
 		it('extracts the "Inhalt" table of contents from the body\'s H2 headings, in order, disambiguating a repeated title (issue #183)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'aufsatz-toc'))
 
-			expect(graph.getAufsatz('bibliothek/aufsaetze/mit-abschnitten')?.toc).toEqual([
+			expect(graph.getAufsatz('wissensstadt/bibliothek/aufsaetze/mit-abschnitten')?.toc).toEqual([
 				{ id: 'erster-abschnitt', title: 'Erster Abschnitt' },
 				{ id: 'zweiter-abschnitt', title: 'Zweiter Abschnitt' },
 				{ id: 'erster-abschnitt-2', title: 'Erster Abschnitt' },
@@ -911,19 +931,23 @@ describe('buildContentGraph', () => {
 		it('has an empty table of contents when the body sets no H2 heading (issue #183)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'aufsatz-toc'))
 
-			expect(graph.getAufsatz('bibliothek/aufsaetze/ohne-abschnitte')?.toc).toEqual([])
+			expect(graph.getAufsatz('wissensstadt/bibliothek/aufsaetze/ohne-abschnitte')?.toc).toEqual([])
 		})
 
 		it("derives each Viertel's related Aufsätze from the references, never from the Viertel itself", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'aufsatz-valid'))
 
 			expect(
-				graph.getAufsaetzeByViertel('stadt/erste-viertel').map((aufsatz) => aufsatz.id),
-			).toEqual(['bibliothek/aufsaetze/erster-aufsatz'])
+				graph
+					.getAufsaetzeByViertel('wissensstadt/stadt/erste-viertel')
+					.map((aufsatz) => aufsatz.id),
+			).toEqual(['wissensstadt/bibliothek/aufsaetze/erster-aufsatz'])
 			expect(
-				graph.getAufsaetzeByViertel('stadt/zweite-viertel').map((aufsatz) => aufsatz.id),
-			).toEqual(['bibliothek/aufsaetze/zweiter-aufsatz'])
-			expect(graph.getViertel('stadt/erste-viertel')).not.toHaveProperty('aufsaetze')
+				graph
+					.getAufsaetzeByViertel('wissensstadt/stadt/zweite-viertel')
+					.map((aufsatz) => aufsatz.id),
+			).toEqual(['wissensstadt/bibliothek/aufsaetze/zweiter-aufsatz'])
+			expect(graph.getViertel('wissensstadt/stadt/erste-viertel')).not.toHaveProperty('aufsaetze')
 		})
 
 		it('fails when an Aufsatz references a missing Viertel, naming the file, field and ID', () => {
@@ -935,23 +959,27 @@ describe('buildContentGraph', () => {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
 				expect(validationError.file).toBe(
-					path.join('bibliothek', 'aufsaetze', 'verwaister-aufsatz', 'index.mdx'),
+					path.join('wissensstadt', 'bibliothek', 'aufsaetze', 'verwaister-aufsatz', 'index.mdx'),
 				)
 				expect(validationError.field).toBe('viertelId')
-				expect(validationError.reason).toContain('stadt/nichtvorhanden')
+				expect(validationError.reason).toContain('wissensstadt/stadt/nichtvorhanden')
 			}
 		})
 
 		it('resolves autor, jahr, originalUrl and englischeFassungId, all optional (issue #190)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
 
-			const aufsatz = graph.getAufsatz('bibliothek/aufsaetze/ein-aufsatz')
+			const aufsatz = graph.getAufsatz('wissensstadt/bibliothek/aufsaetze/ein-aufsatz')
 			expect(aufsatz?.autor).toBe('Platzhalter-Autor')
 			expect(aufsatz?.jahr).toBe(1930)
 			expect(aufsatz?.originalUrl).toBe('https://example.com/original')
-			expect(aufsatz?.englischeFassungId).toBe('bibliothek/aufsaetze/englische-fassung')
+			expect(aufsatz?.englischeFassungId).toBe(
+				'wissensstadt/bibliothek/aufsaetze/englische-fassung',
+			)
 
-			const englischeFassung = graph.getAufsatz('bibliothek/aufsaetze/englische-fassung')
+			const englischeFassung = graph.getAufsatz(
+				'wissensstadt/bibliothek/aufsaetze/englische-fassung',
+			)
 			expect(englischeFassung?.autor).toBeUndefined()
 		})
 
@@ -964,10 +992,12 @@ describe('buildContentGraph', () => {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
 				expect(validationError.file).toBe(
-					path.join('bibliothek', 'aufsaetze', 'ein-aufsatz', 'index.mdx'),
+					path.join('wissensstadt', 'bibliothek', 'aufsaetze', 'ein-aufsatz', 'index.mdx'),
 				)
 				expect(validationError.field).toBe('englischeFassungId')
-				expect(validationError.reason).toContain('bibliothek/aufsaetze/nicht-vorhanden')
+				expect(validationError.reason).toContain(
+					'wissensstadt/bibliothek/aufsaetze/nicht-vorhanden',
+				)
 			}
 		})
 	})
@@ -976,9 +1006,9 @@ describe('buildContentGraph', () => {
 		it("resolves a Dossier's ereignisId and computes its Umfang line from inhalt", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
 
-			const dossier = graph.getDossier('bibliothek/dossiers/ein-dossier')
-			expect(dossier?.url).toBe('/bibliothek/ein-dossier')
-			expect(dossier?.ereignisId).toBe('chronik/ein-ereignis')
+			const dossier = graph.getDossier('wissensstadt/bibliothek/dossiers/ein-dossier')
+			expect(dossier?.url).toBe('/wissensstadt/bibliothek/ein-dossier')
+			expect(dossier?.ereignisId).toBe('wissensstadt/chronik/ein-ereignis')
 			expect(dossier?.umfang).toBe('2 Originalseite · 1 Presseartikel · ca. 20 Min.')
 			expect(dossier?.number).toBe(1)
 		})
@@ -992,20 +1022,22 @@ describe('buildContentGraph', () => {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
 				expect(validationError.file).toBe(
-					path.join('bibliothek', 'dossiers', 'ein-dossier', 'index.mdx'),
+					path.join('wissensstadt', 'bibliothek', 'dossiers', 'ein-dossier', 'index.mdx'),
 				)
 				expect(validationError.field).toBe('ereignisId')
-				expect(validationError.reason).toContain('chronik/nicht-vorhanden')
+				expect(validationError.reason).toContain('wissensstadt/chronik/nicht-vorhanden')
 			}
 		})
 
 		it("derives a Mosaik-Baustein's label and Viertel from its Abschnitte", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-label'))
 
-			const baustein = graph.getMosaikBaustein('bibliothek/mosaik-bausteine/ein-baustein')
-			expect(baustein?.url).toBe('/bibliothek/ein-baustein')
+			const baustein = graph.getMosaikBaustein(
+				'wissensstadt/bibliothek/mosaik-bausteine/ein-baustein',
+			)
+			expect(baustein?.url).toBe('/wissensstadt/bibliothek/ein-baustein')
 			expect(baustein?.label).toBe('4_3')
-			expect(baustein?.viertelId).toBe('stadt/viertes-viertel')
+			expect(baustein?.viertelId).toBe('wissensstadt/stadt/viertes-viertel')
 		})
 
 		it('fails when a Mosaik-Baustein names a missing Abschnitt, naming the file, field and ID', () => {
@@ -1017,42 +1049,46 @@ describe('buildContentGraph', () => {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
 				expect(validationError.file).toBe(
-					path.join('bibliothek', 'mosaik-bausteine', 'ein-baustein', 'index.mdx'),
+					path.join('wissensstadt', 'bibliothek', 'mosaik-bausteine', 'ein-baustein', 'index.mdx'),
 				)
 				expect(validationError.field).toBe('abschnittIds')
-				expect(validationError.reason).toContain('leitthema/ein-kapitel/nicht-vorhanden')
+				expect(validationError.reason).toContain(
+					'wissensstadt/leitthema/ein-kapitel/nicht-vorhanden',
+				)
 			}
 		})
 
-		it('resolves an Ereignis to its own page under /chronik/{slug}', () => {
+		it('resolves an Ereignis to its own page under /wissensstadt/chronik/{slug}', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
 
-			const ereignis = graph.getEreignis('chronik/ein-ereignis')
-			expect(ereignis?.url).toBe('/chronik/ein-ereignis')
+			const ereignis = graph.getEreignis('wissensstadt/chronik/ein-ereignis')
+			expect(ereignis?.url).toBe('/wissensstadt/chronik/ein-ereignis')
 			expect(ereignis?.jahr).toBe(1848)
 		})
 
 		it('finds the Dossier whose ereignisId names an Ereignis (issue #186), undefined when none does', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
 
-			expect(graph.getDossierByEreignis('chronik/ein-ereignis')?.id).toBe(
-				'bibliothek/dossiers/ein-dossier',
+			expect(graph.getDossierByEreignis('wissensstadt/chronik/ein-ereignis')?.id).toBe(
+				'wissensstadt/bibliothek/dossiers/ein-dossier',
 			)
-			expect(graph.getDossierByEreignis('chronik/ohne-dossier')).toBeUndefined()
+			expect(graph.getDossierByEreignis('wissensstadt/chronik/ohne-dossier')).toBeUndefined()
 		})
 
 		it('finds a Viertel\'s Dossiers by viertelId and its Mosaik-Bausteine by their derived viertelId (issue #185, "Mehr aus dem Viertel")', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
 
-			expect(graph.getDossiersByViertel('stadt/ein-viertel').map((dossier) => dossier.id)).toEqual([
-				'bibliothek/dossiers/ein-dossier',
-			])
-			expect(graph.getDossiersByViertel('stadt/unbekannt')).toEqual([])
+			expect(
+				graph.getDossiersByViertel('wissensstadt/stadt/ein-viertel').map((dossier) => dossier.id),
+			).toEqual(['wissensstadt/bibliothek/dossiers/ein-dossier'])
+			expect(graph.getDossiersByViertel('wissensstadt/stadt/unbekannt')).toEqual([])
 
 			expect(
-				graph.getMosaikBausteineByViertel('stadt/ein-viertel').map((baustein) => baustein.id),
-			).toEqual(['bibliothek/mosaik-bausteine/ein-baustein'])
-			expect(graph.getMosaikBausteineByViertel('stadt/unbekannt')).toEqual([])
+				graph
+					.getMosaikBausteineByViertel('wissensstadt/stadt/ein-viertel')
+					.map((baustein) => baustein.id),
+			).toEqual(['wissensstadt/bibliothek/mosaik-bausteine/ein-baustein'])
+			expect(graph.getMosaikBausteineByViertel('wissensstadt/stadt/unbekannt')).toEqual([])
 		})
 
 		it('fails when two Bibliothek documents share a slug across types', () => {
@@ -1063,32 +1099,32 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.reason).toContain('/bibliothek/ein-aufsatz')
+				expect(validationError.reason).toContain('/wissensstadt/bibliothek/ein-aufsatz')
 			}
 		})
 	})
 
-	describe('Dossier order from bibliothek/dossiers/meta.json (issue #184)', () => {
+	describe('Dossier order from wissensstadt/bibliothek/dossiers/meta.json (issue #184)', () => {
 		it('orders and numbers Dossiers by the optional meta.json, Drafts excluded without gaps', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'dossier-order-valid'))
 
 			expect(graph.dossiers.map((dossier) => [dossier.id, dossier.number])).toEqual([
-				['bibliothek/dossiers/zweites-dossier', 1],
-				['bibliothek/dossiers/erstes-dossier', 2],
+				['wissensstadt/bibliothek/dossiers/zweites-dossier', 1],
+				['wissensstadt/bibliothek/dossiers/erstes-dossier', 2],
 			])
 		})
 
 		it('walks every Dossier as a previous/next sequence in its resolved number order', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'dossier-order-valid'))
 
-			expect(graph.getNext('bibliothek/dossiers/zweites-dossier')?.id).toBe(
-				'bibliothek/dossiers/erstes-dossier',
+			expect(graph.getNext('wissensstadt/bibliothek/dossiers/zweites-dossier')?.id).toBe(
+				'wissensstadt/bibliothek/dossiers/erstes-dossier',
 			)
-			expect(graph.getPrevious('bibliothek/dossiers/erstes-dossier')?.id).toBe(
-				'bibliothek/dossiers/zweites-dossier',
+			expect(graph.getPrevious('wissensstadt/bibliothek/dossiers/erstes-dossier')?.id).toBe(
+				'wissensstadt/bibliothek/dossiers/zweites-dossier',
 			)
-			expect(graph.getPrevious('bibliothek/dossiers/zweites-dossier')).toBeUndefined()
-			expect(graph.getNext('bibliothek/dossiers/erstes-dossier')).toBeUndefined()
+			expect(graph.getPrevious('wissensstadt/bibliothek/dossiers/zweites-dossier')).toBeUndefined()
+			expect(graph.getNext('wissensstadt/bibliothek/dossiers/erstes-dossier')).toBeUndefined()
 		})
 
 		it('falls back to the loader order, numbered from 1, when no meta.json exists', () => {
@@ -1097,7 +1133,7 @@ describe('buildContentGraph', () => {
 			expect(graph.dossiers.map((dossier) => dossier.number)).toEqual([1])
 		})
 
-		it('fails when bibliothek/dossiers/meta.json omits an actual Dossier, naming the file and the ID', () => {
+		it('fails when wissensstadt/bibliothek/dossiers/meta.json omits an actual Dossier, naming the file and the ID', () => {
 			expect.assertions(4)
 
 			try {
@@ -1105,8 +1141,10 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('bibliothek', 'dossiers', 'meta.json'))
-				expect(validationError.field).toBe('bibliothek/dossiers/zweites-dossier')
+				expect(validationError.file).toBe(
+					path.join('wissensstadt', 'bibliothek', 'dossiers', 'meta.json'),
+				)
+				expect(validationError.field).toBe('wissensstadt/bibliothek/dossiers/zweites-dossier')
 				expect(validationError.reason).toMatch(/missing/i)
 			}
 		})
@@ -1116,63 +1154,85 @@ describe('buildContentGraph', () => {
 		it('gives every Dossier-Eintrag its own URL, number and body, computing the Umfang from them', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
 
-			const dossier = graph.getDossier('bibliothek/dossiers/ein-dossier')
+			const dossier = graph.getDossier('wissensstadt/bibliothek/dossiers/ein-dossier')
 			expect(dossier?.inhalt.map((eintrag) => [eintrag.id, eintrag.url, eintrag.number])).toEqual([
-				['bibliothek/dossiers/ein-dossier/erste-seite', '/bibliothek/ein-dossier/1', 1],
-				['bibliothek/dossiers/ein-dossier/presseartikel', '/bibliothek/ein-dossier/2', 2],
-				['bibliothek/dossiers/ein-dossier/zweite-seite', '/bibliothek/ein-dossier/3', 3],
+				[
+					'wissensstadt/bibliothek/dossiers/ein-dossier/erste-seite',
+					'/wissensstadt/bibliothek/ein-dossier/1',
+					1,
+				],
+				[
+					'wissensstadt/bibliothek/dossiers/ein-dossier/presseartikel',
+					'/wissensstadt/bibliothek/ein-dossier/2',
+					2,
+				],
+				[
+					'wissensstadt/bibliothek/dossiers/ein-dossier/zweite-seite',
+					'/wissensstadt/bibliothek/ein-dossier/3',
+					3,
+				],
 			])
 			expect(dossier?.inhalt.every((eintrag) => eintrag.dossierId === dossier.id)).toBe(true)
 
-			const eintrag = graph.getDossierEintrag('bibliothek/dossiers/ein-dossier/presseartikel')
+			const eintrag = graph.getDossierEintrag(
+				'wissensstadt/bibliothek/dossiers/ein-dossier/presseartikel',
+			)
 			expect(eintrag?.body).toContain('Testinhalt.')
 			expect(eintrag?.quelle).toBe('Beispielzeitung')
 			expect(eintrag?.minuten).toBe(10)
-			expect(graph.getDossierEintraegeByDossier('bibliothek/dossiers/ein-dossier')).toEqual(
-				dossier?.inhalt,
-			)
+			expect(
+				graph.getDossierEintraegeByDossier('wissensstadt/bibliothek/dossiers/ein-dossier'),
+			).toEqual(dossier?.inhalt)
 		})
 
 		it('builds a Dossier with no Dossier-Eintrag at all, Umfang empty', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'dossier-order-valid'))
 
-			const dossier = graph.getDossier('bibliothek/dossiers/erstes-dossier')
+			const dossier = graph.getDossier('wissensstadt/bibliothek/dossiers/erstes-dossier')
 			expect(dossier?.inhalt).toEqual([])
 			expect(dossier?.umfang).toBe('')
-			expect(graph.getDossierEintraegeByDossier('bibliothek/dossiers/erstes-dossier')).toEqual([])
+			expect(
+				graph.getDossierEintraegeByDossier('wissensstadt/bibliothek/dossiers/erstes-dossier'),
+			).toEqual([])
 		})
 
 		it('orders and numbers Dossier-Einträge by the optional per-Dossier meta.json, Drafts excluded without gaps', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'dossier-eintrag-order-valid'))
 
-			const eintraege = graph.getDossierEintraegeByDossier('bibliothek/dossiers/ein-dossier')
+			const eintraege = graph.getDossierEintraegeByDossier(
+				'wissensstadt/bibliothek/dossiers/ein-dossier',
+			)
 			expect(eintraege.map((eintrag) => [eintrag.id, eintrag.number])).toEqual([
-				['bibliothek/dossiers/ein-dossier/zweiter', 1],
-				['bibliothek/dossiers/ein-dossier/erster', 2],
+				['wissensstadt/bibliothek/dossiers/ein-dossier/zweiter', 1],
+				['wissensstadt/bibliothek/dossiers/ein-dossier/erster', 2],
 			])
 		})
 
 		it('walks previous/next within one Dossier, in its resolved meta.json order', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'dossier-eintrag-order-valid'))
 
-			expect(graph.getNext('bibliothek/dossiers/ein-dossier/zweiter')?.id).toBe(
-				'bibliothek/dossiers/ein-dossier/erster',
+			expect(graph.getNext('wissensstadt/bibliothek/dossiers/ein-dossier/zweiter')?.id).toBe(
+				'wissensstadt/bibliothek/dossiers/ein-dossier/erster',
 			)
-			expect(graph.getPrevious('bibliothek/dossiers/ein-dossier/erster')?.id).toBe(
-				'bibliothek/dossiers/ein-dossier/zweiter',
+			expect(graph.getPrevious('wissensstadt/bibliothek/dossiers/ein-dossier/erster')?.id).toBe(
+				'wissensstadt/bibliothek/dossiers/ein-dossier/zweiter',
 			)
-			expect(graph.getPrevious('bibliothek/dossiers/ein-dossier/zweiter')).toBeUndefined()
-			expect(graph.getNext('bibliothek/dossiers/ein-dossier/erster')).toBeUndefined()
+			expect(
+				graph.getPrevious('wissensstadt/bibliothek/dossiers/ein-dossier/zweiter'),
+			).toBeUndefined()
+			expect(graph.getNext('wissensstadt/bibliothek/dossiers/ein-dossier/erster')).toBeUndefined()
 		})
 
 		it("walks breadcrumbs from a Dossier-Eintrag up to its Dossier, not crossing into another Dossier's", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'dossier-eintrag-order-valid'))
 
-			const breadcrumbs = graph.getBreadcrumbs('bibliothek/dossiers/ein-dossier/erster')
+			const breadcrumbs = graph.getBreadcrumbs(
+				'wissensstadt/bibliothek/dossiers/ein-dossier/erster',
+			)
 			expect(breadcrumbs.map((link) => link.id)).toEqual([
 				'',
-				'bibliothek/dossiers/ein-dossier',
-				'bibliothek/dossiers/ein-dossier/erster',
+				'wissensstadt/bibliothek/dossiers/ein-dossier',
+				'wissensstadt/bibliothek/dossiers/ein-dossier/erster',
 			])
 		})
 
@@ -1181,7 +1241,7 @@ describe('buildContentGraph', () => {
 
 			expect(
 				graph
-					.getDossierEintraegeByDossier('bibliothek/dossiers/ein-dossier')
+					.getDossierEintraegeByDossier('wissensstadt/bibliothek/dossiers/ein-dossier')
 					.map((eintrag) => eintrag.number),
 			).toEqual([1, 2, 3])
 		})
@@ -1195,9 +1255,9 @@ describe('buildContentGraph', () => {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
 				expect(validationError.file).toBe(
-					path.join('bibliothek', 'dossiers', 'ein-dossier', 'meta.json'),
+					path.join('wissensstadt', 'bibliothek', 'dossiers', 'ein-dossier', 'meta.json'),
 				)
-				expect(validationError.field).toBe('bibliothek/dossiers/ein-dossier/zweiter')
+				expect(validationError.field).toBe('wissensstadt/bibliothek/dossiers/ein-dossier/zweiter')
 				expect(validationError.reason).toMatch(/missing/i)
 			}
 		})
@@ -1211,33 +1271,44 @@ describe('buildContentGraph', () => {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
 				expect(validationError.file).toBe(
-					path.join('bibliothek', 'dossiers', 'entwurf-dossier', 'ein-eintrag', 'index.mdx'),
+					path.join(
+						'wissensstadt',
+						'bibliothek',
+						'dossiers',
+						'entwurf-dossier',
+						'ein-eintrag',
+						'index.mdx',
+					),
 				)
 				expect(validationError.field).toBe('(parent)')
 				expect(validationError.reason).toContain(
-					path.join('bibliothek', 'dossiers', 'entwurf-dossier', 'index.mdx'),
+					path.join('wissensstadt', 'bibliothek', 'dossiers', 'entwurf-dossier', 'index.mdx'),
 				)
 			}
 		})
 	})
 
-	describe('Mosaik-Baustein order from bibliothek/mosaik-bausteine/meta.json (issue #185)', () => {
+	describe('Mosaik-Baustein order from wissensstadt/bibliothek/mosaik-bausteine/meta.json (issue #185)', () => {
 		it('orders and numbers Mosaik-Bausteine by the optional meta.json, Drafts excluded without gaps, and walks the same order as previous/next', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-order-valid'))
 
 			expect(graph.mosaikBausteine.map((baustein) => [baustein.id, baustein.number])).toEqual([
-				['bibliothek/mosaik-bausteine/zweiter-baustein', 1],
-				['bibliothek/mosaik-bausteine/erster-baustein', 2],
+				['wissensstadt/bibliothek/mosaik-bausteine/zweiter-baustein', 1],
+				['wissensstadt/bibliothek/mosaik-bausteine/erster-baustein', 2],
 			])
 
-			expect(graph.getNext('bibliothek/mosaik-bausteine/zweiter-baustein')?.id).toBe(
-				'bibliothek/mosaik-bausteine/erster-baustein',
+			expect(graph.getNext('wissensstadt/bibliothek/mosaik-bausteine/zweiter-baustein')?.id).toBe(
+				'wissensstadt/bibliothek/mosaik-bausteine/erster-baustein',
 			)
-			expect(graph.getPrevious('bibliothek/mosaik-bausteine/erster-baustein')?.id).toBe(
-				'bibliothek/mosaik-bausteine/zweiter-baustein',
-			)
-			expect(graph.getPrevious('bibliothek/mosaik-bausteine/zweiter-baustein')).toBeUndefined()
-			expect(graph.getNext('bibliothek/mosaik-bausteine/erster-baustein')).toBeUndefined()
+			expect(
+				graph.getPrevious('wissensstadt/bibliothek/mosaik-bausteine/erster-baustein')?.id,
+			).toBe('wissensstadt/bibliothek/mosaik-bausteine/zweiter-baustein')
+			expect(
+				graph.getPrevious('wissensstadt/bibliothek/mosaik-bausteine/zweiter-baustein'),
+			).toBeUndefined()
+			expect(
+				graph.getNext('wissensstadt/bibliothek/mosaik-bausteine/erster-baustein'),
+			).toBeUndefined()
 		})
 
 		it('falls back to the loader order, numbered from 1, when no meta.json exists', () => {
@@ -1246,7 +1317,7 @@ describe('buildContentGraph', () => {
 			expect(graph.mosaikBausteine.map((baustein) => baustein.number)).toEqual([1])
 		})
 
-		it('fails when bibliothek/mosaik-bausteine/meta.json omits an actual Mosaik-Baustein, naming the file and the ID', () => {
+		it('fails when wissensstadt/bibliothek/mosaik-bausteine/meta.json omits an actual Mosaik-Baustein, naming the file and the ID', () => {
 			expect.assertions(4)
 
 			try {
@@ -1254,8 +1325,12 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('bibliothek', 'mosaik-bausteine', 'meta.json'))
-				expect(validationError.field).toBe('bibliothek/mosaik-bausteine/zweiter-baustein')
+				expect(validationError.file).toBe(
+					path.join('wissensstadt', 'bibliothek', 'mosaik-bausteine', 'meta.json'),
+				)
+				expect(validationError.field).toBe(
+					'wissensstadt/bibliothek/mosaik-bausteine/zweiter-baustein',
+				)
 				expect(validationError.reason).toMatch(/missing/i)
 			}
 		})
@@ -1265,14 +1340,14 @@ describe('buildContentGraph', () => {
 		it("validates a Chronik-Eintrag's dossierId reference", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'chronik-eintraege-valid'))
 
-			expect(graph.getSeite('chronik')?.eintraege).toEqual([
+			expect(graph.getSeite('wissensstadt/chronik')?.eintraege).toEqual([
 				{
 					jahr: 1920,
 					typ: 'Projekt',
 					meta: 'Platzhalter-Meta.',
 					titel: 'Erster Eintrag',
 					text: 'Erster Eintrag.',
-					dossierId: 'bibliothek/dossiers/ein-dossier',
+					dossierId: 'wissensstadt/bibliothek/dossiers/ein-dossier',
 				},
 				{
 					jahr: 1990,
@@ -1292,9 +1367,9 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('chronik', 'index.mdx'))
+				expect(validationError.file).toBe(path.join('wissensstadt', 'chronik', 'index.mdx'))
 				expect(validationError.field).toBe('eintraege')
-				expect(validationError.reason).toContain('bibliothek/dossiers/nicht-vorhanden')
+				expect(validationError.reason).toContain('wissensstadt/bibliothek/dossiers/nicht-vorhanden')
 			}
 		})
 
@@ -1315,7 +1390,7 @@ describe('buildContentGraph', () => {
 					meta: 'Platzhalter-Zeitraum. · Platzhalter-Ort.',
 					title: 'Ein Ereignis',
 					text: 'Platzhalter für Tests.',
-					action: { kind: 'ereignis', href: '/chronik/ein-ereignis' },
+					action: { kind: 'ereignis', href: '/wissensstadt/chronik/ein-ereignis' },
 				},
 				{
 					jahr: 1900,
@@ -1344,7 +1419,7 @@ describe('buildContentGraph', () => {
 					meta: 'Platzhalter-Zeitraum. · Platzhalter-Ort.',
 					title: 'Ein Ereignis',
 					text: 'Platzhalter für Tests.',
-					action: { kind: 'ereignis', href: '/chronik/ein-ereignis' },
+					action: { kind: 'ereignis', href: '/wissensstadt/chronik/ein-ereignis' },
 				},
 			])
 		})
@@ -1368,7 +1443,7 @@ describe('buildContentGraph', () => {
 					meta: 'Platzhalter-Zeitraum. · Platzhalter-Ort.',
 					title: 'Ein Ereignis',
 					text: 'Platzhalter für Tests.',
-					action: { kind: 'ereignis', href: '/chronik/ein-ereignis' },
+					action: { kind: 'ereignis', href: '/wissensstadt/chronik/ein-ereignis' },
 				},
 				{
 					jahr: 1990,
@@ -1389,7 +1464,7 @@ describe('buildContentGraph', () => {
 
 			expect(ersterEintrag?.action).toEqual({
 				kind: 'dossier',
-				href: graph.getDossier('bibliothek/dossiers/ein-dossier')?.url,
+				href: graph.getDossier('wissensstadt/bibliothek/dossiers/ein-dossier')?.url,
 			})
 			expect(zweiterEintrag?.action).toBeUndefined()
 		})
@@ -1400,37 +1475,37 @@ describe('buildContentGraph', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'leitthema-valid'))
 
 			expect(graph.kapitel.map((kapitel) => kapitel.id)).toEqual([
-				'leitthema/erstes-kapitel',
-				'leitthema/zweites-kapitel',
+				'wissensstadt/leitthema/erstes-kapitel',
+				'wissensstadt/leitthema/zweites-kapitel',
 			])
 
-			const erstes = graph.getKapitel('leitthema/erstes-kapitel')
-			expect(erstes?.viertelId).toBe('stadt/erste-viertel')
+			const erstes = graph.getKapitel('wissensstadt/leitthema/erstes-kapitel')
+			expect(erstes?.viertelId).toBe('wissensstadt/stadt/erste-viertel')
 			expect(erstes?.number).toBe(1)
-			expect(erstes?.url).toBe('/stadt/erste-viertel/kapitel-1')
+			expect(erstes?.url).toBe('/wissensstadt/stadt/erste-viertel/kapitel-1')
 
-			const zweites = graph.getKapitelByViertel('stadt/zweite-viertel')
-			expect(zweites?.id).toBe('leitthema/zweites-kapitel')
+			const zweites = graph.getKapitelByViertel('wissensstadt/stadt/zweite-viertel')
+			expect(zweites?.id).toBe('wissensstadt/leitthema/zweites-kapitel')
 			expect(zweites?.number).toBe(2)
-			expect(zweites?.url).toBe('/stadt/zweite-viertel/kapitel-2')
+			expect(zweites?.url).toBe('/wissensstadt/stadt/zweite-viertel/kapitel-2')
 
 			const kapitelViertel = zweites && graph.getViertelOfKapitel(zweites)
-			expect(kapitelViertel?.id).toBe('stadt/zweite-viertel')
+			expect(kapitelViertel?.id).toBe('wissensstadt/stadt/zweite-viertel')
 		})
 
 		it('accepts an optional Untertitel on a Kapitel and Leitsatz/Jahr on an Abschnitt', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'leitthema-valid'))
 
-			expect(graph.getKapitel('leitthema/erstes-kapitel')?.untertitel).toBe(
+			expect(graph.getKapitel('wissensstadt/leitthema/erstes-kapitel')?.untertitel).toBe(
 				'Platzhalter-Untertitel.',
 			)
-			expect(graph.getKapitel('leitthema/zweites-kapitel')?.untertitel).toBeUndefined()
+			expect(graph.getKapitel('wissensstadt/leitthema/zweites-kapitel')?.untertitel).toBeUndefined()
 
-			const abschnitt = graph.getAbschnitt('leitthema/erstes-kapitel/erster-abschnitt')
+			const abschnitt = graph.getAbschnitt('wissensstadt/leitthema/erstes-kapitel/erster-abschnitt')
 			expect(abschnitt?.leitsatz).toBe('Platzhalter-Leitsatz.')
 			expect(abschnitt?.jahr).toBe(1996)
 			expect(
-				graph.getAbschnitt('leitthema/erstes-kapitel/zweiter-abschnitt')?.leitsatz,
+				graph.getAbschnitt('wissensstadt/leitthema/erstes-kapitel/zweiter-abschnitt')?.leitsatz,
 			).toBeUndefined()
 		})
 
@@ -1438,13 +1513,13 @@ describe('buildContentGraph', () => {
 			const valid = buildContentGraph(path.join(fixturesDir, 'leitthema-valid'))
 			const reordered = buildContentGraph(path.join(fixturesDir, 'leitthema-reordered-viertel'))
 
-			// erstes-kapitel references stadt/erste-viertel in both fixtures; only
+			// erstes-kapitel references wissensstadt/stadt/erste-viertel in both fixtures; only
 			// the Viertel order file differs (erste-viertel is 1st in leitthema-valid,
 			// 2nd in leitthema-reordered-viertel).
-			expect(valid.getKapitel('leitthema/erstes-kapitel')?.number).toBe(1)
-			expect(reordered.getKapitel('leitthema/erstes-kapitel')?.number).toBe(2)
-			expect(reordered.getKapitel('leitthema/erstes-kapitel')?.url).toBe(
-				'/stadt/erste-viertel/kapitel-2',
+			expect(valid.getKapitel('wissensstadt/leitthema/erstes-kapitel')?.number).toBe(1)
+			expect(reordered.getKapitel('wissensstadt/leitthema/erstes-kapitel')?.number).toBe(2)
+			expect(reordered.getKapitel('wissensstadt/leitthema/erstes-kapitel')?.url).toBe(
+				'/wissensstadt/stadt/erste-viertel/kapitel-2',
 			)
 		})
 
@@ -1456,9 +1531,11 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('leitthema', 'verwaistes-kapitel', 'index.mdx'))
+				expect(validationError.file).toBe(
+					path.join('wissensstadt', 'leitthema', 'verwaistes-kapitel', 'index.mdx'),
+				)
 				expect(validationError.field).toBe('viertelId')
-				expect(validationError.reason).toContain('stadt/nichtvorhanden')
+				expect(validationError.reason).toContain('wissensstadt/stadt/nichtvorhanden')
 			}
 		})
 
@@ -1471,51 +1548,57 @@ describe('buildContentGraph', () => {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
 				expect(validationError.field).toBe('viertelId')
-				expect(validationError.reason).toContain('stadt/erste-viertel')
+				expect(validationError.reason).toContain('wissensstadt/stadt/erste-viertel')
 			}
 		})
 
 		it('numbers an Abschnitt as its Kapitel\'s number and its position, e.g. "1.2"', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'leitthema-valid'))
 
-			const abschnitte = graph.getAbschnitteByKapitel('leitthema/erstes-kapitel')
+			const abschnitte = graph.getAbschnitteByKapitel('wissensstadt/leitthema/erstes-kapitel')
 			expect(abschnitte.map((abschnitt) => abschnitt.id)).toEqual([
-				'leitthema/erstes-kapitel/erster-abschnitt',
-				'leitthema/erstes-kapitel/zweiter-abschnitt',
+				'wissensstadt/leitthema/erstes-kapitel/erster-abschnitt',
+				'wissensstadt/leitthema/erstes-kapitel/zweiter-abschnitt',
 			])
 			expect(abschnitte.map((abschnitt) => abschnitt.number)).toEqual(['1.1', '1.2'])
 			expect(abschnitte.map((abschnitt) => abschnitt.url)).toEqual([
-				'/stadt/erste-viertel/kapitel-1/1',
-				'/stadt/erste-viertel/kapitel-1/2',
+				'/wissensstadt/stadt/erste-viertel/kapitel-1/1',
+				'/wissensstadt/stadt/erste-viertel/kapitel-1/2',
 			])
 
-			const zweitesKapitel = graph.getAbschnitteByKapitel('leitthema/zweites-kapitel')
+			const zweitesKapitel = graph.getAbschnitteByKapitel('wissensstadt/leitthema/zweites-kapitel')
 			expect(zweitesKapitel.map((abschnitt) => abschnitt.number)).toEqual(['2.1', '2.2'])
 		})
 
 		it('derives the Abschnitt count from the resolved list, never from a written field', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'leitthema-valid'))
 
-			expect(graph.getAbschnitteByKapitel('leitthema/erstes-kapitel')).toHaveLength(2)
-			expect(graph.getKapitel('leitthema/erstes-kapitel')).not.toHaveProperty('abschnitte')
+			expect(graph.getAbschnitteByKapitel('wissensstadt/leitthema/erstes-kapitel')).toHaveLength(2)
+			expect(graph.getKapitel('wissensstadt/leitthema/erstes-kapitel')).not.toHaveProperty(
+				'abschnitte',
+			)
 		})
 
 		it('crosses from the last Abschnitt of one Kapitel to the first of the next, in Kapitel number order', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'leitthema-valid'))
 
-			expect(graph.getNext('leitthema/erstes-kapitel/zweiter-abschnitt')).toEqual({
-				id: 'leitthema/zweites-kapitel/erster-abschnitt',
-				url: '/stadt/zweite-viertel/kapitel-2/1',
+			expect(graph.getNext('wissensstadt/leitthema/erstes-kapitel/zweiter-abschnitt')).toEqual({
+				id: 'wissensstadt/leitthema/zweites-kapitel/erster-abschnitt',
+				url: '/wissensstadt/stadt/zweite-viertel/kapitel-2/1',
 				title: 'Erster Abschnitt',
 			})
-			expect(graph.getPrevious('leitthema/zweites-kapitel/erster-abschnitt')).toEqual({
-				id: 'leitthema/erstes-kapitel/zweiter-abschnitt',
-				url: '/stadt/erste-viertel/kapitel-1/2',
+			expect(graph.getPrevious('wissensstadt/leitthema/zweites-kapitel/erster-abschnitt')).toEqual({
+				id: 'wissensstadt/leitthema/erstes-kapitel/zweiter-abschnitt',
+				url: '/wissensstadt/stadt/erste-viertel/kapitel-1/2',
 				title: 'Zweiter Abschnitt',
 			})
 
-			expect(graph.getPrevious('leitthema/erstes-kapitel/erster-abschnitt')).toBeUndefined()
-			expect(graph.getNext('leitthema/zweites-kapitel/zweiter-abschnitt')).toBeUndefined()
+			expect(
+				graph.getPrevious('wissensstadt/leitthema/erstes-kapitel/erster-abschnitt'),
+			).toBeUndefined()
+			expect(
+				graph.getNext('wissensstadt/leitthema/zweites-kapitel/zweiter-abschnitt'),
+			).toBeUndefined()
 		})
 
 		it("fails when a Kapitel's Abschnitt order lists an unknown ID, naming the file and the ID", () => {
@@ -1526,8 +1609,10 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('leitthema', 'erstes-kapitel', 'meta.json'))
-				expect(validationError.field).toBe('leitthema/erstes-kapitel/nichtvorhanden')
+				expect(validationError.file).toBe(
+					path.join('wissensstadt', 'leitthema', 'erstes-kapitel', 'meta.json'),
+				)
+				expect(validationError.field).toBe('wissensstadt/leitthema/erstes-kapitel/nichtvorhanden')
 				expect(validationError.reason).toMatch(/no matching/i)
 			}
 		})
@@ -1540,8 +1625,12 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('leitthema', 'erstes-kapitel', 'meta.json'))
-				expect(validationError.field).toBe('leitthema/erstes-kapitel/zweiter-abschnitt')
+				expect(validationError.file).toBe(
+					path.join('wissensstadt', 'leitthema', 'erstes-kapitel', 'meta.json'),
+				)
+				expect(validationError.field).toBe(
+					'wissensstadt/leitthema/erstes-kapitel/zweiter-abschnitt',
+				)
 				expect(validationError.reason).toMatch(/missing/i)
 			}
 		})
@@ -1551,35 +1640,35 @@ describe('buildContentGraph', () => {
 		it("numbers a Rundgang's Stationen from 0 when the first stands at the Zentrum", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'rundgang-valid'))
 
-			const stationen = graph.getStationenByRundgang('rundgaenge/besuch-im-zentrum')
+			const stationen = graph.getStationenByRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
 			expect(stationen.map((station) => station.id)).toEqual([
-				'rundgaenge/besuch-im-zentrum/station-zentrum',
-				'rundgaenge/besuch-im-zentrum/station-eins',
-				'rundgaenge/besuch-im-zentrum/station-zwei',
+				'wissensstadt/rundgaenge/besuch-im-zentrum/station-zentrum',
+				'wissensstadt/rundgaenge/besuch-im-zentrum/station-eins',
+				'wissensstadt/rundgaenge/besuch-im-zentrum/station-zwei',
 			])
 			expect(stationen.map((station) => station.number)).toEqual([0, 1, 2])
 			expect(stationen.map((station) => station.url)).toEqual([
-				'/rundgaenge/besuch-im-zentrum/0',
-				'/rundgaenge/besuch-im-zentrum/1',
-				'/rundgaenge/besuch-im-zentrum/2',
+				'/wissensstadt/rundgaenge/besuch-im-zentrum/0',
+				'/wissensstadt/rundgaenge/besuch-im-zentrum/1',
+				'/wissensstadt/rundgaenge/besuch-im-zentrum/2',
 			])
 		})
 
 		it("numbers a Rundgang's Stationen from 1 when the first stands at a Viertel", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'rundgang-valid'))
 
-			const stationen = graph.getStationenByRundgang('rundgaenge/ohne-zentrum')
+			const stationen = graph.getStationenByRundgang('wissensstadt/rundgaenge/ohne-zentrum')
 			expect(stationen.map((station) => station.number)).toEqual([1, 2])
 			expect(stationen.map((station) => station.url)).toEqual([
-				'/rundgaenge/ohne-zentrum/1',
-				'/rundgaenge/ohne-zentrum/2',
+				'/wissensstadt/rundgaenge/ohne-zentrum/1',
+				'/wissensstadt/rundgaenge/ohne-zentrum/2',
 			])
 		})
 
 		it("derives a Rundgang's Stationen count and duration from its Stationen, never from a written field", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'rundgang-valid'))
 
-			const besuch = graph.getRundgang('rundgaenge/besuch-im-zentrum')
+			const besuch = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
 			// station-zentrum and station-eins are short bodies (1 Min. each);
 			// station-zwei's 201-word body rounds up to 2 Min. — 1 + 1 + 2 = 4,
 			// proving the duration is a real sum, not stationenCount * 1.
@@ -1591,7 +1680,7 @@ describe('buildContentGraph', () => {
 		it("derives a Rundgang's route from its Stationen's Orte, skipping a Station that stands at none", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'rundgang-route-valid'))
 
-			const gemischt = graph.getRundgang('rundgaenge/gemischt')
+			const gemischt = graph.getRundgang('wissensstadt/rundgaenge/gemischt')
 			// station-a (Zentrum), station-b (no Ort), station-c (Erstes Viertel):
 			// station-b contributes nothing, the other two keep their own order.
 			expect(gemischt?.routeOrte).toEqual(['Zentrum', 'Erstes Viertel'])
@@ -1600,7 +1689,7 @@ describe('buildContentGraph', () => {
 		it('derives an empty route for a Rundgang whose Stationen stand at no Ort at all', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'rundgang-route-valid'))
 
-			const ohneOrt = graph.getRundgang('rundgaenge/ohne-ort')
+			const ohneOrt = graph.getRundgang('wissensstadt/rundgaenge/ohne-ort')
 			expect(ohneOrt?.routeOrte).toEqual([])
 			expect(ohneOrt?.stationenCount).toBe(1)
 		})
@@ -1608,30 +1697,36 @@ describe('buildContentGraph', () => {
 		it('derives the Stationen set at a Viertel or the Zentrum from the references, never from the Ort itself', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'rundgang-valid'))
 
-			expect(graph.getStationenByOrt('stadt/zentrum').map((station) => station.id)).toEqual([
-				'rundgaenge/besuch-im-zentrum/station-zentrum',
+			expect(
+				graph.getStationenByOrt('wissensstadt/stadt/zentrum').map((station) => station.id),
+			).toEqual(['wissensstadt/rundgaenge/besuch-im-zentrum/station-zentrum'])
+			expect(
+				graph.getStationenByOrt('wissensstadt/stadt/erste-viertel').map((station) => station.id),
+			).toEqual([
+				'wissensstadt/rundgaenge/besuch-im-zentrum/station-eins',
+				'wissensstadt/rundgaenge/ohne-zentrum/station-a',
 			])
-			expect(graph.getStationenByOrt('stadt/erste-viertel').map((station) => station.id)).toEqual([
-				'rundgaenge/besuch-im-zentrum/station-eins',
-				'rundgaenge/ohne-zentrum/station-a',
-			])
-			expect(graph.getViertel('stadt/erste-viertel')).not.toHaveProperty('stationen')
+			expect(graph.getViertel('wissensstadt/stadt/erste-viertel')).not.toHaveProperty('stationen')
 		})
 
 		it('keeps previous/next within one Rundgang, never crossing into another', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'rundgang-valid'))
 
-			expect(graph.getNext('rundgaenge/besuch-im-zentrum/station-zentrum')).toEqual({
-				id: 'rundgaenge/besuch-im-zentrum/station-eins',
-				url: '/rundgaenge/besuch-im-zentrum/1',
+			expect(graph.getNext('wissensstadt/rundgaenge/besuch-im-zentrum/station-zentrum')).toEqual({
+				id: 'wissensstadt/rundgaenge/besuch-im-zentrum/station-eins',
+				url: '/wissensstadt/rundgaenge/besuch-im-zentrum/1',
 				title: 'Erste Station',
 			})
-			expect(graph.getPrevious('rundgaenge/besuch-im-zentrum/station-zentrum')).toBeUndefined()
-			expect(graph.getNext('rundgaenge/besuch-im-zentrum/station-zwei')).toBeUndefined()
+			expect(
+				graph.getPrevious('wissensstadt/rundgaenge/besuch-im-zentrum/station-zentrum'),
+			).toBeUndefined()
+			expect(
+				graph.getNext('wissensstadt/rundgaenge/besuch-im-zentrum/station-zwei'),
+			).toBeUndefined()
 
 			// ohne-zentrum's first Station has no previous, even though
 			// besuch-im-zentrum's own Stationen come right before it in the list.
-			expect(graph.getPrevious('rundgaenge/ohne-zentrum/station-a')).toBeUndefined()
+			expect(graph.getPrevious('wissensstadt/rundgaenge/ohne-zentrum/station-a')).toBeUndefined()
 		})
 
 		it('fails when a Station references a missing Viertel, naming the file, field and ID', () => {
@@ -1643,10 +1738,16 @@ describe('buildContentGraph', () => {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
 				expect(validationError.file).toBe(
-					path.join('rundgaenge', 'verwaister-rundgang', 'verwaiste-station', 'index.mdx'),
+					path.join(
+						'wissensstadt',
+						'rundgaenge',
+						'verwaister-rundgang',
+						'verwaiste-station',
+						'index.mdx',
+					),
 				)
 				expect(validationError.field).toBe('ortId')
-				expect(validationError.reason).toContain('stadt/nichtvorhanden')
+				expect(validationError.reason).toContain('wissensstadt/stadt/nichtvorhanden')
 			}
 		})
 
@@ -1658,8 +1759,12 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('rundgaenge', 'einziger-rundgang', 'meta.json'))
-				expect(validationError.field).toBe('rundgaenge/einziger-rundgang/nichtvorhanden')
+				expect(validationError.file).toBe(
+					path.join('wissensstadt', 'rundgaenge', 'einziger-rundgang', 'meta.json'),
+				)
+				expect(validationError.field).toBe(
+					'wissensstadt/rundgaenge/einziger-rundgang/nichtvorhanden',
+				)
 				expect(validationError.reason).toMatch(/no matching/i)
 			}
 		})
@@ -1672,8 +1777,12 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('rundgaenge', 'einziger-rundgang', 'meta.json'))
-				expect(validationError.field).toBe('rundgaenge/einziger-rundgang/zweite-station')
+				expect(validationError.file).toBe(
+					path.join('wissensstadt', 'rundgaenge', 'einziger-rundgang', 'meta.json'),
+				)
+				expect(validationError.field).toBe(
+					'wissensstadt/rundgaenge/einziger-rundgang/zweite-station',
+				)
 				expect(validationError.reason).toMatch(/missing/i)
 			}
 		})
@@ -1686,7 +1795,9 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('rundgaenge', 'einziger-rundgang', 'meta.json'))
+				expect(validationError.file).toBe(
+					path.join('wissensstadt', 'rundgaenge', 'einziger-rundgang', 'meta.json'),
+				)
 				expect(validationError.reason).toMatch(/no station/i)
 			}
 		})
@@ -1694,14 +1805,18 @@ describe('buildContentGraph', () => {
 		it('builds a Station without an ortId, and passes leitsatz, kennzeichen and lage through unchanged (issue #116)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'rundgang-optional-fields-valid'))
 
-			const rundgang = graph.getRundgang('rundgaenge/mit-allem')
+			const rundgang = graph.getRundgang('wissensstadt/rundgaenge/mit-allem')
 			expect(rundgang?.leitsatz).toBe('Platzhalter-Leitsatz für den Rundgang.')
 			expect(rundgang?.kennzeichen).toBe('Einstieg')
-			expect(rundgang?.themaId).toBe('themen/ein-thema')
+			expect(rundgang?.themaId).toBe('wissensstadt/themen/ein-thema')
 
-			const stationen = graph.getStationenByRundgang('rundgaenge/mit-allem')
-			const mitOrt = stationen.find((station) => station.id === 'rundgaenge/mit-allem/mit-ort')
-			const ohneOrt = stationen.find((station) => station.id === 'rundgaenge/mit-allem/ohne-ort')
+			const stationen = graph.getStationenByRundgang('wissensstadt/rundgaenge/mit-allem')
+			const mitOrt = stationen.find(
+				(station) => station.id === 'wissensstadt/rundgaenge/mit-allem/mit-ort',
+			)
+			const ohneOrt = stationen.find(
+				(station) => station.id === 'wissensstadt/rundgaenge/mit-allem/ohne-ort',
+			)
 			expect(mitOrt?.lage).toBe('Platzhalter-Lage für die Station.')
 			expect(ohneOrt?.ortId).toBeUndefined()
 			expect(ohneOrt?.lage).toBeUndefined()
@@ -1715,9 +1830,9 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('rundgaenge', 'r', 'index.mdx'))
+				expect(validationError.file).toBe(path.join('wissensstadt', 'rundgaenge', 'r', 'index.mdx'))
 				expect(validationError.field).toBe('themaId')
-				expect(validationError.reason).toContain('themen/nicht-vorhanden')
+				expect(validationError.reason).toContain('wissensstadt/themen/nicht-vorhanden')
 			}
 		})
 
@@ -1729,17 +1844,19 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('rundgaenge', 'r', 'index.mdx'))
+				expect(validationError.file).toBe(path.join('wissensstadt', 'rundgaenge', 'r', 'index.mdx'))
 				expect(validationError.field).toBe('themaId')
-				expect(validationError.reason).toContain(path.join('themen', 'entwurf', 'index.mdx'))
+				expect(validationError.reason).toContain(
+					path.join('wissensstadt', 'themen', 'entwurf', 'index.mdx'),
+				)
 			}
 		})
 
-		it('numbers a Rundgang by its 1-based position in rundgaenge/meta.json', () => {
+		it('numbers a Rundgang by its 1-based position in wissensstadt/rundgaenge/meta.json', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'rundgang-valid'))
 
-			expect(graph.getRundgang('rundgaenge/besuch-im-zentrum')?.number).toBe(1)
-			expect(graph.getRundgang('rundgaenge/ohne-zentrum')?.number).toBe(2)
+			expect(graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')?.number).toBe(1)
+			expect(graph.getRundgang('wissensstadt/rundgaenge/ohne-zentrum')?.number).toBe(2)
 		})
 
 		it('derives "Station n von N" and the remaining time from the current Station on', () => {
@@ -1749,19 +1866,19 @@ describe('buildContentGraph', () => {
 			// Station's own number); reading times 1 + 1 + 2 Min. (see the
 			// stationenCount/durationMinutes test above), so the remaining time
 			// sums the current and every following Station.
-			const besuch = graph.getStationenByRundgang('rundgaenge/besuch-im-zentrum')
+			const besuch = graph.getStationenByRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
 			expect(besuch.map((station) => station.lastNumber)).toEqual([2, 2, 2])
 			expect(besuch.map((station) => station.remainingMinutes)).toEqual([4, 3, 2])
 
 			// ohne-zentrum: Stationen 1–2, "von" is 2; reading times 1 + 1 Min.
-			const ohne = graph.getStationenByRundgang('rundgaenge/ohne-zentrum')
+			const ohne = graph.getStationenByRundgang('wissensstadt/rundgaenge/ohne-zentrum')
 			expect(ohne.map((station) => station.lastNumber)).toEqual([2, 2])
 			expect(ohne.map((station) => station.remainingMinutes)).toEqual([2, 1])
 		})
 	})
 
 	describe('Rundgang order (issue #116)', () => {
-		it('fails when rundgaenge/meta.json is missing, naming the file', () => {
+		it('fails when wissensstadt/rundgaenge/meta.json is missing, naming the file', () => {
 			expect.assertions(3)
 
 			try {
@@ -1769,12 +1886,12 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('rundgaenge', 'meta.json'))
+				expect(validationError.file).toBe(path.join('wissensstadt', 'rundgaenge', 'meta.json'))
 				expect(validationError.reason).toMatch(/not found/i)
 			}
 		})
 
-		it('fails when rundgaenge/meta.json lists an unknown ID, naming the file and the ID', () => {
+		it('fails when wissensstadt/rundgaenge/meta.json lists an unknown ID, naming the file and the ID', () => {
 			expect.assertions(4)
 
 			try {
@@ -1782,13 +1899,13 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('rundgaenge', 'meta.json'))
-				expect(validationError.field).toBe('rundgaenge/nicht-vorhanden')
+				expect(validationError.file).toBe(path.join('wissensstadt', 'rundgaenge', 'meta.json'))
+				expect(validationError.field).toBe('wissensstadt/rundgaenge/nicht-vorhanden')
 				expect(validationError.reason).toMatch(/no matching/i)
 			}
 		})
 
-		it('fails when rundgaenge/meta.json lists an ID more than once, naming the file and the ID', () => {
+		it('fails when wissensstadt/rundgaenge/meta.json lists an ID more than once, naming the file and the ID', () => {
 			expect.assertions(4)
 
 			try {
@@ -1796,13 +1913,13 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('rundgaenge', 'meta.json'))
-				expect(validationError.field).toBe('rundgaenge/ein-rundgang')
+				expect(validationError.file).toBe(path.join('wissensstadt', 'rundgaenge', 'meta.json'))
+				expect(validationError.field).toBe('wissensstadt/rundgaenge/ein-rundgang')
 				expect(validationError.reason).toMatch(/more than once/i)
 			}
 		})
 
-		it('fails when rundgaenge/meta.json omits an actual Rundgang, naming the file and the ID', () => {
+		it('fails when wissensstadt/rundgaenge/meta.json omits an actual Rundgang, naming the file and the ID', () => {
 			expect.assertions(4)
 
 			try {
@@ -1810,21 +1927,25 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('rundgaenge', 'meta.json'))
-				expect(validationError.field).toBe('rundgaenge/zweiter-rundgang')
+				expect(validationError.file).toBe(path.join('wissensstadt', 'rundgaenge', 'meta.json'))
+				expect(validationError.field).toBe('wissensstadt/rundgaenge/zweiter-rundgang')
 				expect(validationError.reason).toMatch(/missing/i)
 			}
 		})
 
-		it('numbers Rundgänge and links their previous/next by rundgaenge/meta.json order, not file order', () => {
+		it('numbers Rundgänge and links their previous/next by wissensstadt/rundgaenge/meta.json order, not file order', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'rundgang-order-valid'))
 
 			// The folder names read "erste" before "zweite", but the order file
 			// lists "zweite" first — the resolved order follows it, not the names.
-			expect(graph.getRundgang('rundgaenge/zweite')?.number).toBe(1)
-			expect(graph.getRundgang('rundgaenge/erste')?.number).toBe(2)
-			expect(graph.getNext('rundgaenge/zweite')?.id).toBe('rundgaenge/erste')
-			expect(graph.getPrevious('rundgaenge/erste')?.id).toBe('rundgaenge/zweite')
+			expect(graph.getRundgang('wissensstadt/rundgaenge/zweite')?.number).toBe(1)
+			expect(graph.getRundgang('wissensstadt/rundgaenge/erste')?.number).toBe(2)
+			expect(graph.getNext('wissensstadt/rundgaenge/zweite')?.id).toBe(
+				'wissensstadt/rundgaenge/erste',
+			)
+			expect(graph.getPrevious('wissensstadt/rundgaenge/erste')?.id).toBe(
+				'wissensstadt/rundgaenge/zweite',
+			)
 		})
 	})
 
@@ -1834,29 +1955,35 @@ describe('buildContentGraph', () => {
 
 			// mit-erstem has a Station in both rundgang-a and rundgang-b; the
 			// earlier one in `rundgaenge` order wins.
-			expect(graph.getSchauenRundgang('stadt/mit-erstem')?.id).toBe('rundgaenge/rundgang-a')
+			expect(graph.getSchauenRundgang('wissensstadt/stadt/mit-erstem')?.id).toBe(
+				'wissensstadt/rundgaenge/rundgang-a',
+			)
 		})
 
 		it('skips a Rundgang without a matching Station and picks the next one that has it', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'schauen-rundgang-valid'))
 
 			// mit-zweitem has no Station in rundgang-a, only in rundgang-b.
-			expect(graph.getSchauenRundgang('stadt/mit-zweitem')?.id).toBe('rundgaenge/rundgang-b')
+			expect(graph.getSchauenRundgang('wissensstadt/stadt/mit-zweitem')?.id).toBe(
+				'wissensstadt/rundgaenge/rundgang-b',
+			)
 		})
 
 		it('is undefined for an Ort no Rundgang visits', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'schauen-rundgang-valid'))
 
-			expect(graph.getSchauenRundgang('stadt/ohne')).toBeUndefined()
+			expect(graph.getSchauenRundgang('wissensstadt/stadt/ohne')).toBeUndefined()
 		})
 
-		it('follows rundgaenge/meta.json order, not file order (issue #116)', () => {
-			// Same fixture as schauen-rundgang-valid, except rundgaenge/meta.json
+		it('follows wissensstadt/rundgaenge/meta.json order, not file order (issue #116)', () => {
+			// Same fixture as schauen-rundgang-valid, except wissensstadt/rundgaenge/meta.json
 			// lists rundgang-b before rundgang-a — the opposite of their folder
 			// names' own order, which both this and schauen-rundgang-valid share.
 			const graph = buildContentGraph(path.join(fixturesDir, 'schauen-rundgang-reordered'))
 
-			expect(graph.getSchauenRundgang('stadt/mit-erstem')?.id).toBe('rundgaenge/rundgang-b')
+			expect(graph.getSchauenRundgang('wissensstadt/stadt/mit-erstem')?.id).toBe(
+				'wissensstadt/rundgaenge/rundgang-b',
+			)
 		})
 	})
 
@@ -1864,15 +1991,15 @@ describe('buildContentGraph', () => {
 		it("resolves the Ort's own Station on its Schauen Rundgang", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'schauen-rundgang-valid'))
 
-			expect(graph.getSchauenStation('stadt/mit-erstem')?.id).toBe(
-				'rundgaenge/rundgang-a/station-erstem',
+			expect(graph.getSchauenStation('wissensstadt/stadt/mit-erstem')?.id).toBe(
+				'wissensstadt/rundgaenge/rundgang-a/station-erstem',
 			)
 		})
 
 		it('is undefined for an Ort no Rundgang visits', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'schauen-rundgang-valid'))
 
-			expect(graph.getSchauenStation('stadt/ohne')).toBeUndefined()
+			expect(graph.getSchauenStation('wissensstadt/stadt/ohne')).toBeUndefined()
 		})
 	})
 
@@ -1880,15 +2007,15 @@ describe('buildContentGraph', () => {
 		it("pairs the Ort's own Station with its Schauen Rundgang", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'schauen-rundgang-valid'))
 
-			const gangart = graph.getSchauenGangart('stadt/mit-erstem')
-			expect(gangart?.station.id).toBe('rundgaenge/rundgang-a/station-erstem')
-			expect(gangart?.rundgang.id).toBe('rundgaenge/rundgang-a')
+			const gangart = graph.getSchauenGangart('wissensstadt/stadt/mit-erstem')
+			expect(gangart?.station.id).toBe('wissensstadt/rundgaenge/rundgang-a/station-erstem')
+			expect(gangart?.rundgang.id).toBe('wissensstadt/rundgaenge/rundgang-a')
 		})
 
 		it('is undefined for an Ort no Rundgang visits', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'schauen-rundgang-valid'))
 
-			expect(graph.getSchauenGangart('stadt/ohne')).toBeUndefined()
+			expect(graph.getSchauenGangart('wissensstadt/stadt/ohne')).toBeUndefined()
 		})
 	})
 
@@ -1930,13 +2057,13 @@ describe('buildContentGraph', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'start-bibliothek-valid'))
 
 			const start = graph.getSeite('')
-			const aufsatz = graph.getAufsatz('bibliothek/aufsaetze/ein-aufsatz')
-			const dossier = graph.getDossier('bibliothek/dossiers/ein-dossier')
+			const aufsatz = graph.getAufsatz('wissensstadt/bibliothek/aufsaetze/ein-aufsatz')
+			const dossier = graph.getDossier('wissensstadt/bibliothek/dossiers/ein-dossier')
 			if (!aufsatz || !dossier) throw new Error('fixture missing a Bibliothek document')
 
 			expect(start?.bibliothekIds).toEqual([
-				'bibliothek/aufsaetze/ein-aufsatz',
-				'bibliothek/dossiers/ein-dossier',
+				'wissensstadt/bibliothek/aufsaetze/ein-aufsatz',
+				'wissensstadt/bibliothek/dossiers/ein-dossier',
 			])
 			expect(start?.bibliothek).toEqual([
 				{ nummer: 1, kind: 'aufsatz', document: aufsatz },
@@ -1970,7 +2097,9 @@ describe('buildContentGraph', () => {
 				const validationError = error as ContentValidationError
 				expect(validationError.file).toBe('index.mdx')
 				expect(validationError.field).toBe('bibliothekIds')
-				expect(validationError.reason).toContain('bibliothek/aufsaetze/nicht-vorhanden')
+				expect(validationError.reason).toContain(
+					'wissensstadt/bibliothek/aufsaetze/nicht-vorhanden',
+				)
 			}
 		})
 
@@ -1985,7 +2114,7 @@ describe('buildContentGraph', () => {
 				expect(validationError.file).toBe('index.mdx')
 				expect(validationError.field).toBe('bibliothekIds')
 				expect(validationError.reason).toContain(
-					path.join('bibliothek', 'aufsaetze', 'entwurf', 'index.mdx'),
+					path.join('wissensstadt', 'bibliothek', 'aufsaetze', 'entwurf', 'index.mdx'),
 				)
 			}
 		})
@@ -2001,7 +2130,7 @@ describe('buildContentGraph', () => {
 				expect(validationError.file).toBe('index.mdx')
 				expect(validationError.field).toBe('bibliothekIds')
 				expect(validationError.reason).toContain(
-					path.join('bibliothek', 'aufsaetze', 'entwurf', 'index.mdx'),
+					path.join('wissensstadt', 'bibliothek', 'aufsaetze', 'entwurf', 'index.mdx'),
 				)
 			}
 		})
@@ -2012,36 +2141,36 @@ describe('buildContentGraph', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'thema-valid'))
 
 			expect(graph.themen.map((thema) => thema.id)).toEqual([
-				'themen/ein-themen-ort',
-				'themen/eine-welt-fuer-morgen',
+				'wissensstadt/themen/ein-themen-ort',
+				'wissensstadt/themen/eine-welt-fuer-morgen',
 			])
 
-			const leitthema = graph.getThema('themen/eine-welt-fuer-morgen')
-			expect(leitthema?.url).toBe('/themen/eine-welt-fuer-morgen')
+			const leitthema = graph.getThema('wissensstadt/themen/eine-welt-fuer-morgen')
+			expect(leitthema?.url).toBe('/wissensstadt/themen/eine-welt-fuer-morgen')
 			expect(leitthema?.kapitelId).toBeUndefined()
 
-			const themenOrt = graph.getThema('themen/ein-themen-ort')
-			expect(themenOrt?.url).toBe('/themen/ein-themen-ort')
-			expect(themenOrt?.kapitelId).toBe('leitthema/erstes-kapitel')
+			const themenOrt = graph.getThema('wissensstadt/themen/ein-themen-ort')
+			expect(themenOrt?.url).toBe('/wissensstadt/themen/ein-themen-ort')
+			expect(themenOrt?.kapitelId).toBe('wissensstadt/leitthema/erstes-kapitel')
 		})
 
 		it("derives a Kapitel's Themen-Ort from the reference, never restated on the Kapitel itself", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'thema-valid'))
 
-			expect(graph.getThemenByKapitel('leitthema/erstes-kapitel').map((thema) => thema.id)).toEqual(
-				['themen/ein-themen-ort'],
-			)
-			expect(graph.getKapitel('leitthema/erstes-kapitel')).not.toHaveProperty('themen')
+			expect(
+				graph.getThemenByKapitel('wissensstadt/leitthema/erstes-kapitel').map((thema) => thema.id),
+			).toEqual(['wissensstadt/themen/ein-themen-ort'])
+			expect(graph.getKapitel('wissensstadt/leitthema/erstes-kapitel')).not.toHaveProperty('themen')
 		})
 
 		it("exposes the Leitthema for a Viertel's Bild-Hero badge (issue #96) without a stored field on the Viertel or its Kapitel", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'thema-valid'))
 
-			expect(graph.leitthema?.id).toBe('themen/eine-welt-fuer-morgen')
+			expect(graph.leitthema?.id).toBe('wissensstadt/themen/eine-welt-fuer-morgen')
 
-			const viertel = graph.getViertel('stadt/erste-viertel')
+			const viertel = graph.getViertel('wissensstadt/stadt/erste-viertel')
 			const kapitel = viertel && graph.getKapitelByViertel(viertel.id)
-			expect(kapitel?.id).toBe('leitthema/erstes-kapitel')
+			expect(kapitel?.id).toBe('wissensstadt/leitthema/erstes-kapitel')
 			expect(viertel).not.toHaveProperty('leitthema')
 			expect(kapitel).not.toHaveProperty('leitthema')
 		})
@@ -2054,9 +2183,11 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('themen', 'verwaister-themen-ort', 'index.mdx'))
+				expect(validationError.file).toBe(
+					path.join('wissensstadt', 'themen', 'verwaister-themen-ort', 'index.mdx'),
+				)
 				expect(validationError.field).toBe('kapitelId')
-				expect(validationError.reason).toContain('leitthema/nichtvorhanden')
+				expect(validationError.reason).toContain('wissensstadt/leitthema/nichtvorhanden')
 			}
 		})
 
@@ -2068,7 +2199,9 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('themen', 'mein-themen-ort', 'index.mdx'))
+				expect(validationError.file).toBe(
+					path.join('wissensstadt', 'themen', 'mein-themen-ort', 'index.mdx'),
+				)
 				expect(validationError.field).toBe('zitat')
 			}
 		})
@@ -2081,7 +2214,9 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('themen', 'mein-leitthema', 'index.mdx'))
+				expect(validationError.file).toBe(
+					path.join('wissensstadt', 'themen', 'mein-leitthema', 'index.mdx'),
+				)
 				expect(validationError.field).toBe('weiterfuehrendIds')
 			}
 		})
@@ -2089,7 +2224,7 @@ describe('buildContentGraph', () => {
 		it('parses zitat without its optional zusatz (issue #124)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'thema-zitat-no-zusatz'))
 
-			expect(graph.getThema('themen/mein-leitthema')?.zitat).toEqual({
+			expect(graph.getThema('wissensstadt/themen/mein-leitthema')?.zitat).toEqual({
 				text: 'Ein Zitat ohne Zusatz.',
 				quelle: 'Eine Testperson',
 			})
@@ -2098,7 +2233,7 @@ describe('buildContentGraph', () => {
 		it('parses leitsatz and zitat as optional; existing content without them still builds (issue #124)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'thema-optional-fields-valid'))
 
-			const leitthema = graph.getThema('themen/eine-welt-fuer-morgen')
+			const leitthema = graph.getThema('wissensstadt/themen/eine-welt-fuer-morgen')
 			expect(leitthema?.leitsatz).toBe('Platzhalter-Leitsatz des Leitthemas.')
 			expect(leitthema?.zitat).toEqual({
 				text: 'Ein Zitat für Tests.',
@@ -2106,7 +2241,7 @@ describe('buildContentGraph', () => {
 				zusatz: 'Eine Testrolle',
 			})
 
-			const anfang = graph.getThema('themen/anfang-im-weg')
+			const anfang = graph.getThema('wissensstadt/themen/anfang-im-weg')
 			expect(anfang?.leitsatz).toBeUndefined()
 			expect(anfang?.zitat).toBeUndefined()
 			expect(anfang?.weiterfuehrend).toBeUndefined()
@@ -2115,10 +2250,10 @@ describe('buildContentGraph', () => {
 		it('parses teaser as optional; a Thema without one builds with teaser undefined (issue #149)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'thema-optional-fields-valid'))
 
-			expect(graph.getThema('themen/eine-welt-fuer-morgen')?.teaser).toBe(
+			expect(graph.getThema('wissensstadt/themen/eine-welt-fuer-morgen')?.teaser).toBe(
 				'Platzhalter-Teaser des Leitthemas.',
 			)
-			expect(graph.getThema('themen/anfang-im-weg')?.teaser).toBeUndefined()
+			expect(graph.getThema('wissensstadt/themen/anfang-im-weg')?.teaser).toBeUndefined()
 		})
 
 		it("translates a Thema's teaser (issue #149)", () => {
@@ -2126,8 +2261,10 @@ describe('buildContentGraph', () => {
 				locales: ['xx'],
 			})
 
-			expect(graph.getThema('themen/eine-welt-fuer-morgen')?.teaser).toBe('Platzhalter-Teaser.')
-			expect(graph.getThema('themen/eine-welt-fuer-morgen', 'xx')?.teaser).toBe(
+			expect(graph.getThema('wissensstadt/themen/eine-welt-fuer-morgen')?.teaser).toBe(
+				'Platzhalter-Teaser.',
+			)
+			expect(graph.getThema('wissensstadt/themen/eine-welt-fuer-morgen', 'xx')?.teaser).toBe(
 				'Translated teaser.',
 			)
 		})
@@ -2135,13 +2272,15 @@ describe('buildContentGraph', () => {
 		it("resolves weiterfuehrendIds to the target Aufsatz's label and description, and the URL from the graph (issue #124)", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'thema-optional-fields-valid'))
 
-			const themenOrt = graph.getThema('themen/zuletzt-im-weg')
-			expect(themenOrt?.weiterfuehrendIds).toEqual(['bibliothek/aufsaetze/mein-aufsatz'])
+			const themenOrt = graph.getThema('wissensstadt/themen/zuletzt-im-weg')
+			expect(themenOrt?.weiterfuehrendIds).toEqual([
+				'wissensstadt/bibliothek/aufsaetze/mein-aufsatz',
+			])
 			expect(themenOrt?.weiterfuehrend).toEqual([
 				{
 					label: 'Aufsatz',
 					description: 'Die Beschreibung des Aufsatzes.',
-					url: '/bibliothek/mein-aufsatz',
+					url: '/wissensstadt/bibliothek/mein-aufsatz',
 				},
 			])
 		})
@@ -2149,7 +2288,7 @@ describe('buildContentGraph', () => {
 		it('accepts an empty weiterfuehrendIds and resolves it to no Aufsätze (issue #125)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'thema-weiterfuehrend-empty'))
 
-			const themenOrt = graph.getThema('themen/mein-themen-ort')
+			const themenOrt = graph.getThema('wissensstadt/themen/mein-themen-ort')
 			expect(themenOrt?.weiterfuehrendIds).toEqual([])
 			expect(themenOrt?.weiterfuehrend).toEqual([])
 		})
@@ -2162,9 +2301,13 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('themen', 'mein-themen-ort', 'index.mdx'))
+				expect(validationError.file).toBe(
+					path.join('wissensstadt', 'themen', 'mein-themen-ort', 'index.mdx'),
+				)
 				expect(validationError.field).toBe('weiterfuehrendIds')
-				expect(validationError.reason).toContain('bibliothek/aufsaetze/nicht-vorhanden')
+				expect(validationError.reason).toContain(
+					'wissensstadt/bibliothek/aufsaetze/nicht-vorhanden',
+				)
 			}
 		})
 
@@ -2176,10 +2319,12 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('themen', 'mein-themen-ort', 'index.mdx'))
+				expect(validationError.file).toBe(
+					path.join('wissensstadt', 'themen', 'mein-themen-ort', 'index.mdx'),
+				)
 				expect(validationError.field).toBe('weiterfuehrendIds')
 				expect(validationError.reason).toContain(
-					path.join('bibliothek', 'aufsaetze', 'entwurf', 'index.mdx'),
+					path.join('wissensstadt', 'bibliothek', 'aufsaetze', 'entwurf', 'index.mdx'),
 				)
 			}
 		})
@@ -2187,13 +2332,13 @@ describe('buildContentGraph', () => {
 		it("derives a Themen-Ort's Viertel and branch Kapitel, number included, from kapitelId alone (issue #124)", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'thema-optional-fields-valid'))
 
-			const themenOrt = graph.getThema('themen/zuletzt-im-weg')
+			const themenOrt = graph.getThema('wissensstadt/themen/zuletzt-im-weg')
 			const kapitel = themenOrt?.kapitelId ? graph.getKapitel(themenOrt.kapitelId) : undefined
-			expect(kapitel?.id).toBe('leitthema/erstes-kapitel')
+			expect(kapitel?.id).toBe('wissensstadt/leitthema/erstes-kapitel')
 			expect(kapitel?.number).toBe(1)
 
 			const viertel = kapitel && graph.getViertel(kapitel.viertelId)
-			expect(viertel?.id).toBe('stadt/erste-viertel')
+			expect(viertel?.id).toBe('wissensstadt/stadt/erste-viertel')
 			expect(themenOrt).not.toHaveProperty('viertel')
 			expect(themenOrt).not.toHaveProperty('kapitelNumber')
 		})
@@ -2201,26 +2346,34 @@ describe('buildContentGraph', () => {
 		it('orders Themen for the Ortsleiste as the Leitthema, then Themen-Orte by branch Kapitel number, no wrap-around, exposed as previous/next (issue #124)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'thema-optional-fields-valid'))
 
-			expect(graph.getPrevious('themen/eine-welt-fuer-morgen')).toBeUndefined()
-			expect(graph.getNext('themen/eine-welt-fuer-morgen')?.id).toBe('themen/zuletzt-im-weg')
+			expect(graph.getPrevious('wissensstadt/themen/eine-welt-fuer-morgen')).toBeUndefined()
+			expect(graph.getNext('wissensstadt/themen/eine-welt-fuer-morgen')?.id).toBe(
+				'wissensstadt/themen/zuletzt-im-weg',
+			)
 
-			expect(graph.getPrevious('themen/zuletzt-im-weg')?.id).toBe('themen/eine-welt-fuer-morgen')
-			expect(graph.getNext('themen/zuletzt-im-weg')?.id).toBe('themen/anfang-im-weg')
+			expect(graph.getPrevious('wissensstadt/themen/zuletzt-im-weg')?.id).toBe(
+				'wissensstadt/themen/eine-welt-fuer-morgen',
+			)
+			expect(graph.getNext('wissensstadt/themen/zuletzt-im-weg')?.id).toBe(
+				'wissensstadt/themen/anfang-im-weg',
+			)
 
-			expect(graph.getPrevious('themen/anfang-im-weg')?.id).toBe('themen/zuletzt-im-weg')
-			expect(graph.getNext('themen/anfang-im-weg')).toBeUndefined()
+			expect(graph.getPrevious('wissensstadt/themen/anfang-im-weg')?.id).toBe(
+				'wissensstadt/themen/zuletzt-im-weg',
+			)
+			expect(graph.getNext('wissensstadt/themen/anfang-im-weg')).toBeUndefined()
 
 			expect(graph.themenOrte.map((thema) => thema.id)).toEqual([
-				'themen/zuletzt-im-weg',
-				'themen/anfang-im-weg',
+				'wissensstadt/themen/zuletzt-im-weg',
+				'wissensstadt/themen/anfang-im-weg',
 			])
 
 			// graph.themen itself keeps the folders' own read order (issue #82),
 			// unaffected by the Ortsleiste order above.
 			expect(graph.themen.map((thema) => thema.id)).toEqual([
-				'themen/anfang-im-weg',
-				'themen/eine-welt-fuer-morgen',
-				'themen/zuletzt-im-weg',
+				'wissensstadt/themen/anfang-im-weg',
+				'wissensstadt/themen/eine-welt-fuer-morgen',
+				'wissensstadt/themen/zuletzt-im-weg',
 			])
 		})
 	})
@@ -2229,22 +2382,22 @@ describe('buildContentGraph', () => {
 		it("pairs a Viertel's own Kapitel with the Leitthema", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'thema-valid'))
 
-			const gangart = graph.getLesenGangart('stadt/erste-viertel')
-			expect(gangart?.kapitel.id).toBe('leitthema/erstes-kapitel')
-			expect(gangart?.leitthema.id).toBe('themen/eine-welt-fuer-morgen')
+			const gangart = graph.getLesenGangart('wissensstadt/stadt/erste-viertel')
+			expect(gangart?.kapitel.id).toBe('wissensstadt/leitthema/erstes-kapitel')
+			expect(gangart?.leitthema.id).toBe('wissensstadt/themen/eine-welt-fuer-morgen')
 		})
 
 		it('is undefined for an Ort with no Kapitel of its own', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'thema-valid'))
 
-			expect(graph.getLesenGangart('stadt/zentrum')).toBeUndefined()
+			expect(graph.getLesenGangart('wissensstadt/stadt/zentrum')).toBeUndefined()
 		})
 
 		it('is undefined while the graph has no Leitthema, even with a Kapitel', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'leitthema-valid'))
 
 			expect(graph.leitthema).toBeUndefined()
-			expect(graph.getLesenGangart('stadt/erste-viertel')).toBeUndefined()
+			expect(graph.getLesenGangart('wissensstadt/stadt/erste-viertel')).toBeUndefined()
 		})
 	})
 
@@ -2252,7 +2405,9 @@ describe('buildContentGraph', () => {
 		it('resolves a <ViertelTeaser id> and a relative image against the content graph', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'body-valid'))
 
-			expect(graph.getViertel('stadt/erste-viertel')?.leitsatz).toBe('Platzhalter-Leitsatz.')
+			expect(graph.getViertel('wissensstadt/stadt/erste-viertel')?.leitsatz).toBe(
+				'Platzhalter-Leitsatz.',
+			)
 			expect(graph.bodyImages).toEqual(['foto.svg'])
 		})
 
@@ -2266,7 +2421,7 @@ describe('buildContentGraph', () => {
 				const validationError = error as ContentValidationError
 				expect(validationError.file).toBe('index.mdx')
 				expect(validationError.field).toBe('ViertelTeaser.id')
-				expect(validationError.reason).toContain('stadt/nichtvorhanden')
+				expect(validationError.reason).toContain('wissensstadt/stadt/nichtvorhanden')
 			}
 		})
 
@@ -2291,8 +2446,8 @@ describe('buildContentGraph', () => {
 				locales: ['xx'],
 			})
 
-			const german = graph.getViertel('stadt/erste-viertel')
-			const translated = graph.getViertel('stadt/erste-viertel', 'xx')
+			const german = graph.getViertel('wissensstadt/stadt/erste-viertel')
+			const translated = graph.getViertel('wissensstadt/stadt/erste-viertel', 'xx')
 
 			expect(german?.number).toBe(1)
 			expect(translated?.id).toBe(german?.id)
@@ -2304,7 +2459,7 @@ describe('buildContentGraph', () => {
 			expect(translated?.steckbrief.bauform).toBe('Translated bauform.')
 			expect(translated?.untertitel).toBe('Translated untertitel.')
 			expect(translated?.body).toContain('Translated Testinhalt.')
-			expect(translated?.url).toBe('/xx/stadt/translated-viertel')
+			expect(translated?.url).toBe('/xx/wissensstadt/stadt/translated-viertel')
 		})
 
 		it('resolves a translated Viertel slug to its prefixed localized URL, and lists it among the localized documents', () => {
@@ -2317,15 +2472,15 @@ describe('buildContentGraph', () => {
 					.getLocalizedDocuments('xx')
 					.filter((entry) => entry.kind === 'viertel')
 					.map((entry) => entry.document.id),
-			).toEqual(['stadt/erste-viertel'])
+			).toEqual(['wissensstadt/stadt/erste-viertel'])
 
-			const resolved = graph.resolveUrl('/xx/stadt/translated-viertel')
+			const resolved = graph.resolveUrl('/xx/wissensstadt/stadt/translated-viertel')
 			expect(resolved?.kind).toBe('viertel')
-			expect(resolved?.document.id).toBe('stadt/erste-viertel')
+			expect(resolved?.document.id).toBe('wissensstadt/stadt/erste-viertel')
 			expect(resolved?.locale).toBe('xx')
 
 			// The German Viertel's own URL is unaffected by the translation.
-			const german = graph.resolveUrl('/stadt/erste-viertel')
+			const german = graph.resolveUrl('/wissensstadt/stadt/erste-viertel')
 			expect(german?.kind).toBe('viertel')
 			expect(german?.locale).toBeUndefined()
 		})
@@ -2412,135 +2567,173 @@ describe('buildContentGraph', () => {
 		it('defaults draft to false on every type', () => {
 			expect(production.viertel.every((item) => !item.draft)).toBe(true)
 			expect(production.aufsaetze[0].draft).toBe(false)
-			expect(production.getRundgang('rundgaenge/r-a')?.draft).toBe(false)
+			expect(production.getRundgang('wissensstadt/rundgaenge/r-a')?.draft).toBe(false)
 		})
 
 		it('hides a Draft of every type from the production lists and getters, and shows it in dev', () => {
-			expect(ids(production.viertel)).toEqual(['stadt/v-a', 'stadt/v-c'])
-			expect(ids(dev.viertel)).toEqual(['stadt/v-a', 'stadt/v-b', 'stadt/v-c'])
-			expect(production.getViertel('stadt/v-b')).toBeUndefined()
-			expect(dev.getViertel('stadt/v-b')?.draft).toBe(true)
+			expect(ids(production.viertel)).toEqual(['wissensstadt/stadt/v-a', 'wissensstadt/stadt/v-c'])
+			expect(ids(dev.viertel)).toEqual([
+				'wissensstadt/stadt/v-a',
+				'wissensstadt/stadt/v-b',
+				'wissensstadt/stadt/v-c',
+			])
+			expect(production.getViertel('wissensstadt/stadt/v-b')).toBeUndefined()
+			expect(dev.getViertel('wissensstadt/stadt/v-b')?.draft).toBe(true)
 
-			expect(ids(production.aufsaetze)).toEqual(['bibliothek/aufsaetze/a-pub'])
+			expect(ids(production.aufsaetze)).toEqual(['wissensstadt/bibliothek/aufsaetze/a-pub'])
 			expect(ids(dev.aufsaetze)).toHaveLength(3)
-			expect(production.getAufsatz('bibliothek/aufsaetze/a-draft')).toBeUndefined()
+			expect(production.getAufsatz('wissensstadt/bibliothek/aufsaetze/a-draft')).toBeUndefined()
 
-			expect(ids(production.kapitel)).toEqual(['leitthema/k-a'])
-			expect(ids(dev.kapitel)).toEqual(['leitthema/k-a', 'leitthema/k-b'])
-			expect(ids(production.themen)).toEqual(['themen/t-ort', 'themen/t-pub'])
+			expect(ids(production.kapitel)).toEqual(['wissensstadt/leitthema/k-a'])
+			expect(ids(dev.kapitel)).toEqual(['wissensstadt/leitthema/k-a', 'wissensstadt/leitthema/k-b'])
+			expect(ids(production.themen)).toEqual([
+				'wissensstadt/themen/t-ort',
+				'wissensstadt/themen/t-pub',
+			])
 			expect(ids(dev.themen)).toHaveLength(3)
-			expect(ids(production.rundgaenge)).toEqual(['rundgaenge/r-a'])
-			expect(ids(dev.rundgaenge)).toEqual(['rundgaenge/r-a', 'rundgaenge/r-b'])
-			expect(production.getAbschnitt('leitthema/k-a/ab-2')).toBeUndefined()
-			expect(production.getStation('rundgaenge/r-a/s-2')).toBeUndefined()
+			expect(ids(production.rundgaenge)).toEqual(['wissensstadt/rundgaenge/r-a'])
+			expect(ids(dev.rundgaenge)).toEqual([
+				'wissensstadt/rundgaenge/r-a',
+				'wissensstadt/rundgaenge/r-b',
+			])
+			expect(production.getAbschnitt('wissensstadt/leitthema/k-a/ab-2')).toBeUndefined()
+			expect(production.getStation('wissensstadt/rundgaenge/r-a/s-2')).toBeUndefined()
 		})
 
 		it('numbers the published Viertel without gaps, and a Draft takes its number in dev only', () => {
 			expect(production.viertel.map((item) => item.number)).toEqual([1, 2])
-			expect(production.getViertel('stadt/v-c')?.number).toBe(2)
-			expect(production.getViertel('stadt/v-c')?.url).toBe('/stadt/v-c')
-			expect(dev.getViertel('stadt/v-c')?.number).toBe(3)
+			expect(production.getViertel('wissensstadt/stadt/v-c')?.number).toBe(2)
+			expect(production.getViertel('wissensstadt/stadt/v-c')?.url).toBe('/wissensstadt/stadt/v-c')
+			expect(dev.getViertel('wissensstadt/stadt/v-c')?.number).toBe(3)
 		})
 
 		it('counts Abschnitte and numbers them without gaps, leaving a Draft out', () => {
-			const abschnitte = production.getAbschnitteByKapitel('leitthema/k-a')
-			expect(ids(abschnitte)).toEqual(['leitthema/k-a/ab-1', 'leitthema/k-a/ab-3'])
+			const abschnitte = production.getAbschnitteByKapitel('wissensstadt/leitthema/k-a')
+			expect(ids(abschnitte)).toEqual([
+				'wissensstadt/leitthema/k-a/ab-1',
+				'wissensstadt/leitthema/k-a/ab-3',
+			])
 			expect(abschnitte.map((item) => item.number)).toEqual(['1.1', '1.2'])
 			expect(abschnitte.map((item) => item.url)).toEqual([
-				'/stadt/v-a/kapitel-1/1',
-				'/stadt/v-a/kapitel-1/2',
+				'/wissensstadt/stadt/v-a/kapitel-1/1',
+				'/wissensstadt/stadt/v-a/kapitel-1/2',
 			])
-			expect(dev.getAbschnitteByKapitel('leitthema/k-a').map((item) => item.number)).toEqual([
-				'1.1',
-				'1.2',
-				'1.3',
-			])
-			expect(production.getAbschnitteByKapitel('leitthema/k-b')).toEqual([])
+			expect(
+				dev.getAbschnitteByKapitel('wissensstadt/leitthema/k-a').map((item) => item.number),
+			).toEqual(['1.1', '1.2', '1.3'])
+			expect(production.getAbschnitteByKapitel('wissensstadt/leitthema/k-b')).toEqual([])
 		})
 
 		it('counts Stationen and numbers them from the Zentrum without gaps, leaving a Draft out', () => {
-			const rundgang = production.getRundgang('rundgaenge/r-a')
+			const rundgang = production.getRundgang('wissensstadt/rundgaenge/r-a')
 			expect(rundgang?.stationenCount).toBe(2)
-			const stationen = production.getStationenByRundgang('rundgaenge/r-a')
+			const stationen = production.getStationenByRundgang('wissensstadt/rundgaenge/r-a')
 			expect(stationen.map((item) => item.number)).toEqual([0, 1])
-			expect(stationen.map((item) => item.url)).toEqual(['/rundgaenge/r-a/0', '/rundgaenge/r-a/1'])
-			expect(dev.getRundgang('rundgaenge/r-a')?.stationenCount).toBe(3)
-			expect(production.getStationenByRundgang('rundgaenge/r-b')).toEqual([])
+			expect(stationen.map((item) => item.url)).toEqual([
+				'/wissensstadt/rundgaenge/r-a/0',
+				'/wissensstadt/rundgaenge/r-a/1',
+			])
+			expect(dev.getRundgang('wissensstadt/rundgaenge/r-a')?.stationenCount).toBe(3)
+			expect(production.getStationenByRundgang('wissensstadt/rundgaenge/r-b')).toEqual([])
 		})
 
 		it('hides a Draft from the related lists', () => {
-			expect(ids(production.getAufsaetzeByViertel('stadt/v-a'))).toEqual([
-				'bibliothek/aufsaetze/a-pub',
+			expect(ids(production.getAufsaetzeByViertel('wissensstadt/stadt/v-a'))).toEqual([
+				'wissensstadt/bibliothek/aufsaetze/a-pub',
 			])
-			expect(ids(dev.getAufsaetzeByViertel('stadt/v-a'))).toEqual([
-				'bibliothek/aufsaetze/a-draft',
-				'bibliothek/aufsaetze/a-pub',
+			expect(ids(dev.getAufsaetzeByViertel('wissensstadt/stadt/v-a'))).toEqual([
+				'wissensstadt/bibliothek/aufsaetze/a-draft',
+				'wissensstadt/bibliothek/aufsaetze/a-pub',
 			])
-			expect(ids(production.getStationenByOrt('stadt/v-a'))).toEqual(['rundgaenge/r-a/s-3'])
-			expect(ids(dev.getStationenByOrt('stadt/v-a'))).toEqual([
-				'rundgaenge/r-a/s-2',
-				'rundgaenge/r-a/s-3',
+			expect(ids(production.getStationenByOrt('wissensstadt/stadt/v-a'))).toEqual([
+				'wissensstadt/rundgaenge/r-a/s-3',
 			])
-			expect(ids(production.getThemenByKapitel('leitthema/k-a'))).toEqual(['themen/t-ort'])
-			expect(ids(dev.getThemenByKapitel('leitthema/k-a'))).toEqual([
-				'themen/t-draft',
-				'themen/t-ort',
+			expect(ids(dev.getStationenByOrt('wissensstadt/stadt/v-a'))).toEqual([
+				'wissensstadt/rundgaenge/r-a/s-2',
+				'wissensstadt/rundgaenge/r-a/s-3',
 			])
-			expect(production.getKapitelByViertel('stadt/v-c')).toBeUndefined()
-			expect(dev.getKapitelByViertel('stadt/v-c')?.id).toBe('leitthema/k-b')
+			expect(ids(production.getThemenByKapitel('wissensstadt/leitthema/k-a'))).toEqual([
+				'wissensstadt/themen/t-ort',
+			])
+			expect(ids(dev.getThemenByKapitel('wissensstadt/leitthema/k-a'))).toEqual([
+				'wissensstadt/themen/t-draft',
+				'wissensstadt/themen/t-ort',
+			])
+			expect(production.getKapitelByViertel('wissensstadt/stadt/v-c')).toBeUndefined()
+			expect(dev.getKapitelByViertel('wissensstadt/stadt/v-c')?.id).toBe(
+				'wissensstadt/leitthema/k-b',
+			)
 		})
 
 		it('hides a Draft from Navigation, breadcrumbs and previous/next', () => {
-			expect(production.getBreadcrumbs('stadt/v-b')).toEqual([])
-			expect(dev.getBreadcrumbs('stadt/v-b').map((link) => link.id)).toEqual([
+			expect(production.getBreadcrumbs('wissensstadt/stadt/v-b')).toEqual([])
+			expect(dev.getBreadcrumbs('wissensstadt/stadt/v-b').map((link) => link.id)).toEqual([
 				'',
 				'stadt',
-				'stadt/v-b',
+				'wissensstadt/stadt/v-b',
 			])
-			expect(production.getNext('stadt/v-a')).toEqual({
-				id: 'stadt/v-c',
-				url: '/stadt/v-c',
+			expect(production.getNext('wissensstadt/stadt/v-a')).toEqual({
+				id: 'wissensstadt/stadt/v-c',
+				url: '/wissensstadt/stadt/v-c',
 				title: 'Viertel C',
 				number: 2,
 			})
-			expect(dev.getNext('stadt/v-a')?.id).toBe('stadt/v-b')
-			expect(production.getNext('leitthema/k-a/ab-1')?.id).toBe('leitthema/k-a/ab-3')
-			expect(dev.getNext('leitthema/k-a/ab-1')?.id).toBe('leitthema/k-a/ab-2')
-			expect(production.getNext('rundgaenge/r-a/s-1')?.id).toBe('rundgaenge/r-a/s-3')
+			expect(dev.getNext('wissensstadt/stadt/v-a')?.id).toBe('wissensstadt/stadt/v-b')
+			expect(production.getNext('wissensstadt/leitthema/k-a/ab-1')?.id).toBe(
+				'wissensstadt/leitthema/k-a/ab-3',
+			)
+			expect(dev.getNext('wissensstadt/leitthema/k-a/ab-1')?.id).toBe(
+				'wissensstadt/leitthema/k-a/ab-2',
+			)
+			expect(production.getNext('wissensstadt/rundgaenge/r-a/s-1')?.id).toBe(
+				'wissensstadt/rundgaenge/r-a/s-3',
+			)
 		})
 
 		it('skips a Draft Viertel as a previous/next neighbour, leaving the remaining numbers as assigned', () => {
-			expect(production.getNext('stadt/v-a')).toMatchObject({ id: 'stadt/v-c', number: 2 })
-			expect(production.getPrevious('stadt/v-c')).toMatchObject({ id: 'stadt/v-a', number: 1 })
-			expect(dev.getNext('stadt/v-a')).toMatchObject({ id: 'stadt/v-b', number: 2 })
-			expect(dev.getNext('stadt/v-b')).toMatchObject({ id: 'stadt/v-c', number: 3 })
+			expect(production.getNext('wissensstadt/stadt/v-a')).toMatchObject({
+				id: 'wissensstadt/stadt/v-c',
+				number: 2,
+			})
+			expect(production.getPrevious('wissensstadt/stadt/v-c')).toMatchObject({
+				id: 'wissensstadt/stadt/v-a',
+				number: 1,
+			})
+			expect(dev.getNext('wissensstadt/stadt/v-a')).toMatchObject({
+				id: 'wissensstadt/stadt/v-b',
+				number: 2,
+			})
+			expect(dev.getNext('wissensstadt/stadt/v-b')).toMatchObject({
+				id: 'wissensstadt/stadt/v-c',
+				number: 3,
+			})
 		})
 
 		it('hides a Draft from resolveUrl', () => {
-			expect(production.resolveUrl('/stadt/v-b')).toBeUndefined()
-			expect(production.resolveUrl('/stadt/v-c')?.kind).toBe('viertel')
-			expect(dev.resolveUrl('/stadt/v-b')?.kind).toBe('viertel')
-			expect(production.resolveUrl('/rundgaenge/r-b')).toBeUndefined()
+			expect(production.resolveUrl('/wissensstadt/stadt/v-b')).toBeUndefined()
+			expect(production.resolveUrl('/wissensstadt/stadt/v-c')?.kind).toBe('viertel')
+			expect(dev.resolveUrl('/wissensstadt/stadt/v-b')?.kind).toBe('viertel')
+			expect(production.resolveUrl('/wissensstadt/rundgaenge/r-b')).toBeUndefined()
 		})
 
 		it('keeps a Draft out of the Sitemap, in or out of dev', () => {
 			const expected = [
 				'',
 				'rundgaenge',
-				'rundgaenge/r-a',
-				'rundgaenge/r-a/s-1',
-				'rundgaenge/r-a/s-3',
+				'wissensstadt/rundgaenge/r-a',
+				'wissensstadt/rundgaenge/r-a/s-1',
+				'wissensstadt/rundgaenge/r-a/s-3',
 				'stadt',
-				'stadt/zentrum',
-				'stadt/v-a',
-				'stadt/v-c',
+				'wissensstadt/stadt/zentrum',
+				'wissensstadt/stadt/v-a',
+				'wissensstadt/stadt/v-c',
 				'themen',
-				'themen/t-ort',
-				'themen/t-pub',
-				'bibliothek/aufsaetze/a-pub',
-				'leitthema/k-a',
-				'leitthema/k-a/ab-1',
-				'leitthema/k-a/ab-3',
+				'wissensstadt/themen/t-ort',
+				'wissensstadt/themen/t-pub',
+				'wissensstadt/bibliothek/aufsaetze/a-pub',
+				'wissensstadt/leitthema/k-a',
+				'wissensstadt/leitthema/k-a/ab-1',
+				'wissensstadt/leitthema/k-a/ab-3',
 			]
 			expect(ids(flattenNavigation(production.sitemap))).toEqual(expected)
 			// In dev the Viertel are numbered with their Drafts, so the published
@@ -2556,9 +2749,11 @@ describe('buildContentGraph', () => {
 
 		it('fails a published Aufsatz referencing a Draft Viertel, naming both files', () => {
 			const error = failure('draft-ref-aufsatz')
-			expect(error.file).toBe(path.join('bibliothek', 'aufsaetze', 'publiziert', 'index.mdx'))
+			expect(error.file).toBe(
+				path.join('wissensstadt', 'bibliothek', 'aufsaetze', 'publiziert', 'index.mdx'),
+			)
 			expect(error.field).toBe('viertelId')
-			expect(error.reason).toContain(path.join('stadt', 'entwurf', 'index.mdx'))
+			expect(error.reason).toContain(path.join('wissensstadt', 'stadt', 'entwurf', 'index.mdx'))
 			expect(() =>
 				buildContentGraph(path.join(fixturesDir, 'draft-ref-aufsatz'), { development: true }),
 			).not.toThrow()
@@ -2568,56 +2763,62 @@ describe('buildContentGraph', () => {
 			const error = failure('draft-ref-body')
 			expect(error.file).toBe(path.join('idee', 'index.mdx'))
 			expect(error.field).toBe('ViertelTeaser.id')
-			expect(error.reason).toContain(path.join('stadt', 'entwurf', 'index.mdx'))
+			expect(error.reason).toContain(path.join('wissensstadt', 'stadt', 'entwurf', 'index.mdx'))
 		})
 
 		it('fails a published Station standing at a Draft Zentrum', () => {
 			const error = failure('draft-ref-station')
-			expect(error.file).toBe(path.join('rundgaenge', 'r', 's', 'index.mdx'))
+			expect(error.file).toBe(path.join('wissensstadt', 'rundgaenge', 'r', 's', 'index.mdx'))
 			expect(error.field).toBe('ortId')
-			expect(error.reason).toContain(path.join('stadt', 'zentrum', 'index.mdx'))
+			expect(error.reason).toContain(path.join('wissensstadt', 'stadt', 'zentrum', 'index.mdx'))
 		})
 
 		it('fails a published Abschnitt inside a Draft Kapitel, naming both files', () => {
 			const error = failure('draft-ref-parent')
-			expect(error.file).toBe(path.join('leitthema', 'k', 'ab', 'index.mdx'))
+			expect(error.file).toBe(path.join('wissensstadt', 'leitthema', 'k', 'ab', 'index.mdx'))
 			expect(error.field).toBe('(parent)')
-			expect(error.reason).toContain(path.join('leitthema', 'k', 'index.mdx'))
+			expect(error.reason).toContain(path.join('wissensstadt', 'leitthema', 'k', 'index.mdx'))
 		})
 
 		it('fails a published Mosaik-Baustein naming a Draft Abschnitt, naming both files (issue #190)', () => {
 			const error = failure('draft-ref-mosaik-baustein')
 			expect(error.file).toBe(
-				path.join('bibliothek', 'mosaik-bausteine', 'ein-baustein', 'index.mdx'),
+				path.join('wissensstadt', 'bibliothek', 'mosaik-bausteine', 'ein-baustein', 'index.mdx'),
 			)
 			expect(error.field).toBe('abschnittIds')
 			expect(error.reason).toContain(
-				path.join('leitthema', 'verborgenes-kapitel', 'ein-abschnitt', 'index.mdx'),
+				path.join('wissensstadt', 'leitthema', 'verborgenes-kapitel', 'ein-abschnitt', 'index.mdx'),
 			)
 		})
 
 		it('fails a published Dossier naming a Draft Ereignis, naming both files (issue #190)', () => {
 			const error = failure('draft-ref-dossier')
-			expect(error.file).toBe(path.join('bibliothek', 'dossiers', 'publiziert', 'index.mdx'))
+			expect(error.file).toBe(
+				path.join('wissensstadt', 'bibliothek', 'dossiers', 'publiziert', 'index.mdx'),
+			)
 			expect(error.field).toBe('ereignisId')
-			expect(error.reason).toContain(path.join('chronik', 'entwurf-ereignis', 'index.mdx'))
+			expect(error.reason).toContain(
+				path.join('wissensstadt', 'chronik', 'entwurf-ereignis', 'index.mdx'),
+			)
 		})
 
 		it('fails a published Chronik-Eintrag naming a Draft Dossier, naming both files (issue #190)', () => {
 			const error = failure('draft-ref-chronik-eintrag')
-			expect(error.file).toBe(path.join('chronik', 'index.mdx'))
+			expect(error.file).toBe(path.join('wissensstadt', 'chronik', 'index.mdx'))
 			expect(error.field).toBe('eintraege')
 			expect(error.reason).toContain(
-				path.join('bibliothek', 'dossiers', 'entwurf-dossier', 'index.mdx'),
+				path.join('wissensstadt', 'bibliothek', 'dossiers', 'entwurf-dossier', 'index.mdx'),
 			)
 		})
 
 		it('fails a published Aufsatz naming a Draft englischeFassung, naming both files (issue #190)', () => {
 			const error = failure('draft-ref-englische-fassung')
-			expect(error.file).toBe(path.join('bibliothek', 'aufsaetze', 'publiziert', 'index.mdx'))
+			expect(error.file).toBe(
+				path.join('wissensstadt', 'bibliothek', 'aufsaetze', 'publiziert', 'index.mdx'),
+			)
 			expect(error.field).toBe('englischeFassungId')
 			expect(error.reason).toContain(
-				path.join('bibliothek', 'aufsaetze', 'entwurf-fassung', 'index.mdx'),
+				path.join('wissensstadt', 'bibliothek', 'aufsaetze', 'entwurf-fassung', 'index.mdx'),
 			)
 		})
 
@@ -2639,8 +2840,8 @@ describe('buildContentGraph', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'menu-any-type'))
 
 			expect(graph.getMenu('header-wissensstadt')).toEqual([
-				{ url: '/stadt/ein-viertel', label: 'Viertelkurz' },
-				{ url: '/stadt/zentrum', label: 'Zentrum' },
+				{ url: '/wissensstadt/stadt/ein-viertel', label: 'Viertelkurz' },
+				{ url: '/wissensstadt/stadt/zentrum', label: 'Zentrum' },
 			])
 		})
 	})
@@ -2651,51 +2852,55 @@ describe('buildContentGraph', () => {
 		})
 
 		it('validates and localizes an Aufsatz, with a prefixed URL under the translated area slug', () => {
-			const aufsatz = graph.getAufsatz('bibliothek/aufsaetze/ein-aufsatz', 'xx')
+			const aufsatz = graph.getAufsatz('wissensstadt/bibliothek/aufsaetze/ein-aufsatz', 'xx')
 			expect(aufsatz?.title).toBe('Translated Aufsatz')
 			expect(aufsatz?.body).toContain('Translated body.')
-			expect(aufsatz?.url).toBe('/xx/bibliothek/an-essay')
-			expect(aufsatz?.viertelId).toBe('stadt/erste-viertel')
-			expect(graph.getAufsatz('bibliothek/aufsaetze/ein-aufsatz')?.url).toBe(
-				'/bibliothek/ein-aufsatz',
+			expect(aufsatz?.url).toBe('/xx/wissensstadt/bibliothek/an-essay')
+			expect(aufsatz?.viertelId).toBe('wissensstadt/stadt/erste-viertel')
+			expect(graph.getAufsatz('wissensstadt/bibliothek/aufsaetze/ein-aufsatz')?.url).toBe(
+				'/wissensstadt/bibliothek/ein-aufsatz',
 			)
 		})
 
 		it("uses an ancestor Seite's translated slug wherever the URL contains it", () => {
-			expect(graph.getViertel('stadt/erste-viertel', 'xx')?.url).toBe('/xx/city/first-quarter')
-			expect(graph.getSeite('stadt', 'xx')?.url).toBe('/xx/city')
+			expect(graph.getViertel('wissensstadt/stadt/erste-viertel', 'xx')?.url).toBe(
+				'/xx/city/first-quarter',
+			)
+			expect(graph.getSeite('wissensstadt/stadt', 'xx')?.url).toBe('/xx/city')
 			expect(
 				graph.getLocalizedDocuments('xx').find((entry) => entry.kind === 'zentrum')?.document.url,
 			).toBe('/xx/city/zentrum')
 		})
 
 		it("builds a Kapitel's, Abschnitt's and Station's URL from their translated parent", () => {
-			expect(graph.getKapitel('leitthema/ein-kapitel', 'xx')?.url).toBe(
+			expect(graph.getKapitel('wissensstadt/leitthema/ein-kapitel', 'xx')?.url).toBe(
 				'/xx/city/first-quarter/kapitel-1',
 			)
-			expect(graph.getKapitel('leitthema/ein-kapitel', 'xx')?.title).toBe('Translated Kapitel')
-			expect(graph.getKapitel('leitthema/ein-kapitel', 'xx')?.untertitel).toBe(
+			expect(graph.getKapitel('wissensstadt/leitthema/ein-kapitel', 'xx')?.title).toBe(
+				'Translated Kapitel',
+			)
+			expect(graph.getKapitel('wissensstadt/leitthema/ein-kapitel', 'xx')?.untertitel).toBe(
 				'Translated untertitel.',
 			)
-			const abschnitt = graph.getAbschnitt('leitthema/ein-kapitel/ein-abschnitt', 'xx')
+			const abschnitt = graph.getAbschnitt('wissensstadt/leitthema/ein-kapitel/ein-abschnitt', 'xx')
 			expect(abschnitt?.url).toBe('/xx/city/first-quarter/kapitel-1/1')
 			expect(abschnitt?.leitsatz).toBe('Translated leitsatz.')
 			expect(abschnitt?.jahr).toBe(1997)
-			expect(graph.getStation('rundgaenge/ein-rundgang/eine-station', 'xx')?.url).toBe(
-				'/xx/rundgaenge/ein-rundgang/a-station',
+			expect(graph.getStation('wissensstadt/rundgaenge/ein-rundgang/eine-station', 'xx')?.url).toBe(
+				'/xx/wissensstadt/rundgaenge/ein-rundgang/a-station',
 			)
 		})
 
 		it('falls back to the German document where a locale has no translation', () => {
-			const fallback = graph.getAufsatz('bibliothek/aufsaetze/ohne-uebersetzung', 'xx')
+			const fallback = graph.getAufsatz('wissensstadt/bibliothek/aufsaetze/ohne-uebersetzung', 'xx')
 			expect(fallback?.title).toBe('Ohne Übersetzung')
-			expect(fallback?.url).toBe('/xx/bibliothek/ohne-uebersetzung')
+			expect(fallback?.url).toBe('/xx/wissensstadt/bibliothek/ohne-uebersetzung')
 		})
 
 		it('resolves a localized URL of any type, and lists every type among the localized documents', () => {
-			const resolved = graph.resolveUrl('/xx/rundgaenge/ein-rundgang/a-station')
+			const resolved = graph.resolveUrl('/xx/wissensstadt/rundgaenge/ein-rundgang/a-station')
 			expect(resolved?.kind).toBe('station')
-			expect(resolved?.document.id).toBe('rundgaenge/ein-rundgang/eine-station')
+			expect(resolved?.document.id).toBe('wissensstadt/rundgaenge/ein-rundgang/eine-station')
 			expect(resolved?.locale).toBe('xx')
 
 			const kinds = new Set(graph.getLocalizedDocuments('xx').map((entry) => entry.kind))
@@ -2725,7 +2930,7 @@ describe('buildContentGraph', () => {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
 				expect(validationError.file).toBe(
-					path.join('bibliothek', 'aufsaetze', 'ein-aufsatz', 'index.xx.mdx'),
+					path.join('wissensstadt', 'bibliothek', 'aufsaetze', 'ein-aufsatz', 'index.xx.mdx'),
 				)
 				expect(validationError.field).toBe('viertelId')
 				expect(validationError.reason).toMatch(/translatable/i)
@@ -2763,18 +2968,18 @@ describe('buildContentGraph', () => {
 		})
 	})
 
-	describe('Viertel order from stadt/meta.json (issue #28)', () => {
+	describe('Viertel order from wissensstadt/stadt/meta.json (issue #28)', () => {
 		it('is not mistaken for a Seite order by Navigation', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'stadt-valid'))
 
 			expect(graph.viertel.map((item) => item.id)).toEqual([
-				'stadt/erste-viertel',
-				'stadt/zweite-viertel',
+				'wissensstadt/stadt/erste-viertel',
+				'wissensstadt/stadt/zweite-viertel',
 			])
-			expect(graph.getSeite('stadt')).toBeDefined()
+			expect(graph.getSeite('wissensstadt/stadt')).toBeDefined()
 		})
 
-		it('fails when stadt/meta.json is missing', () => {
+		it('fails when wissensstadt/stadt/meta.json is missing', () => {
 			expect.assertions(3)
 
 			try {
@@ -2782,38 +2987,38 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('stadt', 'meta.json'))
+				expect(validationError.file).toBe(path.join('wissensstadt', 'stadt', 'meta.json'))
 				expect(validationError.reason).toMatch(/not found/i)
 			}
 		})
 	})
 
-	describe('Bibliothek-Liste rows from bibliothek/meta.json (issue #182)', () => {
-		it('orders and numbers Aufsätze and Dossiers together by bibliothek/meta.json, not natural order', () => {
+	describe('Bibliothek-Liste rows from wissensstadt/bibliothek/meta.json (issue #182)', () => {
+		it('orders and numbers Aufsätze and Dossiers together by wissensstadt/bibliothek/meta.json, not natural order', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-eintraege-order'))
 
 			expect(
 				graph.bibliothekEintraege.map((entry) => [entry.nummer, entry.kind, entry.document.id]),
 			).toEqual([
-				[1, 'dossier', 'bibliothek/dossiers/d1'],
-				[2, 'aufsatz', 'bibliothek/aufsaetze/b-aufsatz'],
-				[3, 'aufsatz', 'bibliothek/aufsaetze/a-aufsatz'],
+				[1, 'dossier', 'wissensstadt/bibliothek/dossiers/d1'],
+				[2, 'aufsatz', 'wissensstadt/bibliothek/aufsaetze/b-aufsatz'],
+				[3, 'aufsatz', 'wissensstadt/bibliothek/aufsaetze/a-aufsatz'],
 			])
 		})
 
-		it('falls back to natural order, Aufsätze before Dossiers, when there is no bibliothek/meta.json', () => {
+		it('falls back to natural order, Aufsätze before Dossiers, when there is no wissensstadt/bibliothek/meta.json', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-eintraege-natural'))
 
 			expect(
 				graph.bibliothekEintraege.map((entry) => [entry.nummer, entry.kind, entry.document.id]),
 			).toEqual([
-				[1, 'aufsatz', 'bibliothek/aufsaetze/a-aufsatz'],
-				[2, 'aufsatz', 'bibliothek/aufsaetze/b-aufsatz'],
-				[3, 'dossier', 'bibliothek/dossiers/d1'],
+				[1, 'aufsatz', 'wissensstadt/bibliothek/aufsaetze/a-aufsatz'],
+				[2, 'aufsatz', 'wissensstadt/bibliothek/aufsaetze/b-aufsatz'],
+				[3, 'dossier', 'wissensstadt/bibliothek/dossiers/d1'],
 			])
 		})
 
-		it('fails when bibliothek/meta.json lists an ID with no matching Bibliothek document', () => {
+		it('fails when wissensstadt/bibliothek/meta.json lists an ID with no matching Bibliothek document', () => {
 			expect.assertions(3)
 
 			try {
@@ -2821,12 +3026,12 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.field).toBe('bibliothek/aufsaetze/does-not-exist')
+				expect(validationError.field).toBe('wissensstadt/bibliothek/aufsaetze/does-not-exist')
 				expect(validationError.reason).toMatch(/no matching Bibliothek/i)
 			}
 		})
 
-		it('fails when a Bibliothek document is missing from bibliothek/meta.json', () => {
+		it('fails when a Bibliothek document is missing from wissensstadt/bibliothek/meta.json', () => {
 			expect.assertions(3)
 
 			try {
@@ -2834,7 +3039,7 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.field).toBe('bibliothek/aufsaetze/b-aufsatz')
+				expect(validationError.field).toBe('wissensstadt/bibliothek/aufsaetze/b-aufsatz')
 				expect(validationError.reason).toMatch(/missing from the Bibliothek order/i)
 			}
 		})
@@ -2846,17 +3051,17 @@ describe('buildContentGraph', () => {
 			expect(
 				production.bibliothekEintraege.map((entry) => [entry.nummer, entry.document.id]),
 			).toEqual([
-				[1, 'bibliothek/aufsaetze/a-aufsatz'],
-				[2, 'bibliothek/aufsaetze/c-aufsatz'],
+				[1, 'wissensstadt/bibliothek/aufsaetze/a-aufsatz'],
+				[2, 'wissensstadt/bibliothek/aufsaetze/c-aufsatz'],
 			])
 
 			const development = buildContentGraph(dir, { development: true })
 			expect(
 				development.bibliothekEintraege.map((entry) => [entry.nummer, entry.document.id]),
 			).toEqual([
-				[1, 'bibliothek/aufsaetze/a-aufsatz'],
-				[2, 'bibliothek/aufsaetze/b-aufsatz-draft'],
-				[3, 'bibliothek/aufsaetze/c-aufsatz'],
+				[1, 'wissensstadt/bibliothek/aufsaetze/a-aufsatz'],
+				[2, 'wissensstadt/bibliothek/aufsaetze/b-aufsatz-draft'],
+				[3, 'wissensstadt/bibliothek/aufsaetze/c-aufsatz'],
 			])
 		})
 	})
@@ -2869,13 +3074,13 @@ describe('buildContentGraph', () => {
 			const ids = flattenNavigation(graph.sitemap).map((link) => link.id)
 
 			// Stadt's documents directly follow the Stadt Seite, before Themen.
-			expect(ids.indexOf('stadt/zentrum')).toBe(ids.indexOf('stadt') + 1)
-			expect(ids.indexOf('stadt/v-c')).toBeLessThan(ids.indexOf('themen'))
+			expect(ids.indexOf('wissensstadt/stadt/zentrum')).toBe(ids.indexOf('stadt') + 1)
+			expect(ids.indexOf('wissensstadt/stadt/v-c')).toBeLessThan(ids.indexOf('themen'))
 			// Each Kapitel is followed by its own Abschnitte.
-			expect(ids.slice(ids.indexOf('leitthema/k-a'))).toEqual([
-				'leitthema/k-a',
-				'leitthema/k-a/ab-1',
-				'leitthema/k-a/ab-3',
+			expect(ids.slice(ids.indexOf('wissensstadt/leitthema/k-a'))).toEqual([
+				'wissensstadt/leitthema/k-a',
+				'wissensstadt/leitthema/k-a/ab-1',
+				'wissensstadt/leitthema/k-a/ab-3',
 			])
 		})
 	})
@@ -2894,20 +3099,22 @@ describe('buildContentGraph', () => {
 				'rundgaenge',
 				'stadt',
 				'themen',
-				'bibliothek/aufsaetze/a-pub',
-				'leitthema/k-a',
+				'wissensstadt/bibliothek/aufsaetze/a-pub',
+				'wissensstadt/leitthema/k-a',
 			])
 			expect(child(sitemap, 'stadt').children.map((item) => item.id)).toEqual([
-				'stadt/zentrum',
-				'stadt/v-a',
-				'stadt/v-c',
+				'wissensstadt/stadt/zentrum',
+				'wissensstadt/stadt/v-a',
+				'wissensstadt/stadt/v-c',
 			])
 			expect(
-				child(child(sitemap, 'rundgaenge'), 'rundgaenge/r-a').children.map((item) => item.id),
-			).toEqual(['rundgaenge/r-a/s-1', 'rundgaenge/r-a/s-3'])
-			expect(child(sitemap, 'leitthema/k-a').children.map((item) => item.id)).toEqual([
-				'leitthema/k-a/ab-1',
-				'leitthema/k-a/ab-3',
+				child(child(sitemap, 'rundgaenge'), 'wissensstadt/rundgaenge/r-a').children.map(
+					(item) => item.id,
+				),
+			).toEqual(['wissensstadt/rundgaenge/r-a/s-1', 'wissensstadt/rundgaenge/r-a/s-3'])
+			expect(child(sitemap, 'wissensstadt/leitthema/k-a').children.map((item) => item.id)).toEqual([
+				'wissensstadt/leitthema/k-a/ab-1',
+				'wissensstadt/leitthema/k-a/ab-3',
 			])
 		})
 	})
@@ -2919,81 +3126,89 @@ describe('buildContentGraph', () => {
 
 		it('walks Start, Stadt-side ancestors and the Kapitel for an Abschnitt', () => {
 			expect(
-				graph.getBreadcrumbs('leitthema/erstes-kapitel/erster-abschnitt').map((link) => link.id),
+				graph
+					.getBreadcrumbs('wissensstadt/leitthema/erstes-kapitel/erster-abschnitt')
+					.map((link) => link.id),
 			).toEqual([
 				'',
-				'stadt/erste-viertel',
-				'leitthema/erstes-kapitel',
-				'leitthema/erstes-kapitel/erster-abschnitt',
+				'wissensstadt/stadt/erste-viertel',
+				'wissensstadt/leitthema/erstes-kapitel',
+				'wissensstadt/leitthema/erstes-kapitel/erster-abschnitt',
 			])
 		})
 
 		it('walks Start, the Rundgang and the Station for a Station', () => {
 			expect(
 				rundgangGraph
-					.getBreadcrumbs('rundgaenge/besuch-im-zentrum/station-eins')
+					.getBreadcrumbs('wissensstadt/rundgaenge/besuch-im-zentrum/station-eins')
 					.map((link) => link.id),
-			).toEqual(['', 'rundgaenge/besuch-im-zentrum', 'rundgaenge/besuch-im-zentrum/station-eins'])
+			).toEqual([
+				'',
+				'wissensstadt/rundgaenge/besuch-im-zentrum',
+				'wissensstadt/rundgaenge/besuch-im-zentrum/station-eins',
+			])
 		})
 
 		it('links Kapitel to their neighbours in Kapitel number order', () => {
-			expect(graph.getNext('leitthema/erstes-kapitel')).toEqual({
-				id: 'leitthema/zweites-kapitel',
-				url: '/stadt/zweite-viertel/kapitel-2',
+			expect(graph.getNext('wissensstadt/leitthema/erstes-kapitel')).toEqual({
+				id: 'wissensstadt/leitthema/zweites-kapitel',
+				url: '/wissensstadt/stadt/zweite-viertel/kapitel-2',
 				title: 'Zweites Kapitel',
 			})
-			expect(graph.getPrevious('leitthema/zweites-kapitel')?.id).toBe('leitthema/erstes-kapitel')
-			expect(graph.getPrevious('leitthema/erstes-kapitel')).toBeUndefined()
-			expect(graph.getNext('leitthema/zweites-kapitel')).toBeUndefined()
+			expect(graph.getPrevious('wissensstadt/leitthema/zweites-kapitel')?.id).toBe(
+				'wissensstadt/leitthema/erstes-kapitel',
+			)
+			expect(graph.getPrevious('wissensstadt/leitthema/erstes-kapitel')).toBeUndefined()
+			expect(graph.getNext('wissensstadt/leitthema/zweites-kapitel')).toBeUndefined()
 		})
 
 		it('returns nothing for a type without a sequence, and for an unknown ID', () => {
-			expect(graph.getNext('stadt/zentrum')).toBeUndefined()
-			expect(graph.getPrevious('stadt/zentrum')).toBeUndefined()
+			expect(graph.getNext('wissensstadt/stadt/zentrum')).toBeUndefined()
+			expect(graph.getPrevious('wissensstadt/stadt/zentrum')).toBeUndefined()
 			expect(graph.getBreadcrumbs('gibt-es-nicht')).toEqual([])
 		})
 
-		it("links Viertel to their neighbours in stadt/meta.json order, each neighbour's number set", () => {
-			expect(graph.getNext('stadt/erste-viertel')).toEqual({
-				id: 'stadt/zweite-viertel',
-				url: '/stadt/zweite-viertel',
+		it("links Viertel to their neighbours in wissensstadt/stadt/meta.json order, each neighbour's number set", () => {
+			expect(graph.getNext('wissensstadt/stadt/erste-viertel')).toEqual({
+				id: 'wissensstadt/stadt/zweite-viertel',
+				url: '/wissensstadt/stadt/zweite-viertel',
 				title: 'Zweites Viertel',
 				number: 2,
 			})
-			expect(graph.getPrevious('stadt/zweite-viertel')).toEqual({
-				id: 'stadt/erste-viertel',
-				url: '/stadt/erste-viertel',
+			expect(graph.getPrevious('wissensstadt/stadt/zweite-viertel')).toEqual({
+				id: 'wissensstadt/stadt/erste-viertel',
+				url: '/wissensstadt/stadt/erste-viertel',
 				title: 'Erstes Viertel',
 				number: 1,
 			})
-			expect(graph.getPrevious('stadt/erste-viertel')).toBeUndefined()
-			expect(graph.getNext('stadt/zweite-viertel')).toBeUndefined()
+			expect(graph.getPrevious('wissensstadt/stadt/erste-viertel')).toBeUndefined()
+			expect(graph.getNext('wissensstadt/stadt/zweite-viertel')).toBeUndefined()
 		})
 
 		it('links Rundgänge to their neighbours in resolved list order, carrying no number', () => {
-			expect(rundgangGraph.getNext('rundgaenge/besuch-im-zentrum')).toEqual({
-				id: 'rundgaenge/ohne-zentrum',
-				url: '/rundgaenge/ohne-zentrum',
+			expect(rundgangGraph.getNext('wissensstadt/rundgaenge/besuch-im-zentrum')).toEqual({
+				id: 'wissensstadt/rundgaenge/ohne-zentrum',
+				url: '/wissensstadt/rundgaenge/ohne-zentrum',
 				title: 'Ohne Zentrum',
 			})
-			expect(rundgangGraph.getPrevious('rundgaenge/ohne-zentrum')?.id).toBe(
-				'rundgaenge/besuch-im-zentrum',
+			expect(rundgangGraph.getPrevious('wissensstadt/rundgaenge/ohne-zentrum')?.id).toBe(
+				'wissensstadt/rundgaenge/besuch-im-zentrum',
 			)
-			expect(rundgangGraph.getPrevious('rundgaenge/besuch-im-zentrum')).toBeUndefined()
-			expect(rundgangGraph.getNext('rundgaenge/ohne-zentrum')).toBeUndefined()
+			expect(rundgangGraph.getPrevious('wissensstadt/rundgaenge/besuch-im-zentrum')).toBeUndefined()
+			expect(rundgangGraph.getNext('wissensstadt/rundgaenge/ohne-zentrum')).toBeUndefined()
 		})
 
 		it('links Themen to their neighbours in Ortsleiste order — the Leitthema, then Themen-Orte by branch Kapitel number (issue #124) — carrying no number', () => {
-			expect(themaGraph.getNext('themen/eine-welt-fuer-morgen')).toEqual({
-				id: 'themen/ein-themen-ort',
-				url: '/themen/ein-themen-ort',
+			expect(themaGraph.getNext('wissensstadt/themen/eine-welt-fuer-morgen')).toEqual({
+				id: 'wissensstadt/themen/ein-themen-ort',
+				url: '/wissensstadt/themen/ein-themen-ort',
 				title: 'Ein Themen-Ort',
 			})
-			expect(themaGraph.getPrevious('themen/ein-themen-ort')?.id).toBe(
-				'themen/eine-welt-fuer-morgen',
+			expect(themaGraph.getPrevious('wissensstadt/themen/ein-themen-ort')?.id).toBe(
+				'wissensstadt/themen/eine-welt-fuer-morgen',
 			)
-			expect(themaGraph.getPrevious('themen/eine-welt-fuer-morgen')).toBeUndefined()
-			expect(themaGraph.getNext('themen/ein-themen-ort')).toBeUndefined()
+			expect(themaGraph.getPrevious('wissensstadt/themen/eine-welt-fuer-morgen')).toBeUndefined()
+			expect(themaGraph.getNext('wissensstadt/themen/ein-themen-ort')).toBeUndefined()
 		})
 	})
 
@@ -3001,15 +3216,15 @@ describe('buildContentGraph', () => {
 		it('resolves a Person under /mitwirkende and keeps it out of the Bibliothek', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
 
-			const person = graph.getPerson('mitwirkende/eine-person')
+			const person = graph.getPerson('wissensstadt/mitwirkende/eine-person')
 			expect(person).toMatchObject({
-				url: '/mitwirkende/eine-person',
+				url: '/wissensstadt/mitwirkende/eine-person',
 				gruppe: 'partner',
 				aufgabe: 'Platzhalter-Aufgabe',
 			})
-			expect(graph.resolveUrl('/mitwirkende/eine-person')?.kind).toBe('person')
+			expect(graph.resolveUrl('/wissensstadt/mitwirkende/eine-person')?.kind).toBe('person')
 			expect(graph.bibliothekEintraege.map((entry) => entry.document.id)).not.toContain(
-				'mitwirkende/eine-person',
+				'wissensstadt/mitwirkende/eine-person',
 			)
 		})
 

@@ -86,7 +86,7 @@ describe('written Xeniapolis bodies against the source pages', () => {
 			targetCounts.set(row.target.id, (targetCounts.get(row.target.id) ?? 0) + 1)
 		}
 	}
-	// chronik/erlangen-1997 takes its metadata from its mapped source
+	// wissensstadt/chronik/erlangen-1997 takes its metadata from its mapped source
 	// (fuehrung/netzwerk-der-innovatoren.mdx, the event notice) but its body
 	// from the Führung start page, so its mapped source doesn't hold its words.
 	// mitwirkende is the credits Seite written in #221: its body is this repo's own
@@ -97,9 +97,9 @@ describe('written Xeniapolis bodies against the source pages', () => {
 	// fehlende Bilder) — not 1996 Xenia prose, so the Dossier states the same
 	// facts in its own words rather than transcribing it.
 	const BODY_FROM_ANOTHER_SOURCE = new Set([
-		'chronik/erlangen-1997',
+		'wissensstadt/chronik/erlangen-1997',
 		'mitwirkende',
-		'bibliothek/dossiers/xenia-in-telepolis-95',
+		'wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95',
 	])
 	// atelier-fuer-innovatoren's own source file (issue #234) carries a pair of
 	// C1 control bytes (U+0084/U+0093, confirmed with `od -c`) around
@@ -108,7 +108,7 @@ describe('written Xeniapolis bodies against the source pages', () => {
 	// The written page keeps the plain word; `words()` has no decoration rule
 	// for control characters, so this one word-order check can't see past them.
 	const WORD_ORDER_EXEMPT = new Set([
-		'bibliothek/dossiers/xenia-in-telepolis-95/atelier-fuer-innovatoren',
+		'wissensstadt/bibliothek/dossiers/xenia-in-telepolis-95/atelier-fuer-innovatoren',
 	])
 	const singleSource = rows.filter(
 		(row) =>

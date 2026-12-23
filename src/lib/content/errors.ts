@@ -27,7 +27,7 @@ export const ROOT_SEITE_FIELD = '(root-seite)'
 // own (issue #28).
 export const ZENTRUM_FIELD = '(zentrum)'
 
-// The field name when the Viertel order file's (stadt/meta.json) problem
+// The field name when the Viertel order file's (wissensstadt/stadt/meta.json) problem
 // isn't tied to one listed ID: the file is missing, invalid JSON, or a schema
 // issue with no path of its own. A listed ID with no matching Viertel, or a
 // Viertel missing from the list, instead names that ID directly, the same way
@@ -55,14 +55,14 @@ export const ABSCHNITT_ORDER_FIELD = '(abschnitt-order)'
 // directly, the same way the Abschnitt order file does.
 export const STATION_ORDER_FIELD = '(station-order)'
 
-// The field name when the Rundgang order file (rundgaenge/meta.json, issue
+// The field name when the Rundgang order file (wissensstadt/rundgaenge/meta.json, issue
 // #116) isn't tied to one listed ID: the file is missing, invalid JSON, or a
 // schema issue with no path of its own. A listed ID with no matching
 // Rundgang, or a Rundgang missing from the list, instead names that ID
 // directly, the same way the Viertel order file does.
 export const RUNDGANG_ORDER_FIELD = '(rundgang-order)'
 
-// The field name when a Dossier order file's (bibliothek/dossiers/meta.json,
+// The field name when a Dossier order file's (wissensstadt/bibliothek/dossiers/meta.json,
 // issue #184) problem isn't tied to one listed ID: invalid JSON, or a schema
 // issue with no path of its own. A listed ID with no matching Dossier, or a
 // Dossier missing from the list, instead names that ID directly, the same
@@ -81,7 +81,7 @@ export const DOSSIER_ORDER_FIELD = '(dossier-order)'
 export const DOSSIER_EINTRAG_ORDER_FIELD = '(dossier-eintrag-order)'
 
 // The field name when a Mosaik-Baustein order file's
-// (bibliothek/mosaik-bausteine/meta.json, issue #185) problem isn't tied to
+// (wissensstadt/bibliothek/mosaik-bausteine/meta.json, issue #185) problem isn't tied to
 // one listed ID: invalid JSON, or a schema issue with no path of its own. A
 // listed ID with no matching Mosaik-Baustein, or one missing from the list,
 // instead names that ID directly, the same way the Viertel order file does.
@@ -102,10 +102,10 @@ export const PARENT_FIELD = '(parent)'
 
 // The field name when a Bibliothek document's problem isn't one frontmatter
 // key but its resolved URL: an Aufsatz, Dossier or Mosaik-Baustein sharing
-// its `/bibliothek/{slug}` with another of the three (issue #190, ADR-0005).
+// its `/wissensstadt/bibliothek/{slug}` with another of the three (issue #190, ADR-0005).
 export const BIBLIOTHEK_SLUG_FIELD = '(bibliothek-slug)'
 
-// The field name when the Bibliothek order file (bibliothek/meta.json, issue
+// The field name when the Bibliothek order file (wissensstadt/bibliothek/meta.json, issue
 // #182) isn't tied to one listed ID: invalid JSON, or a schema issue with no
 // path of its own (the file itself is optional — a missing file is not an
 // error, see loader.ts's loadOptionalOrder). A listed ID with no matching

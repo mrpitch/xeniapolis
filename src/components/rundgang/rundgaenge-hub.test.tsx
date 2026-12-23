@@ -59,7 +59,7 @@ describe('RundgaengeHub', () => {
 	})
 
 	it('links the "Zu den Dossiers" Banner to the Bibliothek\'s Dossiers tab, by the graph\'s URL (issue #189)', async () => {
-		const bibliothek = graph.getSeite('bibliothek')
+		const bibliothek = graph.getSeite('wissensstadt/bibliothek')
 		if (!bibliothek) throw new Error('fixture missing bibliothek')
 
 		const html = await render()

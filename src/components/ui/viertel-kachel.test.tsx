@@ -16,8 +16,8 @@ function graph() {
 
 describe('ViertelKachel', () => {
 	it('links to the Viertel page and shows the Hinweis when one is set', () => {
-		const viertel = graph().getViertel('stadt/annaeherung')
-		if (!viertel) throw new Error('fixture is missing stadt/annaeherung')
+		const viertel = graph().getViertel('wissensstadt/stadt/annaeherung')
+		if (!viertel) throw new Error('fixture is missing wissensstadt/stadt/annaeherung')
 
 		const html = renderToStaticMarkup(
 			<ViertelKachel
@@ -41,8 +41,8 @@ describe('ViertelKachel', () => {
 	})
 
 	it('hides the Hinweis when none is set', () => {
-		const viertel = graph().getViertel('stadt/maerkte-kooperation')
-		if (!viertel) throw new Error('fixture is missing stadt/maerkte-kooperation')
+		const viertel = graph().getViertel('wissensstadt/stadt/maerkte-kooperation')
+		if (!viertel) throw new Error('fixture is missing wissensstadt/stadt/maerkte-kooperation')
 
 		const html = renderToStaticMarkup(
 			<ViertelKachel

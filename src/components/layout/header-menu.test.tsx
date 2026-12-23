@@ -28,7 +28,7 @@ describe('HeaderMenu', () => {
 	it('marks the area a nested path belongs to as current, e.g. a Station marks Rundgänge', () => {
 		const graph = buildFixtureGraph()
 		const menu = headerMenu(graph)
-		const station = graph.getStation('rundgaenge/besuch-im-zentrum/station-eins')
+		const station = graph.getStation('wissensstadt/rundgaenge/besuch-im-zentrum/station-eins')
 		if (!station) throw new Error('fixture is missing its Station')
 		const rundgaenge = menu.find((item) => item.label === 'Rundgänge')
 		const idee = menu.find((item) => item.label === 'Idee')

@@ -22,7 +22,7 @@ const FIXTURE_SVG = `<svg width="240" height="240" viewBox="0 0 240 240" fill="n
 
 describe('transformIllustrationSvg', () => {
 	it('keeps only the Illustration group, dropping the parent section background and border', () => {
-		const { source } = transformIllustrationSvg(FIXTURE_SVG, 'stadt/testviertel')
+		const { source } = transformIllustrationSvg(FIXTURE_SVG, 'wissensstadt/stadt/testviertel')
 
 		expect(source).not.toContain('Section-Hintergrund')
 		expect(source).not.toContain('Section-Rahmen')
@@ -30,7 +30,7 @@ describe('transformIllustrationSvg', () => {
 	})
 
 	it('maps every one of the seven tokens to its token class', () => {
-		const { source } = transformIllustrationSvg(FIXTURE_SVG, 'stadt/testviertel')
+		const { source } = transformIllustrationSvg(FIXTURE_SVG, 'wissensstadt/stadt/testviertel')
 
 		expect(source).toContain('className="fill-secondary"') // #DCEBE9
 		expect(source).toContain('className="fill-primary stroke-foreground"') // #00676B / #1F2421
@@ -41,7 +41,7 @@ describe('transformIllustrationSvg', () => {
 	})
 
 	it('maps fill and stroke on the same path to both classes, in fill-then-stroke order', () => {
-		const { source } = transformIllustrationSvg(FIXTURE_SVG, 'stadt/testviertel')
+		const { source } = transformIllustrationSvg(FIXTURE_SVG, 'wissensstadt/stadt/testviertel')
 
 		expect(source).toContain(
 			'd="M1 1H2V2H1Z" strokeWidth="2" className="fill-primary stroke-foreground"',
@@ -51,13 +51,13 @@ describe('transformIllustrationSvg', () => {
 	it('throws naming the node and the value for an unknown colour', () => {
 		const svgWithUnknownColor = FIXTURE_SVG.replace('#DCEBE9', '#123456')
 
-		expect(() => transformIllustrationSvg(svgWithUnknownColor, 'stadt/testviertel')).toThrow(
-			/Scheibe.*#123456|#123456.*Scheibe/,
-		)
+		expect(() =>
+			transformIllustrationSvg(svgWithUnknownColor, 'wissensstadt/stadt/testviertel'),
+		).toThrow(/Scheibe.*#123456|#123456.*Scheibe/)
 	})
 
 	it('strips every id from the output', () => {
-		const { source } = transformIllustrationSvg(FIXTURE_SVG, 'stadt/testviertel')
+		const { source } = transformIllustrationSvg(FIXTURE_SVG, 'wissensstadt/stadt/testviertel')
 
 		expect(source).not.toMatch(/\sid="/)
 	})
@@ -65,7 +65,7 @@ describe('transformIllustrationSvg', () => {
 	it('names the module after the content ID, not the Figma layer', () => {
 		const { name, slug, source } = transformIllustrationSvg(
 			FIXTURE_SVG,
-			'stadt/maerkte-kooperation',
+			'wissensstadt/stadt/maerkte-kooperation',
 		)
 
 		expect(name).toBe('MaerkteKooperation')
@@ -77,7 +77,10 @@ describe('transformIllustrationSvg', () => {
 	})
 
 	it('writes a test that imports the module and its shared token assertion', () => {
-		const { testSource } = transformIllustrationSvg(FIXTURE_SVG, 'stadt/maerkte-kooperation')
+		const { testSource } = transformIllustrationSvg(
+			FIXTURE_SVG,
+			'wissensstadt/stadt/maerkte-kooperation',
+		)
 
 		expect(testSource).toContain("import { MaerkteKooperation } from './maerkte-kooperation'")
 		expect(testSource).toContain("from './expect-token-coloured-svg'")
@@ -85,7 +88,9 @@ describe('transformIllustrationSvg', () => {
 	})
 
 	it('throws naming the content ID when it does not end in a kebab-case slug', () => {
-		expect(() => transformIllustrationSvg(FIXTURE_SVG, 'stadt/Märkte')).toThrow(/stadt\/Märkte/)
+		expect(() => transformIllustrationSvg(FIXTURE_SVG, 'wissensstadt/stadt/Märkte')).toThrow(
+			/stadt\/Märkte/,
+		)
 	})
 
 	describe('shared frame', () => {
@@ -105,7 +110,7 @@ ${ground}
 		it('emits <IllustrationFrame /> and its import in place of a matching ring and ground line', () => {
 			const { source } = transformIllustrationSvg(
 				frameSvg(ringPath, groundPath),
-				'stadt/testviertel',
+				'wissensstadt/stadt/testviertel',
 			)
 
 			expect(source).toContain('<IllustrationFrame />')
@@ -118,7 +123,7 @@ ${ground}
 		it('keeps a ring that differs inline', () => {
 			const { source } = transformIllustrationSvg(
 				frameSvg(ringPath.replace('#DCEBE9', '#FBFAF7'), groundPath),
-				'stadt/testviertel',
+				'wissensstadt/stadt/testviertel',
 			)
 
 			expect(source).not.toContain('IllustrationFrame')
@@ -129,7 +134,7 @@ ${ground}
 		it('keeps a ground line that differs inline', () => {
 			const { source } = transformIllustrationSvg(
 				frameSvg(ringPath, groundPath.replace('M28 196H212', 'M28 190H212')),
-				'stadt/testviertel',
+				'wissensstadt/stadt/testviertel',
 			)
 
 			expect(source).not.toContain('IllustrationFrame')
