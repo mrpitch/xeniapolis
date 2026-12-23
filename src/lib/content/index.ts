@@ -22,7 +22,13 @@ export {
 export { ContentValidationError } from './errors'
 export type { SplitDocument } from './frontmatter'
 export { splitDocument } from './frontmatter'
-export type { ContentGraph, ContentGraphOptions, LesenGangart, SchauenGangart } from './graph'
+export type {
+	ContentGraph,
+	ContentGraphOptions,
+	LesenGangart,
+	SchauenGangart,
+	StrangHeader,
+} from './graph'
 export { buildContentGraph, contentGraph } from './graph'
 export { FRONTMATTER_SCHEMAS } from './loader'
 export { deriveId, kindOfPath, WERKGESCHICHTE_ID } from './locations'
@@ -30,7 +36,7 @@ export type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMe
 export { sortPersonen } from './mitwirkende'
 export { placeOf } from './place'
 export type { ShortTitled } from './presentation'
-export { shortTitleOrTitle, siteWordmark } from './presentation'
+export { shortTitleOrTitle } from './presentation'
 export { flattenNavigation, SITEMAP_SEITE_ID } from './sitemap'
 export type {
 	Abschnitt,

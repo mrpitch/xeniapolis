@@ -11,6 +11,7 @@ export const de = {
 	'layout.headerMenu': 'Hauptnavigation',
 	'layout.openMenu': 'Menü öffnen',
 	'layout.closeMenu': 'Menü schließen',
+	'layout.strangSwitch': 'Strang wechseln',
 	'layout.footerMenu': 'Fußzeilen-Navigation',
 	'layout.footerLegalMenu': 'Rechtliche Hinweise',
 	'layout.darstellung.trigger': 'Darstellung wählen',

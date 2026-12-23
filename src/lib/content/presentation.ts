@@ -29,9 +29,3 @@ export function toLink(
 ): NavigationLink {
 	return { id: document.id, url: document.url, title: shortTitleOrTitle(document) }
 }
-
-// The brand wordmark (PRODUCT.md): the site name and the tagline of a
-// Strang together.
-export function siteWordmark(siteName: string, tagline: string): string {
-	return `${siteName} · ${tagline}`
-}
