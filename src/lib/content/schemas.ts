@@ -415,11 +415,18 @@ export const stationFrontmatterSchema = z.object({
 export type StationFrontmatter = z.infer<typeof stationFrontmatterSchema>
 
 // A Werk (glossary, ADR-0008): `zaehlung` is its numbering style, set once for
-// all its Teile. Their numbers come from the Werk's order file (werk.ts). `vorstufen` says that
-// earlier versions of it are told in the Werkgeschichte.
+// all its Teile. Their numbers come from the Werk's order file (werk.ts). The
+// next four stand in the head of its page (issue #314): `entstehung` is a line
+// on its years ("Entstanden 2019 bis 2025"), `stand` the date of the text, which
+// can carry a note ("1998, unvollendet"). `vorstufen` says that earlier versions
+// of it are told in the Werkgeschichte.
 export const werkFrontmatterSchema = z.object({
 	...baseShape,
 	zaehlung: z.enum(['arabisch', 'roemisch']),
+	untertitel: z.string().min(1),
+	autor: z.string().min(1),
+	entstehung: z.string().min(1),
+	stand: z.string().min(1),
 	vorstufen: z.boolean().optional(),
 })
 
@@ -428,13 +435,16 @@ export type WerkZaehlung = z.infer<typeof werkFrontmatterSchema>['zaehlung']
 // A Teil (glossary, ADR-0008) belongs to its Werk by folder location. `rolle`
 // says where it stands in the Werk, `zustand` what to know about its
 // manuscript as a whole. A Teil that was never worked into the series is always
-// an Anhang. `stand` is the date of the text as the manuscript gives it, so it is
-// display text ("Frühjahr 1999"), not a date.
+// an Anhang. `vermerk` is a short note under its title on the page of the Werk,
+// such as "Zehn von zwölf Kapiteln fehlen" (issue #314). `stand` is the date of
+// the text as the manuscript gives it, so it is display text ("Frühjahr 1999"),
+// not a date.
 export const teilFrontmatterSchema = z
 	.object({
 		...baseShape,
 		rolle: z.enum(['prolog', 'teil', 'anhang']),
 		zustand: z.enum(['vollstaendig', 'luecke', 'nicht-eingearbeitet']),
+		vermerk: z.string().min(1).optional(),
 		stand: z.string().min(1).optional(),
 	})
 	.superRefine((teil, ctx) => {
@@ -487,12 +497,26 @@ export const abschnittTranslationFrontmatterSchema = translationFrontmatterSchem
 	jahr: z.number().int().optional(),
 })
 
+// A Werk additionally translates the lines in the head of its page, but not its
+// author, and a Teil its Vermerk (issue #314).
+export const werkTranslationFrontmatterSchema = translationFrontmatterSchema.extend({
+	untertitel: z.string().min(1).optional(),
+	entstehung: z.string().min(1).optional(),
+	stand: z.string().min(1).optional(),
+})
+
+export const teilTranslationFrontmatterSchema = translationFrontmatterSchema.extend({
+	vermerk: z.string().min(1).optional(),
+})
+
 // The widest shape across every type's translation schema, inferred from
-// all three rather than hand-duplicating their fields, so one of them
+// all of them rather than hand-duplicating their fields, so one of them
 // growing a field can't silently drift from this type. Used only as
 // Translation's frontmatter type (loader.ts); each type's own schema above
 // still enforces which fields its translation file may actually set.
 export type TranslationFrontmatter = z.infer<typeof viertelTranslationFrontmatterSchema> &
 	z.infer<typeof kapitelTranslationFrontmatterSchema> &
 	z.infer<typeof abschnittTranslationFrontmatterSchema> &
-	z.infer<typeof themaTranslationFrontmatterSchema>
+	z.infer<typeof themaTranslationFrontmatterSchema> &
+	z.infer<typeof werkTranslationFrontmatterSchema> &
+	z.infer<typeof teilTranslationFrontmatterSchema>

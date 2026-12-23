@@ -1,9 +1,9 @@
 import { extractRelativeImages, isRelativeImagePath } from './body'
 import type { BodyNode } from './body-tree'
-import { hidesMarkup, listNodes, parseBody, stringProp, textOf } from './body-tree'
+import { hidesMarkup, isGap, listNodes, parseBody, stringProp, textOf } from './body-tree'
 import { BODY_FIELD, BODY_IMAGE_FIELD, ContentValidationError } from './errors'
 import { readingTimeOf } from './reading-time'
-import { extractOutline } from './toc'
+import { extractOutline, hasOpeningGap } from './toc'
 import type { TeilText } from './types'
 
 // The props of the text components (src/components/teil/) whose words a reader
@@ -12,12 +12,6 @@ const TEXT_PROPS = ['titel', 'unterschrift', 'zaehler', 'nenner']
 
 function propText(node: BodyNode): string {
 	return TEXT_PROPS.map((name) => stringProp(node, name) ?? '').join(' ')
-}
-
-// A place where the manuscript has nothing: the mark, or a picture that is missing.
-function isGap(node: BodyNode): boolean {
-	if (node.name === 'Abbildung') return !listNodes(node).some(({ type }) => type === 'image')
-	return node.name === 'Luecke'
 }
 
 // What a Teil's text says about itself (ADR-0008), never written in
@@ -33,6 +27,7 @@ export function measureTeilText(file: string, body: string): TeilText {
 		wordCount,
 		readingTimeMinutes: readingTimeOf(wordCount),
 		outline: extractOutline(file, body),
+		hasOpeningGap: hasOpeningGap(file, body),
 		gapCount: nodes.filter(isGap).length,
 	}
 }

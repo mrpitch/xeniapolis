@@ -3326,10 +3326,10 @@ describe('buildContentGraph', () => {
 
 		it('lists every H2 and H3 with an anchor of its own, equal headings included', () => {
 			expect(graph.getTeil(`${roman}/zuerst`)?.outline).toEqual([
-				{ id: 'der-anfang', title: 'Der Anfang', level: 2 },
-				{ id: 'ein-kleiner-schritt', title: 'Ein kleiner Schritt', level: 3 },
-				{ id: 'der-anfang-2', title: 'Der Anfang', level: 2 },
-				{ id: 'das-ende', title: 'Das Ende', level: 2 },
+				{ id: 'der-anfang', title: 'Der Anfang', level: 2, hasGap: true },
+				{ id: 'ein-kleiner-schritt', title: 'Ein kleiner Schritt', level: 3, hasGap: false },
+				{ id: 'der-anfang-2', title: 'Der Anfang', level: 2, hasGap: true },
+				{ id: 'das-ende', title: 'Das Ende', level: 2, hasGap: false },
 			])
 		})
 
@@ -3375,9 +3375,15 @@ describe('buildContentGraph', () => {
 
 			expect(translated.getTeil(`${roman}/danach`, 'xx')).toMatchObject({
 				url: `/xx/${atelier}/xenia-xx/danach`,
-				outline: [{ id: 'folgendes', title: 'Folgendes', level: 2 }],
+				outline: [{ id: 'folgendes', title: 'Folgendes', level: 2, hasGap: false }],
 				gapCount: 0,
 				number: 'II',
+				vermerk: 'Note',
+			})
+			expect(translated.getWerk(roman, 'xx')).toMatchObject({
+				untertitel: 'Subtitle',
+				entstehung: 'Entstanden 1990 bis 1991',
+				autor: 'Testperson',
 			})
 		})
 

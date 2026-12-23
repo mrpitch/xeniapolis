@@ -18,15 +18,16 @@ function teil(id: string, outline: readonly OutlineEintrag[], rolle: Teil['rolle
 		wordCount: 0,
 		readingTimeMinutes: 1,
 		gapCount: 0,
+		hasOpeningGap: false,
 		outline,
 	}
 }
 
 const outline: OutlineEintrag[] = [
-	{ id: 'vorab', title: 'Vorab', level: 3 },
-	{ id: 'eins', title: 'Eins', level: 2 },
-	{ id: 'eins-a', title: 'Eins A', level: 3 },
-	{ id: 'zwei', title: 'Zwei', level: 2 },
+	{ id: 'vorab', title: 'Vorab', level: 3, hasGap: false },
+	{ id: 'eins', title: 'Eins', level: 2, hasGap: false },
+	{ id: 'eins-a', title: 'Eins A', level: 3, hasGap: false },
+	{ id: 'zwei', title: 'Zwei', level: 2, hasGap: false },
 ]
 
 describe('toBaumTeile', () => {

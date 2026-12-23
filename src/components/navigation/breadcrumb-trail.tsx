@@ -13,13 +13,13 @@ import {
 import type { NavigationLink } from '@/lib/content'
 
 interface BreadcrumbTrailProps extends React.ComponentProps<typeof Breadcrumb> {
-	// graph.getBreadcrumbs's own trail, front page first (graph.ts) — it doesn't show
-	// here by default (issue #82, Figma): the Ortsleiste and the Ebenen-Leiste both start
-	// their breadcrumb at the area's own hub Seite (Stadtplan, Rundgänge,
-	// Themen), not at the front page.
+	// graph.getBreadcrumbs's own trail, front page first (graph.ts). It doesn't show
+	// here (issue #82, Figma) unless `showFrontPage` is set: the Ortsleiste and
+	// the Ebenen-Leiste both start their breadcrumb at the area's own hub Seite
+	// (Stadtplan, Rundgänge, Themen), not at the front page.
 	breadcrumbs: readonly NavigationLink[]
-	// The Atelier has no area hubs: its trail starts at the Einstieg, its front page
-	// (Figma 37129:8266).
+	// The Atelier has no areas: its front page is the hub its Werke hang off
+	// (issue #314, Figma 37140:22780).
 	showFrontPage?: boolean
 }
 

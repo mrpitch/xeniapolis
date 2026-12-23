@@ -18,15 +18,60 @@ vi.mock('@/lib/content', async (importOriginal) => ({
 
 const { WerkDetail } = await import('./werk-detail')
 
-describe('WerkDetail', () => {
-	it('shows the title and links every Teil, the numbered ones with their number', async () => {
-		const werk = graph.getWerk('atelier-fuer-innovationen/ein-werk')
-		if (!werk) throw new Error('fixture missing the Werk')
-		const html = renderToStaticMarkup(await WerkDetail({ werk }))
+async function render(slug: string) {
+	const werk = graph.getWerk(`atelier-fuer-innovationen/${slug}`)
+	if (!werk) throw new Error(`fixture missing the Werk ${slug}`)
+	return renderToStaticMarkup(await WerkDetail({ werk }))
+}
 
-		expect(html).toContain('Ein Werk')
-		expect(html).toContain('href="/atelier-fuer-innovationen/ein-werk/prolog"')
-		expect(html).toContain('>Prolog</a>')
-		expect(html).toContain('>Teil I: Erster Teil</a>')
+function sections(html: string) {
+	return html.split('data-slot="werk-inhalt"').slice(1)
+}
+
+describe('WerkDetail', () => {
+	it('shows title, subtitle, author, years, Stand and length', async () => {
+		const html = await render('ein-werk')
+
+		expect(html).toContain('Werk · Prolog und 2 Teile')
+		expect(html).toContain('>Ein Werk</h1>')
+		expect(html).toContain('>Ein Untertitel</p>')
+		expect(html).toContain('>Eine Testperson</p>')
+		expect(html).toContain('>Entstanden 1990 bis 1991</p>')
+		expect(html).toContain('>Stand: 3. Januar 1991 · Prolog, 2 Teile, 2 Anhänge · 12 Wörter</p>')
+	})
+
+	it('starts at the first Teil, here the Prolog', async () => {
+		expect(await render('ein-werk')).toMatch(
+			/href="\/atelier-fuer-innovationen\/ein-werk\/prolog"[^>]*>Mit dem Prolog beginnen/,
+		)
+	})
+
+	it('lists Prolog and Teile, and every Anhang in a list of its own', async () => {
+		const [inhalt, anhang, ...rest] = sections(await render('ein-werk'))
+
+		expect(rest).toEqual([])
+		expect(inhalt).toContain('>Inhalt</h2>')
+		expect(inhalt.match(/data-slot="teil-zeile"/g)).toHaveLength(3)
+		expect(inhalt).not.toContain('Notizen')
+		expect(anhang).toContain('>Anhang</h2>')
+		expect(anhang).toContain('Bruchstück')
+		expect(anhang).toContain('>Nicht eingearbeitet</p>')
+	})
+
+	it('lists the chapters of a single Teil directly, subchapters shown, with the button "Lesen"', async () => {
+		const html = await render('kurzes-werk')
+		const teil = '/atelier-fuer-innovationen/kurzes-werk/der-text'
+
+		expect(html).toContain('Werk · 1 Teil')
+		expect(html).toContain('>Stand: April 1998 · 4 Wörter</p>')
+		expect(html).toMatch(new RegExp(`href="${teil}"[^>]*>Lesen<`))
+		expect(html).not.toContain('data-slot="teil-zeile"')
+		expect(html).toContain(`href="${teil}#kapitel"`)
+		expect(html).toContain(`href="${teil}#unterpunkt"`)
+		expect(html).toContain('Unterpunkte ausblenden')
+	})
+
+	it('keeps the table of contents out of the search index', async () => {
+		expect(await render('ein-werk')).toMatch(/data-pagefind-ignore=""[^>]*><section/)
 	})
 })

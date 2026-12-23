@@ -18,6 +18,7 @@ const teil: Teil = {
 	readingTimeMinutes: 1,
 	gapCount: 0,
 	outline: [],
+	hasOpeningGap: false,
 }
 
 describe('teilKurztitel', () => {

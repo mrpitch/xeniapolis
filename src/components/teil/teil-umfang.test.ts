@@ -10,10 +10,10 @@ describe('teilUmfang', () => {
 	})
 
 	it('leaves an unknown date out', () => {
-		expect(teilUmfang({ wordCount: 12000, readingTimeMinutes: 60 })).toBe('12.000 Wörter · 60 Min.')
+		expect(teilUmfang({ wordCount: 12000, readingTimeMinutes: 60 })).toBe('12.000 Wörter · 1 Std.')
 	})
 
-	it('counts in hours over 60 minutes', () => {
+	it('counts in hours from 60 minutes on', () => {
 		expect(teilUmfang({ wordCount: 18080, readingTimeMinutes: 91 })).toBe(
 			'18.080 Wörter · 1 Std. 31 Min.',
 		)

@@ -51,12 +51,14 @@ import {
 	siteSchema,
 	stationFrontmatterSchema,
 	teilFrontmatterSchema,
+	teilTranslationFrontmatterSchema,
 	themaFrontmatterSchema,
 	themaTranslationFrontmatterSchema,
 	translationFrontmatterSchema,
 	viertelFrontmatterSchema,
 	viertelTranslationFrontmatterSchema,
 	werkFrontmatterSchema,
+	werkTranslationFrontmatterSchema,
 	zentrumFrontmatterSchema,
 } from './schemas'
 import type { ContentKind } from './types'
@@ -105,8 +107,8 @@ const TRANSLATION_SCHEMAS = {
 	mosaikBaustein: translationFrontmatterSchema,
 	ereignis: translationFrontmatterSchema,
 	person: translationFrontmatterSchema,
-	werk: translationFrontmatterSchema,
-	teil: translationFrontmatterSchema,
+	werk: werkTranslationFrontmatterSchema,
+	teil: teilTranslationFrontmatterSchema,
 } as const satisfies Record<ContentKind, z.ZodObject>
 
 // A document as read from disk, before its references, order and URL are
@@ -144,8 +146,14 @@ export function listLoaded(content: LoadedContent): LoadedDocument[] {
 	)
 }
 
-// One frontmatter validator for every content type: only the schema differs.
-function validateFrontmatter<T>(schema: z.ZodType<T>, file: string, data: unknown): T {
+// One frontmatter validator for every content type: only the schema differs. It
+// infers the schema, not its output: from a union of schemas, TypeScript picks one
+// output, and which one depends on the order it checks files in.
+function validateFrontmatter<Schema extends z.ZodType>(
+	schema: Schema,
+	file: string,
+	data: unknown,
+): z.infer<Schema> {
 	const result = schema.safeParse(data)
 	if (!result.success) {
 		const issue = result.error.issues[0]
