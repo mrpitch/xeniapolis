@@ -5,8 +5,9 @@ import type * as React from 'react'
 import { buttonVariants } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 
-// The text link with an arrow between a Werk and the Werkgeschichte (Figma
-// 37140:24409, 37181:62824), 44px tall below md.
+// The text link with an arrow on the pages of the Atelier: between a Werk and the
+// Werkgeschichte (Figma 37140:24409, 37181:62824) and from the Einstieg to the
+// person (37140:20560). 44px tall below md.
 function WerkLink({ className, children, ...props }: React.ComponentProps<typeof Link>) {
 	return (
 		<Link

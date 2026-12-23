@@ -31,7 +31,7 @@ export type {
 } from './graph'
 export { buildContentGraph, contentGraph } from './graph'
 export { FRONTMATTER_SCHEMAS } from './loader'
-export { deriveId, kindOfPath, WERKGESCHICHTE_ID } from './locations'
+export { ATELIER_ID, deriveId, kindOfPath, WERKGESCHICHTE_ID } from './locations'
 export type { MenuLink, MenuName } from './menu'
 export { sortPersonen } from './mitwirkende'
 export { placeOf } from './place'

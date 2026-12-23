@@ -21,6 +21,7 @@ const werke = [FRUEH, SPAET, ENTWURF].map((id): Loaded<'werk'> & Werk => ({
 	zaehlung: 'arabisch',
 	untertitel: 'Test',
 	autor: 'Test',
+	jahre: '1990',
 	entstehung: 'Test',
 	stand: 'Test',
 	gapCount: 0,
