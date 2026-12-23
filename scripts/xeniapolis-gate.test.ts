@@ -192,7 +192,7 @@ describe('xeniapolis:check', () => {
 		expect(report).toContain('steckbrief.prozessansatz')
 		expect(report).toContain('description')
 		expect(report).toContain('./bild.gif')
-		expect(report).not.toMatch(/^- `\/`/m)
+		expect(report).not.toMatch(/^- `wissensstadt`/m)
 	})
 
 	it('lists a page that leaves a required field empty, apart from a Platzhalter field', () => {
