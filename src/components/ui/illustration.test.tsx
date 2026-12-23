@@ -25,6 +25,22 @@ describe('Illustration registry', () => {
 		expectTokenColouredSvg(html)
 	})
 
+	it('finds the drawing of a place whatever folder its area sits in', () => {
+		const html = renderToStaticMarkup(<Illustration id="stadt/kontexte" label="Kontexte" />)
+
+		expect(
+			renderToStaticMarkup(<Illustration id="wissensstadt/stadt/kontexte" label="Kontexte" />),
+		).toBe(html)
+	})
+
+	// The registry is keyed by a place's own folder name alone, so two places
+	// sharing one would silently share a drawing.
+	it('has no two illustrated places with the same folder name', () => {
+		const names = DOCUMENTS.map(({ id }) => id.split('/').at(-1))
+
+		expect(new Set(names).size).toBe(names.length)
+	})
+
 	it('throws naming the ID when nothing is registered for it', () => {
 		expect(() =>
 			renderToStaticMarkup(<Illustration id="stadt/nichtvorhanden" label="Nichtvorhanden" />),

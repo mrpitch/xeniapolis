@@ -2,13 +2,13 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { RundgangDetail } from '@/components/rundgang/rundgang-detail'
-import { contentGraph, findDocument, urlSegments } from '@/lib/content'
+import { contentGraph, findDocument, routeSegments } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
 export function generateStaticParams() {
 	return contentGraph().rundgaenge.map((rundgang) => {
-		const [, slug] = urlSegments(rundgang.url)
+		const [slug] = routeSegments('rundgang', rundgang.url)
 		return { rundgang: slug }
 	})
 }
@@ -18,7 +18,7 @@ export async function generateMetadata({
 }: PageProps<'/rundgaenge/[rundgang]'>): Promise<Metadata> {
 	const { rundgang } = await params
 	return documentMetadata(
-		findDocument('rundgang', 'rundgaenge', rundgang) ?? notFound(),
+		findDocument('rundgang', rundgang) ?? notFound(),
 		contentGraph().site.name,
 	)
 }
@@ -28,7 +28,7 @@ export default async function RundgangPage({ params }: PageProps<'/rundgaenge/[r
 
 	return (
 		<main data-pagefind-meta={`type:${t('search.resultType.rundgang')}`}>
-			<RundgangDetail rundgang={findDocument('rundgang', 'rundgaenge', rundgang) ?? notFound()} />
+			<RundgangDetail rundgang={findDocument('rundgang', rundgang) ?? notFound()} />
 		</main>
 	)
 }

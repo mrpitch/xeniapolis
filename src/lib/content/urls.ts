@@ -1,3 +1,7 @@
+import type { Area } from './locations'
+import { AREA_IDS } from './locations'
+import type { ContentKind } from './types'
+
 // URL rules (ADR-0001, ADR-0003), one place for German and localized URLs.
 // Every function is pure. A document's URL is its parent's URL plus its own
 // segment: a translation's `slug` replaces that final segment, and wherever a
@@ -63,14 +67,45 @@ function ownSlug(id: string): string {
 	return segments[segments.length - 1]
 }
 
+// The area whose URL every document of a type continues. Where the files sit
+// can differ: a Kapitel is in the Leitthema's folder and has its Viertel's
+// address. A Seite belongs to no single area.
+const URL_AREAS: Record<Exclude<ContentKind, 'seite'>, Area> = {
+	viertel: 'stadt',
+	zentrum: 'stadt',
+	kapitel: 'stadt',
+	abschnitt: 'stadt',
+	thema: 'themen',
+	rundgang: 'rundgaenge',
+	station: 'rundgaenge',
+	aufsatz: 'bibliothek',
+	dossier: 'bibliothek',
+	dossierEintrag: 'bibliothek',
+	mosaikBaustein: 'bibliothek',
+	ereignis: 'chronik',
+	person: 'mitwirkende',
+}
+
+export type AreaKind = keyof typeof URL_AREAS
+
+// The URL of the area a type's documents are addressed in.
+export function areaUrlOf(kind: AreaKind, scope: UrlScope = {}): string {
+	return pathUrl(AREA_IDS[URL_AREAS[kind]], scope)
+}
+
 // An area whose documents resolve to the area's own URL plus their own
 // folder slug, not the subfolder their location rule puts them in — Aufsatz,
 // Dossier and Mosaik-Baustein under `bibliothek`, Ereignis under `chronik`
 // (issue #190, ADR-0005). The area is itself a Seite, so its own translated
 // slug (an ancestor segment, not the document's own) still applies through
 // `pathUrl`.
-function areaUrl(area: string, id: string, scope: UrlScope, slug: string | undefined): string {
-	return childUrl(pathUrl(area, scope), slug ?? ownSlug(id))
+function areaChildUrl(
+	kind: AreaKind,
+	id: string,
+	scope: UrlScope,
+	slug: string | undefined,
+): string {
+	return childUrl(areaUrlOf(kind, scope), slug ?? ownSlug(id))
 }
 
 // Aufsatz, Dossier and Mosaik-Baustein: the Bibliothek area's own URL plus
@@ -78,17 +113,17 @@ function areaUrl(area: string, id: string, scope: UrlScope, slug: string | undef
 // it in (bibliothek/aufsaetze/, bibliothek/dossiers/,
 // bibliothek/mosaik-bausteine/), which only disambiguates the type on disk.
 export function bibliothekUrl(id: string, scope: UrlScope = {}, slug?: string): string {
-	return areaUrl('bibliothek', id, scope, slug)
+	return areaChildUrl('aufsatz', id, scope, slug)
 }
 
 // Person: the Mitwirkende area's own URL plus its own folder slug, the same
 // shape as chronikUrl.
 export function mitwirkendeUrl(id: string, scope: UrlScope = {}, slug?: string): string {
-	return areaUrl('mitwirkende', id, scope, slug)
+	return areaChildUrl('person', id, scope, slug)
 }
 
 // Ereignis: the Chronik area's own URL plus its own folder slug, the same
 // shape as bibliothekUrl.
 export function chronikUrl(id: string, scope: UrlScope = {}, slug?: string): string {
-	return areaUrl('chronik', id, scope, slug)
+	return areaChildUrl('ereignis', id, scope, slug)
 }

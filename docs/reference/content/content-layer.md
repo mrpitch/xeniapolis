@@ -78,6 +78,8 @@ A document's type is decided by where its file sits under `src/content`, not by 
 
 A document's ID is its path under `src/content` without extension or locale suffix. `index.mdx` stands for its folder: `src/content/impressum/index.mdx` is `impressum`, and the root `src/content/index.mdx` is `''`. A translation (`index.<locale>.mdx`) shares its German document's ID. IDs are unique across types because paths are, and an ID is also the document's folder, which is what relative body image paths resolve against.
 
+Where each area of the Wissensstadt lives is written down once, in `AREA_IDS` (`src/lib/content/locations.ts`); the location rules, the area-based URL rules and the Sitemap are built from it. An area's folder is also the ID of its landing Seite, if it has one (`leitthema` doesn't). Code outside `src/lib/content/` never writes an area folder or the ID of a document of the Wissensstadt: it reads `graph.areaIds`, e.g. `graph.getSeite(graph.areaIds.stadt)`.
+
 ## URLs
 
 Each type has exactly one URL rule, in `src/lib/content/urls.ts` (ADR-0003, ADR-0005):
@@ -88,7 +90,7 @@ Each type has exactly one URL rule, in `src/lib/content/urls.ts` (ADR-0003, ADR-
 - Ereignis (issue #190, ADR-0005): the Chronik area's own URL plus its own folder slug, the same shape.
 - Person: the Mitwirkende area's own URL plus its own folder slug, the same shape.
 
-A URL is built from these rules and parsed in one place, `graph.resolveUrl`, which returns the document and its `kind`. Routes never parse IDs or URL segments themselves, and no code outside the graph writes an internal path by hand.
+A URL is built from these rules and parsed in one place, `graph.resolveUrl`, which returns the document and its `kind`. A dedicated route asks `findDocument` with its type and its params, and gets the params from `routeSegments`; both add or drop the area's own address, so a route doesn't name it. Routes never parse IDs or URL segments themselves, and no code outside the graph writes an internal path by hand.
 
 ## References
 
@@ -169,7 +171,7 @@ German is the default locale: no file suffix, no URL prefix ([ADR-0001](../../ad
 
 ## Illustrations
 
-Each Viertel, the Zentrum, each Thema and each Rundgang has an illustration, looked up by the owning document's ID in `src/components/ui/illustration.tsx` (the same pattern as the [icon registry](../components/icon-registry.md)). Content never names an illustration file. This covers only those four kinds, one illustration each: a Leitthema Abschnitt's or a Rundgang Station's own content image is not in scope here and follows the general body-image rule above (Bodies: "Images sit next to their MDX file") instead.
+Each Viertel, the Zentrum, each Thema and each Rundgang has an illustration, looked up by the place's own folder name (the last segment of its ID, whatever folder its area sits in) in `src/components/ui/illustration.tsx` (the same pattern as the [icon registry](../components/icon-registry.md)). Content never names an illustration file. Two of these places can't share a folder name, which `illustration.test.tsx` checks. This covers only those four kinds, one illustration each: a Leitthema Abschnitt's or a Rundgang Station's own content image is not in scope here and follows the general body-image rule above (Bodies: "Images sit next to their MDX file") instead.
 
 ## Site data and Menus
 

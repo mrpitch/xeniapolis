@@ -28,15 +28,9 @@ import { ViertelDetail } from '@/components/viertel/viertel-detail'
 import { ZentrumDetail } from '@/components/zentrum/zentrum-detail'
 import type { Seite } from '@/lib/content'
 import {
-	BIBLIOTHEK_SEITE_ID,
-	CHRONIK_SEITE_ID,
 	contentGraph,
-	MITWIRKENDE_SEITE_ID,
 	placeOf,
-	RUNDGAENGE_SEITE_ID,
 	SITEMAP_SEITE_ID,
-	STADT_SEITE_ID,
-	THEMEN_SEITE_ID,
 	urlFromSegments,
 	urlSegments,
 } from '@/lib/content'
@@ -44,11 +38,6 @@ import { t } from '@/lib/dictionary'
 import { pagefindMeta } from '@/lib/search'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 import { bodyImageComponents } from '@/mdx-components'
-
-// The Startseite (issue #129, epic #128): the root Seite's own full-page
-// layout — the StartHub — rather than the generic Seite + MDX body every
-// other Seite below still gets; its MDX body is never rendered.
-const START_SEITE_ID = ''
 
 // The two legal Seiten (issue #135): LegalDetail's own Section Title XL and
 // Ortsleiste-with-actions layout, not the generic Seite shape every other
@@ -93,10 +82,12 @@ export async function generateMetadata({ params }: PageProps<'/[[...slug]]'>): P
 // Navigation under a locale: only the translatable fields a translation can
 // set change (issue #36).
 async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
+	const graph = contentGraph()
+
 	// The Startseite (issue #129) is its own full-page layout — the StartHub —
 	// not the generic Seite shape every other landing Seite below still gets;
 	// its MDX body is never rendered.
-	if (seite.id === START_SEITE_ID) {
+	if (seite.id === graph.areaIds.start) {
 		return (
 			<SiteShell>
 				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
@@ -109,7 +100,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	// The Stadtplan-Hub (issue #95) is its own full-page layout — Bild-Hero,
 	// Stadtplan and table — not the generic Seite shape every other landing
 	// Seite below still gets.
-	if (seite.id === STADT_SEITE_ID) {
+	if (seite.id === graph.areaIds.stadt) {
 		return (
 			<SiteShell>
 				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
@@ -122,7 +113,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	// The Rundgänge-Hub (issue #119) is its own full-page layout — Bild-Hero,
 	// one Rundgang-Eintrag per Rundgang and "So funktioniert ein Rundgang" —
 	// not the generic Seite shape every other landing Seite below still gets.
-	if (seite.id === RUNDGAENGE_SEITE_ID) {
+	if (seite.id === graph.areaIds.rundgaenge) {
 		return (
 			<SiteShell>
 				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
@@ -136,7 +127,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	// Seitenkopf, Themen-Triptychon and Rundgänge-Hinweis — not the generic
 	// Seite shape every other landing Seite below still gets, and not the
 	// placeholder ThemenListe it replaces.
-	if (seite.id === THEMEN_SEITE_ID) {
+	if (seite.id === graph.areaIds.themen) {
 		return (
 			<SiteShell>
 				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
@@ -150,7 +141,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	// Ortsleiste, Seitenkopf, tabs and the Listen-Eintrag list — not the
 	// generic Seite shape every other landing Seite below still gets, and not
 	// the placeholder body it replaces.
-	if (seite.id === BIBLIOTHEK_SEITE_ID) {
+	if (seite.id === graph.areaIds.bibliothek) {
 		return (
 			<SiteShell>
 				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
@@ -164,7 +155,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	// Ortsleiste, Seitenkopf, the "Meilensteine" timeline and
 	// "Arbeitsschwerpunkte" — not the generic Seite shape every other landing
 	// Seite below still gets, and not the placeholder body it replaces.
-	if (seite.id === CHRONIK_SEITE_ID) {
+	if (seite.id === graph.areaIds.chronik) {
 		return (
 			<SiteShell>
 				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
@@ -177,7 +168,7 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	// The Mitwirkende (issue #221) are their own full-page layout — Ortsleiste,
 	// Seitenkopf and the credits of the Team and the Partner — not the generic
 	// Seite shape every other landing Seite below still gets.
-	if (seite.id === MITWIRKENDE_SEITE_ID) {
+	if (seite.id === graph.areaIds.mitwirkende) {
 		return (
 			<SiteShell>
 				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
@@ -213,7 +204,6 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 		)
 	}
 
-	const graph = contentGraph()
 	const Body = await graph.getBody(seite.id, locale)
 
 	return (

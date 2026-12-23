@@ -1,4 +1,4 @@
-import { parentId } from './locations'
+import { AREA_IDS, parentId } from './locations'
 import { toLink } from './presentation'
 import type {
 	Abschnitt,
@@ -118,11 +118,11 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 		root.children.push(...children)
 	}
 
-	attach('stadt', [
+	attach(AREA_IDS.stadt, [
 		...(input.zentrum ? [node(input.zentrum)] : []),
 		...input.viertel.map((item) => node(item)),
 	])
-	attach('bibliothek', [
+	attach(AREA_IDS.bibliothek, [
 		...input.aufsaetze.map((item) => node(item)),
 		...input.dossiers.map((dossier) =>
 			node(
@@ -135,7 +135,7 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 		...input.mosaikBausteine.map((item) => node(item)),
 	])
 	attach(
-		'leitthema',
+		AREA_IDS.leitthema,
 		input.kapitel.map((kapitel) =>
 			node(
 				kapitel,
@@ -146,11 +146,11 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 		),
 	)
 	attach(
-		'themen',
+		AREA_IDS.themen,
 		input.themen.map((item) => node(item)),
 	)
 	attach(
-		'rundgaenge',
+		AREA_IDS.rundgaenge,
 		input.rundgaenge.map((rundgang) =>
 			node(
 				rundgang,
@@ -161,11 +161,11 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 		),
 	)
 	attach(
-		'chronik',
+		AREA_IDS.chronik,
 		input.ereignisse.map((item) => node(item)),
 	)
 	attach(
-		'mitwirkende',
+		AREA_IDS.mitwirkende,
 		input.personen.map((item) => node(item)),
 	)
 
