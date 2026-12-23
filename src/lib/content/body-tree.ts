@@ -2,6 +2,11 @@ import { createProcessor } from '@mdx-js/mdx'
 
 import { BODY_FIELD, ContentValidationError } from './errors'
 
+// The JavaScript of an `{expression}`, parsed.
+interface Expression {
+	readonly data?: { readonly estree?: unknown }
+}
+
 // One node of a body's syntax tree (mdast), reduced to what the content layer
 // reads. `name` and `attributes` are a component's or a literal tag's.
 export interface BodyNode {
@@ -13,8 +18,9 @@ export interface BodyNode {
 	readonly name?: string | null
 	readonly attributes?: readonly {
 		readonly name?: string
-		readonly value?: string | { readonly value: string } | null
+		readonly value?: string | ({ readonly value: string } & Expression) | null
 	}[]
+	readonly data?: Expression['data']
 }
 
 const processor = createProcessor()
@@ -43,8 +49,10 @@ export function listNodes(node: BodyNode): BodyNode[] {
 	return [node, ...(node.children ?? []).flatMap(listNodes)]
 }
 
-// A gap in the manuscript, marked with `<Luecke />` (ADR-0008).
+// A place where the manuscript has nothing: the mark `<Luecke />` (ADR-0008), or
+// a picture that is missing.
 export function isGap(node: BodyNode): boolean {
+	if (node.name === 'Abbildung') return !listNodes(node).some(({ type }) => type === 'image')
 	return node.name === 'Luecke'
 }
 
@@ -55,8 +63,18 @@ export function textOf(node: BodyNode): string {
 	if (node.type === 'text' || node.type === 'inlineCode' || node.type === 'code') {
 		return node.value ?? ''
 	}
-	if (node.type === 'break') return ' '
-	return (node.children ?? []).map(textOf).join(BLOCK_CONTAINERS.has(node.type) ? '\n' : '')
+	if (node.type === 'break' || node.name === 'br') return ' '
+	const text = (node.children ?? []).map(textOf).join(BLOCK_CONTAINERS.has(node.type) ? '\n' : '')
+	return node.name === 'td' || node.name === 'th' ? `${text}\n` : text
+}
+
+// Whether an `{expression}`, in the text or in a prop, writes a tag. The tree doesn't list such a tag, so
+// nothing that walks it can see one.
+export function hidesMarkup(node: BodyNode): boolean {
+	const props = (node.attributes ?? []).map(({ value }) =>
+		typeof value === 'object' ? value?.data?.estree : undefined,
+	)
+	return /"type":"JSX(Element|Fragment)"/.test(JSON.stringify([node.data?.estree, ...props]))
 }
 
 // A component's prop when it is a plain string, in quotes or in braces.

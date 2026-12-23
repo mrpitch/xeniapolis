@@ -43,6 +43,13 @@ describe('extractOutline: gaps', () => {
 			['Drei', true],
 		])
 	})
+
+	it('marks the heading before a missing picture, not before one that is there', () => {
+		const body =
+			'## Eins\n\n<Abbildung unterschrift="Fehlt" />\n\n## Zwei\n\n<Abbildung>\n![Alt](./b.png)\n</Abbildung>\n'
+
+		expect(extractOutline(FILE, body).map(({ hasGap }) => hasGap)).toEqual([true, false])
+	})
 })
 
 describe('extractToc', () => {

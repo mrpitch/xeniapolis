@@ -101,7 +101,7 @@ Sizes per screen are in Figma; the roles decide which face a text gets.
 
 ### Typography rules
 
-**The Source Text Rule.** Original Xenia texts are always set in Literata at 18px or larger, in a column no wider than 608px, and interface copy never is. A reader can tell at a glance what is source and what is site.
+**The Source Text Rule.** Original Xenia texts are always set in Literata at 18px or larger, in a column no wider than 608px, and interface copy never is. A reader can tell at a glance what is source and what is site. Exceptions, as drawn in Figma for the Werke (Components page, section `37121:10446`): the cells of a Matrix, its title, picture captions and the author's overview are source text in Schibsted Grotesk at 14px (a Kasten's title at 16px), and a Matrix, a Bildraster and a large Abbildung may be 896px wide.
 
 **The Label Rule.** A heading gets at most one label row above it. Page titles carry an uppercase DM Mono eyebrow that names the place and its position ("VIERTEL 03", "RUNDGANG 02 · STATION 0–8 · CA. 20 MIN.", "LEITTHEMA · 8 KAPITEL IN 8 VIERTELN"); a Schibsted Grotesk badge may sit next to it. Section headings carry a Schibsted Grotesk 500 section label ("Der Stadtplan", "Wege durch dieses Viertel"). Cards may carry a mono meta line above their title.
 
@@ -232,6 +232,7 @@ Icons are Hugeicons in both Figma and code ([Icon registry](../components/icon-r
 | Registry key   | Hugeicons (code)   | Figma component                   |
 | -------------- | ------------------ | --------------------------------- |
 | `arrowRight`   | `ArrowRight02Icon` | `HugeIcon / arrow-right-02`       |
+| `chevronDown`  | `ArrowDown01Icon`  | `HugeIcon / arrow-down-01-round`  |
 | `chevronRight` | `ArrowRight01Icon` | `HugeIcon / arrow-right-01-round` |
 | `menu`         | `Menu01Icon`       | `HugeIcon / menu-01`              |
 | `x`            | `Cancel01Icon`     | `HugeIcon / cancel-01`            |
@@ -240,7 +241,7 @@ Differences to the code:
 
 - Stroke weight. Figma keeps the kit's weights (1.5, 1.25 for the breadcrumb separator); `<Icon>` draws every icon at `strokeWidth` 2.
 - The kit's `-round` suffix names the same glyph as the code's `01` variant (`arrow-right-01-round` has the path of `ArrowRight01Icon`).
-- Icons outside the registry stay in Figma where a kit component uses them (`arrow-up-right-01` on the Startseite cards, `arrow-down-01-round`, `arrow-left-01-round`, `unfold-more-round`, `more-horizontal-circle-01`). Code has no such icons yet; add one to the registry when a component needs it.
+- Icons outside the registry stay in Figma where a kit component uses them (`arrow-up-right-01` on the Startseite cards, `arrow-left-01-round`, `unfold-more-round`, `more-horizontal-circle-01`). Code has no such icons yet; add one to the registry when a component needs it.
 - `arrowDown`, `arrowLeft`, `moon` and `computer` are in the registry but not drawn in any screen yet. `sun` (`HugeIcon / sun-02`), `github` (`HugeIcon / github`) and `check` (`HugeIcon / tick-02`) are drawn in the Werkzeugleiste and the Darstellung-Dropdown on the Components page, not in a screen.
 - The Cover (brand-mode previews), Style Guide and Utility Components pages were left as they are and still hold Lucide.
 - The kit's `icon-library/*` variables in the `Style` collection still select Lucide in the Kartei mode. The app file overrides this per instance; a new `IconPlaceholder` from the kit shows Lucide until the variables are flipped and the library republished.
@@ -294,3 +295,4 @@ Places where the screens break their own system. They are recorded here, not ado
 - The legal pages and the Sitemap (review #137, Impressum `36617:15040`, Datenschutz `36617:15354`, Sitemap `36617:15595`) differ from Figma in three accepted ways. (1) The Ortsleiste has no "Kontakt ›" parent; no Kontakt page exists and no Kontakt link may remain. (2) Datenschutz has the "Lesezeichen auf diesem Gerät" section, as built in issue #203: reading state is stored per page in the browser (issue #64, see above). (3) The footer lists only the pages that exist, so Dossiers, Mosaik-Bausteine, Literatur, Chronik, Presse and Ideenbox are missing until their pages are built. Figma has no dark frames, so dark was checked for contrast and layout only. The defects found are #156 (Sitemap Ortsleiste), #157 (Sitemap columns), #158 (legal body copy and measure) and #159 (footer).
 - The Bibliothek-Liste (`/wissensstadt/bibliothek`, epic #180 issue #182, T·A `36757:11679`) differs from Figma in two accepted ways, both out of scope for the epic (no Figma-complete design, search returns with a site-wide search): (1) it has no "In der Bibliothek suchen …" search field; (2) its tabs are "Alle | Aufsätze | Dossiers | Mosaik-Bausteine", without the "Literatur" tab Figma shows, since no Literatur content type or page exists.
 - The Mitwirkende page (issue #221, Figma page 5 section D `37023:14694`) differs from Figma in two accepted ways. (1) The footer component in the Figma library still reads "Menschen"; only the four Mitwirkende frames override the link text to "Mitwirkende", so the other frames show the old label until the component is renamed. (2) Figma has no dark frames, so dark was checked for contrast and layout only.
+- The text components of a Werk (issue #315) differ from Figma in three ways. The "Vergrößern" button of an Abbildung is left out, because its Vollbild (Figma `37123:12787`) isn't built yet. A Matrix scrolls once its longest words no longer fit, where Figma fixes the column widths. The short form below a formula ("abgekürzt …") is Graphit like the rest, not Bleigrau.

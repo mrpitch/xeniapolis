@@ -48,7 +48,9 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 				title={teil.title}
 				meta={zustandNotice(teil)}
 			>
-				<RichText>
+				{/* Text is at most 608px wide (the Source Text Rule), a Matrix and a large
+				    picture 896px. */}
+				<RichText className="wrap-break-word *:max-w-152 *:data-[breite=weit]:max-w-4xl">
 					<Body
 						components={{
 							...bodyImageComponents(teil.id),
