@@ -120,7 +120,7 @@ test('lines the menu up with the button: its start on desktop, its end below', a
 	}
 })
 
-test('has its own colours in the dark, Mint while open', async ({ page }) => {
+test('has its own colours in the dark, Petrolschleier while open', async ({ page }) => {
 	const backgrounds: string[] = []
 	for (const colorScheme of ['light', 'dark'] as const) {
 		await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })

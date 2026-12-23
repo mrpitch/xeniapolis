@@ -42,24 +42,24 @@ The system is the shadcn/ui kit in its "Kartei" style mode, with Light and Dark 
 
 The Kartei names are the vocabulary of the rules below. Each names one token; its value is in Figma and `variables-kartei.css`, light in `:root`, dark in `.dark`.
 
-| Kartei name    | Token                  | Role                                                                                                                         |
-| -------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Archivstein    | `background`           | page background, header and footer                                                                                           |
-| Karteikarte    | `card`, `popover`      | cards and raised surfaces, a half-step lighter than the page                                                                 |
-| Graphit        | `foreground`           | headings, body text, the wordmark, illustration line art                                                                     |
-| Bleigrau       | `muted-foreground`     | secondary text, captions, meta lines, the wordmark subtitle                                                                  |
-| Pappe          | `muted`                | the active nav item, the Rundgang illustration stage, the Weg-Leiste, open progress segments, disabled fills                 |
-| Haarlinie      | `border`               | every border, divider and grid line                                                                                          |
-| Feldlinie      | `input`                | input borders                                                                                                                |
-| Petrol         | `primary`, `ring`      | primary buttons, the Zentrum tile, completed progress, links, focus rings                                                    |
-| Petrolschleier | `secondary`            | illustration discs, the Stadtrundgänge band, the "Gangart wechseln" box, the current station stop, badges, secondary buttons |
-| Tiefpetrol     | `secondary-foreground` | text and icons on Petrolschleier                                                                                             |
-| Koralle        | `signal`               | the "Sie sind hier" mark and the current place on a map or bar, nothing else                                                 |
-| Korallenhauch  | `accent`               | menu and list highlights                                                                                                     |
-| Koralle dunkel | `accent-foreground`    | text on Korallenhauch                                                                                                        |
-| Siegellack     | `destructive`          | errors and destructive actions only                                                                                          |
-| Schieferblau   | `chart-4`              | illustrations only, never UI                                                                                                 |
-| Viertel-Reiter | `viertel-<slug>`       | one index-tab tint per Viertel. Reserved: no screen uses them yet                                                            |
+| Kartei name    | Token                  | Role                                                                                                                                                   |
+| -------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Archivstein    | `background`           | page background, header and footer                                                                                                                     |
+| Karteikarte    | `card`, `popover`      | cards and raised surfaces, a half-step lighter than the page                                                                                           |
+| Graphit        | `foreground`           | headings, body text, the wordmark, illustration line art                                                                                               |
+| Bleigrau       | `muted-foreground`     | secondary text, captions, meta lines, the wordmark subtitle                                                                                            |
+| Pappe          | `muted`                | the active nav item, the Rundgang illustration stage, the Weg-Leiste, open progress segments, disabled fills                                           |
+| Haarlinie      | `border`               | every border, divider and grid line                                                                                                                    |
+| Feldlinie      | `input`                | input borders                                                                                                                                          |
+| Petrol         | `primary`, `ring`      | primary buttons, the Zentrum tile, completed progress, links, focus rings                                                                              |
+| Petrolschleier | `secondary`            | illustration discs, the Stadtrundgänge band, the "Gangart wechseln" box, the current station stop, the open Strang switcher, badges, secondary buttons |
+| Tiefpetrol     | `secondary-foreground` | text and icons on Petrolschleier                                                                                                                       |
+| Koralle        | `signal`               | the "Sie sind hier" mark and the current place on a map or bar, nothing else                                                                           |
+| Korallenhauch  | `accent`               | menu and list highlights                                                                                                                               |
+| Koralle dunkel | `accent-foreground`    | text on Korallenhauch                                                                                                                                  |
+| Siegellack     | `destructive`          | errors and destructive actions only                                                                                                                    |
+| Schieferblau   | `chart-4`              | illustrations only, never UI                                                                                                                           |
+| Viertel-Reiter | `viertel-<slug>`       | one index-tab tint per Viertel. Reserved: no screen uses them yet                                                                                      |
 
 The eight `viertel-*` slugs: `annaeherung`, `maerkte`, `kontexte`, `inszenierung`, `zukunft`, `wertschoepfung`, `potenziale`, `fuehrung`.
 
@@ -73,7 +73,7 @@ Every drawing is built from seven colours, which the export maps to theme tokens
 
 **The Petrol Rule.** Petrol marks what moves the visitor forward and the centre of the city: primary buttons ("Rundgang starten", "Kapitel 3 lesen"), the Zentrum, the current place on the Mini-Stadtplan (a Petrol Plan-Feld with white text), completed progress, links and focus. It's never a section background.
 
-**The Mist Rule.** Petrolschleier marks the guided way: illustration discs, the Stadtrundgänge band, the "Gangart wechseln" box, the current station, secondary buttons and badges. It's never used as a decorative background outside those roles.
+**The Mist Rule.** Petrolschleier marks the guided way: illustration discs, the Stadtrundgänge band, the "Gangart wechseln" box, the current station, the open Strang switcher, secondary buttons and badges. It's never used as a decorative background outside those roles.
 
 **The Signal Rule.** Koralle appears once per view at most, and only as a mark for the current place. Never text, never a fill behind text, never a button: at 3.4:1 on Archivstein it fails text contrast.
 
@@ -220,7 +220,7 @@ Feldlinie on Archivstein is 1.5:1, below the 3:1 that WCAG 2.2 AA asks for the b
 ### Navigation
 
 - **Stränge:** the header Menu and the tagline follow the current Strang (issue #297; drawn on the Figma Components page, section "Header und Umschalter" `37181:59625`; the Landingpage is on the page "Landing page"). Legal pages, Sitemap, 404 and the Landingpage are outside both: their Menu lists the two Stränge, and the switcher stays beside the logo, with no Strang checked. "Ihre Wege" belongs to the Wissensstadt only.
-- **Switcher:** a button of its own beside the logo, so the logo stays a link. It is named "Strang wechseln", announces whether its menu is open, and is Mint while it is (`src/components/layout/strang-switch.tsx`). The menu links to the front page of each Strang with published content and checks the current one; the entry for the Xeniapolis overview comes with the Landingpage (issue #328). Arrow keys move through it, and Escape closes it and returns focus to the button. The menu lines up with the start of the button from `lg` and with its end below.
+- **Switcher:** a button of its own beside the logo, so the logo stays a link. It is named "Strang wechseln", announces whether its menu is open, and is Petrolschleier while it is (`src/components/layout/strang-switch.tsx`). The menu links to the front page of each Strang with published content and checks the current one; the entry for the Xeniapolis overview comes with the Landingpage (issue #328). Arrow keys move through it, and Escape closes it and returns focus to the button. The menu lines up with the start of the button from `lg` and with its end below.
 - **Desktop header:** the header Menu of the Strang. In the Wissensstadt it has six areas: Stadtplan, Rundgänge, Themen, Bibliothek, Chronik, Mitwirkende. The current area sits on a Pappe pill; the Startseite has none. A vertical Separator then the Werkzeugleiste close the row (Figma Header 36577:16643).
 - **Werkzeugleiste:** two ghost icon buttons for services that don't lead to content: the Darstellung control (sun icon) and the GitHub link. Figma `Xenia / Site / Werkzeugleiste` 36953:10402; its `Show GitHub` property hides the GitHub button. The Darstellung control opens a Dropdown of Hell, Dunkel and System with a check on the active choice (`Xenia / Site / Darstellung-Dropdown` 36953:10397, `Aktiv` variants). Light only: the icon is drawn as the sun and Dark has no frames.
 - **Mobile header:** below `lg` a menu button opens a panel under the navbar with the header Menu stacked full-width, the current area on the same Pappe pill. Escape closes it and returns focus to the button. The navbar holds the compact Wortmarke (so that the Atelier tagline fits beside the switcher at 390), the switcher, the Werkzeugleiste and the menu button (Figma Header (Mobile) 36622:8752). At 390 the Werkzeugleiste has no GitHub button (`Show GitHub` off): the GitHub link moves to the top of the open panel, which is drawn only in Figma 36622:10621, not in a screen. From 428px the code shows the GitHub button in the navbar again.

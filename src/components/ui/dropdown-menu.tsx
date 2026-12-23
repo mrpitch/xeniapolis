@@ -80,6 +80,7 @@ function DropdownMenuRadioItem({ className, children, ...props }: MenuPrimitive.
 // A link in the menu. The one marked with `aria-current` gets the check. It
 // closes the menu, which a client-side navigation would leave open.
 function DropdownMenuLinkItem({ className, children, ...props }: MenuPrimitive.LinkItem.Props) {
+	const current = props['aria-current']
 	return (
 		<MenuPrimitive.LinkItem
 			data-slot="dropdown-menu-link-item"
@@ -88,7 +89,7 @@ function DropdownMenuLinkItem({ className, children, ...props }: MenuPrimitive.L
 			{...props}
 		>
 			{children}
-			{props['aria-current'] && (
+			{current && current !== 'false' && (
 				<span className={itemIndicatorClassName}>
 					<Icon iconName="check" />
 				</span>
