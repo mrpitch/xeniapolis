@@ -5,7 +5,7 @@ description: The decisions of the Kartei style that neither Figma nor the token 
 tags:
   [design, design-system, design-tokens, kartei, figma, colors, typography, layout, illustrations]
 status: stable
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-23
 authoritative: true
 ---
 
