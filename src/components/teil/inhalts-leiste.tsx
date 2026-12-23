@@ -11,6 +11,7 @@ import { baumZiel } from '@/components/teil/baum-ziel'
 import { type AuswahlWerk, WerkAuswahl } from '@/components/teil/werk-auswahl'
 import { t } from '@/lib/dictionary'
 import { findCurrentHeading } from '@/lib/utils/find-current-heading'
+import { isAtLanding } from '@/lib/utils/is-at-landing'
 
 interface InhaltsLeisteProps extends React.ComponentProps<'div'> {
 	readonly werke: readonly AuswahlWerk[]
@@ -39,6 +40,9 @@ function InhaltsLeiste({
 }: InhaltsLeisteProps) {
 	const columnRef = React.useRef<HTMLDivElement>(null)
 	const treeRef = React.useRef<HTMLElement>(null)
+	// The last jump to a chapter. It is over once the reader scrolls away from where it
+	// landed; the address keeps naming the chapter long after that.
+	const jumpRef = React.useRef({ hash: '', isOver: false })
 	const ueberschriften = teile.find(({ id }) => id === currentTeilId)?.ueberschriften
 	const [currentUeberschriftId, setCurrentUeberschriftId] = React.useState(ueberschriften?.[0]?.id)
 	const [onlyTeil] = teile.length === 1 ? teile : []
@@ -72,32 +76,42 @@ function InhaltsLeiste({
 		function handleMove() {
 			fitHeight()
 			const { innerHeight, scrollY, location } = window
-			const currentId = findCurrentHeading(
-				headings.map((heading) => ({
-					id: heading.id,
-					top: heading.getBoundingClientRect().top,
-				})),
-				{
-					viewportHeight: innerHeight,
-					scrolled: scrollY,
-					remaining: document.documentElement.scrollHeight - innerHeight - scrollY,
-					targetId: location.hash.slice(1),
-				},
-			)
+			const positions = headings.map((heading) => ({
+				id: heading.id,
+				top: heading.getBoundingClientRect().top,
+			}))
+			const scroll = {
+				viewportHeight: innerHeight,
+				scrolled: scrollY,
+				remaining: document.documentElement.scrollHeight - innerHeight - scrollY,
+			}
+			if (jumpRef.current.hash !== location.hash) {
+				jumpRef.current = { hash: location.hash, isOver: false }
+			}
+			const jump = jumpRef.current
+			const targetId = jump.isOver ? undefined : jump.hash.slice(1)
+			const currentId = findCurrentHeading(positions, { ...scroll, targetId })
 			keepFocus(currentId)
 			setCurrentUeberschriftId(currentId)
+			return { target: positions.find(({ id }) => id === targetId), scroll }
+		}
+
+		// Only scrolling ends a jump: a resize also moves the text, but not the reader.
+		function handleScroll() {
+			const { target, scroll } = handleMove()
+			if (target && !isAtLanding({ ...scroll, top: target.top })) jumpRef.current.isOver = true
 		}
 
 		fitHeight()
 		// Reports once at the start, then whenever the text gets longer or shorter.
 		const observer = new ResizeObserver(handleMove)
 		observer.observe(document.body)
-		window.addEventListener('scroll', handleMove, { passive: true })
+		window.addEventListener('scroll', handleScroll, { passive: true })
 		window.addEventListener('resize', handleMove)
 		window.addEventListener('hashchange', handleMove)
 		return () => {
 			observer.disconnect()
-			window.removeEventListener('scroll', handleMove)
+			window.removeEventListener('scroll', handleScroll)
 			window.removeEventListener('resize', handleMove)
 			window.removeEventListener('hashchange', handleMove)
 		}
@@ -119,6 +133,7 @@ function InhaltsLeiste({
 	}, [currentUeberschriftId])
 
 	function handleUeberschriftOpen(id: string) {
+		jumpRef.current = { hash: `#${id}`, isOver: false }
 		setCurrentUeberschriftId(id)
 	}
 
