@@ -46,6 +46,9 @@ for (const [address, title] of [
 	['/wissensstadt/bibliothek/laterne-und-schiff', 'Laterne und Schiff'],
 	['/wissensstadt/chronik/fest-am-fluss', 'Fest am Fluss'],
 	['/wissensstadt/mitwirkende/erika-muster', 'Erika Muster'],
+	['/atelier-fuer-innovationen', 'Atelier aus Testtexten'],
+	['/atelier-fuer-innovationen/haus-am-hang', 'Das Haus am Hang'],
+	['/atelier-fuer-innovationen/haus-am-hang/prolog', 'Vor dem Bau'],
 	['/impressum', 'Impressum'],
 ]) {
 	test(`builds ${address}`, async ({ page }) => {

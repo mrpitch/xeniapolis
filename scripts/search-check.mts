@@ -87,6 +87,21 @@ function chromeTexts(html: string): { tag: string; text: string }[] {
 	)
 }
 
+// The page's own text, chrome left out.
+function ownText(html: string): string {
+	const [body] = /<body\b[\s\S]*/.exec(html) ?? [html]
+	return textOf(
+		CHROME_TAGS.reduce(
+			(rest, tag) => rest.replace(new RegExp(`<${tag}\\b[^>]*>[\\s\\S]*?</${tag}>`, 'g'), ' '),
+			body,
+		),
+	)
+}
+
+function occurrences(text: string, part: string): number {
+	return text.split(part).length - 1
+}
+
 const fragments = new Map(readFragments(outDir).map((fragment) => [fragment.url, fragment]))
 const pages = listPages(outDir)
 const problems: string[] = []
@@ -106,8 +121,10 @@ for (const page of pages) {
 
 	const content = fragment.content.replace(/\s+/g, ' ')
 	const html = fs.readFileSync(path.join(outDir, page), 'utf8')
+	const own = ownText(html)
 	for (const { tag, text } of chromeTexts(html)) {
-		if (content.includes(text)) {
+		// A breadcrumb or a Menu can hold nothing but a title the page shows too.
+		if (occurrences(content, text) > occurrences(own, text)) {
 			problems.push(`${url} has its ${tag} text in the search index: "${text.slice(0, 60)}"`)
 		}
 	}

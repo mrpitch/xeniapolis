@@ -148,11 +148,10 @@ describe('buildContentGraph', () => {
 			expect(development.getStrang('wissensstadt/ein-entwurf')).toBe('wissensstadt')
 		})
 
-		it('keeps a document in the Atelier folder a plain Seite at its folder path', () => {
-			expect(graph.resolveUrl('/atelier-fuer-innovationen/ein-werk')).toMatchObject({
-				kind: 'seite',
-				document: { id: 'atelier-fuer-innovationen/ein-werk' },
-			})
+		it('decides by location what is an Einstieg, a Werk and a Teil', () => {
+			expect(graph.resolveUrl('/atelier-fuer-innovationen')?.kind).toBe('seite')
+			expect(graph.resolveUrl('/atelier-fuer-innovationen/ein-werk')?.kind).toBe('werk')
+			expect(graph.resolveUrl('/atelier-fuer-innovationen/ein-werk/ein-teil')?.kind).toBe('teil')
 		})
 	})
 
@@ -229,6 +228,7 @@ describe('buildContentGraph', () => {
 				'',
 				'atelier-fuer-innovationen',
 				'atelier-fuer-innovationen/ein-werk',
+				'atelier-fuer-innovationen/ein-werk/ein-teil',
 				'datenschutz',
 				'impressum',
 				'impressum/wissensstadt',
@@ -248,6 +248,7 @@ describe('buildContentGraph', () => {
 				'wissensstadt/zweite-seite',
 				'atelier-fuer-innovationen',
 				'atelier-fuer-innovationen/ein-werk',
+				'atelier-fuer-innovationen/ein-werk/ein-teil',
 				'datenschutz',
 				'impressum',
 				'sitemap',
@@ -3275,6 +3276,181 @@ describe('buildContentGraph', () => {
 			)
 			expect(themaGraph.getPrevious('wissensstadt/themen/eine-welt-fuer-morgen')).toBeUndefined()
 			expect(themaGraph.getNext('wissensstadt/themen/ein-themen-ort')).toBeUndefined()
+		})
+	})
+
+	describe('Werk and Teil (issue #312)', () => {
+		const atelier = 'atelier-fuer-innovationen'
+		const directory = path.join(fixturesDir, 'atelier-valid')
+		const graph = buildContentGraph(directory)
+		const roman = `${atelier}/xenia`
+
+		it('orders Werke and Teile by their order files and leaves Drafts out', () => {
+			expect(graph.werke.map(({ id }) => id)).toEqual([roman, `${atelier}/vita`])
+			expect(graph.getTeileByWerk(`${atelier}/vita`).map(({ title }) => title)).toEqual(['B', 'A'])
+			expect(graph.teile.map(({ title }) => title)).toEqual([
+				'Vorweg',
+				'Zuerst',
+				'Danach',
+				'Anhang',
+				'Ungenutzt',
+				'B',
+				'A',
+			])
+		})
+
+		it("numbers only the role Teil, in the Werk's numbering style", () => {
+			const facts = graph
+				.getTeileByWerk(roman)
+				.map(({ rolle, zustand, number }) => [rolle, zustand, number])
+
+			expect(facts).toEqual([
+				['prolog', 'vollstaendig', undefined],
+				['teil', 'luecke', 'I'],
+				['teil', 'vollstaendig', 'II'],
+				['anhang', 'vollstaendig', undefined],
+				['anhang', 'nicht-eingearbeitet', undefined],
+			])
+			expect(graph.getTeileByWerk(`${atelier}/vita`).map(({ number }) => number)).toEqual([
+				'1',
+				'2',
+			])
+		})
+
+		it('gives a Werk and a Teil their folder path as address, without a number', () => {
+			expect(graph.getWerk(roman)?.url).toBe(`/${roman}`)
+			expect(graph.getTeil(`${roman}/danach`)?.url).toBe(`/${roman}/danach`)
+			expect(graph.resolveUrl(`/${roman}/danach`)?.kind).toBe('teil')
+			expect(graph.resolveUrl(`/${roman}/entwurf`)).toBeUndefined()
+		})
+
+		it('lists every H2 and H3 with an anchor of its own, equal headings included', () => {
+			expect(graph.getTeil(`${roman}/zuerst`)?.outline).toEqual([
+				{ id: 'der-anfang', title: 'Der Anfang', level: 2 },
+				{ id: 'ein-kleiner-schritt', title: 'Ein kleiner Schritt', level: 3 },
+				{ id: 'der-anfang-2', title: 'Der Anfang', level: 2 },
+				{ id: 'das-ende', title: 'Das Ende', level: 2 },
+			])
+		})
+
+		it('counts the marked gaps of a Teil and of its Werk, but none in a code block', () => {
+			expect(graph.getTeil(`${roman}/zuerst`)?.gapCount).toBe(2)
+			expect(graph.getTeil(`${roman}/danach`)?.gapCount).toBe(1)
+			expect(graph.getWerk(roman)?.gapCount).toBe(3)
+		})
+
+		it('computes length and reading time from the text', () => {
+			expect(graph.getTeil(`${roman}/danach`)).toMatchObject({
+				wordCount: 3,
+				readingTimeMinutes: 1,
+			})
+		})
+
+		it('walks previous/next inside the Werk, past a Teil that is not worked in', () => {
+			expect(graph.getPrevious(`${roman}/prolog`)).toBeUndefined()
+			expect(graph.getNext(`${roman}/prolog`)?.title).toBe('Zuerst')
+			expect(graph.getNext(`${roman}/danach`)?.title).toBe('Anhang')
+			expect(graph.getNext(`${roman}/anhang`)).toBeUndefined()
+			expect(graph.getPrevious(`${roman}/ungenutzt`)).toBeUndefined()
+			expect(graph.getNext(`${roman}/ungenutzt`)).toBeUndefined()
+		})
+
+		it('nests Teile under Werk and Einstieg in breadcrumbs and Sitemap', () => {
+			expect(graph.getBreadcrumbs(`${roman}/danach`).map(({ id }) => id)).toEqual([
+				atelier,
+				roman,
+				`${roman}/danach`,
+			])
+			const einstieg = graph.sitemap.children.find(({ id }) => id === atelier)
+			expect(einstieg?.children.map(({ id }) => id)).toEqual([
+				`${atelier}/werkgeschichte`,
+				roman,
+				`${atelier}/vita`,
+			])
+			expect(einstieg?.children[1].children).toHaveLength(5)
+		})
+
+		it("continues the Werk's translated address and describes the translated text", () => {
+			const translated = buildContentGraph(directory, { locales: ['xx'] })
+
+			expect(translated.getTeil(`${roman}/danach`, 'xx')).toMatchObject({
+				url: `/xx/${atelier}/xenia-xx/danach`,
+				outline: [{ id: 'folgendes', title: 'Folgendes', level: 2 }],
+				gapCount: 0,
+				number: 'II',
+			})
+		})
+
+		it('hides a Strang without a published Werk: no page, no Menu entry, no Sitemap group', () => {
+			const withoutWerk = buildContentGraph(path.join(fixturesDir, 'atelier-without-werk'))
+
+			expect(withoutWerk.resolveUrl(`/${atelier}`)).toBeUndefined()
+			expect(withoutWerk.resolveUrl(`/${atelier}/werkgeschichte`)).toBeUndefined()
+			expect(withoutWerk.seiten.map(({ id }) => id)).toEqual(['wissensstadt'])
+			expect(flattenNavigation(withoutWerk.sitemap).map(({ id }) => id)).toEqual([
+				'wissensstadt',
+				'wissensstadt/stadt/zentrum',
+			])
+			expect(withoutWerk.getMenu(`header-${atelier}`)).toEqual([])
+			expect(withoutWerk.getMenu('sitemap')).toEqual([
+				{ label: 'Wissensstadt', links: [{ url: '/wissensstadt', label: 'Start' }] },
+			])
+		})
+
+		it('still shows a Strang without a published Werk in dev, except in the Sitemap', () => {
+			const development = buildContentGraph(path.join(fixturesDir, 'atelier-without-werk'), {
+				development: true,
+			})
+
+			expect(development.resolveUrl(`/${atelier}`)?.kind).toBe('seite')
+			expect(development.getMenu('sitemap')).toHaveLength(2)
+			expect(flattenNavigation(development.sitemap).map(({ id }) => id)).not.toContain(atelier)
+		})
+
+		const werk = `${atelier}/ein-werk`
+		it.each([
+			['atelier-missing-teil', `${werk}/meta.json`, `${werk}/fehlt`, /no matching Teil/],
+			['atelier-missing-teil-link', `${werk}/ein-teil/index.mdx`, '(body-link)', /fehlt/],
+			['atelier-missing-image', `${werk}/ein-teil/index.mdx`, '(body-image)', /fehlt\.png/],
+			['atelier-missing-anchor', `${werk}/ein-teil/index.mdx`, '(body-link)', /#der-schluss/],
+			['atelier-missing-anchor-in-teil', 'impressum/index.mdx', '(body-link)', /#der-schluss/],
+			['atelier-teil-order-missing-file', `${werk}/meta.json`, '(teil-order)', /not found/],
+			['atelier-werk-order-missing-file', `${atelier}/meta.json`, '(werk-order)', /not found/],
+			['atelier-teil-order-against-rolle', `${werk}/meta.json`, `${werk}/prolog`, /role/],
+			['atelier-nicht-eingearbeitet-in-series', `${werk}/ein-teil/index.mdx`, 'rolle', /anhang/],
+			['atelier-teil-without-werk', `${atelier}/kein-werk/ein-teil/index.mdx`, '(parent)', /Werk/],
+			[
+				'atelier-werk-without-published-teil',
+				`${werk}/index.mdx`,
+				'(teil-order)',
+				/published Teil/,
+			],
+			['atelier-below-teil', `${werk}/ein-teil/kapitel/index.mdx`, '(parent)', /one page/],
+			['atelier-draft-werk', `${werk}/ein-teil/index.mdx`, '(parent)', /Draft/],
+			[
+				'atelier-werkgeschichte-with-teil',
+				`${atelier}/werkgeschichte/ein-teil/index.mdx`,
+				'(werk-slug)',
+				/another slug/,
+			],
+			[
+				'atelier-werkgeschichte-with-zaehlung',
+				`${atelier}/werkgeschichte/index.mdx`,
+				'(werk-slug)',
+				/another slug/,
+			],
+		])('fails for %s, naming file and field', (fixture, file, field, reason) => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, fixture))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe(file)
+				expect(validationError.field).toBe(field)
+				expect(validationError.reason).toMatch(reason)
+			}
 		})
 	})
 

@@ -1,4 +1,5 @@
 import type { Translation } from './loader'
+import { measureTeilText } from './teil-text'
 import type { Abschnitt, BaseDocument, ContentSet, Kapitel, Thema, Viertel } from './types'
 import type { UrlScope } from './urls'
 import {
@@ -10,6 +11,7 @@ import {
 	mitwirkendeUrl,
 	pathUrl,
 	stationUrl,
+	teilUrl,
 } from './urls'
 
 // A document translated into a locale (issue #36): title, Short title,
@@ -231,6 +233,21 @@ export function localizeSet(
 		),
 	)
 
+	// Teil: its Werk's translated URL plus its own slug, and the length, outline
+	// and gaps of the text it shows.
+	const werk = localizeAtPath(set.werk)
+	const werkUrls = new Map(werk.map((item) => [item.id, item.url]))
+	const teil = set.teil.map((document) => {
+		const translation = translations.get(document.id)
+		const localized = localizeBase(
+			document,
+			translation,
+			teilUrl(werkUrls.get(document.werkId) ?? '', document.id, slugOf(document.id)),
+		)
+		if (!translation) return localized
+		return { ...localized, ...measureTeilText(translation.file, localized.body) }
+	})
+
 	return {
 		seite: localizeAtPath(set.seite),
 		viertel,
@@ -246,5 +263,7 @@ export function localizeSet(
 		mosaikBaustein,
 		ereignis,
 		person,
+		werk,
+		teil,
 	}
 }

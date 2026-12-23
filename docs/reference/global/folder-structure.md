@@ -22,7 +22,7 @@ src/
 │   └── <feature>/       project components by feature: layout/, viertel/, rundgang/ …
 ├── content/             MDX content (ADR-0002), one top folder per Strang (ADR-0007)
 │   ├── wissensstadt/               Städte des Wissens
-│   ├── atelier-fuer-innovationen/  Atelier für Innovationen, from issue #297 on
+│   ├── atelier-fuer-innovationen/  Atelier für Innovationen, from its first Werk on
 │   ├── <seite>/                    shared Seiten: impressum/, datenschutz/, sitemap/
 │   └── menus/, site.json           Menus and site data
 └── lib/
@@ -39,7 +39,7 @@ A document's top folder under `src/content/` decides its Strang and the start of
 | Folder in `src/content/`     | Strang                   | Address                      | Routes in `src/app/`                                                                            |
 | ---------------------------- | ------------------------ | ---------------------------- | ----------------------------------------------------------------------------------------------- |
 | `wissensstadt/`              | Städte des Wissens       | `/wissensstadt`              | `(site)/wissensstadt/`, the Station pages in `wissensstadt/`, and `[[...slug]]/` for the Seiten |
-| `atelier-fuer-innovationen/` | Atelier für Innovationen | `/atelier-fuer-innovationen` | `[[...slug]]/`; dedicated routes, when issue #297 needs them, go outside `(site)/`              |
+| `atelier-fuer-innovationen/` | Atelier für Innovationen | `/atelier-fuer-innovationen` | `[[...slug]]/` for every type: the export fails for a dedicated route without a page            |
 | any other folder             | shared                   | `/<folder>`                  | `[[...slug]]/`                                                                                  |
 
 - `src/app/(site)/layout.tsx` gives every route in the group the header of the Wissensstadt, so only routes of that Strang go there. A Station page has the Rundgang-Leiste instead of the header and sits outside the group.
@@ -47,10 +47,10 @@ A document's top folder under `src/content/` decides its Strang and the start of
 
 ## Content directories outside src
 
-| Path                        | Contents                                                               |
-| --------------------------- | ---------------------------------------------------------------------- |
-| `e2e/__fixtures__/content/` | A small Wissensstadt with invented text, built by `pnpm build:fixture` |
-| `content-local/`            | Unreleased texts for a local build, gitignored                         |
+| Path                        | Contents                                                                          |
+| --------------------------- | --------------------------------------------------------------------------------- |
+| `e2e/__fixtures__/content/` | A small Wissensstadt and a Werk with invented text, built by `pnpm build:fixture` |
+| `content-local/`            | Unreleased texts for a local build, gitignored                                    |
 
 A build reads them through `CONTENT_DIR`: [Content layer](../content/content-layer.md#building-another-content-directory).
 

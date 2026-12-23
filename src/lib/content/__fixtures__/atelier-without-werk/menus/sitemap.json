@@ -1,0 +1,21 @@
+[
+	{
+		"label": "Wissensstadt",
+		"entries": [
+			{
+				"id": "wissensstadt"
+			},
+			{
+				"id": "atelier-fuer-innovationen"
+			}
+		]
+	},
+	{
+		"label": "Atelier",
+		"entries": [
+			{
+				"id": "atelier-fuer-innovationen"
+			}
+		]
+	}
+]

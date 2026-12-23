@@ -82,6 +82,14 @@ describe('search:check', () => {
 		expect(stderr).toContain('/wissensstadt/stadt.html has its footer text in the search index')
 	})
 
+	it('tells a title the page shows itself from the same title leaking out of the nav', () => {
+		const site = indexedFixture('title-in-nav')
+		expect(() => execFileSync('node', [scriptPath, site], { stdio: 'pipe' })).not.toThrow()
+
+		appendToFragment(site, '/werk.html', 'Das Haus am Hang')
+		expect(stderrOfFailingRun(site)).toContain('/werk.html has its nav text in the search index')
+	})
+
 	it('exits non-zero when a content page is missing from the index', () => {
 		const site = indexedFixture('valid')
 		fs.writeFileSync(

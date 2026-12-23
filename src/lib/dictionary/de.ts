@@ -366,6 +366,15 @@ export const de = {
 	'mitwirkende.eyebrow': 'Stand 1996',
 	'mitwirkende.team': 'Das Team',
 	'mitwirkende.partner': 'Mit Partnern',
+	'werk.eyebrow': 'Werk',
+	'teil.eyebrow.teil': '{werk} · Teil {number} · ca. {n} Min.',
+	'teil.eyebrow.prolog': '{werk} · Prolog · ca. {n} Min.',
+	'teil.eyebrow.anhang': '{werk} · Anhang · ca. {n} Min.',
+	'teil.numberedTitle': 'Teil {number}: {title}',
+	'teil.zustand.luecke': 'In diesem Teil fehlt Text.',
+	'teil.zustand.nichtEingearbeitet':
+		'Dieser Teil gehört zum Werk, wurde aber nie in seine Reihe eingearbeitet.',
+	'teil.luecke': '[Lücke im Manuskript]',
 	'person.eyebrow.team': 'Mitwirkende · Team',
 	'person.eyebrow.partner': 'Mitwirkende · Partner',
 	'search.openSearch': 'Suche öffnen',
@@ -413,6 +422,8 @@ export const de = {
 	'search.resultType.viertel': 'Viertel',
 	'search.resultType.zentrum': 'Zentrum',
 	'search.resultType.seite': 'Seite',
+	'search.resultType.werk': 'Werk',
+	'search.resultType.teil': 'Teil',
 } as const
 
 export type DictionaryKey = keyof typeof de

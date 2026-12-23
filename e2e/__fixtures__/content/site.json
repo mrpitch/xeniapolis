@@ -2,7 +2,10 @@
 	"name": "Musterpolis",
 	"straenge": {
 		"wissensstadt": { "tagline": "Stadt aus Testtexten", "frontPageId": "wissensstadt" },
-		"atelier-fuer-innovationen": { "tagline": "Atelier aus Testtexten" }
+		"atelier-fuer-innovationen": {
+			"tagline": "Atelier aus Testtexten",
+			"frontPageId": "atelier-fuer-innovationen"
+		}
 	},
 	"baseUrl": "https://musterpolis.example",
 	"repository": "https://example.com/musterpolis",
