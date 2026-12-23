@@ -1,14 +1,27 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { ContentValidationError } from './errors'
 import type { ContentGraph } from './graph'
-import { buildContentGraph } from './graph'
+import { buildContentGraph, contentGraph } from './graph'
 import { flattenNavigation } from './sitemap'
 
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
+
+describe('contentGraph', () => {
+	afterEach(() => {
+		vi.unstubAllEnvs()
+	})
+
+	it('reads the directory CONTENT_DIR names', () => {
+		vi.stubEnv('NODE_ENV', 'development')
+		vi.stubEnv('CONTENT_DIR', 'src/lib/content/__fixtures__/valid')
+
+		expect(contentGraph().getSeite('wissensstadt/kontakt')).toBeDefined()
+	})
+})
 
 describe('buildContentGraph', () => {
 	it('resolves a valid Seite to its ID and URL', () => {

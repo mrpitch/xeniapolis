@@ -134,8 +134,7 @@
 		// The Inhaltsseite layout's own "Lead" role (component fixtures: Dossier,
 		// Mosaik-Baustein) in their placeholder "Ein Lead-Text für Tests."
 		// descriptions — a common loanword in German editorial use, not
-		// previously caught since `spellcheck` only scans src/content, where no
-		// fixture lives.
+		// caught by `spellcheck`, which doesn't scan the component fixtures.
 		"Lead",
 		// The Chronik's own placeholder Projekt/Presse entries (issue #187,
 		// Figma): "Zukünfte", the magazine the Figma template's "Die erste

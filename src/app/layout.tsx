@@ -4,12 +4,19 @@ import { cn } from 'cn'
 import type { Metadata } from 'next'
 
 import { ThemeProvider } from '@/components/utils/theme-provider'
-import { contentGraph, siteWordmark } from '@/lib/content'
+import {
+	CONTENT_DIR_META_NAME,
+	contentGraph,
+	REAL_CONTENT_DIR,
+	resolveContentDir,
+	siteWordmark,
+} from '@/lib/content'
 import { firstPaintScript } from '@/lib/reading-state'
 import { heading, mono, sans, serif } from '@/lib/styles/fonts'
 
 export function generateMetadata(): Metadata {
 	const { site, getHeader } = contentGraph()
+	const contentDir = resolveContentDir(process.cwd())
 	return {
 		metadataBase: new URL(site.baseUrl),
 		title: {
@@ -18,6 +25,8 @@ export function generateMetadata(): Metadata {
 			// back to this one.
 			default: siteWordmark(site.name, getHeader(undefined).tagline),
 		},
+		// A build from another content directory is marked, so the deploy can refuse it.
+		...(contentDir !== REAL_CONTENT_DIR && { other: { [CONTENT_DIR_META_NAME]: contentDir } }),
 	}
 }
 

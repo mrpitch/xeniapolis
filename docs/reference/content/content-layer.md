@@ -31,8 +31,45 @@ The rules of the content layer and why they hold. For the API, read the code: `s
 - **One way to content.** Pages, layouts, Menus, metadata, `sitemap.xml` and `content:check` read content only through the graph. Routes and components call `contentGraph()`; tests and scripts call `buildContentGraph(contentDir, options)` on any directory, which is what lets a test load a fixture directory ([Testing conventions](../testing/testing-conventions.md)). The lint rules in [Content-graph boundaries](#content-graph-boundaries) enforce this.
 - **Validate everything, then cut down.** Building loads and validates every document of every type, Drafts and translations included (frontmatter, references, order files, bodies), and only then leaves out what isn't visible and assigns numbers. A Draft is still a real file, so it must be valid.
 - **One failure shape.** Every content problem throws `ContentValidationError` with `file` (path under the content directory), `field` (frontmatter key, dotted path, or a `meta.json`/Menu ID) and `reason`, because those three are what a fix needs. An authoring agent fixes its own mistake from the message alone.
-- **Pure except the loader.** `loader.ts` does the only file system reads; every other module in `src/lib/content/` is pure, so it can be tested without a disk.
+- **Pure except the loader.** `loader.ts` does the only file system reads of content, and `content-dir.ts` checks the directory a build is [pointed at](#building-another-content-directory); every other module in `src/lib/content/` is pure, so it can be tested without a disk.
 - **Derived, never written.** Numbers, URLs, `kind`, counts, reading times, Rundgang durations and related lists (a Viertel's Aufsätze, Kapitel and Stationen; a Kapitel's Themen-Ort) are computed from content. No frontmatter field, Menu label or component restates them.
+
+## Building another content directory
+
+`CONTENT_DIR` names the directory a build reads instead of `src/content`. Pages, MDX bodies and body images all come from it. Unset or empty, the build reads `src/content`.
+
+```bash
+pnpm build:fixture                      # CONTENT_DIR=e2e/__fixtures__/content pnpm build
+CONTENT_DIR=content-local pnpm build    # unreleased texts, ignored by git
+CONTENT_DIR=content-local pnpm dev
+```
+
+- **Fixtures.** `e2e/__fixtures__/content/` is a small complete Wissensstadt with invented text. Pages whose real texts are unreleased are built and tested against it ([Testing conventions](../testing/testing-conventions.md#specs-for-the-fixture-build)).
+- **Unreleased texts.** `content-local/` at the repo root is ignored by git, ESLint, Prettier and the Docker build. Any other ignored directory inside the repo builds too, but ESLint may lint it. A build writes only to ignored places: `.next/`, `out/` and `public/content/`.
+- **Set it on the command, not in `.env`.** Next.js reads `.env` files, but the step before it, `content:images`, doesn't, so the images would come from `src/content`. `content:images` fails when an `.env` file sets it.
+- **The path** is absolute or relative to the repo root. It has to be a directory inside the repo, because Turbopack resolves nothing outside it, and can't overlap `public/content/`, `out/` or `.next/`, which a build overwrites. `resolveContentDir` (`src/lib/content/content-dir.ts`) checks this; the graph, the `@/content` alias in `next.config.ts` and `content:images` all call it.
+- **It can't be deployed.** Every page of such a build carries `<meta name="content-dir">`, and `pnpm export:content-check` stops the [deploy](../global/deploy-workflow.md#real-content-only) when it finds one.
+- **`out/` holds one build at a time.** Run `pnpm build` again before anything that needs the real content.
+
+### What a content directory needs
+
+`pnpm content:check <directory>` finds invalid documents. The static export also fails for a dynamic route without a page, and some pages need certain documents, so a directory builds only with all of these:
+
+| Needed                                                                 | Because                                                                                                  |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `site.json`                                                            | Site-wide facts ([below](#site-data-and-menus))                                                          |
+| `wissensstadt/index.mdx`                                               | The front page `/` redirects to                                                                          |
+| `index.mdx` in every area folder except `leitthema/`                   | Pages link to these landing Seiten; without one, `search:check` finds the page's breadcrumb in the index |
+| `meta.json` in `stadt/`, `rundgaenge/`, each Kapitel and each Rundgang | Required order files ([Order and numbers](#order-and-numbers))                                           |
+| The Zentrum                                                            | It has a route of its own                                                                                |
+| A Viertel, a Kapitel set in the first Viertel, and an Abschnitt        | One route each; the Themen-Hub links to Kapitel 1                                                        |
+| The Leitthema                                                          | The Themen route, the Themen-Hub and every Kapitel page                                                  |
+| A Rundgang with a Station                                              | One route each                                                                                           |
+| An Aufsatz, Dossier or Mosaik-Baustein                                 | They share one route                                                                                     |
+| A Dossier with a Dossier-Eintrag                                       | A route of its own, so a Dossier is needed in any case                                                   |
+| An Ereignis and a Person                                               | One route each                                                                                           |
+
+None of them may be a Draft. Folder names of Viertel, Themen and Rundgänge have to be ones with an [illustration](#illustrations), so the fixtures reuse real folder names with invented titles. `src/app/fixture-content.test.ts` checks the fixture directory against every dynamic route in `src/app/`, so a new dedicated route needs a fixture document too.
 
 ## Content types
 
@@ -180,9 +217,9 @@ German is the default locale: no file suffix, no URL prefix ([ADR-0001](../../ad
 - **`<Lead>` marks the lead paragraph.** It is an MDX component, not a markdown convention, and the first block of a body (Figma T06). RichText renders it upright at 24px; see the Lead role in the [Kartei design system](../design/kartei-design-system.md).
 - **Components that point to content read the graph themselves** (`ViertelTeaser`): a route can't know in advance which IDs a body references, so it can't hand them in.
 - **Images sit next to their MDX file** and are referenced relatively with `![alt](path)`, because content can't know its page URL (a Kapitel's URL isn't its folder). A missing image fails, naming the file and path. The same image used by two documents is copied into each folder, never referenced across folders: a document stays self-contained, and the few duplicate bytes are accepted (Xeniapolis import: [written pages](../xeniapolis-written-pages.md), "Bilder-Richtlinie").
-- **Images are copied, not served from `src`.** A static export has no server, so `pnpm content:images` (first step of `pnpm build`) copies published bodies' images to `public/content/`, which is generated and gitignored. A Draft's images are checked but not copied.
+- **Images are copied, not served from `src`.** A static export has no server, so `pnpm content:images` (first step of `pnpm build`) copies published bodies' images to `public/content/`, which is generated and gitignored. It empties the folder first, so no image of an earlier build is published. A Draft's images are checked but not copied.
 - **Every route renders a body as `<Body components={bodyImageComponents(id)} />`**, which points relative `img` paths at their copied location. A body rendered without it has broken images. Images are plain `<img>`: their dimensions are unknown and the export is unoptimized anyway ([Static export](../react/static-export.md)).
-- **Bodies are compiled modules.** `graph.getBody(id, locale)` imports the MDX through the `@/content` alias, the one place that import is allowed. Because it is bundler-resolved, fixture-based graph tests don't cover it; the static build does.
+- **Bodies are compiled modules.** `graph.getBody(id, locale)` imports the MDX through the `@/content` alias, the one place that import is allowed. Because it is bundler-resolved, fixture-based graph tests don't cover it; the static build does, and the specs for the [fixture build](#building-another-content-directory) check the result.
 
 ## Illustrations
 
@@ -239,11 +276,11 @@ Each restriction has its own rule name so an override for one can't switch off a
 
 ## MDX lint
 
-`eslint.config.mjs` lints `.mdx` with [`eslint-plugin-mdx`](https://github.com/mdx-js/eslint-mdx)'s flat `native` rules plus code-block linting. Frontmatter parses as YAML because `package.json`'s `remarkConfig` lists `remark-frontmatter`, which `eslint-plugin-mdx` picks up automatically. Content MDX (`src/content/**/*.mdx`) rejects `import` and `export`. `.mdx` is excluded from Prettier, whose MDX parser predates MDX 3.
+`eslint.config.mjs` lints `.mdx` with [`eslint-plugin-mdx`](https://github.com/mdx-js/eslint-mdx)'s flat `native` rules plus code-block linting. Frontmatter parses as YAML because `package.json`'s `remarkConfig` lists `remark-frontmatter`, which `eslint-plugin-mdx` picks up automatically. Content MDX (`src/content/**/*.mdx` and `e2e/__fixtures__/content/**/*.mdx`) rejects `import` and `export`. `.mdx` is excluded from Prettier, whose MDX parser predates MDX 3.
 
 ## Spell check
 
-`pnpm spellcheck` (part of `pnpm check`) runs cspell over `src/content/**/*.mdx` with `@cspell/dict-de-de` and compound words allowed. `cspell.json` ignores frontmatter ID/slug values and JSX tags and props, and its word list holds the [glossary](../glossary.md) terms and the brand's proper nouns.
+`pnpm spellcheck` (part of `pnpm check`) runs cspell over `src/content/**/*.mdx` and `e2e/__fixtures__/content/**/*.mdx` with `@cspell/dict-de-de` and compound words allowed. `cspell.json` ignores frontmatter ID/slug values and JSX tags and props, and its word list holds the [glossary](../glossary.md) terms and the brand's proper nouns.
 
 ## Pre-commit
 

@@ -1,16 +1,22 @@
 ---
 type: reference
 title: Environment variables
-description: Every environment variable, GitHub Actions variable and secret the CDK subproject, the Deploy and Destroy workflows and the local tooling read, with where each is set.
+description: Every environment variable, GitHub Actions variable and secret the build, the CDK subproject, the Deploy and Destroy workflows and the local tooling read, with where each is set.
 tags: [environment-variables, cdk, aws, github-actions, deploy, secrets]
 status: stable
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-23
 authoritative: true
 ---
 
 # Environment variables
 
-The Next.js app reads no environment variables at runtime. Everything below belongs to the CDK subproject, the workflows or local tooling.
+The Next.js app reads no environment variables at runtime, and one while it builds: `CONTENT_DIR`. Everything else below belongs to the CDK subproject, the workflows or local tooling.
+
+## Build variables
+
+| Variable      | Required | Used for                                                                                                                                                                                                             | Example                    |
+| ------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| `CONTENT_DIR` | no       | Content directory the build reads instead of `src/content` ([Content layer](../content/content-layer.md#building-another-content-directory)). Set it on the command, not in `.env`. The deploy refuses such a build. | `e2e/__fixtures__/content` |
 
 ## CDK variables
 

@@ -67,7 +67,7 @@ The export can't redirect. The CloudFront Function in `cdk/lib/url-function.ts` 
 
 ## Static files
 
-`public/` is copied into `out/` verbatim. Its `content/` subfolder is generated: `pnpm content:images` (`scripts/content-images.mts`) copies each body image from `src/content/<path>` to `public/content/<path>` before `next build`, and `.gitignore` ignores only `/public/content/`. The rest of `public/` is for hand-authored static assets. A body image's `src` is `/content/<path>` (`bodyImageComponents` in `src/mdx-components.tsx`).
+`public/` is copied into `out/` verbatim. Its `content/` subfolder is generated: `pnpm content:images` (`scripts/content-images.mts`) empties it and copies each body image from `src/content/<path>` (or the directory [`CONTENT_DIR`](../content/content-layer.md#building-another-content-directory) names) to `public/content/<path>` before `next build`, and `.gitignore` ignores only `/public/content/`. The rest of `public/` is for hand-authored static assets. A body image's `src` is `/content/<path>` (`bodyImageComponents` in `src/mdx-components.tsx`).
 
 ## Locale
 

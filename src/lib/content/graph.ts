@@ -10,6 +10,7 @@ import {
 } from './bibliothek'
 import { validateViertelTeaserReferences } from './body'
 import { buildChronikTimeline, validateChronikEintraege } from './chronik'
+import { resolveContentDir } from './content-dir'
 import { flattenSet, lookupSet } from './documents'
 import { orderDossiers, summarizeDossier } from './dossier'
 import { orderDossierEintraege } from './dossier-eintrag'
@@ -100,7 +101,8 @@ import { orderViertel, resolveHinweise, resolveZentrum } from './viertel'
 // covers every file, German or translated, at the root (issue #25) or in a
 // folder: Turbopack fails the build for a template that matches no file, which
 // one for the root alone does in a tree without a document at `/` (issue #331)
-// and one for translations alone does while none ship.
+// and one for translations alone does while none ship. next.config.ts points
+// the alias at the directory `CONTENT_DIR` names, if it is set.
 async function importBody(id: string, locale?: string) {
 	const name = documentFile(id, locale).replace(/\.mdx$/, '')
 	return (await import(`@/content/${name}.mdx`)).default
@@ -835,7 +837,8 @@ const CONFIGURED_LOCALES: readonly string[] = []
 
 let memoized: ContentGraph | undefined
 
-// The content graph of the real `src/content`, for routes and components
+// The content graph of the build's content directory, `src/content` unless
+// `CONTENT_DIR` names another (content-dir.ts), for routes and components
 // (the one place they build it, instead of each passing a path): `development`
 // follows `next dev` (see ContentGraphOptions), the locales are the
 // configured ones. A production build or `next build` memoizes it, since
@@ -843,13 +846,15 @@ let memoized: ContentGraph | undefined
 // call so an edited file shows up on the next request.
 export function contentGraph(): ContentGraph {
 	const development = process.env.NODE_ENV === 'development'
-	if (development) return buildRealGraph(development)
-	memoized ??= buildRealGraph(development)
+	if (development) return buildSiteGraph(development)
+	memoized ??= buildSiteGraph(development)
 	return memoized
 }
 
-function buildRealGraph(development: boolean): ContentGraph {
-	return buildContentGraph(path.join(process.cwd(), 'src/content'), {
+function buildSiteGraph(development: boolean): ContentGraph {
+	const repoRoot = process.cwd()
+	const contentDir = path.join(/* turbopackIgnore: true */ repoRoot, resolveContentDir(repoRoot))
+	return buildContentGraph(contentDir, {
 		development,
 		locales: CONFIGURED_LOCALES,
 	})
