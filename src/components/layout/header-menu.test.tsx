@@ -15,7 +15,7 @@ function buildFixtureGraph() {
 }
 
 function headerMenu(graph: ReturnType<typeof buildFixtureGraph>) {
-	return graph.getMenu('header')
+	return graph.getMenu('header-wissensstadt')
 }
 
 // The <a> for one Menu entry, so a test can check its aria-current without
@@ -38,6 +38,22 @@ describe('HeaderMenu', () => {
 
 		expect(linkTag(html, rundgaenge.url)).toContain('aria-current="page"')
 		expect(linkTag(html, idee.url)).not.toContain('aria-current')
+	})
+
+	it('marks the area of a nested path below a Strang prefix, and none on its front page', () => {
+		const menu = [
+			{ url: '/wissensstadt/stadt', label: 'Stadt' },
+			{ url: '/wissensstadt/themen', label: 'Themen' },
+		]
+
+		const nested = renderToStaticMarkup(
+			<HeaderMenu menu={menu} currentPath="/wissensstadt/stadt/zentrum" />,
+		)
+		const frontPage = renderToStaticMarkup(<HeaderMenu menu={menu} currentPath="/wissensstadt" />)
+
+		expect(linkTag(nested, '/wissensstadt/stadt')).toContain('aria-current="page"')
+		expect(linkTag(nested, '/wissensstadt/themen')).not.toContain('aria-current')
+		expect(frontPage).not.toContain('aria-current')
 	})
 
 	it('marks no entry current on the Startseite', () => {

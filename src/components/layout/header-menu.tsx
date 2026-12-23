@@ -21,9 +21,9 @@ interface HeaderMenuProps extends Omit<React.ComponentProps<typeof NavigationMen
 
 // The current area (issue #81): the entry whose URL is the current path, or
 // a path prefix of it, so a page nested under an area (a Station under
-// Rundgänge) still marks that area. "/" only ever matches itself, so the
-// Startseite — which isn't in this Menu anyway — can never mark one by
-// prefix.
+// Rundgänge) still marks that area. The front page of the Strang lies above its areas and
+// isn't in this Menu, so it marks none; "/" only ever matches itself, so it
+// can never mark one by prefix.
 function isCurrentMenuLink(url: string, currentPath: string): boolean {
 	return url === currentPath || (url !== '/' && currentPath.startsWith(`${url}/`))
 }
