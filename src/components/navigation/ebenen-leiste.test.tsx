@@ -13,8 +13,8 @@ const graph = buildContentGraph(path.join(fixturesDir, 'ebenen-leiste-valid'))
 
 describe('EbenenLeiste', () => {
 	it('renders the current place, the breadcrumb and the Kapitel position for a Kapitel page', () => {
-		const kapitel = graph.getKapitel('leitthema/erstes-kapitel')
-		if (!kapitel) throw new Error('fixture is missing leitthema/erstes-kapitel')
+		const kapitel = graph.getKapitel('wissensstadt/leitthema/erstes-kapitel')
+		if (!kapitel) throw new Error('fixture is missing wissensstadt/leitthema/erstes-kapitel')
 		const ort = graph.getViertel(kapitel.viertelId)
 		if (!ort) throw new Error('fixture is missing its Viertel')
 
@@ -33,14 +33,14 @@ describe('EbenenLeiste', () => {
 		expect(html).toContain('Sie sind hier')
 		expect(html.match(/bg-signal/g)).toHaveLength(1)
 		expect(html).toContain('Stadtplan')
-		expect(html).toContain('href="/stadt"')
-		expect(html).toContain('href="/stadt/erste-viertel"')
+		expect(html).toContain('href="/wissensstadt/stadt"')
+		expect(html).toContain('href="/wissensstadt/stadt/erste-viertel"')
 		expect(html).toContain('Erstes Kapitel')
 		expect(html).toContain('THEMA · KAPITEL 1 VON 2')
 	})
 
 	it('renders the Kapitel and the Abschnitt position for an Abschnitt page', () => {
-		const abschnitt = graph.getAbschnitt('leitthema/zweites-kapitel/zweiter-abschnitt')
+		const abschnitt = graph.getAbschnitt('wissensstadt/leitthema/zweites-kapitel/zweiter-abschnitt')
 		if (!abschnitt) throw new Error('fixture is missing its Abschnitt')
 		const kapitel = graph.getKapitel(abschnitt.kapitelId)
 		if (!kapitel) throw new Error('fixture is missing its Kapitel')
@@ -59,9 +59,9 @@ describe('EbenenLeiste', () => {
 		)
 
 		expect(html).toContain('Viertel 02 · Zweite')
-		expect(html).toContain('href="/stadt"')
-		expect(html).toContain('href="/stadt/zweite-viertel"')
-		expect(html).toContain('href="/stadt/zweite-viertel/kapitel-2"')
+		expect(html).toContain('href="/wissensstadt/stadt"')
+		expect(html).toContain('href="/wissensstadt/stadt/zweite-viertel"')
+		expect(html).toContain('href="/wissensstadt/stadt/zweite-viertel/kapitel-2"')
 		expect(html).toContain('Zweites Kapitel')
 		expect(html).toContain('Zweiter Abschnitt')
 		expect(html).toContain('KAPITEL 2 · 2 VON 2')

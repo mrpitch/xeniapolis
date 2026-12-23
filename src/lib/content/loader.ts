@@ -6,6 +6,7 @@ import type { z } from 'zod'
 import { extractRelativeImages, resolveBodyAssetPath } from './body'
 import { CONTENT_KINDS } from './documents'
 import {
+	AREA_FOLDER_FIELD,
 	BODY_IMAGE_FIELD,
 	ContentValidationError,
 	FRONTMATTER_FIELD,
@@ -17,11 +18,13 @@ import {
 } from './errors'
 import { splitDocument } from './frontmatter'
 import {
+	areaFolderOutsideStrang,
 	deriveId,
 	documentFile,
 	isNonSeiteMetaDir,
 	isTranslationPath,
 	kindOfPath,
+	STRAENGE,
 	translationLocale,
 } from './locations'
 import type { Meta } from './order'
@@ -255,8 +258,8 @@ export function loadMeta(contentDir: string): Map<string, Meta> {
 // An optional order file of non-Seite children (issue #182's Bibliothek
 // order, issue #184's Dossier number): the meta.json of one folder, read
 // directly by that folder's ID, or `undefined` when it doesn't exist — the
-// Bibliothek's own (`bibliothek/meta.json`) and the Dossiers' own
-// (`bibliothek/dossiers/meta.json`) are both optional, falling back to
+// Bibliothek's own (`wissensstadt/bibliothek/meta.json`) and the Dossiers' own
+// (`wissensstadt/bibliothek/dossiers/meta.json`) are both optional, falling back to
 // natural order (bibliothek.ts's orderBibliothekEintraege, dossier.ts's
 // resolveDossiers) instead of failing the build, since a content tree with
 // no curated order yet is still a valid one (every fixture that predates
@@ -275,7 +278,7 @@ export function loadOptionalOrder(
 }
 
 // A required order file of non-Seite children (issues #28, #30, #32): the
-// meta.json of one folder, read directly by that folder's ID — `stadt` for
+// meta.json of one folder, read directly by that folder's ID — `wissensstadt/stadt` for
 // the Viertel, a Kapitel's ID for its Abschnitte, a Rundgang's ID for its
 // Stationen. Required, since an explicit order is the source of a number,
 // not a natural-key fallback. `field` names the file's own error kind
@@ -378,6 +381,31 @@ export function validateBodyImages(
 	})
 }
 
+function listFolders(contentDir: string, parent: string): string[] {
+	const absolutePath = path.join(contentDir, parent)
+	if (!fs.existsSync(absolutePath)) return []
+	return fs
+		.readdirSync(absolutePath, { withFileTypes: true })
+		.filter((entry) => entry.isDirectory())
+		.map((entry) => path.posix.join(parent, entry.name))
+		.sort()
+}
+
+// Fails for an area folder of the Wissensstadt outside its Strang (issue
+// #302), naming the folder and where it belongs.
+export function validateAreaFolders(contentDir: string): void {
+	for (const folder of ['', ...STRAENGE].flatMap((parent) => listFolders(contentDir, parent))) {
+		const belongsAt = areaFolderOutsideStrang(folder)
+		if (belongsAt !== undefined) {
+			throw new ContentValidationError(
+				folder,
+				AREA_FOLDER_FIELD,
+				`an area of the Wissensstadt outside its Strang: move it to ${belongsAt}`,
+			)
+		}
+	}
+}
+
 export interface Translation {
 	// The translation file's path relative to the content directory, for
 	// error messages.
@@ -387,8 +415,8 @@ export interface Translation {
 }
 
 // Every document's sibling translation file for each configured locale
-// (issue #36, ADR-0001): idee/index.mdx's translation for locale "xx" is
-// idee/index.xx.mdx, the root Seite's is index.xx.mdx — for a document of
+// (issue #36, ADR-0001): wissensstadt/idee/index.mdx's translation for locale "xx" is
+// wissensstadt/idee/index.xx.mdx, the root Seite's is index.xx.mdx — for a document of
 // any type. Keyed by locale, then by the document's ID; a locale without a
 // translation for a document has no entry, and the fallback to the German
 // document is translation.ts's job. A translation file is validated with its

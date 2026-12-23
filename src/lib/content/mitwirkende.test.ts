@@ -5,11 +5,11 @@ import type { Person } from './types'
 
 function person(title: string): Person {
 	return {
-		id: `mitwirkende/${title}`,
+		id: `wissensstadt/mitwirkende/${title}`,
 		title,
 		gruppe: 'team',
 		aufgabe: 'A',
-		url: `/mitwirkende/${title}`,
+		url: `/wissensstadt/mitwirkende/${title}`,
 	} as Person
 }
 

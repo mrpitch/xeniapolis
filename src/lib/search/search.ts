@@ -11,8 +11,8 @@ import type { SearchHit, SearchPage, SearchResponse, SearchSubResult } from './t
 // Figma T18 · Suche · Treffer: "5 per page, Mehr anzeigen".
 const PAGE_SIZE = 5
 
-// Pagefind's `url` is the exported file path (`/bibliothek/seite.html`,
-// `/bibliothek/seite.html#anchor`); the site's own routes have no `.html`.
+// Pagefind's `url` is the exported file path (`/wissensstadt/bibliothek/seite.html`,
+// `/wissensstadt/bibliothek/seite.html#anchor`); the site's own routes have no `.html`.
 function toSiteUrl(pagefindUrl: string): string {
 	return pagefindUrl.replace(/\.html(?=#|$)/, '')
 }

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { placeOf } from './place'
 import type { ContentDocument, Dossier, Kapitel, Viertel } from './types'
 
-const maerkte = { id: 'stadt/maerkte', title: 'Märkte' } as Viertel
+const maerkte = { id: 'wissensstadt/stadt/maerkte', title: 'Märkte' } as Viertel
 const kapitel = { id: 'k', viertelId: maerkte.id } as Kapitel
 const dossier = { id: 'd', viertelId: maerkte.id } as Dossier
 const loseDossier = { id: 'd2' } as Dossier

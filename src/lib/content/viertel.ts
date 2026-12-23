@@ -9,7 +9,7 @@ import { resolveAnyReference } from './references'
 import type { Hinweis, Viertel, Visibility, Zentrum } from './types'
 import { pathUrl } from './urls'
 
-// A Viertel's number is its 1-based position in stadt/meta.json (issue #28),
+// A Viertel's number is its 1-based position in wissensstadt/stadt/meta.json (issue #28),
 // and never comes from frontmatter. The order is reconciled strictly against
 // every Viertel document, Drafts included; only then are Drafts left out
 // (issue #33), so the numbers of the published Viertel run 1..n without

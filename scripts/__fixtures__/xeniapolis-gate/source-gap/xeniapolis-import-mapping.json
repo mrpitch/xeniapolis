@@ -5,7 +5,7 @@
 			"source": "/q/beispiel.html",
 			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/beispiel.mdx",
-			"target": { "kind": "seite", "id": "beispiel" },
+			"target": { "kind": "seite", "id": "wissensstadt/beispiel" },
 			"viertel": null,
 			"note": "Seite.",
 			"unclear": null

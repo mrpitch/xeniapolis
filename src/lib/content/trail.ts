@@ -60,8 +60,8 @@ function ortsleisteThemenOrder(set: ContentSet): ContentSet['thema'] {
 //
 // Previous/next walk a sequence per type: Seiten their Navigation siblings
 // within their Strang, a front page excluded;
-// Viertel their stadt/meta.json number order; Rundgänge their own
-// rundgaenge/meta.json order (issue #116); Kapitel all Kapitel in number
+// Viertel their wissensstadt/stadt/meta.json number order; Rundgänge their own
+// wissensstadt/rundgaenge/meta.json order (issue #116); Kapitel all Kapitel in number
 // order; Abschnitte every Abschnitt in Kapitel number order, crossing from
 // the last of one Kapitel to the first of the next; Stationen only their own
 // Rundgang's; Themen their own Ortsleiste order (issue #124, above);
@@ -71,7 +71,7 @@ function ortsleisteThemenOrder(set: ContentSet): ContentSet['thema'] {
 // the natural, alphabetical-by-path order `loadDocuments` reads them in —
 // an Aufsatz carries no `number` of its own to sort by (issue #183's own
 // "← Vorheriger Aufsatz"/"Nächster Aufsatz →" buttons walk this). Dossiers
-// walk their resolved `number` order (bibliothek/dossiers/meta.json, issue
+// walk their resolved `number` order (wissensstadt/bibliothek/dossiers/meta.json, issue
 // #184) — the Ortsleiste's "Xenia in Telepolis ’95 →" button on a Dossier
 // page walks this. Dossier-Einträge only their own Dossier's, the same split
 // Stationen make for their own Rundgang (issue #230). The Zentrum and every
@@ -115,7 +115,7 @@ export function buildTrail(
 	}
 
 	// Walks up through hidden or folder-only ancestors (a Draft Seite, the
-	// bibliothek/aufsaetze folder) to the next published document, and ends at
+	// wissensstadt/bibliothek/aufsaetze folder) to the next published document, and ends at
 	// the front page, which every trail starts with.
 	function trailFor(id: string | undefined, frontPage: NavigationLink): NavigationLink[] {
 		if (id === undefined || id === frontPage.id) return [frontPage]

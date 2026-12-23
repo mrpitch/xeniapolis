@@ -1,12 +1,15 @@
 import type { ReadingStorage } from './types'
 
-// One key, versioned (issue #193): a stored entry whose version doesn't
-// match is discarded rather than migrated, since there is nothing yet to
-// migrate from. Bump this if the stored shape ever changes. Exported so the
-// first-paint script (issue #195) reads through these instead of copying
-// them.
+// One key, versioned (issue #193): a stored entry with an unknown version is
+// discarded. Bump VERSION if the stored shape or the page IDs in it ever
+// change. Exported so the first-paint script (issue #195) reads through these
+// instead of copying them.
 export const STORAGE_KEY = 'xenia:reading-state'
-export const VERSION = 1
+export const VERSION = 2
+
+// Entries of this version hold IDs without a Strang (issue #302). The
+// first-paint script rewrites them to VERSION before any module reads them.
+export const VERSION_BEFORE_STRAENGE = 1
 
 interface StoredState {
 	readonly version: number
@@ -14,7 +17,8 @@ interface StoredState {
 }
 
 // The first-paint script (first-paint.ts, issue #195) mirrors this shape
-// check by hand, since it can't import it — keep the two in sync.
+// check by hand, since it can't import it — keep the two in sync. It alone
+// also accepts VERSION_BEFORE_STRAENGE, to rewrite such an entry.
 function isStoredState(value: unknown): value is StoredState {
 	if (typeof value !== 'object' || value === null) return false
 	const candidate = value as Partial<StoredState>

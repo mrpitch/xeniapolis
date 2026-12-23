@@ -49,7 +49,7 @@ describe('content-graph boundaries', () => {
 
 	it('fails a dynamic import of src/content outside the module, literal or templated', async () => {
 		const literal = await ruleIdsFor(
-			`const x = import('@/content/stadt/zentrum/index.mdx')\nconsole.log(x)\n`,
+			`const x = import('@/content/wissensstadt/stadt/zentrum/index.mdx')\nconsole.log(x)\n`,
 			'src/app/foo.ts',
 		)
 		const templated = await ruleIdsFor(
@@ -62,7 +62,7 @@ describe('content-graph boundaries', () => {
 
 	it('passes a dynamic import of src/content inside the module', async () => {
 		const ruleIds = await ruleIdsFor(
-			`const x = import('@/content/stadt/zentrum/index.mdx')\nconsole.log(x)\n`,
+			`const x = import('@/content/wissensstadt/stadt/zentrum/index.mdx')\nconsole.log(x)\n`,
 			'src/lib/content/foo.ts',
 		)
 		expect(ruleIds).not.toContain('restrictions/content-dynamic-imports')
@@ -135,20 +135,39 @@ describe('content-graph boundaries', () => {
 
 	it('fails a literal ADR-0003 URL outside the module, string or template', async () => {
 		const string = await ruleIdsFor(
-			`const url = '/stadt/annaeherung'\nconsole.log(url)\n`,
+			`const url = '/wissensstadt/stadt/annaeherung'\nconsole.log(url)\n`,
 			'src/app/foo.ts',
 		)
 		const template = await ruleIdsFor(
-			"const id = 'a'\nconst url = `/themen/${id}`\nconsole.log(url)\n",
+			"const id = 'a'\nconst url = `/wissensstadt/themen/${id}`\nconsole.log(url)\n",
 			'src/app/foo.ts',
 		)
 		expect(string).toContain('restrictions/content-url-literals')
 		expect(template).toContain('restrictions/content-url-literals')
 	})
 
+	it.each([
+		'/wissensstadt/leitthema/x',
+		'/wissensstadt/rundgaenge/x',
+		'/wissensstadt/bibliothek/x',
+		'/wissensstadt/chronik/x',
+		'/wissensstadt/mitwirkende/x',
+	])('fails a literal address below any area of the Wissensstadt: %s', async (url) => {
+		const ruleIds = await ruleIdsFor(`const url = '${url}'\nconsole.log(url)\n`, 'src/app/foo.ts')
+		expect(ruleIds).toContain('restrictions/content-url-literals')
+	})
+
+	it('passes a literal in another top folder, and an ID', async () => {
+		const ruleIds = await ruleIdsFor(
+			`console.log('/wissensstadt-archiv/a/b', 'wissensstadt/stadt/a')\n`,
+			'src/app/foo.ts',
+		)
+		expect(ruleIds).not.toContain('restrictions/content-url-literals')
+	})
+
 	it('passes the same literal inside the module, e.g. a test assertion', async () => {
 		const ruleIds = await ruleIdsFor(
-			`const url = '/stadt/zentrum'\nconsole.log(url)\n`,
+			`const url = '/wissensstadt/stadt/zentrum'\nconsole.log(url)\n`,
 			'src/lib/content/foo.test.ts',
 		)
 		expect(ruleIds).not.toContain('restrictions/content-url-literals')
@@ -156,7 +175,7 @@ describe('content-graph boundaries', () => {
 
 	it("passes a route's literal type, Next's own PageProps shape rather than a hand-written URL", async () => {
 		const ruleIds = await ruleIdsFor(
-			`function f(x: '/stadt/[viertel]') { return x }\nconsole.log(f)\n`,
+			`function f(x: '/wissensstadt/stadt/[viertel]') { return x }\nconsole.log(f)\n`,
 			'src/app/foo.ts',
 		)
 		expect(ruleIds).not.toContain('restrictions/content-url-literals')
@@ -168,7 +187,7 @@ describe('content-graph boundaries', () => {
 			'src/app/foo.tsx',
 		)
 		const nested = await ruleIdsFor(
-			`const el = <a href="/stadt/annaeherung">x</a>\nconsole.log(el)\n`,
+			`const el = <a href="/wissensstadt/stadt/annaeherung">x</a>\nconsole.log(el)\n`,
 			'src/app/foo.tsx',
 		)
 		expect(root).toContain('restrictions/content-url-literals')

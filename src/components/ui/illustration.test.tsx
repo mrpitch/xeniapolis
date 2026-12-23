@@ -26,7 +26,9 @@ describe('Illustration registry', () => {
 	})
 
 	it('finds the drawing of a place whatever folder its area sits in', () => {
-		const html = renderToStaticMarkup(<Illustration id="stadt/kontexte" label="Kontexte" />)
+		const html = renderToStaticMarkup(
+			<Illustration id="wissensstadt/stadt/kontexte" label="Kontexte" />,
+		)
 
 		expect(
 			renderToStaticMarkup(<Illustration id="wissensstadt/stadt/kontexte" label="Kontexte" />),
@@ -43,7 +45,9 @@ describe('Illustration registry', () => {
 
 	it('throws naming the ID when nothing is registered for it', () => {
 		expect(() =>
-			renderToStaticMarkup(<Illustration id="stadt/nichtvorhanden" label="Nichtvorhanden" />),
-		).toThrow(/stadt\/nichtvorhanden/)
+			renderToStaticMarkup(
+				<Illustration id="wissensstadt/stadt/nichtvorhanden" label="Nichtvorhanden" />,
+			),
+		).toThrow(/wissensstadt\/stadt\/nichtvorhanden/)
 	})
 })

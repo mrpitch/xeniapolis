@@ -50,7 +50,7 @@ describe('ZentrumDetail', () => {
 
 	it('shows a Schauen card for Station 0 and a Lesen card linking "Einführung" to the Leitthema', async () => {
 		if (!graph.zentrum) throw new Error('fixture missing the Zentrum')
-		const station = graph.getStation('rundgaenge/rundgang-a/station-zentrum')
+		const station = graph.getStation('wissensstadt/rundgaenge/rundgang-a/station-zentrum')
 		const html = renderToStaticMarkup(await ZentrumDetail({ zentrum: graph.zentrum }))
 
 		expect(html).toContain(`href="${station?.url}"`)

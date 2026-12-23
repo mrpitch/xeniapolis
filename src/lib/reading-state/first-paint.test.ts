@@ -1,10 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { createFakeStorage } from './fake-storage'
 import { firstPaintScript } from './first-paint'
-import { STORAGE_KEY, VERSION } from './store'
-import { recordVisit } from './visits'
+import { STORAGE_KEY, VERSION, VERSION_BEFORE_STRAENGE } from './store'
+import { isGelesen, recordVisit, visitedAt } from './visits'
 
-const AREAS = { rundgaenge: 'rundgaenge', leitthema: 'leitthema' }
+const AREAS = {
+	start: 'wissensstadt',
+	rundgaenge: 'wissensstadt/rundgaenge',
+	leitthema: 'wissensstadt/leitthema',
+}
 
 // The script ships as literal text, so these run it the same way the
 // browser does: as a standalone function body against stubbed globals.
@@ -12,8 +17,9 @@ function runScript(
 	getItem: (key: string) => string | null,
 	setAttribute: (name: string, value: string) => void,
 	areas = AREAS,
+	setItem: (key: string, value: string) => void = () => {},
 ) {
-	vi.stubGlobal('localStorage', { getItem })
+	vi.stubGlobal('localStorage', { getItem, setItem })
 	vi.stubGlobal('document', { documentElement: { setAttribute } })
 	new Function(firstPaintScript(areas))()
 }
@@ -35,7 +41,7 @@ describe('firstPaintScript', () => {
 			getItem: (key: string) => stored.get(key) ?? null,
 			setItem: (key: string, value: string) => stored.set(key, value),
 		}
-		recordVisit(storage, 'rundgaenge/besuch-im-zentrum/am-zentrum')
+		recordVisit(storage, 'wissensstadt/rundgaenge/besuch-im-zentrum/am-zentrum')
 
 		const setAttribute = vi.fn()
 		runScript(storage.getItem, setAttribute)
@@ -47,7 +53,7 @@ describe('firstPaintScript', () => {
 	it('sets data-returning for a Themen-Weg Kapitel visit', () => {
 		const raw = JSON.stringify({
 			version: VERSION,
-			visits: { 'leitthema/einstimmung-zur-zukunftsgestaltung': 1 },
+			visits: { 'wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung': 1 },
 		})
 
 		const setAttribute = vi.fn()
@@ -60,12 +66,13 @@ describe('firstPaintScript', () => {
 		['oben/rundgaenge/besuch/station', 1],
 		['oben/leitthema/kapitel', 1],
 		['oben/leitthema/kapitel/abschnitt', 0],
-		['rundgaenge/besuch/station', 0],
+		['wissensstadt/rundgaenge/besuch/station', 0],
 	])('follows the areas it is given (%s)', (id, times) => {
 		const raw = JSON.stringify({ version: VERSION, visits: { [id]: 1 } })
 
 		const setAttribute = vi.fn()
 		runScript(() => raw, setAttribute, {
+			start: 'oben',
 			rundgaenge: 'oben/rundgaenge',
 			leitthema: 'oben/leitthema',
 		})
@@ -74,10 +81,10 @@ describe('firstPaintScript', () => {
 	})
 
 	it.each([
-		'stadt/annaeherung',
-		'leitthema/einstimmung-zur-zukunftsgestaltung/abschnitt',
-		'themen/ort',
-		'rundgaenge/besuch',
+		'wissensstadt/stadt/annaeherung',
+		'wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung/abschnitt',
+		'wissensstadt/themen/ort',
+		'wissensstadt/rundgaenge/besuch',
 	])('leaves Erstbesuch for a stored visit that cannot give Wiederkehr content (%s)', (id) => {
 		const raw = JSON.stringify({ version: VERSION, visits: { [id]: 1 } })
 
@@ -85,6 +92,48 @@ describe('firstPaintScript', () => {
 		runScript(() => raw, setAttribute)
 
 		expect(setAttribute).not.toHaveBeenCalled()
+	})
+
+	describe('with an entry stored before the Stränge', () => {
+		const STATION = 'rundgaenge/besuch-im-zentrum/am-zentrum'
+
+		function runWithOldEntry(visits: Record<string, number>) {
+			const storage = createFakeStorage({
+				[STORAGE_KEY]: JSON.stringify({ version: VERSION_BEFORE_STRAENGE, visits }),
+			})
+			const setItem = vi.fn(storage.setItem.bind(storage))
+			const setAttribute = vi.fn()
+			function run() {
+				runScript((key) => storage.getItem(key), setAttribute, AREAS, setItem)
+			}
+			run()
+			return { storage, setItem, setAttribute, run }
+		}
+
+		it('keeps every visit with its time, under the ID the page has now', () => {
+			const { storage } = runWithOldEntry({ [STATION]: 1, 'stadt/annaeherung': 2 })
+
+			expect(visitedAt(storage, `wissensstadt/${STATION}`)).toBe(1)
+			expect(visitedAt(storage, 'wissensstadt/stadt/annaeherung')).toBe(2)
+			expect(isGelesen(storage, STATION)).toBe(false)
+		})
+
+		it('sets data-returning on that same load', () => {
+			expect(runWithOldEntry({ [STATION]: 1 }).setAttribute).toHaveBeenCalledWith(
+				'data-returning',
+				'',
+			)
+			expect(runWithOldEntry({ 'stadt/annaeherung': 1 }).setAttribute).not.toHaveBeenCalled()
+		})
+
+		it('rewrites it once: the next load leaves the entry alone', () => {
+			const { storage, setItem, run } = runWithOldEntry({ [STATION]: 1 })
+			const rewritten = storage.getItem(STORAGE_KEY)
+			run()
+
+			expect(setItem).toHaveBeenCalledTimes(1)
+			expect(storage.getItem(STORAGE_KEY)).toBe(rewritten)
+		})
 	})
 
 	it('leaves Erstbesuch when storage is empty', () => {
@@ -95,7 +144,10 @@ describe('firstPaintScript', () => {
 	})
 
 	it('leaves Erstbesuch for a stored entry with an unknown version', () => {
-		const raw = JSON.stringify({ version: VERSION + 1, visits: { 'stadt/annaeherung': 1 } })
+		const raw = JSON.stringify({
+			version: VERSION + 1,
+			visits: { 'wissensstadt/stadt/annaeherung': 1 },
+		})
 
 		const setAttribute = vi.fn()
 		runScript(() => raw, setAttribute)
@@ -115,7 +167,10 @@ describe('firstPaintScript', () => {
 	it('leaves Erstbesuch when no visit time is a finite number, matching readVisits', () => {
 		const raw = JSON.stringify({
 			version: VERSION,
-			visits: { 'stadt/annaeherung': 'not a time', 'stadt/kontexte': Infinity },
+			visits: {
+				'wissensstadt/stadt/annaeherung': 'not a time',
+				'wissensstadt/stadt/kontexte': Infinity,
+			},
 		})
 
 		const setAttribute = vi.fn()

@@ -52,14 +52,15 @@ function relativeDir(relativePath: string): string {
 }
 
 // The top folder of each Strang (ADR-0007), which is also its name in code.
-export const STRAENGE = ['wissensstadt', 'atelier-fuer-innovationen'] as const
+const WISSENSSTADT = 'wissensstadt'
+export const STRAENGE = [WISSENSSTADT, 'atelier-fuer-innovationen'] as const
 
 export type Strang = (typeof STRAENGE)[number]
 export type StrangOrShared = Strang | 'shared'
 
 // The Strang whose top folder holds the root Seite in a tree without a document
 // at `/`, and whose header shared pages and the 404 page show.
-export const ROOT_STRANG: Strang = 'wissensstadt'
+export const ROOT_STRANG: Strang = WISSENSSTADT
 
 // The Strang a document belongs to, by the top folder of its ID; a document in
 // neither folder is shared. Everything outside src/lib/content/ asks
@@ -76,29 +77,36 @@ export function canBeRoot(id: string): boolean {
 
 // Where each area of the Wissensstadt lives: the one place that knows its
 // folder. An area's folder is also the ID of its landing Seite (ADR-0003: a
-// Seite's URL is its folder path); `start` is the Startseite, the folder every
-// other area sits in, and `leitthema`, the Kapitel's, has no landing Seite.
+// Seite's URL is its folder path); `start` is the Startseite, the Strang's own
+// folder with every other area in it, and `leitthema`, the Kapitel's, has no
+// landing Seite.
 // The location rules below, the URL rules (urls.ts) and the Sitemap are built
 // from this map, and everything outside src/lib/content/ reads it
 // as `graph.areaIds`.
-const START_ID: string = ''
-
-function inStart(folder: string): string {
-	return START_ID === '' ? folder : `${START_ID}/${folder}`
-}
-
 export const AREA_IDS = {
-	start: START_ID,
-	stadt: inStart('stadt'),
-	leitthema: inStart('leitthema'),
-	themen: inStart('themen'),
-	rundgaenge: inStart('rundgaenge'),
-	bibliothek: inStart('bibliothek'),
-	chronik: inStart('chronik'),
-	mitwirkende: inStart('mitwirkende'),
+	start: WISSENSSTADT,
+	stadt: `${WISSENSSTADT}/stadt`,
+	leitthema: `${WISSENSSTADT}/leitthema`,
+	themen: `${WISSENSSTADT}/themen`,
+	rundgaenge: `${WISSENSSTADT}/rundgaenge`,
+	bibliothek: `${WISSENSSTADT}/bibliothek`,
+	chronik: `${WISSENSSTADT}/chronik`,
+	mitwirkende: `${WISSENSSTADT}/mitwirkende`,
 } as const
 
 export type Area = keyof typeof AREA_IDS
+
+// Where an area folder of the Wissensstadt belongs when `folder` is one outside
+// its Strang: at the top of the content directory, or directly in another
+// Strang. No location rule covers its documents there, so they would all turn
+// into Seiten.
+export function areaFolderOutsideStrang(folder: string): string | undefined {
+	const parent = parentId(folder)
+	const isInOtherStrang = STRAENGE.some((strang) => strang !== WISSENSSTADT && strang === parent)
+	if (parent !== '' && !isInOtherStrang) return undefined
+	const areaId = `${WISSENSSTADT}/${folder.split('/').at(-1)}`
+	return Object.values(AREA_IDS).find((id) => id === areaId)
+}
 
 // The directories exactly `depth` levels below a folder, the last segment
 // captured.
@@ -106,15 +114,15 @@ function below(folder: string, depth: 1 | 2 = 1): RegExp {
 	return new RegExp(`^${folder}/${'[^/]+/'.repeat(depth - 1)}([^/]+)$`)
 }
 
-// Stadt area (ADR-0003): a document directly inside src/content/stadt/<slug>/
-// is the Zentrum if slug is "zentrum", a Viertel otherwise. stadt/index.mdx
+// Stadt area (ADR-0003): a document directly inside src/content/wissensstadt/stadt/<slug>/
+// is the Zentrum if slug is "zentrum", a Viertel otherwise. wissensstadt/stadt/index.mdx
 // itself (no further segment) is a plain Seite, the Stadt area's landing
 // page.
 const ZENTRUM_SLUG = 'zentrum'
 export const ZENTRUM_ID = `${AREA_IDS.stadt}/${ZENTRUM_SLUG}`
 const STADT_CHILD_PATTERN = below(AREA_IDS.stadt)
 
-// Aufsatz (issue #29): directly inside src/content/bibliothek/aufsaetze/<slug>/.
+// Aufsatz (issue #29): directly inside src/content/wissensstadt/bibliothek/aufsaetze/<slug>/.
 // Dossier and Mosaik-Baustein (issue #190) sit the same way, in their own
 // Bibliothek subfolder — a location detail only, since their URL rule
 // (ADR-0005) drops the subfolder and uses the Bibliothek area plus their own
@@ -135,31 +143,31 @@ const MOSAIK_BAUSTEIN_CHILD_PATTERN = below(BIBLIOTHEK_MOSAIK_DIR)
 
 // Kapitel and Abschnitt (issue #30): a Kapitel belongs to the Leitthema, not
 // to the Viertel it's set in, so it sits directly inside
-// src/content/leitthema/<slug>/. An Abschnitt sits one level deeper, inside
+// src/content/wissensstadt/leitthema/<slug>/. An Abschnitt sits one level deeper, inside
 // its Kapitel's own folder.
 const KAPITEL_CHILD_PATTERN = below(AREA_IDS.leitthema)
 const ABSCHNITT_CHILD_PATTERN = below(AREA_IDS.leitthema, 2)
 
 // Rundgang and Station (issue #32): the same shape as Kapitel/Abschnitt,
-// under src/content/rundgaenge/.
+// under src/content/wissensstadt/rundgaenge/.
 const RUNDGANG_CHILD_PATTERN = below(AREA_IDS.rundgaenge)
 const STATION_CHILD_PATTERN = below(AREA_IDS.rundgaenge, 2)
 
 // Thema and Themen-Ort (issue #31): both kinds sit directly inside
-// src/content/themen/<slug>/, at the same level. Which kind a document is
+// src/content/wissensstadt/themen/<slug>/, at the same level. Which kind a document is
 // comes from whether its frontmatter carries a Kapitel reference, not from a
 // further location rule.
 const THEMA_CHILD_PATTERN = below(AREA_IDS.themen)
 
-// Ereignis (issue #190): directly inside src/content/chronik/<slug>/. The
-// Chronik area's own landing Seite is chronik/index.mdx, with no further
-// segment, so it falls through to 'seite' below, the same way stadt/index.mdx
+// Ereignis (issue #190): directly inside src/content/wissensstadt/chronik/<slug>/. The
+// Chronik area's own landing Seite is wissensstadt/chronik/index.mdx, with no further
+// segment, so it falls through to 'seite' below, the same way wissensstadt/stadt/index.mdx
 // does for the Stadt area.
 const EREIGNIS_CHILD_PATTERN = below(AREA_IDS.chronik)
 
-// Person: directly inside src/content/mitwirkende/<slug>/. The Mitwirkende
-// credits Seite is mitwirkende/index.mdx, with no further segment, so it
-// falls through to 'seite' below, the same way chronik/index.mdx does.
+// Person: directly inside src/content/wissensstadt/mitwirkende/<slug>/. The Mitwirkende
+// credits Seite is wissensstadt/mitwirkende/index.mdx, with no further segment, so it
+// falls through to 'seite' below, the same way wissensstadt/chronik/index.mdx does.
 const PERSON_CHILD_PATTERN = below(AREA_IDS.mitwirkende)
 
 // The content type a (non-translation) file under src/content belongs to.
@@ -182,12 +190,12 @@ export function kindOfPath(relativePath: string): ContentKind {
 }
 
 // A meta.json in one of these folders orders non-Seite children — the
-// Viertel (stadt/meta.json), the Rundgänge (rundgaenge/meta.json, issue
+// Viertel (wissensstadt/stadt/meta.json), the Rundgänge (wissensstadt/rundgaenge/meta.json, issue
 // #116), the Bibliothek's Aufsätze, Dossiers and Mosaik-Bausteine together
-// (bibliothek/meta.json, issue #182, optional: loader.ts's loadOptionalOrder
+// (wissensstadt/bibliothek/meta.json, issue #182, optional: loader.ts's loadOptionalOrder
 // falls back to natural order when it's absent), the Dossiers' own number
-// (bibliothek/dossiers/meta.json, issue #184, same optional fallback), the
-// Mosaik-Bausteine's own number (bibliothek/mosaik-bausteine/meta.json, issue
+// (wissensstadt/bibliothek/dossiers/meta.json, issue #184, same optional fallback), the
+// Mosaik-Bausteine's own number (wissensstadt/bibliothek/mosaik-bausteine/meta.json, issue
 // #185, same optional fallback), a Kapitel's Abschnitte, a Rundgang's
 // Stationen and a Dossier's own Dossier-Einträge (issue #230, the same
 // optional fallback its own number gets) — and is read by its own
@@ -208,8 +216,8 @@ export function isNonSeiteMetaDir(relativeMetaPath: string): boolean {
 	)
 }
 
-// A document's translation file (issue #36), e.g. idee/index.mdx's sibling
-// idee/index.xx.mdx for locale "xx" — excluded from the standalone-document
+// A document's translation file (issue #36), e.g. wissensstadt/idee/index.mdx's sibling
+// wissensstadt/idee/index.xx.mdx for locale "xx" — excluded from the standalone-document
 // listing by shape, so it's never mistaken for a separate document by any
 // type's location rule, configured locale or not.
 const TRANSLATION_FILE_PATTERN = /\.([a-z]{2,3})\.mdx$/
@@ -219,7 +227,7 @@ export function isTranslationPath(relativePath: string): boolean {
 }
 
 // The locale suffix of a translation file's path, e.g. "xx" for
-// idee/index.xx.mdx.
+// wissensstadt/idee/index.xx.mdx.
 export function translationLocale(relativePath: string): string | undefined {
 	return TRANSLATION_FILE_PATTERN.exec(relativePath)?.[1]
 }

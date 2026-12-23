@@ -27,7 +27,7 @@ async function render(rundgangId: string) {
 
 describe('RundgangDetail', () => {
 	it('renders a Stopp for a Station at an Ort, its Thema and its next Rundgang in "Nach dem Rundgang"', async () => {
-		const html = await render('rundgaenge/besuch-im-zentrum')
+		const html = await render('wissensstadt/rundgaenge/besuch-im-zentrum')
 
 		expect(html).toContain('data-slot="rundgang-detail"')
 		expect(html).toContain('data-slot="bild-hero"')
@@ -41,7 +41,7 @@ describe('RundgangDetail', () => {
 	})
 
 	it('renders a Routen-Stopp for a Station without an Ort, and omits the next Rundgang and the Thema when unset', async () => {
-		const html = await render('rundgaenge/erste-annaeherung')
+		const html = await render('wissensstadt/rundgaenge/erste-annaeherung')
 
 		expect(html.match(/data-slot="routen-stopp"/g)).toHaveLength(1)
 		expect(html).not.toContain('data-slot="stopp"')
@@ -50,8 +50,8 @@ describe('RundgangDetail', () => {
 	})
 
 	it('still shows "Nach dem Rundgang" with only the Bibliothek link on the last Rundgang with no Thema', async () => {
-		const html = await render('rundgaenge/erste-annaeherung')
-		const bibliothek = graph.getSeite('bibliothek')
+		const html = await render('wissensstadt/rundgaenge/erste-annaeherung')
+		const bibliothek = graph.getSeite('wissensstadt/bibliothek')
 		if (!bibliothek) throw new Error('fixture missing bibliothek')
 		const section = html.slice(html.indexOf('data-slot="nach-dem-rundgang-section"'))
 
@@ -62,27 +62,27 @@ describe('RundgangDetail', () => {
 	})
 
 	it("links the Bibliothek item to the graph's Bibliothek URL on every Rundgang", async () => {
-		const bibliothek = graph.getSeite('bibliothek')
+		const bibliothek = graph.getSeite('wissensstadt/bibliothek')
 		if (!bibliothek) throw new Error('fixture missing bibliothek')
 
-		const html = await render('rundgaenge/besuch-im-zentrum')
+		const html = await render('wissensstadt/rundgaenge/besuch-im-zentrum')
 
 		expect(html).toContain(`href="${bibliothek.url}"`)
 	})
 
 	it('links the "Rundgang starten" action to the first Station', async () => {
-		const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
-		if (!rundgang) throw new Error('fixture missing rundgaenge/besuch-im-zentrum')
+		const rundgang = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
+		if (!rundgang) throw new Error('fixture missing wissensstadt/rundgaenge/besuch-im-zentrum')
 		const [firstStation] = graph.getStationenByRundgang(rundgang.id)
 		if (!firstStation) throw new Error('fixture missing a Station')
 
-		const html = await render('rundgaenge/besuch-im-zentrum')
+		const html = await render('wissensstadt/rundgaenge/besuch-im-zentrum')
 
 		expect(html).toContain(`href="${firstStation.url}"`)
 	})
 
 	it('shows each Station\'s two-digit number and reading time in "Stationen im Detail"', async () => {
-		const html = await render('rundgaenge/besuch-im-zentrum')
+		const html = await render('wissensstadt/rundgaenge/besuch-im-zentrum')
 		const section = html.slice(html.indexOf('data-slot="stationen-section"'))
 
 		expect(section).toContain('>00<')

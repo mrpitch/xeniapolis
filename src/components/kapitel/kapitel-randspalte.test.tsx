@@ -19,7 +19,7 @@ function renderFor(viertelId: string) {
 
 describe('KapitelRandspalte', () => {
 	it('renders the Gangart-Box and "Im Viertel außerdem" for a Viertel that has both', () => {
-		const html = renderFor('stadt/mit-rundgang')
+		const html = renderFor('wissensstadt/stadt/mit-rundgang')
 
 		expect(html).toContain('data-slot="gangart-box"')
 		expect(html).toContain('IM VIERTEL AUSSERDEM')
@@ -28,7 +28,7 @@ describe('KapitelRandspalte', () => {
 	it('drops the Gangart-Box when the Viertel has no Station in a Schauen Rundgang, independent of its Aufsätze', () => {
 		// ohne-rundgang has an Aufsatz but no Station, so this proves the
 		// Gangart-Box's own drop-out rule, not the Aufsätze section's.
-		const html = renderFor('stadt/ohne-rundgang')
+		const html = renderFor('wissensstadt/stadt/ohne-rundgang')
 
 		expect(html).not.toContain('data-slot="gangart-box"')
 		expect(html).toContain('IM VIERTEL AUSSERDEM')
@@ -38,7 +38,7 @@ describe('KapitelRandspalte', () => {
 	it('leaves out "Im Viertel außerdem" when the Viertel has no Aufsätze, independent of its Station', () => {
 		// ohne-aufsatz has a Station but no Aufsatz, so this proves the
 		// Aufsätze section's own drop-out rule, not the Gangart-Box's.
-		const html = renderFor('stadt/ohne-aufsatz')
+		const html = renderFor('wissensstadt/stadt/ohne-aufsatz')
 
 		expect(html).toContain('data-slot="gangart-box"')
 		expect(html).not.toContain('IM VIERTEL AUSSERDEM')

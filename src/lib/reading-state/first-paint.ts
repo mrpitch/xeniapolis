@@ -1,33 +1,41 @@
-import { STORAGE_KEY, VERSION } from './store'
+import { STORAGE_KEY, VERSION, VERSION_BEFORE_STRAENGE } from './store'
 
-// The folders of the two areas whose pages can give a Lesezeichen.
+// The Wissensstadt's own folder and those of the two areas whose pages can
+// give a Lesezeichen.
 interface FirstPaintAreas {
+	readonly start: string
 	readonly rundgaenge: string
 	readonly leitthema: string
 }
 
 // Runs as a blocking inline script in the root layout's <head> (issue #195):
 // sets data-returning on <html> before first paint when a stored visit could
-// give T01 Wiederkehr content, so CSS alone can show Erstbesuch or Wiederkehr with no client
-// render and no flash. Ships as literal <script> text, not a module import,
-// so it is serialised with Function.prototype.toString (next-themes does
-// the same for its own no-flash script) rather than written out by hand —
-// it must stay self-contained, since toString() captures only its own
-// source, never this module's closure. That also means it can't call
-// store.ts's isStoredState/readVisits, so it mirrors their shape check
-// (version match, finite-number visit time) by hand; keep the two in sync if
-// the stored shape ever changes.
+// give T01 Wiederkehr content, so CSS alone can show Erstbesuch or Wiederkehr
+// with no client render and no flash. Ships as literal <script> text, not a
+// module import, so it is serialised with Function.prototype.toString
+// (next-themes does the same for its own no-flash script) rather than written
+// out by hand — it must stay self-contained, since toString() captures only its
+// own source, never this module's closure. That also means it can't call
+// store.ts's isStoredState/readVisits, so it mirrors their shape check (version
+// match, finite-number visit time) by hand; keep the two in sync if the stored
+// shape ever changes. The one difference is the older version below, which only
+// this script accepts.
 //
 // It can't import the content graph either, so "a visit that gives Wiederkehr
 // content" is decided from the page id's shape alone: a Rundgang Station is two
 // levels below the Rundgänge's folder, a Themen-Weg Kapitel one level below the
 // Leitthema's (an Abschnitt, a Viertel and a Themen-Ort give none). The caller
-// passes both folders in, from the graph's `areaIds`.
-function setReturningAttribute(
+// passes the folders in, from the graph's `areaIds`.
+//
+// An entry of the version before the Stränge (issue #302) is rewritten first,
+// once: its IDs get the Wissensstadt's folder in front, which is where every
+// page that recorded a visit then went. It happens here because this runs on
+// every page before anything else reads the entry.
+function applyStoredVisits(
 	key: string,
 	version: number,
-	rundgaenge: string,
-	leitthema: string,
+	versionBeforeStraenge: number,
+	{ start, rundgaenge, leitthema }: FirstPaintAreas,
 ): void {
 	try {
 		const raw = localStorage.getItem(key)
@@ -36,13 +44,19 @@ function setReturningAttribute(
 		const parsed: unknown = JSON.parse(raw)
 		if (typeof parsed !== 'object' || parsed === null) return
 
-		const { version: storedVersion, visits } = parsed as Record<string, unknown>
-		if (storedVersion !== version) return
-		if (typeof visits !== 'object' || visits === null) return
+		const { version: storedVersion, visits: storedVisits } = parsed as Record<string, unknown>
+		if (storedVersion !== version && storedVersion !== versionBeforeStraenge) return
+		if (typeof storedVisits !== 'object' || storedVisits === null) return
+
+		let visits = Object.entries(storedVisits)
+		if (storedVersion === versionBeforeStraenge) {
+			visits = visits.map(([id, time]) => [`${start}/${id}`, time])
+			localStorage.setItem(key, JSON.stringify({ version, visits: Object.fromEntries(visits) }))
+		}
 
 		const station = new RegExp(`^${rundgaenge}/[^/]+/[^/]+$`)
 		const kapitel = new RegExp(`^${leitthema}/[^/]+$`)
-		const hasLesezeichen = Object.entries(visits).some(
+		const hasLesezeichen = visits.some(
 			([id, time]) =>
 				typeof time === 'number' && Number.isFinite(time) && (station.test(id) || kapitel.test(id)),
 		)
@@ -54,10 +68,13 @@ function setReturningAttribute(
 	}
 }
 
-// The <script>'s literal text: setReturningAttribute's own source, called
-// immediately with the reading-state module's own key and version, not a
-// copy of them, and the folders of the two areas.
-export function firstPaintScript({ rundgaenge, leitthema }: FirstPaintAreas): string {
-	const args = [STORAGE_KEY, VERSION, rundgaenge, leitthema].map((arg) => JSON.stringify(arg))
-	return `(${setReturningAttribute.toString()})(${args.join(', ')})`
+// The <script>'s literal text: the source of applyStoredVisits, called
+// immediately with the reading-state module's own key and versions, not a
+// copy of them, and the folders.
+export function firstPaintScript({ start, rundgaenge, leitthema }: FirstPaintAreas): string {
+	const areas: FirstPaintAreas = { start, rundgaenge, leitthema }
+	const args = [STORAGE_KEY, VERSION, VERSION_BEFORE_STRAENGE, areas].map((arg) =>
+		JSON.stringify(arg),
+	)
+	return `(${applyStoredVisits.toString()})(${args.join(', ')})`
 }

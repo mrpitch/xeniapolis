@@ -70,7 +70,7 @@ function headingComponents(toc: readonly TocEintrag[]): MDXComponents {
 // Aufsatz" rail: the Viertel it belongs to (always — `viertelId` is
 // required, unlike the other two cards), its English version and its
 // original address, the latter two only when set. Shared between its
-// dedicated German route (src/app/(site)/bibliothek/[slug]/page.tsx) and the
+// dedicated German route (src/app/(site)/wissensstadt/bibliothek/[slug]/page.tsx) and the
 // catch-all route's prefixed, localized rendering (issue #36), the same
 // split the Dossier and Mosaik-Baustein pages make.
 async function AufsatzDetail({ aufsatz, locale, ...props }: AufsatzDetailProps) {

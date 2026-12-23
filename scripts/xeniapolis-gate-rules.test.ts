@@ -25,7 +25,10 @@ describe('deferredRows', () => {
 		const table = {
 			rows: [
 				row(),
-				row({ status: 'deferred', target: { kind: 'dossier', id: 'bibliothek/dossiers/x' } }),
+				row({
+					status: 'deferred',
+					target: { kind: 'dossier', id: 'wissensstadt/bibliothek/dossiers/x' },
+				}),
 				row({ status: 'deferred', target: null }),
 			],
 		}
@@ -39,12 +42,12 @@ describe('deferredOrExcludedWritten', () => {
 			rows: [
 				row({
 					status: 'deferred',
-					target: { kind: 'mosaikBaustein', id: 'bibliothek/mosaik-bausteine/x' },
+					target: { kind: 'mosaikBaustein', id: 'wissensstadt/bibliothek/mosaik-bausteine/x' },
 				}),
 			],
 		}
 		expect(
-			deferredOrExcludedWritten(table, new Set(['bibliothek/mosaik-bausteine/x'])),
+			deferredOrExcludedWritten(table, new Set(['wissensstadt/bibliothek/mosaik-bausteine/x'])),
 		).toHaveLength(1)
 	})
 
@@ -91,7 +94,12 @@ describe('findPageFindings', () => {
 			quelle: 'X',
 		}
 		expect(
-			findPageFindings('bibliothek/mosaik-bausteine/x', 'mosaikBaustein', frontmatter, body),
+			findPageFindings(
+				'wissensstadt/bibliothek/mosaik-bausteine/x',
+				'mosaikBaustein',
+				frontmatter,
+				body,
+			),
 		).toBe(undefined)
 	})
 

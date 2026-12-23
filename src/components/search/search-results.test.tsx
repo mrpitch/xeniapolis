@@ -6,7 +6,10 @@ import type { SearchHit } from '@/lib/search'
 import { HINT_STATE, type ResultsState } from './results-state'
 import { type SearchFallbackLinks, SearchResults } from './search-results'
 
-const links: SearchFallbackLinks = { bibliothek: '/bibliothek', stadtplan: '/stadt' }
+const links: SearchFallbackLinks = {
+	bibliothek: '/wissensstadt/bibliothek',
+	stadtplan: '/wissensstadt/stadt',
+}
 
 function hit(id: string): SearchHit {
 	return {
@@ -89,12 +92,15 @@ describe('SearchResults', () => {
 	it('links to Bibliothek and Stadtplan when nothing was found', () => {
 		const html = render({ phase: 'empty' })
 
-		expect(html).toContain('href="/bibliothek"')
-		expect(html).toContain('href="/stadt"')
+		expect(html).toContain('href="/wissensstadt/bibliothek"')
+		expect(html).toContain('href="/wissensstadt/stadt"')
 	})
 
 	it('omits a fallback action whose Seite is missing', () => {
-		const html = render({ phase: 'empty' }, { bibliothek: undefined, stadtplan: '/stadt' })
+		const html = render(
+			{ phase: 'empty' },
+			{ bibliothek: undefined, stadtplan: '/wissensstadt/stadt' },
+		)
 
 		expect(html).not.toContain('Zur Bibliothek')
 		expect(html).toContain('Zum Stadtplan')

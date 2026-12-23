@@ -16,9 +16,9 @@ describe('MehrAusDemViertel', () => {
 
 		const html = renderToStaticMarkup(
 			<MehrAusDemViertel
-				aufsaetze={graph.getAufsaetzeByViertel('stadt/ein-viertel')}
-				dossiers={graph.getDossiersByViertel('stadt/ein-viertel')}
-				mosaikBausteine={graph.getMosaikBausteineByViertel('stadt/ein-viertel')}
+				aufsaetze={graph.getAufsaetzeByViertel('wissensstadt/stadt/ein-viertel')}
+				dossiers={graph.getDossiersByViertel('wissensstadt/stadt/ein-viertel')}
+				mosaikBausteine={graph.getMosaikBausteineByViertel('wissensstadt/stadt/ein-viertel')}
 			/>,
 		)
 
@@ -27,16 +27,20 @@ describe('MehrAusDemViertel', () => {
 		expect(html).toContain('Mehr aus dem Viertel')
 
 		expect(html).toContain('Ein Aufsatz')
-		expect(html).toContain(`href="${graph.getAufsatz('bibliothek/aufsaetze/ein-aufsatz')!.url}"`)
+		expect(html).toContain(
+			`href="${graph.getAufsatz('wissensstadt/bibliothek/aufsaetze/ein-aufsatz')!.url}"`,
+		)
 
 		expect(html).toContain('Ein Dossier')
 		expect(html).toContain('8.–15. März 1995')
-		expect(html).toContain(`href="${graph.getDossier('bibliothek/dossiers/ein-dossier')!.url}"`)
+		expect(html).toContain(
+			`href="${graph.getDossier('wissensstadt/bibliothek/dossiers/ein-dossier')!.url}"`,
+		)
 
 		expect(html).toContain('Ein Baustein')
 		expect(html).toContain('XENARIO 64/96')
 		expect(html).toContain(
-			`href="${graph.getMosaikBaustein('bibliothek/mosaik-bausteine/ein-baustein')!.url}"`,
+			`href="${graph.getMosaikBaustein('wissensstadt/bibliothek/mosaik-bausteine/ein-baustein')!.url}"`,
 		)
 	})
 
@@ -46,7 +50,7 @@ describe('MehrAusDemViertel', () => {
 		const html = renderToStaticMarkup(
 			<MehrAusDemViertel
 				aufsaetze={[]}
-				dossiers={graph.getDossiersByViertel('stadt/ein-viertel')}
+				dossiers={graph.getDossiersByViertel('wissensstadt/stadt/ein-viertel')}
 				mosaikBausteine={[]}
 			/>,
 		)
@@ -62,7 +66,7 @@ describe('MehrAusDemViertel', () => {
 			<MehrAusDemViertel
 				aufsaetze={[]}
 				dossiers={[]}
-				mosaikBausteine={graph.getMosaikBausteineByViertel('stadt/ein-viertel')}
+				mosaikBausteine={graph.getMosaikBausteineByViertel('wissensstadt/stadt/ein-viertel')}
 			/>,
 		)
 
@@ -75,9 +79,9 @@ describe('MehrAusDemViertel', () => {
 
 		const html = renderToStaticMarkup(
 			<MehrAusDemViertel
-				aufsaetze={graph.getAufsaetzeByViertel('stadt/leeres-viertel')}
-				dossiers={graph.getDossiersByViertel('stadt/leeres-viertel')}
-				mosaikBausteine={graph.getMosaikBausteineByViertel('stadt/leeres-viertel')}
+				aufsaetze={graph.getAufsaetzeByViertel('wissensstadt/stadt/leeres-viertel')}
+				dossiers={graph.getDossiersByViertel('wissensstadt/stadt/leeres-viertel')}
+				mosaikBausteine={graph.getMosaikBausteineByViertel('wissensstadt/stadt/leeres-viertel')}
 			/>,
 		)
 

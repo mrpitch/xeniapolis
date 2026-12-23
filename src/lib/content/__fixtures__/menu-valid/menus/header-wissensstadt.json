@@ -1,5 +1,5 @@
 [
-	{ "id": "mit-kurztitel" },
-	{ "id": "ohne-kurztitel" },
+	{ "id": "wissensstadt/mit-kurztitel" },
+	{ "id": "wissensstadt/ohne-kurztitel" },
 	{ "url": "https://extern.example.com", "label": "Extern" }
 ]
