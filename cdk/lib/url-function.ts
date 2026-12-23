@@ -10,6 +10,9 @@
 //
 // rawQueryString() returns the query as sent. Rebuilding it from request.querystring would
 // lose the order of repeated keys.
+//
+// Keep this file free of imports: scripts/pages-check.mts, outside the cdk
+// package, imports it for the redirect rules.
 export const URL_FUNCTION = `var MOVED_SEGMENTS = ['stadt', 'rundgaenge', 'themen', 'bibliothek', 'chronik', 'mitwirkende'];
 
 function redirect(request, statusCode, path) {
