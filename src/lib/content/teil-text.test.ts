@@ -18,6 +18,19 @@ describe('measureTeilText', () => {
 		expect(measureTeilText(FILE, body).gapCount).toBe(2)
 	})
 
+	it.each([
+		['<Luecke />\n\n## Eins\n\nText.\n', true],
+		['Text <Luecke /> weiter.\n\n### Darunter\n\n<Luecke />\n', true],
+		['Text ohne Kapitel. <Luecke />\n', true],
+		['Text.\n\n## Eins <Luecke />\n', false],
+		['Text.\n\n## Eins\n\n<Luecke />\n', false],
+		['`<Luecke />`\n\n## Eins\n', false],
+		['<Abbildung unterschrift="Fehlt" />\n\n## Eins\n', true],
+		['<Abbildung>\n![Alt](./b.png)\n</Abbildung>\n\n## Eins\n', false],
+	])('knows whether a gap stands before the first heading: %j', (body, expected) => {
+		expect(measureTeilText(FILE, body).hasOpeningGap).toBe(expected)
+	})
+
 	it('keeps the words of neighbouring cells and of a broken line apart', () => {
 		const body = '<Matrix>\n<tr><td>Eins</td><td>Zwei</td></tr>\n</Matrix>\n\nDrei<br />Vier\n'
 

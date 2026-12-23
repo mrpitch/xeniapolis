@@ -49,6 +49,13 @@ export function listNodes(node: BodyNode): BodyNode[] {
 	return [node, ...(node.children ?? []).flatMap(listNodes)]
 }
 
+// A place where the manuscript has nothing: the mark `<Luecke />` (ADR-0008), or
+// a picture that is missing.
+export function isGap(node: BodyNode): boolean {
+	if (node.name === 'Abbildung') return !listNodes(node).some(({ type }) => type === 'image')
+	return node.name === 'Luecke'
+}
+
 const BLOCK_CONTAINERS = new Set(['root', 'blockquote', 'list', 'listItem', 'mdxJsxFlowElement'])
 
 // The words a reader sees in a node, without images and component tags.
