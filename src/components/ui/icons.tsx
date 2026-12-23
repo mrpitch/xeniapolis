@@ -1,4 +1,5 @@
 import {
+	ArrowDown01Icon,
 	ArrowDown02Icon,
 	ArrowLeft02Icon,
 	ArrowRight01Icon,
@@ -21,6 +22,7 @@ const icons = {
 	arrowLeft: ArrowLeft02Icon,
 	arrowRight: ArrowRight02Icon,
 	check: Tick02Icon,
+	chevronDown: ArrowDown01Icon,
 	chevronRight: ArrowRight01Icon,
 	computer: ComputerIcon,
 	github: GithubIcon,
