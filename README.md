@@ -14,7 +14,7 @@ Next.js rebuild of [atelier-fuer-innovationen](https://github.com/mrpitch/atelie
 | `pnpm test`          | Runs the Vitest suite once.                                                                              |
 | `pnpm content:check` | Builds the content graph from `src/content` and exits non-zero on the first invalid document.            |
 
-Sandcastle runs `pnpm check` as `sandbox.checkCommand` from `agents.yaml`. CI, in `.github/workflows/ci.yml`, runs `pnpm check` and `pnpm build` on every pull request and every push to `main`. CI reads the Node version from `.nvmrc`. A Node upgrade changes `.nvmrc`, `engines.node` in `package.json` and the `FROM` line in `.sandcastle/Dockerfile` together.
+Sandcastle runs `pnpm check`, `pnpm build` and `pnpm links:check` as `sandbox.checkCommand` from `agents.yaml`. CI, in `.github/workflows/ci.yml`, runs `pnpm check`, `pnpm build`, `pnpm links:check` and the Playwright specs (`pnpm test:e2e`) on every pull request and every push to `main`. CI reads the Node version from `.nvmrc`. A Node upgrade changes `.nvmrc`, `engines.node` in `package.json` and the `FROM` line in `.sandcastle/Dockerfile` together.
 
 A pull request into `main` merges only when `Check and build` is green. Its branch doesn't have to be up to date with `main` first. Repository admins can still push to `main` directly, and CI checks those pushes after they land. The ruleset "Require CI on main" holds these settings.
 
