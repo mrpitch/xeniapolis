@@ -89,6 +89,9 @@ export interface Seite extends BaseDocument {
 	// Viertel's `hinweisId`/`hinweis` makes, undefined on every other Seite.
 	readonly bibliothekIds?: readonly string[]
 	readonly bibliothek?: readonly BibliothekEintrag[]
+	// The Einstieg's own note on the author of the Werke (issue #313), its
+	// reference checked while the graph is built (person.ts).
+	readonly zurPerson?: { readonly personId: string; readonly text: string }
 }
 
 // A Hinweis (issue #93): a Viertel's optional link to a document of any
@@ -351,13 +354,14 @@ export interface Station extends BaseDocument {
 }
 
 // A Werk (ADR-0008): a book of the Atelier. `gapCount` is the sum of its
-// published Teile's. The four texts stand in the head of its page (schemas.ts);
+// published Teile's. Where its texts stand is written at the schema (schemas.ts);
 // `vorstufen` says that the Werkgeschichte tells its earlier versions.
 export interface Werk extends BaseDocument {
 	readonly zaehlung: WerkZaehlung
 	readonly untertitel: string
 	readonly autor: string
 	readonly entstehung: string
+	readonly jahre: string
 	readonly stand: string
 	readonly vorstufen?: boolean
 	readonly gapCount: number

@@ -3409,6 +3409,7 @@ describe('buildContentGraph', () => {
 			expect(translated.getWerk(roman, 'xx')).toMatchObject({
 				untertitel: 'Subtitle',
 				entstehung: 'Entstanden 1990 bis 1991',
+				jahre: '1990 to 1991',
 				autor: 'Testperson',
 			})
 		})
@@ -3420,6 +3421,12 @@ describe('buildContentGraph', () => {
 			expect(translated.getWerkgeschichteUrl(roman, 'xx')).toBe(`/xx/${atelier}/history#xenia`)
 			expect(graph.getFassungenByWerk(roman).map(({ datum }) => datum)).toEqual(['1999'])
 			expect(graph.getWerkgeschichteUrl(`${atelier}/vita`)).toBeUndefined()
+		})
+
+		it('fails when the note on a Person names an unknown one (issue #313)', () => {
+			expect(() => buildContentGraph(path.join(fixturesDir, 'zur-person-missing'))).toThrow(
+				/zurPerson.*wissensstadt\/mitwirkende\/nicht-vorhanden/,
+			)
 		})
 
 		it('has no Fassungen and no link without a published Werkgeschichte', () => {
