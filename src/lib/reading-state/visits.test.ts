@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
 import { createFakeStorage, createThrowingStorage } from './fake-storage'
+import { STORAGE_KEY, VERSION } from './store'
 import { isGelesen, recordVisit, visitedAt } from './visits'
 
 describe('recordVisit and isGelesen', () => {
@@ -46,6 +47,37 @@ describe('recordVisit and isGelesen', () => {
 	it('reads as empty from unparsable JSON in storage', () => {
 		const storage = createFakeStorage({ 'xenia:reading-state': 'not json' })
 		expect(isGelesen(storage, 'wissensstadt/stadt/annaeherung')).toBe(false)
+	})
+
+	it.each([
+		['null', null],
+		['a number', 7],
+		['a list', []],
+		['no visits', { version: VERSION }],
+		['visits that are null', { version: VERSION, visits: null }],
+		['visits that are text', { version: VERSION, visits: 'wissensstadt/stadt/annaeherung' }],
+		['visits that are a list', { version: VERSION, visits: ['wissensstadt/stadt/annaeherung'] }],
+	])('reads as empty from an entry of the wrong shape, and records over it (%s)', (_, entry) => {
+		const storage = createFakeStorage({ [STORAGE_KEY]: JSON.stringify(entry) })
+		expect(isGelesen(storage, 'wissensstadt/stadt/annaeherung')).toBe(false)
+
+		recordVisit(storage, 'wissensstadt/stadt/annaeherung')
+		expect(isGelesen(storage, 'wissensstadt/stadt/annaeherung')).toBe(true)
+	})
+
+	it.each([
+		['text', '"gestern"'],
+		['null', 'null'],
+		['an object', '{}'],
+		['too large for a number', '1e999'],
+		['negative', '-1'],
+		['in the future', String(Date.now() + 24 * 60 * 60 * 1000)],
+	])('ignores a visit whose time is broken and keeps the others (%s)', (_, time) => {
+		const storage = createFakeStorage({
+			[STORAGE_KEY]: `{"version":${VERSION},"visits":{"wissensstadt/stadt/annaeherung":${time},"wissensstadt/stadt/kontexte":1}}`,
+		})
+		expect(isGelesen(storage, 'wissensstadt/stadt/annaeherung')).toBe(false)
+		expect(isGelesen(storage, 'wissensstadt/stadt/kontexte')).toBe(true)
 	})
 
 	it('reads as empty, and never throws, from a blocked or throwing storage', () => {

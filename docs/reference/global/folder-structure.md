@@ -30,7 +30,7 @@ src/
 
 ## cdk/
 
-`cdk/` holds the AWS CDK app that defines the hosting (issue #4). It is a separate pnpm package with its own `package.json`, lockfile and `pnpm-workspace.yaml`, independent of the Next.js app's dependency tree. The root ESLint config, `tsconfig.json` and `vitest.config.mts` exclude it, so `pnpm check` does not cover it. Its own `pnpm typecheck` and `pnpm test` run in the `cdk` job of the CI workflow. See `cdk/README.md`.
+`cdk/` holds the AWS CDK app that defines the hosting (issue #4). It is a separate pnpm package with its own `package.json`, lockfile and `pnpm-workspace.yaml`, independent of the Next.js app's dependency tree. The root ESLint config, `tsconfig.json` and `vitest.config.mts` exclude it, so `pnpm check` does not cover it. One file is shared: `scripts/pages-check.mts` imports `cdk/lib/url-function.ts` for the redirect rules, so that file must stay free of imports. Its own `pnpm typecheck` and `pnpm test` run in the `cdk` job of the CI workflow. See `cdk/README.md`.
 
 | Path                   | Contents                                                                                                   |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------- |

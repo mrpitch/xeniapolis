@@ -34,7 +34,9 @@ export async function resolve(specifier, context, nextResolve) {
 			// If the `.ts` retry also fails, the original error names the
 			// specifier that was actually written and is the more useful one.
 			try {
-				return await nextResolve(`${specifier}.ts`, context)
+				// The format is named for cdk/, whose package.json sets no `type`: Node would guess it
+				// and print a warning.
+				return { ...(await nextResolve(`${specifier}.ts`, context)), format: 'module-typescript' }
 			} catch {
 				throw error
 			}
