@@ -9,6 +9,7 @@ test('lists every Werk in order, with its gaps in the meta line', async ({ page 
 
 	await expect(zeilen.getByRole('heading', { level: 3 })).toHaveText([
 		'Das Haus am Hang',
+		'Das kleine Heft',
 		'Der Zaun',
 		'Die Bank',
 	])
@@ -17,7 +18,7 @@ test('lists every Werk in order, with its gaps in the meta line', async ({ page 
 	await expect(zeilen.nth(0)).toContainText(
 		/Stand:\s3\. Januar 1991, unvollendet · .* · \d+\sLücken/,
 	)
-	await expect(zeilen.nth(2)).not.toContainText('Lücke')
+	await expect(zeilen.nth(3)).not.toContainText('Lücke')
 })
 
 test('leads to the contents of a Werk, and into the text of a Werk with one Teil', async ({
@@ -29,7 +30,7 @@ test('leads to the contents of a Werk, and into the text of a Werk with one Teil
 
 	await page.goto(ATELIER)
 	await page.getByRole('link', { name: 'Lesen', exact: true }).first().click()
-	await expect(page).toHaveURL(new RegExp(`${ATELIER}/der-zaun/der-text$`))
+	await expect(page).toHaveURL(new RegExp(`${ATELIER}/kleines-heft/das-heft$`))
 })
 
 test('draws a border around the buttons that are not filled', async ({ page }) => {
