@@ -97,11 +97,12 @@ export function localizeThema(thema: Thema, translation: Translation | undefined
 	}))
 }
 
-// A Werk additionally translates the lines in the head of its page (issue #314).
+// A Werk additionally translates its subtitle, years and Stand (issue #314).
 export function localizeWerk(werk: Werk, translation: Translation | undefined, url: string) {
 	return localize(werk, translation, url, (frontmatter, document) => ({
 		untertitel: frontmatter?.untertitel ?? document.untertitel,
 		entstehung: frontmatter?.entstehung ?? document.entstehung,
+		jahre: frontmatter?.jahre ?? document.jahre,
 		stand: frontmatter?.stand ?? document.stand,
 	}))
 }

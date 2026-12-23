@@ -36,7 +36,7 @@ describe('FassungEintrag', () => {
 		const html = render(current)
 
 		expect(html).toContain('>2015<')
-		expect(html).toContain('>Ein Werk · 5. September 2015 · 94.823 Wörter<')
+		expect(html).toContain('>Ein Werk · 5. September 2015 · 94.823\u00a0Wörter<')
 		expect(html).toContain('>Titel der Fassung<')
 		expect(html).toContain('>Was sich geändert hat.<')
 	})
