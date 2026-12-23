@@ -30,7 +30,7 @@ export interface ResolvedBibliothekDocuments {
 }
 
 // Aufsatz, Dossier and Mosaik-Baustein all resolve to `/wissensstadt/bibliothek/{slug}`
-// (issue #190, ADR-0005): their folder subfolder (aufsaetze/, dossiers/,
+// (issue #190, ADR-0007): their folder subfolder (aufsaetze/, dossiers/,
 // mosaik-bausteine/) only disambiguates the type on disk, not in the URL, so
 // two of them sharing a slug would resolve to the same page — checked once,
 // across all three published lists together, after each resolves its own

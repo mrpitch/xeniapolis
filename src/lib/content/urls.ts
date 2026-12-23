@@ -96,7 +96,7 @@ export function areaUrlOf(kind: AreaKind, scope: UrlScope = {}): string {
 // An area whose documents resolve to the area's own URL plus their own
 // folder slug, not the subfolder their location rule puts them in — Aufsatz,
 // Dossier and Mosaik-Baustein under `bibliothek`, Ereignis under `chronik`
-// (issue #190, ADR-0005). The area is itself a Seite, so its own translated
+// (issue #190, ADR-0007). The area is itself a Seite, so its own translated
 // slug (an ancestor segment, not the document's own) still applies through
 // `pathUrl`.
 function areaChildUrl(
