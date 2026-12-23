@@ -1,7 +1,14 @@
 import type { MDXComponents } from 'mdx/types'
 import type * as React from 'react'
 
+import { Abbildung } from '@/components/teil/abbildung'
+import { Bildraster } from '@/components/teil/bildraster'
+import { Bruch } from '@/components/teil/bruch'
+import { Formel } from '@/components/teil/formel'
+import { Kasten } from '@/components/teil/kasten'
 import { Luecke } from '@/components/teil/luecke'
+import { Matrix } from '@/components/teil/matrix'
+import { Uebersicht } from '@/components/teil/uebersicht'
 import { Lead } from '@/components/ui/lead'
 import { ViertelTeaser } from '@/components/viertel/viertel-teaser'
 import type { TocEintrag } from '@/lib/content'
@@ -15,8 +22,20 @@ import { isRelativeImagePath, resolveBodyAssetPath } from '@/lib/content'
 //
 // `Lead` (issue #138) marks a body's lead paragraph, the Kartei
 // Quotes-and-lead role (ui/lead.tsx); RichText (ui/rich-text.tsx) styles it
-// in context. `Luecke` (issue #312) marks a gap in the manuscript of a Teil.
-const components: MDXComponents = { Lead, Luecke, ViertelTeaser }
+// in context. The components from teil/ (issues #312, #315) set what the
+// manuscript of a Teil has besides plain text.
+const components: MDXComponents = {
+	Abbildung,
+	Bildraster,
+	Bruch,
+	Formel,
+	Kasten,
+	Lead,
+	Luecke,
+	Matrix,
+	Uebersicht,
+	ViertelTeaser,
+}
 
 export function useMDXComponents(): MDXComponents {
 	return components
