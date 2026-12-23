@@ -126,7 +126,7 @@ const STADT_CHILD_PATTERN = below(AREA_IDS.stadt)
 // Aufsatz (issue #29): directly inside src/content/wissensstadt/bibliothek/aufsaetze/<slug>/.
 // Dossier and Mosaik-Baustein (issue #190) sit the same way, in their own
 // Bibliothek subfolder — a location detail only, since their URL rule
-// (ADR-0005) drops the subfolder and uses the Bibliothek area plus their own
+// (ADR-0007) drops the subfolder and uses the Bibliothek area plus their own
 // slug, the same as Aufsatz's.
 const AUFSATZ_CHILD_PATTERN = below(`${AREA_IDS.bibliothek}/aufsaetze`)
 // Exported for loader.ts's loadOptionalOrder (issue #184): the one folder
