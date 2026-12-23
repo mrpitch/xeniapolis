@@ -74,7 +74,9 @@ function ortsleisteThemenOrder(set: ContentSet): ContentSet['thema'] {
 // walk their resolved `number` order (wissensstadt/bibliothek/dossiers/meta.json, issue
 // #184) — the Ortsleiste's "Xenia in Telepolis ’95 →" button on a Dossier
 // page walks this. Dossier-Einträge only their own Dossier's, the same split
-// Stationen make for their own Rundgang (issue #230). The Zentrum and every
+// Stationen make for their own Rundgang (issue #230). Teile only their own
+// Werk's (issue #312), from Prolog to Anhang; a Teil that isn't worked in
+// stands outside the sequence and has neither neighbour. The Zentrum and every
 // other type have none: a one-document "sequence" never has a previous or a
 // next.
 export function buildTrail(
@@ -108,6 +110,13 @@ export function buildTrail(
 	for (const dossier of set.dossier) {
 		const eintraege = set.dossierEintrag.filter((eintrag) => eintrag.dossierId === dossier.id)
 		addSequence(eintraege, eintraege.map(toLink))
+	}
+
+	for (const werk of set.werk) {
+		const teile = set.teil.filter(
+			(teil) => teil.werkId === werk.id && teil.zustand !== 'nicht-eingearbeitet',
+		)
+		addSequence(teile, teile.map(toLink))
 	}
 
 	function sequenceFor(id: string): readonly NavigationLink[] | undefined {

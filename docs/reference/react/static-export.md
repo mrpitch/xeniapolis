@@ -50,13 +50,13 @@ From the Next.js static export guide (`node_modules/next/dist/docs/01-app/02-gui
 
 One export holds both Stränge ([ADR-0007](../../adr/adr-0007-two-straenge-under-one-brand.md)). The files are flat: an address becomes `<address>.html`, never `<address>/index.html`.
 
-| Address                                  | File in `out/`                                                             |
-| ---------------------------------------- | -------------------------------------------------------------------------- |
-| `/wissensstadt`                          | `wissensstadt.html`                                                        |
-| `/wissensstadt/stadt/zentrum`            | `wissensstadt/stadt/zentrum.html`                                          |
-| `/atelier-fuer-innovationen`             | `atelier-fuer-innovationen.html`, once the Strang has content (issue #297) |
-| `/impressum`, `/datenschutz`, `/sitemap` | `impressum.html`, `datenschutz.html`, `sitemap.html`                       |
-| `/`                                      | none until the Landingpage exists (issue #297), then `index.html`          |
+| Address                                  | File in `out/`                                                    |
+| ---------------------------------------- | ----------------------------------------------------------------- |
+| `/wissensstadt`                          | `wissensstadt.html`                                               |
+| `/wissensstadt/stadt/zentrum`            | `wissensstadt/stadt/zentrum.html`                                 |
+| `/atelier-fuer-innovationen`             | `atelier-fuer-innovationen.html`, once a Werk is published        |
+| `/impressum`, `/datenschutz`, `/sitemap` | `impressum.html`, `datenschutz.html`, `sitemap.html`              |
+| `/`                                      | none until the Landingpage exists (issue #297), then `index.html` |
 
 The export can't redirect. The CloudFront Function in `cdk/lib/url-function.ts` does it:
 

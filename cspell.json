@@ -57,6 +57,13 @@
 		"inhalt",
 		"nummer",
 		"minuten",
+		// Frontmatter keys and values of a Werk and a Teil (issue #312).
+		"zaehlung",
+		"roemisch",
+		"arabisch",
+		"luecke",
+		"vollstaendig",
+		"anhang",
 		// A frontmatter key (issue #124), lowercase like every other one here;
 		// first used in real content by issue #126's Leitthema Zitat.
 		"zitat",

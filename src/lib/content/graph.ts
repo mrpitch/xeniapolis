@@ -1,6 +1,7 @@
 import path from 'node:path'
 
 import { orderAbschnitte } from './abschnitt'
+import { validateAtelierLinks } from './atelier-links'
 import { resolveAufsaetze } from './aufsatz'
 import type { LoadedBibliothekDocuments } from './bibliothek'
 import {
@@ -24,7 +25,9 @@ import {
 	MOSAIK_BAUSTEIN_ORDER_FIELD,
 	RUNDGANG_ORDER_FIELD,
 	STATION_ORDER_FIELD,
+	TEIL_ORDER_FIELD,
 	VIERTEL_ORDER_FIELD,
+	WERK_ORDER_FIELD,
 } from './errors'
 import { validateFrontPages } from './front-page'
 import { resolveKapitel } from './kapitel'
@@ -43,6 +46,7 @@ import {
 import type { Area, StrangOrShared } from './locations'
 import {
 	AREA_IDS,
+	ATELIER_ID,
 	BIBLIOTHEK_DOSSIERS_DIR,
 	BIBLIOTHEK_MOSAIK_DIR,
 	canBeRoot,
@@ -58,10 +62,13 @@ import { buildNavigation, orderSeiten } from './navigation'
 import { resolvePersonen } from './person'
 import { shortTitleOrTitle } from './presentation'
 import { orderRundgaenge, summarizeRundgang } from './rundgang'
-import { stationOrderSchema } from './schemas'
+import { stationOrderSchema, teilOrderSchema } from './schemas'
 import { listSitemap, SITEMAP_SEITE_ID } from './sitemap'
 import { orderStationen } from './station'
+import { findUnpublishedStraenge, holdBackSeiten } from './strang'
+import { validateTeilMarkup } from './teil-text'
 import { resolveThemen } from './thema'
+import { extractOutline } from './toc'
 import { buildTrail } from './trail'
 import { localizeSet } from './translation'
 import type {
@@ -86,13 +93,16 @@ import type {
 	Seite,
 	Site,
 	Station,
+	Teil,
 	Thema,
 	ThemenOrt,
 	Viertel,
+	Werk,
 	Zentrum,
 } from './types'
 import { bibliothekUrl, pathUrl } from './urls'
 import { orderViertel, resolveHinweise, resolveZentrum } from './viertel'
+import { resolveWerke } from './werk'
 
 // Compiles a document's MDX body through Next's MDX pipeline (ADR-0002) — the
 // one place in the module that imports `@/content` dynamically, so pages
@@ -344,6 +354,15 @@ export interface ContentGraph {
 	readonly personen: readonly Person[]
 	getPerson(id: string, locale?: string): Person | undefined
 
+	// Every Werk (ADR-0008), in the order of atelier-fuer-innovationen/meta.json.
+	readonly werke: readonly Werk[]
+	getWerk(id: string, locale?: string): Werk | undefined
+	// Every Teil, Werk by Werk, and one Werk's own, both in the order of the
+	// Werk's meta.json.
+	readonly teile: readonly Teil[]
+	getTeileByWerk(werkId: string): readonly Teil[]
+	getTeil(id: string, locale?: string): Teil | undefined
+
 	// Every relative image a published document's body references (translations
 	// included), resolved to its path under the content directory (body.ts) —
 	// content-images.mts copies each one into public/content/ before next
@@ -393,7 +412,9 @@ export function buildContentGraph(
 	}
 
 	validateAreaFolders(contentDir)
-	const loaded = loadDocuments(contentDir)
+	const loadedDocuments = loadDocuments(contentDir)
+	const unpublishedStraenge = findUnpublishedStraenge(loadedDocuments)
+	const loaded = holdBackSeiten(loadedDocuments, unpublishedStraenge)
 
 	const allSeiten: Seite[] = loaded.seite.map(({ file, ...document }) => {
 		// The Sitemap Seite's own Seitenkopf (issue #136, SitemapHub) reads
@@ -458,6 +479,22 @@ export function buildContentGraph(
 	// together for a collision once every one of them has its own URL.
 	const ereignisse = resolveEreignisse(loaded.ereignis, loaded.thema, isVisible)
 	const personen = resolvePersonen(loaded.person, isVisible)
+
+	// The order of the Werke is required as soon as there is one. Without a Werk
+	// the file may be missing, but what it lists still has to exist.
+	const { werke, teileByWerk } = resolveWerke(
+		(loaded.werk.length > 0 ? loadOrder : loadOptionalOrder)(
+			contentDir,
+			ATELIER_ID,
+			WERK_ORDER_FIELD,
+		),
+		loaded.werk,
+		loaded.teil,
+		(werkId) => loadOrder(contentDir, werkId, TEIL_ORDER_FIELD, teilOrderSchema),
+		isVisible,
+	)
+	const teile = werke.flatMap((werk) => teileByWerk.get(werk.id) ?? [])
+
 	// Dossier and Dossier-Eintrag (issue #230): the same two-step split
 	// Rundgang/Station make below — a Dossier's own Dossier-Einträge need its
 	// shell (id, draft, and, once visible, url) resolved first, since a
@@ -607,6 +644,8 @@ export function buildContentGraph(
 		mosaikBaustein: mosaikBausteine,
 		ereignis: ereignisse,
 		person: personen,
+		werk: werke,
+		teil: teile,
 	}
 	const everyLoaded = listLoaded(loaded)
 	const kindById = new Map<string, ContentKind>(
@@ -669,15 +708,32 @@ export function buildContentGraph(
 	const menus = resolveMenus(loadMenus(contentDir), {
 		known: new Set(kindById.keys()),
 		visible: new Map(entries.map((entry) => [entry.document.id, entry])),
+		unpublishedStraenge: development ? new Set() : unpublishedStraenge,
 	})
 
 	// Every body of every document, Draft included, is checked for
-	// content-referencing components and relative images (issue #35) — after
+	// content-referencing components, links into the Atelier (issue #312) and
+	// relative images (issue #35) — after
 	// every type above is loaded, since a Viertel teaser can appear in any of
 	// their bodies, not just a Seite's. A translation's body is checked like
 	// the German one; only a published document's images are exposed.
 	const bodyImages = new Set<string>()
+	const atelierLinkTargets = new Map(
+		everyLoaded
+			.filter(({ id }) => strangOfId(id) === ATELIER_ID)
+			.map(({ id, kind, file, body, draft }) => [
+				id,
+				{ id, draft, outline: kind === 'teil' ? extractOutline(file, body) : [] },
+			]),
+	)
 	function checkBody(id: string, file: string, body: string, draft: boolean) {
+		const isTeil = kindById.get(id) === 'teil'
+		if (isTeil) validateTeilMarkup(file, body)
+		validateAtelierLinks(
+			{ id, file, draft, body, outline: isTeil ? extractOutline(file, body) : [] },
+			atelierLinkTargets,
+			isVisible,
+		)
 		validateViertelTeaserReferences({ file, draft }, body, loaded.viertel, isVisible)
 		const images = validateBodyImages(contentDir, id, file, body)
 		if (isVisible({ draft })) images.forEach((image) => bodyImages.add(image))
@@ -751,6 +807,8 @@ export function buildContentGraph(
 			stationen: published(stationen),
 			ereignisse: published(ereignisse),
 			personen: published(personen),
+			werke: published(werke),
+			teile: published(teile),
 		}),
 		getFrontPage: navigation.getFrontPage,
 		getHeader(documentId) {
@@ -826,6 +884,11 @@ export function buildContentGraph(
 		chronikTimeline,
 		personen,
 		getPerson: (id, locale) => find('person', id, locale),
+		werke,
+		getWerk: (id, locale) => find('werk', id, locale),
+		teile,
+		getTeileByWerk: (werkId) => teileByWerk.get(werkId) ?? [],
+		getTeil: (id, locale) => find('teil', id, locale),
 		bodyImages: [...bodyImages],
 	}
 }

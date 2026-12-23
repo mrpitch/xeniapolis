@@ -1,4 +1,3 @@
-import type { MDXComponents } from 'mdx/types'
 import type * as React from 'react'
 
 import { InhaltsseiteLayout } from '@/components/navigation/inhaltsseite-layout'
@@ -13,7 +12,7 @@ import { contentGraph, shortTitleOrTitle } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { displayUrl } from '@/lib/utils/display-url'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
-import { bodyImageComponents } from '@/mdx-components'
+import { bodyImageComponents, headingAnchorComponents } from '@/mdx-components'
 
 interface AufsatzDetailProps extends React.ComponentProps<'div'> {
 	aufsatz: Aufsatz
@@ -38,27 +37,6 @@ function InhaltRail({ toc }: { toc: readonly TocEintrag[] }) {
 			))}
 		</ul>
 	)
-}
-
-// Assigns each rendered H2 the matching `toc` entry's own `id`, by render
-// order alone: toc.ts's extractToc already walked this same body, top to
-// bottom, to build `toc`, so the Nth H2 MDX renders is always the Nth
-// heading extractToc found — matching by position avoids re-deriving a
-// slug from the rendered heading's own children, which inline markdown
-// emphasis in a heading would otherwise have to match exactly. A local `h2`
-// override, mdx-components.tsx's own documented way for a page to extend
-// the globally registered set, merged with bodyImageComponents below.
-function headingComponents(toc: readonly TocEintrag[]): MDXComponents {
-	let index = 0
-	function h2WithId(props: React.ComponentProps<'h2'>) {
-		const entry = toc[index]
-		index += 1
-		// The heading's text is `props.children`, not a literal child of this
-		// JSX element; jsx-a11y can't see past the spread.
-		// eslint-disable-next-line jsx-a11y/heading-has-content
-		return <h2 id={entry?.id} {...props} />
-	}
-	return { h2: h2WithId }
 }
 
 // The Aufsatz page (Figma template B, Inhaltsseite; epic #180 issue #183):
@@ -149,7 +127,10 @@ async function AufsatzDetail({ aufsatz, locale, ...props }: AufsatzDetailProps) 
 			>
 				<RichText>
 					<Body
-						components={{ ...bodyImageComponents(aufsatz.id), ...headingComponents(aufsatz.toc) }}
+						components={{
+							...bodyImageComponents(aufsatz.id),
+							...headingAnchorComponents({ h2: aufsatz.toc }),
+						}}
 					/>
 				</RichText>
 			</InhaltsseiteLayout>

@@ -22,9 +22,11 @@ import { RundgangDetail } from '@/components/rundgang/rundgang-detail'
 import { StationDetail } from '@/components/rundgang/station-detail'
 import { StadtplanHub } from '@/components/stadt/stadtplan-hub'
 import { StartHub } from '@/components/start/start-hub'
+import { TeilDetail } from '@/components/teil/teil-detail'
 import { ThemaDetail } from '@/components/thema/thema-detail'
 import { ThemenHub } from '@/components/thema/themen-hub'
 import { ViertelDetail } from '@/components/viertel/viertel-detail'
+import { WerkDetail } from '@/components/werk/werk-detail'
 import { ZentrumDetail } from '@/components/zentrum/zentrum-detail'
 import type { Seite } from '@/lib/content'
 import {
@@ -54,15 +56,19 @@ function resolveSlug(slug: string[] | undefined) {
 	return resolved
 }
 
-// This route serves every Seite, German or localized, and every localized
-// document of any other type (issue #36, ADR-0001): a German Viertel,
-// Kapitel, … has its own dedicated route, so the only non-Seite URLs here are
+// This route serves every Seite, Werk and Teil, German or localized, and every
+// localized document of any other type (issue #36, ADR-0001). A Werk and a Teil
+// have no dedicated route because the export fails for a dynamic route without a
+// page, and the content may hold no Werk (issue #312). A German Viertel,
+// Kapitel, … has its own dedicated route, so its only URLs here are
 // the prefixed ones, one per `getLocalizedDocuments(locale)` entry for each
 // configured locale — none in production, so a production build has no
 // prefixed route.
 export function generateStaticParams() {
 	const graph = contentGraph()
-	const german = graph.seiten.map((seite) => ({ slug: urlSegments(seite.url) }))
+	const german = [...graph.seiten, ...graph.werke, ...graph.teile].map(({ url }) => ({
+		slug: urlSegments(url),
+	}))
 	const localized = graph.locales.flatMap((locale) =>
 		graph
 			.getLocalizedDocuments(locale)
@@ -354,6 +360,22 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 				<main data-pagefind-meta={`type:${t('search.resultType.station')}`}>
 					<StationDetail station={resolved.document} locale={locale} />
 				</main>
+			)
+		case 'werk':
+			return (
+				<SiteShell documentId={resolved.document.id}>
+					<main data-pagefind-meta={`type:${t('search.resultType.werk')}`}>
+						<WerkDetail werk={resolved.document} locale={locale} />
+					</main>
+				</SiteShell>
+			)
+		case 'teil':
+			return (
+				<SiteShell documentId={resolved.document.id}>
+					<main data-pagefind-meta={`type:${t('search.resultType.teil')}`}>
+						<TeilDetail teil={resolved.document} locale={locale} />
+					</main>
+				</SiteShell>
 			)
 		case 'seite':
 			return <SeitePage seite={resolved.document} locale={locale} />

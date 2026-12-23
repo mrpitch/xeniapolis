@@ -68,7 +68,7 @@ The state is not the Draft flag. A Teil in any state can be published.
 - Good: Reordering Teile changes their numbers but breaks no link.
 - Good: Aufsätze around a Werk need no new type, list or address. They use the Aufsatz page and the Bibliothek as they are.
 - Bad: Pages get long. Some Teile have more than 18,000 words, about an hour and a half of reading, and need a table of contents that follows the reader.
-- Bad: A chapter's anchor comes from its heading, and the second of two equal headings gets a counter. Correcting a heading breaks links to it, and no build rule or redirect catches that.
+- Bad: A chapter's anchor comes from its heading, and the second of two equal headings gets a counter. Correcting a heading breaks links to it. The build finds those in our own texts, but nothing redirects a link from outside.
 - Bad: `viertelId` stops being required on an Aufsatz. Code that takes an Aufsatz's Viertel for granted has to handle one without it.
 - Bad: Missing text is recorded twice, as the state and as marks in the text, and the two can disagree.
 - Bad: The number is a position, so it matches the manuscript only while every Teil before it is published. A Draft in the middle shifts the numbers after it.
