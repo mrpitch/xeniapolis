@@ -72,14 +72,8 @@ function LeftRail({ siblings, aktuellId }: { siblings: readonly Ereignis[]; aktu
 async function EreignisDetail({ ereignis, locale, ...props }: EreignisDetailProps) {
 	const graph = contentGraph()
 	const Body = await graph.getBody(ereignis.id, locale)
-	const breadcrumbs = graph.getBreadcrumbs(ereignis.id)
-	// The Chronik Seite's own breadcrumb link: index 0 is the root Seite
-	// (BreadcrumbTrail's own `slice(1)` drops it, since the Ortsleiste never
-	// shows the root — issue #82), index 1 the Chronik Seite, index 2 this
-	// Ereignis itself. Reused for the right rail's "{jahr} in der Chronik"
-	// card instead of a hand-written `/chronik` path, which the content-graph
-	// boundary forbids outside `src/lib/content/` anyway.
-	const chronikLink = breadcrumbs[1]
+	// The right rail's "{jahr} in der Chronik" card links to it.
+	const chronik = graph.getSeite(graph.areaIds.chronik)
 
 	// "All Ereignisse of its type" (issue #186): every Ereignis sharing this
 	// one's `typ`, sorted by `jahr` — the same list the left rail and the
@@ -113,7 +107,7 @@ async function EreignisDetail({ ereignis, locale, ...props }: EreignisDetailProp
 	return (
 		<div data-slot="ereignis-detail" {...props}>
 			<Ortsleiste
-				breadcrumbs={breadcrumbs}
+				breadcrumbs={graph.getBreadcrumbs(ereignis.id)}
 				previous={previous && toNavigationLink(previous)}
 				next={next && toNavigationLink(next)}
 			/>
@@ -146,9 +140,9 @@ async function EreignisDetail({ ereignis, locale, ...props }: EreignisDetailProp
 								}
 							/>
 						)}
-						{chronikLink && (
+						{chronik && (
 							<RailCard
-								href={chronikLink.url}
+								href={chronik.url}
 								title={t('ereignis.rightRail.chronikTitle', { jahr: ereignis.jahr })}
 								description={t('ereignis.rightRail.chronikLabel')}
 							/>

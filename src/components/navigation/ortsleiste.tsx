@@ -10,8 +10,8 @@ import { t } from '@/lib/dictionary'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 
 interface OrtsleisteProps extends React.ComponentProps<'div'> {
-	// The breadcrumb trail (graph.getBreadcrumbs), root Seite included — the
-	// root never shows here (issue #82, Figma): every Ortsleiste screen draws
+	// The breadcrumb trail (graph.getBreadcrumbs), front page included — it
+	// never shows here (issue #82, Figma): every Ortsleiste screen draws
 	// it starting at the area's own hub Seite (Stadtplan, Rundgänge, Themen).
 	breadcrumbs: readonly NavigationLink[]
 	previous?: NavigationLink

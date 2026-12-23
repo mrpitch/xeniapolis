@@ -54,7 +54,12 @@ function relativeDir(relativePath: string): string {
 // The top folder of each Strang (ADR-0007), which is also its name in code.
 const STRANG_FOLDERS = ['wissensstadt', 'atelier-fuer-innovationen'] as const
 
-export type StrangOrShared = (typeof STRANG_FOLDERS)[number] | 'shared'
+type Strang = (typeof STRANG_FOLDERS)[number]
+export type StrangOrShared = Strang | 'shared'
+
+// The Strang whose front page is the root Seite in a tree without a document at
+// `/`.
+export const ROOT_STRANG: Strang = 'wissensstadt'
 
 // The Strang a document belongs to, by the top folder of its ID; a document in
 // neither folder is shared. Everything outside src/lib/content/ asks
@@ -62,6 +67,16 @@ export type StrangOrShared = (typeof STRANG_FOLDERS)[number] | 'shared'
 export function strangOfId(id: string): StrangOrShared {
 	const [topFolder] = id.split('/')
 	return STRANG_FOLDERS.find((folder) => folder === topFolder) ?? 'shared'
+}
+
+// The front page of a Strang is the document at its top folder.
+export function isStrangFrontPage(id: string): boolean {
+	return STRANG_FOLDERS.some((folder) => folder === id)
+}
+
+// Whether a Seite can be the root of Navigation (navigation.ts).
+export function canBeRoot(id: string): boolean {
+	return id === '' || id === ROOT_STRANG
 }
 
 // Where each area of the Wissensstadt lives: the one place that knows its
