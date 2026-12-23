@@ -45,6 +45,7 @@ export type {
 	Dossier,
 	DossierEintrag,
 	Ereignis,
+	Fassung,
 	Hinweis,
 	Kapitel,
 	MosaikBaustein,

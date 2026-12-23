@@ -79,4 +79,20 @@ describe('ChronikZeitleistenEintrag', () => {
 		expect(html).toContain('bg-border')
 		expect(htmlLast).not.toContain('bg-border')
 	})
+
+	it('sets an entry of the Werkgeschichte in interface type, without a Badge unless it has one', () => {
+		const entry = { meta: 'Meta', title: 'Titel', text: 'Text.' }
+		const html = renderToStaticMarkup(
+			<ChronikZeitleistenEintrag variant="werkgeschichte" {...entry}>
+				<em>Darunter</em>
+			</ChronikZeitleistenEintrag>,
+		)
+
+		expect(html).not.toContain('font-serif')
+		expect(html).not.toContain('data-slot="badge"')
+		expect(html).toContain('<em>Darunter</em>')
+		expect(renderToStaticMarkup(<ChronikZeitleistenEintrag typ="Presse" {...entry} />)).toContain(
+			'font-serif',
+		)
+	})
 })

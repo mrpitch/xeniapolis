@@ -68,7 +68,7 @@ export function dossierEintragUrl(dossierUrl: string, number: number, slug?: str
 
 // A document's own folder slug: the last segment of its ID, regardless of
 // which subfolder its location rule puts it in (locations.ts).
-function ownSlug(id: string): string {
+export function ownSlug(id: string): string {
 	const segments = id.split('/')
 	return segments[segments.length - 1]
 }

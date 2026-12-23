@@ -74,4 +74,19 @@ describe('WerkDetail', () => {
 	it('keeps the table of contents out of the search index', async () => {
 		expect(await render('ein-werk')).toMatch(/data-pagefind-ignore=""[^>]*><section/)
 	})
+
+	it('ends with the link to its place in the Werkgeschichte', async () => {
+		const html = await render('ein-werk')
+		const [head, end] = html.split('data-slot="werkgeschichte-hinweis"')
+		const link =
+			/href="\/atelier-fuer-innovationen\/werkgeschichte#ein-werk"[^>]*>Zur Werkgeschichte</
+
+		expect(head).toMatch(link)
+		expect(end).toMatch(link)
+		expect(end).toContain('Fassungen und Vorstufen von 1990 bis 1991.')
+	})
+
+	it('has no such link without an entry in the Werkgeschichte', async () => {
+		expect(await render('kurzes-werk')).not.toContain('Werkgeschichte')
+	})
 })

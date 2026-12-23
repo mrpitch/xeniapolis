@@ -4,8 +4,7 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import * as React from 'react'
 
-import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icons'
+import { GliederungSchalter } from '@/components/werk/gliederung-schalter'
 import type { OutlineEintrag } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 
@@ -112,22 +111,14 @@ function Gliederung({
 				))}
 			</ul>
 			{hasSubchapters && (
-				<Button
-					variant="ghost"
-					size="sm"
-					aria-expanded={open}
-					aria-controls={listId}
+				<GliederungSchalter
+					open={open}
+					controls={listId}
 					aria-describedby={describedBy}
 					onClick={handleToggle}
-					className="-ml-2.5 h-11 self-start text-sm aria-expanded:not-hover:bg-transparent motion-reduce:transition-none md:h-7"
 				>
 					{t(open ? 'werk.unterpunkteAusblenden' : 'werk.unterpunkteZeigen')}
-					<Icon
-						iconName="chevronRight"
-						data-icon="inline-end"
-						className="rotate-90 group-aria-expanded/button:-rotate-90"
-					/>
-				</Button>
+				</GliederungSchalter>
 			)}
 		</div>
 	)
