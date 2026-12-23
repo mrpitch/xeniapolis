@@ -1,16 +1,15 @@
 import { ContentValidationError, ROOT_SEITE_FIELD } from './errors'
 import type { StrangOrShared } from './locations'
-import { documentFile, isStrangFrontPage, parentId, ROOT_STRANG, strangOfId } from './locations'
+import { documentFile, parentId, ROOT_STRANG, strangOfId } from './locations'
 import type { Meta } from './order'
 import { reconcileOrder } from './order'
 import { toLink } from './presentation'
-import type { NavigationLink, NavigationNode, Seite } from './types'
+import type { NavigationLink, NavigationNode, Seite, Site } from './types'
 
 export interface Navigation {
 	readonly tree: NavigationNode
-	// The front page of a Strang: the visible Seite at its top folder. The root
-	// Seite for a Strang without one and for shared
-	// documents.
+	// The front page of a Strang: the visible Seite site.json configures. The
+	// root Seite for a Strang without one and for shared documents.
 	getFrontPage(strang: StrangOrShared): NavigationLink
 	// The visible siblings of a Seite in Navigation order, itself included —
 	// the sequence its previous/next walk (trail.ts). They all belong to the
@@ -62,7 +61,7 @@ export function orderSeiten(
 // hierarchy lives in trail.ts and sitemap.ts.
 //
 // The root Seite is the one at `/` (ID `''`), or, in a tree without a visible
-// one, the front page of the Wissensstadt (issue #331). That one then has the
+// one, the one at the top folder of the Wissensstadt (issue #331). That one then has the
 // other top-level Seiten as children after its own, so the tree holds the same
 // Seiten either way.
 //
@@ -74,9 +73,11 @@ export function orderSeiten(
 export function buildNavigation(
 	seiten: readonly Seite[],
 	orderedChildrenByParent: ReadonlyMap<string, readonly Seite[]>,
+	straenge: Site['straenge'],
 	isVisible: (seite: Seite) => boolean,
 ): Navigation {
 	const byId = new Map(seiten.map((seite) => [seite.id, seite]))
+	const frontPageIds = new Set(Object.values(straenge).map(({ frontPageId }) => frontPageId))
 
 	function visibleSeite(id: string): Seite | undefined {
 		const seite = byId.get(id)
@@ -117,11 +118,11 @@ export function buildNavigation(
 	function indexSiblings(node: NavigationNode) {
 		const siblings = node.children.map(({ children: _children, ...link }) => link)
 		for (const { id } of siblings) {
-			if (isStrangFrontPage(id)) continue
+			if (frontPageIds.has(id)) continue
 			siblingsById.set(
 				id,
 				siblings.filter(
-					(sibling) => !isStrangFrontPage(sibling.id) && strangOfId(sibling.id) === strangOfId(id),
+					(sibling) => !frontPageIds.has(sibling.id) && strangOfId(sibling.id) === strangOfId(id),
 				),
 			)
 		}
@@ -132,7 +133,8 @@ export function buildNavigation(
 	return {
 		tree,
 		getFrontPage(strang) {
-			return toLink((strang === 'shared' ? undefined : visibleSeite(strang)) ?? root)
+			const id = strang === 'shared' ? undefined : straenge[strang].frontPageId
+			return toLink((id === undefined ? undefined : visibleSeite(id)) ?? root)
 		},
 		getSiblings(id) {
 			return siblingsById.get(id)

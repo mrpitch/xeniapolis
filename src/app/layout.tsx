@@ -9,12 +9,14 @@ import { firstPaintScript } from '@/lib/reading-state'
 import { heading, mono, sans, serif } from '@/lib/styles/fonts'
 
 export function generateMetadata(): Metadata {
-	const { site } = contentGraph()
+	const { site, getHeader } = contentGraph()
 	return {
 		metadataBase: new URL(site.baseUrl),
 		title: {
 			template: `%s · ${site.name}`,
-			default: siteWordmark(site),
+			// Every document's page sets its own title, so only the 404 page falls
+			// back to this one.
+			default: siteWordmark(site.name, getHeader(undefined).tagline),
 		},
 	}
 }

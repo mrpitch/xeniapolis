@@ -237,6 +237,50 @@ describe('buildContentGraph', () => {
 			expect(withoutStraenge.getFrontPage('wissensstadt').url).toBe('/')
 		})
 
+		it.each([
+			{
+				fixture: 'front-page-unknown',
+				strang: 'wissensstadt',
+				reason: /nichtvorhanden/,
+				problem: 'names no document',
+			},
+			{
+				fixture: 'front-page-missing',
+				strang: 'atelier-fuer-innovationen',
+				reason: /no front page/,
+				problem: 'is missing for a Strang with published content',
+			},
+			{
+				fixture: 'front-page-draft',
+				strang: 'atelier-fuer-innovationen',
+				reason: /Draft/,
+				problem: 'is a Draft in a Strang with published content',
+			},
+		])('fails when a configured front page $problem', ({ fixture, strang, reason }) => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, fixture))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe('site.json')
+				expect(validationError.field).toBe(`straenge.${strang}.frontPageId`)
+				expect(validationError.reason).toMatch(reason)
+			}
+		})
+
+		it.each([{ development: true }, { development: false }])(
+			'needs no front page for a Strang that holds only Drafts, development: $development',
+			({ development }) => {
+				const graph = buildContentGraph(path.join(fixturesDir, 'front-page-strang-of-drafts'), {
+					development,
+				})
+
+				expect(graph.getFrontPage('atelier-fuer-innovationen').url).toBe('/wissensstadt')
+			},
+		)
+
 		it('still builds in dev when the only front page is a Draft', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'straenge-without-front-page'), {
 				development: true,
@@ -257,6 +301,35 @@ describe('buildContentGraph', () => {
 				expect(validationError.file).toBe('wissensstadt/index.mdx')
 				expect(validationError.field).toBe('(root-seite)')
 			}
+		})
+	})
+
+	describe('Header of a page (issue #301)', () => {
+		const graph = buildContentGraph(path.join(fixturesDir, 'straenge'))
+		const wissensstadt = {
+			tagline: 'Test-Tagline',
+			homeUrl: '/wissensstadt',
+			menu: [{ url: '/wissensstadt/eine-seite', label: 'Eine Seite' }],
+		}
+
+		it('takes tagline, home link and header Menu from the Strang of the document', () => {
+			expect(graph.getHeader('wissensstadt/eine-seite')).toEqual(wissensstadt)
+			expect(graph.getHeader('atelier-fuer-innovationen/ein-werk')).toEqual({
+				tagline: 'Atelier-Tagline',
+				homeUrl: '/atelier-fuer-innovationen',
+				menu: [{ url: '/atelier-fuer-innovationen/ein-werk', label: 'Ein Werk' }],
+			})
+		})
+
+		it('is the one of the Wissensstadt for a shared page and for no document', () => {
+			expect(graph.getHeader('impressum')).toEqual(wissensstadt)
+			expect(graph.getHeader(undefined)).toEqual(wissensstadt)
+		})
+
+		it('links home to the document at "/" where that is the configured front page', () => {
+			const beforeTheMove = buildContentGraph(path.join(fixturesDir, 'valid'))
+
+			expect(beforeTheMove.getHeader('').homeUrl).toBe('/')
 		})
 	})
 
@@ -482,7 +555,7 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('menus', 'header.json'))
+				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
 				expect(validationError.field).toBe('entwurf')
 				expect(validationError.reason).toContain(path.join('entwurf', 'index.mdx'))
 			}
@@ -493,17 +566,20 @@ describe('buildContentGraph', () => {
 				development: true,
 			})
 
-			expect(graph.getMenu('header')).toEqual([{ url: '/entwurf', label: 'Entwurf' }])
+			expect(graph.getMenu('header-wissensstadt')).toEqual([{ url: '/entwurf', label: 'Entwurf' }])
 		})
 	})
 
 	describe('site data', () => {
-		it('reads the site name, tagline, base URL, repository and copyright from site.json', () => {
+		it('reads the site name, the tagline and front page of each Strang, base URL, repository and copyright from site.json', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'valid'))
 
 			expect(graph.site).toEqual({
 				name: 'Testname',
-				tagline: 'Test-Tagline',
+				straenge: {
+					wissensstadt: { tagline: 'Test-Tagline', frontPageId: '' },
+					'atelier-fuer-innovationen': { tagline: 'Atelier-Tagline' },
+				},
 				baseUrl: 'https://example.com',
 				repository: 'https://github.com/example/example',
 				copyright: '© Test',
@@ -515,7 +591,7 @@ describe('buildContentGraph', () => {
 		it("resolves a content entry's label from the target's Short title, falling back to its title, and keeps an external entry's own label", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'menu-valid'))
 
-			expect(graph.getMenu('header')).toEqual([
+			expect(graph.getMenu('header-wissensstadt')).toEqual([
 				{ url: '/mit-kurztitel', label: 'Kurz' },
 				{ url: '/ohne-kurztitel', label: 'Testseite ohne Kurztitel' },
 				{ url: 'https://extern.example.com', label: 'Extern' },
@@ -536,7 +612,7 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('menus', 'header.json'))
+				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
 				expect(validationError.field).toBe('nichtvorhanden')
 				expect(validationError.reason).toMatch(/unknown|no matching/i)
 			}
@@ -565,7 +641,7 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('menus', 'header.json'))
+				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
 				expect(validationError.reason).toMatch(/mix/i)
 			}
 		})
@@ -578,7 +654,7 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('menus', 'header.json'))
+				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
 				expect(validationError.reason).toMatch(/no entries/i)
 			}
 		})
@@ -591,7 +667,7 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('menus', 'header.json'))
+				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
 				expect(validationError.field).toBe('nichtvorhanden')
 				expect(validationError.reason).toMatch(/unknown|no matching/i)
 			}
@@ -605,7 +681,7 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('menus', 'header.json'))
+				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
 				expect(validationError.field).toBe('entwurf')
 				expect(validationError.reason).toContain(path.join('entwurf', 'index.mdx'))
 			}
@@ -619,7 +695,7 @@ describe('buildContentGraph', () => {
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('menus', 'header.json'))
+				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
 				expect(validationError.reason).toMatch(/flat/i)
 			}
 		})
@@ -2474,7 +2550,7 @@ describe('buildContentGraph', () => {
 
 		it('hides a Draft from Menus: an entry naming one fails in production only', () => {
 			const error = failure('menu-draft')
-			expect(error.file).toBe(path.join('menus', 'header.json'))
+			expect(error.file).toBe(path.join('menus', 'header-wissensstadt.json'))
 			expect(error.reason).toContain(path.join('entwurf', 'index.mdx'))
 		})
 
@@ -2562,7 +2638,7 @@ describe('buildContentGraph', () => {
 		it('resolves an entry naming a Viertel or the Zentrum to its URL and Short title or title', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'menu-any-type'))
 
-			expect(graph.getMenu('header')).toEqual([
+			expect(graph.getMenu('header-wissensstadt')).toEqual([
 				{ url: '/stadt/ein-viertel', label: 'Viertelkurz' },
 				{ url: '/stadt/zentrum', label: 'Zentrum' },
 			])

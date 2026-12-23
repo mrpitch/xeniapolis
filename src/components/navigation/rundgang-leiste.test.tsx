@@ -11,7 +11,13 @@ const graph = buildContentGraph(path.join(fixturesDir, 'rundgang-station-valid')
 
 vi.mock('@/lib/content', async (importOriginal) => ({
 	...(await importOriginal<typeof import('@/lib/content')>()),
-	contentGraph: () => graph,
+	contentGraph: () => ({
+		...graph,
+		getHeader: (documentId: string) => ({
+			...graph.getHeader(documentId),
+			homeUrl: `/front-page-of/${documentId}`,
+		}),
+	}),
 }))
 
 const { RundgangLeiste } = await import('./rundgang-leiste')
@@ -45,6 +51,18 @@ describe('RundgangLeiste', () => {
 		expect(html).toContain(`href="${hub.url}"`)
 		expect(hub.url).not.toBe(rundgang.url)
 		expect(html).toContain('Rundgang beenden')
+	})
+
+	it("links the Wortmarke to the front page of the Station's Strang, without its tagline", () => {
+		const html = renderToStaticMarkup(
+			<RundgangLeiste rundgang={rundgang} station={station} stationen={stationen} />,
+		)
+
+		expect(html).toMatch(
+			new RegExp(`<a[^>]*data-slot="wortmarke"[^>]*href="/front-page-of/${station.id}"`),
+		)
+		expect(html).toContain('Testname')
+		expect(html).not.toContain('Test-Tagline')
 	})
 
 	it('renders the Fortschritt unfilled on the server-rendered Erstbesuch markup (issue #196)', () => {

@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import { STRAENGE } from './locations'
+
 // Every content type's frontmatter starts from these four fields (ADR-0002),
 // so a Draft (glossary) can be set on any type (issue #33): written and
 // checked but not yet published. A production build or content:check leaves a
@@ -86,11 +88,19 @@ export const metaSchema = z.array(z.string().min(1))
 // no Station has nowhere to start ("Rundgang starten") and no Route.
 export const stationOrderSchema = metaSchema.min(1, 'lists no Station')
 
+// What the site configures per Strang (glossary, issue #301): its tagline and
+// the ID of its front page, `""` for the document at `/`. front-page.ts checks
+// the ID against the loaded documents and says when a Strang can go without one.
+const strangSchema = z.strictObject({
+	tagline: z.string().min(1),
+	frontPageId: z.string().optional(),
+})
+
 // Site-wide facts (issue #27): one data file, read by the header, footer and
 // metadata instead of each restating the same facts.
 export const siteSchema = z.object({
 	name: z.string().min(1),
-	tagline: z.string().min(1),
+	straenge: z.record(z.enum(STRAENGE), strangSchema),
 	baseUrl: z.url(),
 	repository: z.url(),
 	copyright: z.string().min(1),

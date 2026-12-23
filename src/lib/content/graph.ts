@@ -25,6 +25,7 @@ import {
 	STATION_ORDER_FIELD,
 	VIERTEL_ORDER_FIELD,
 } from './errors'
+import { validateFrontPages } from './front-page'
 import { resolveKapitel } from './kapitel'
 import {
 	listLoaded,
@@ -45,10 +46,11 @@ import {
 	canBeRoot,
 	documentFile,
 	parentId,
+	ROOT_STRANG,
 	strangOfId,
 } from './locations'
 import type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
-import { resolveMenus } from './menu'
+import { headerMenuName, resolveMenus } from './menu'
 import { resolveMosaikBausteine } from './mosaik-baustein'
 import { buildNavigation, orderSeiten } from './navigation'
 import { resolvePersonen } from './person'
@@ -117,6 +119,14 @@ export interface LesenGangart {
 	readonly leitthema: Thema
 }
 
+// What a page's header shows of its Strang (issue #301): the tagline under the
+// site name, the front page the logo links to, and the header Menu.
+export interface StrangHeader {
+	readonly tagline: string
+	readonly homeUrl: string
+	readonly menu: readonly MenuLink[]
+}
+
 export interface ContentGraph {
 	// The extra locales configured for translation (issue #36, ADR-0001):
 	// empty by default, since no extra locale ships — the prefixed routes
@@ -160,8 +170,8 @@ export interface ContentGraph {
 	getLocalizedDocuments(locale: string): readonly ResolvedDocument[]
 
 	// The Seite hierarchy (glossary: Navigation), rooted at the root Seite: the
-	// one at `/`, or the front page of the Wissensstadt in a tree without one
-	// (issue #331). `navigation.url` is where the logo and the 404 page link.
+	// one at `/`, or the one at the top folder of the Wissensstadt in a tree
+	// without one (issue #331).
 	readonly navigation: NavigationNode
 	// The Sitemap page and sitemap.xml both read this instead of re-deriving
 	// it: every published document of every type as a tree rooted at the root
@@ -169,9 +179,13 @@ export interface ContentGraph {
 	// `flattenNavigation` turns it into the depth-first list sitemap.xml needs.
 	// Published only, in or out of development.
 	readonly sitemap: NavigationNode
-	// The front page of a Strang: the Seite at its top folder, or the root Seite
-	// for a Strang without a published one and for `'shared'`.
+	// The front page of a Strang: the Seite `site.json` configures, or the root
+	// Seite for a Strang without one and for `'shared'`.
 	getFrontPage(strang: StrangOrShared): NavigationLink
+	// The header of the page of a document of any type, from its Strang. A shared
+	// document, an unknown ID and `undefined` (the 404 page) get the header of
+	// the Wissensstadt.
+	getHeader(documentId: string | undefined): StrangHeader
 	// For a document of any type: its trail from the front page of its Strang (a
 	// shared document's from the root Seite), Seite ancestors and type ancestors
 	// alike (Start › Stadt › Viertel › Kapitel › Abschnitt; Start › Rundgänge ›
@@ -189,11 +203,11 @@ export interface ContentGraph {
 	getNext(id: string): NavigationLink | undefined
 
 	readonly site: Site
-	// name is the Menu file's basename (header, footer, …). An unlisted Menu
-	// returns an empty list rather than throwing. An entry's ID may name a
-	// published document of any type. A grouped Menu resolves to labelled
+	// name is the Menu file's basename (footer, header-wissensstadt, …). An
+	// unlisted Menu returns an empty list rather than throwing. An entry's ID may
+	// name a published document of any type. A grouped Menu resolves to labelled
 	// groups of links instead of a flat list (glossary: Menu group).
-	// The names RootLayout reads resolve to a known shape (menu.ts's
+	// The names SiteShell and SiteFooter read resolve to a known shape (menu.ts's
 	// FLAT_MENU_NAMES/GROUPED_MENU_NAMES, checked while the graph is built), so
 	// they type as that shape; any other name stays a ResolvedMenu.
 	getMenu(name: FlatMenuName): readonly MenuLink[]
@@ -673,13 +687,18 @@ export function buildContentGraph(
 
 	// After every document is validated, so a problem in one is reported before
 	// a missing root Seite.
-	const navigation = buildNavigation(allSeiten, orderedSeiten, isVisible)
+	const navigation = buildNavigation(allSeiten, orderedSeiten, site.straenge, isVisible)
+	const publishedStraenge = new Set(
+		entries.filter((entry) => !entry.document.draft).map((entry) => strangOfId(entry.document.id)),
+	)
+	validateFrontPages(site, allSeiten, publishedStraenge, isVisible)
 	// The Sitemap stays published-only in development. Its root may still be a
 	// Draft there, when no published Seite can be the root.
 	const hasPublishedRoot = allSeiten.some((seite) => !seite.draft && canBeRoot(seite.id))
 	const publishedNavigation = buildNavigation(
 		allSeiten,
 		orderedSeiten,
+		site.straenge,
 		(seite) => !seite.draft || (!hasPublishedRoot && seite.id === navigation.tree.id),
 	)
 	const trail = buildTrail(set, entries, navigation)
@@ -696,6 +715,8 @@ export function buildContentGraph(
 	function published<T extends { readonly draft: boolean }>(documents: readonly T[]) {
 		return documents.filter((document) => !document.draft)
 	}
+
+	const getMenu = ((name: string) => menus.get(name) ?? []) as ContentGraph['getMenu']
 
 	return {
 		locales,
@@ -727,11 +748,20 @@ export function buildContentGraph(
 			personen: published(personen),
 		}),
 		getFrontPage: navigation.getFrontPage,
+		getHeader(documentId) {
+			const ownStrang = documentId === undefined ? undefined : strangById.get(documentId)
+			const strang = ownStrang === undefined || ownStrang === 'shared' ? ROOT_STRANG : ownStrang
+			return {
+				tagline: site.straenge[strang].tagline,
+				homeUrl: navigation.getFrontPage(strang).url,
+				menu: getMenu(headerMenuName(strang)),
+			}
+		},
 		getBreadcrumbs: trail.getBreadcrumbs,
 		getPrevious: trail.getPrevious,
 		getNext: trail.getNext,
 		site,
-		getMenu: ((name: string) => menus.get(name) ?? []) as ContentGraph['getMenu'],
+		getMenu,
 		viertel: set.viertel,
 		getViertel: (id, locale) => find('viertel', id, locale),
 		zentrum,

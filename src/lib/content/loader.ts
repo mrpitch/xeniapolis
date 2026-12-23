@@ -12,6 +12,7 @@ import {
 	MENU_FIELD,
 	META_FIELD,
 	SITE_FIELD,
+	SITE_FILE_NAME,
 	TRANSLATION_FIELD,
 } from './errors'
 import { splitDocument } from './frontmatter'
@@ -292,8 +293,6 @@ export function loadOrder(
 	return meta
 }
 
-const SITE_FILE_NAME = 'site.json'
-
 // Site-wide facts (issue #27): one data file at the content directory's root.
 export function loadSite(contentDir: string): Site {
 	const absolutePath = path.join(contentDir, SITE_FILE_NAME)
@@ -332,9 +331,9 @@ function listMenuFiles(contentDir: string): string[] {
 		.sort()
 }
 
-// One JSON file per Menu (issue #27), named after the Menu (header.json,
-// footer.json). Keyed by that name; ID resolution against the documents
-// happens in menu.ts, which stays pure like navigation.ts.
+// One JSON file per Menu (issue #27), named after the Menu (footer.json,
+// header-wissensstadt.json). Keyed by that name; ID resolution against the
+// documents happens in menu.ts, which stays pure like navigation.ts.
 export function loadMenus(contentDir: string): ReadonlyMap<string, RawMenu> {
 	const result = new Map<string, RawMenu>()
 

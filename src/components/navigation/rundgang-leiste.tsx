@@ -43,6 +43,8 @@ function RundgangLeiste({
 	const hub = graph.getSeite(graph.areaIds.rundgaenge)
 	if (!hub) throw new Error(`RundgangLeiste: unknown Seite ID: ${graph.areaIds.rundgaenge}`)
 
+	const { homeUrl } = graph.getHeader(station.id)
+
 	return (
 		<div
 			data-slot="rundgang-leiste"
@@ -53,12 +55,7 @@ function RundgangLeiste({
 			{...props}
 		>
 			<div className="flex shrink-0 items-center gap-4">
-				<Wortmarke
-					site={graph.site}
-					homeUrl={graph.navigation.url}
-					showTagline={false}
-					className="shrink-0"
-				/>
+				<Wortmarke name={graph.site.name} homeUrl={homeUrl} className="shrink-0" />
 				<Separator orientation="vertical" role="presentation" className="h-8" />
 				<div className="flex flex-col gap-0.5">
 					<MonoLabel>{t('rundgangLeiste.eyebrow')}</MonoLabel>
