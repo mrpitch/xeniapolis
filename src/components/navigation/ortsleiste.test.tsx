@@ -22,7 +22,7 @@ function renderFor(id: string) {
 }
 
 describe('Ortsleiste', () => {
-	it('renders the breadcrumb trail without the root Seite, and both neighbours for a middle place', () => {
+	it('renders the breadcrumb trail without the front page, and both neighbours for a middle place', () => {
 		const html = renderFor('wissensstadt/stadt/zweites-viertel')
 
 		expect(html).toContain('data-slot="ortsleiste"')

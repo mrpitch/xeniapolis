@@ -44,7 +44,7 @@ describe('useMDXComponents', () => {
 	it('renders a fixture MDX body with the Viertel teaser resolved from the fixture graph', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'body-valid'))
 		const start = graph.getSeite('wissensstadt')
-		if (!start) throw new Error('fixture is missing the root Seite')
+		if (!start) throw new Error('fixture is missing the front page')
 
 		// ViertelTeaser itself reads the real content directory, so the fixture
 		// body gets a map whose teaser resolves against the fixture graph and

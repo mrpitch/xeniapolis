@@ -21,7 +21,7 @@ const { RundgaengeHub } = await import('./rundgaenge-hub')
 
 async function render() {
 	const seite = graph.getSeite('wissensstadt')
-	if (!seite) throw new Error('fixture missing the root Seite')
+	if (!seite) throw new Error('fixture missing the front page')
 	return renderToStaticMarkup(await RundgaengeHub({ seite }))
 }
 
