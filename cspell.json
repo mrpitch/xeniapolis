@@ -59,6 +59,7 @@
 		"minuten",
 		// Frontmatter keys and values of a Werk and a Teil (issue #312).
 		"zaehlung",
+		"entstehung",
 		"roemisch",
 		"arabisch",
 		"luecke",

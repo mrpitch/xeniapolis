@@ -31,6 +31,27 @@ describe('extractOutline', () => {
 	})
 })
 
+describe('extractOutline: gaps', () => {
+	it('marks the last heading before a gap, or the one it stands in', () => {
+		const body =
+			'<Luecke />\n\n## Eins\n\n### Darunter\n\nText <Luecke /> weiter.\n\n## Zwei\n\nText.\n\n## Drei <Luecke />\n'
+
+		expect(extractOutline(FILE, body).map(({ title, hasGap }) => [title, hasGap])).toEqual([
+			['Eins', false],
+			['Darunter', true],
+			['Zwei', false],
+			['Drei', true],
+		])
+	})
+
+	it('marks the heading before a missing picture, not before one that is there', () => {
+		const body =
+			'## Eins\n\n<Abbildung unterschrift="Fehlt" />\n\n## Zwei\n\n<Abbildung>\n![Alt](./b.png)\n</Abbildung>\n'
+
+		expect(extractOutline(FILE, body).map(({ hasGap }) => hasGap)).toEqual([true, false])
+	})
+})
+
 describe('extractToc', () => {
 	it('lists the H2 headings alone', () => {
 		expect(extractToc(FILE, '## Eins\n\n### Darunter\n\n## Zwei\n')).toEqual([
