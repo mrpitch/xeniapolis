@@ -1,4 +1,4 @@
-import type { Page } from 'playwright/test'
+import type { Locator, Page } from 'playwright/test'
 import { expect, test } from 'playwright/test'
 
 import { STORAGE_KEY, VERSION } from '../src/lib/reading-state/store'
@@ -21,6 +21,13 @@ async function seedVisits(page: Page, visits: Readonly<Record<string, number>>):
 	)
 }
 
+// Of the Startseite's "Rundgang starten" links, only the hero's gives way to
+// "Weiterlesen" or "Fortsetzen" on Wiederkehr. Every Rundgang-Karte further
+// down keeps its own in both states, so a page-wide query matches those too.
+function startHero(page: Page): Locator {
+	return page.locator('[data-slot="hero-section-7"]')
+}
+
 const DAY = 24 * 60 * 60 * 1000
 
 test('resumes the newest Lesezeichen in the hero and lists the others under "Weitere Wege"', async ({
@@ -35,8 +42,8 @@ test('resumes the newest Lesezeichen in the hero and lists the others under "Wei
 	await page.goto('/')
 
 	// The Themen-Weg was opened last, so the hero resumes it.
-	await expect(page.getByRole('link', { name: 'Weiterlesen' })).toBeVisible()
-	await expect(page.getByRole('link', { name: 'Rundgang starten' })).not.toBeVisible()
+	await expect(startHero(page).getByRole('link', { name: 'Weiterlesen' })).toBeVisible()
+	await expect(startHero(page).getByRole('link', { name: 'Rundgang starten' })).not.toBeVisible()
 	await expect(page.getByText('Willkommen zurück')).not.toBeVisible()
 	await expect(
 		page.getByRole('heading', {
@@ -68,7 +75,7 @@ test('is the plain Erstbesuch, with no "Ihre Wege" and no layout shift, without 
 }) => {
 	await page.goto('/')
 	const firstHeight = await page.evaluate(() => document.body.getBoundingClientRect().height)
-	await expect(page.getByRole('link', { name: 'Rundgang starten' })).toBeVisible()
+	await expect(startHero(page).getByRole('link', { name: 'Rundgang starten' })).toBeVisible()
 	await expect(page.getByRole('button', { name: /Ihre Wege/ })).not.toBeVisible()
 
 	// A second, independent load of the same no-progress state: `localStorage`
@@ -89,6 +96,6 @@ test('stays Erstbesuch for a Viertel-only visitor: no Lesezeichen, no "Ihre Wege
 
 	await page.goto('/')
 
-	await expect(page.getByRole('link', { name: 'Rundgang starten' })).toBeVisible()
+	await expect(startHero(page).getByRole('link', { name: 'Rundgang starten' })).toBeVisible()
 	await expect(page.getByRole('button', { name: /Ihre Wege/ })).not.toBeVisible()
 })

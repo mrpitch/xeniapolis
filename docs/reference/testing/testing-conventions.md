@@ -4,7 +4,7 @@ title: Testing conventions
 description: Vitest setup, where test files and fixture content directories live, how content:check tests itself, and the e2e/ Playwright checks against the built export.
 tags: [testing, vitest, fixtures, content, playwright, e2e]
 status: stable
-last_reviewed: 2026-11-29
+last_reviewed: 2026-12-23
 authoritative: true
 ---
 
@@ -43,4 +43,6 @@ Keep a fixture tree minimal: enough documents to prove the rule under test, not 
 
 ## `e2e/`: Playwright against the built export
 
-A behaviour that only exists in a real browser against the static export — first paint before any client script runs, no-JS fallbacks — isn't something Vitest's jsdom environment can exercise, so it gets a Playwright spec in the root `e2e/` folder instead, next to `playwright.config.ts`. `pnpm test:e2e` (`playwright test`) runs them; `playwright.config.ts`'s `webServer` starts `pnpm serve:out`, so `pnpm build` has to run first (`pnpm build && pnpm test:e2e`). Not part of `pnpm check`: it needs the built `out/` directory and a browser, neither available to every check run.
+A behaviour that only exists in a real browser against the static export — first paint before any client script runs, no-JS fallbacks — isn't something Vitest's jsdom environment can exercise, so it gets a Playwright spec in the root `e2e/` folder instead, next to `playwright.config.ts`. `pnpm test:e2e` (`playwright test`) runs them; `playwright.config.ts`'s `webServer` starts `pnpm serve:out`, so `pnpm build` has to run first (`pnpm build && pnpm test:e2e`). Not part of `pnpm check`: it needs the built `out/` directory and a browser, neither available to every check run. CI's `Check and build` job (`.github/workflows/ci.yml`) installs Chromium and runs the specs after `pnpm build`, and a failing spec fails the job.
+
+A locator that means one section of a page is scoped to that section, for example by its `data-slot`: labels such as "Rundgang starten" repeat across a page, and Playwright rejects a locator that matches several elements.
