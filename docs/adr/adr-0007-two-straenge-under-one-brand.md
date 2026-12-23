@@ -67,7 +67,7 @@ The redirect on `/` is temporary because browsers and search engines keep a 301 
 - Bad: Every published address except the legal pages and the Sitemap changes, and the 301s have to stay for good.
 - Bad: "stadt" repeats in `/wissensstadt/stadt/…`, and the addresses get longer.
 - Bad: Document IDs contain the new folder. Reference fields, order files, Menus and root links in MDX all have to be rewritten once.
-- Bad: The reading state is lost. It is keyed by document ID, and the IDs change.
+- Bad: The reading state is keyed by document ID, and the IDs change. Entries are kept by rewriting the stored IDs once.
 - Bad: A text about a Werk sits in the Bibliothek, so a reader who follows it from the Atelier changes Strang, with a different header and Menu.
 
 ## Considered Options
