@@ -109,3 +109,22 @@ test('follows the dark Darstellung', async ({ page }) => {
 	await expect(page.locator('html')).toHaveClass(/dark/)
 	expect(await title.evaluate((element) => getComputedStyle(element).color)).not.toBe(light)
 })
+
+// 1024: Figma 37140:24990. 1440: the content starts where the Header's text does
+// (docs/reference/design/kartei-design-system.md, Content width).
+for (const { width, left } of [
+	{ width: 1024, left: 48 },
+	{ width: 1440, left: 104 },
+]) {
+	test(`draws the content 896px wide, ${left}px from the left at ${width}`, async ({ page }) => {
+		await page.setViewportSize({ width, height: 900 })
+		await page.goto(HAUS)
+
+		for (const slot of ['werk-kopf', 'werk-inhalt']) {
+			const box = await page.locator(`[data-slot="${slot}"]`).first().boundingBox()
+			expect(box?.x).toBe(left)
+		}
+		const inhalt = await page.locator('[data-slot="werk-inhalt"]').first().boundingBox()
+		expect(inhalt?.width).toBe(896)
+	})
+}

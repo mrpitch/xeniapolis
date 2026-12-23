@@ -116,7 +116,7 @@ async function WerkDetail({ werk, locale, ...props }: WerkDetailProps) {
 	return (
 		<div data-slot="werk-detail" {...props}>
 			<Ortsleiste breadcrumbs={graph.getBreadcrumbs(werk.id)} showFrontPage />
-			<div className="flex max-w-4xl flex-col gap-14 px-5 py-10 md:box-content md:px-6 lg:py-14">
+			<div className="flex max-w-4xl flex-col gap-14 px-5 py-10 md:box-content md:px-6 lg:px-12 lg:py-14 xl:px-6">
 				<WerkKopf werk={werk} teile={teile} />
 				{werk.body.trim() !== '' && (
 					<RichText>
