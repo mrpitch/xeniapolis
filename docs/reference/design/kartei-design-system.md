@@ -5,7 +5,7 @@ description: The decisions of the Kartei style that neither Figma nor the token 
 tags:
   [design, design-system, design-tokens, kartei, figma, colors, typography, layout, illustrations]
 status: stable
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-23
 authoritative: true
 ---
 
@@ -97,7 +97,7 @@ Sizes per screen are in Figma; the roles decide which face a text gets.
 - **Body** (Schibsted Grotesk 400): introductions and interface prose.
 - **UI** (Schibsted Grotesk 500): nav items, buttons, section labels and list item titles; meta lines in 400. The Themen-Weg sidebar lists chapters in SemiBold.
 - **Label** (DM Mono 500, 12px, uppercase as typed): eyebrows such as "VIERTEL 03", "PROZESSANSATZ", "GANGART WECHSELN". Mono 400 carries mixed-case meta lines, counts and routes ("5 Stationen · 15 Min.", "Annäherung → Kontexte → Zukunft").
-- **Wordmark**: the Marke, then "Xeniapolis" in Instrument Serif (28px) with "Städte des Wissens" in DM Mono (12px, Bleigrau) directly below. The Marke is Variante B "Grundriss" (Figma `Xeniapolis / Logo / Marke` 37035:8037, `src/components/ui/logo-marke.tsx`): token colours, so it follows Light and Dark. The Favicon (`src/app/icon.svg`, Figma `Xeniapolis / Logo / Favicon` 37035:8048) is always Light, with fixed hex colours, no ground line and heavier strokes (readable at 16px). The header is 80px tall (navbar 80px on mobile) to hold the two-line Wortmarke.
+- **Wordmark**: the Marke, then "Xeniapolis" in Instrument Serif (28px) with the current Strang's tagline ("Städte des Wissens", "Atelier für Innovationen") in DM Mono (12px, Bleigrau) directly below; outside both Stränge there is no tagline. The Marke is Variante B "Grundriss" (Figma `Xeniapolis / Logo / Marke` 37035:8037, `src/components/ui/logo-marke.tsx`): token colours, so it follows Light and Dark. The Favicon (`src/app/icon.svg`, Figma `Xeniapolis / Logo / Favicon` 37035:8048) is always Light, with fixed hex colours, no ground line and heavier strokes (readable at 16px). The header is 80px tall (navbar 80px on mobile) to hold the two-line Wortmarke.
 
 ### Typography rules
 
@@ -138,6 +138,7 @@ Every screen on the Figma pages 1–7 is drawn at 1440, 1024, 768 and 390px, wit
 | Chronik / Zeitleisten-Eintrag     | Mobile          | Desktop                           | Desktop                  | Desktop       | `md`             |
 | Mitwirkende / Eintrag             | stacked         | side by side                      | side by side             | side by side  | `md`             |
 | Sitemap-Liste                     | 1 column        | 2 columns                         | 3 columns                | 3 columns     | `md`, `lg`       |
+| Landingpage / Panorama            | stacked         | side by side                      | side by side             | side by side  | `md`             |
 
 The Ortsleiste and the Bild-Hero switch at `xl` because their desktop rows don't fit 1024: long neighbour names ("Besuch in der Umgebung →") clip beside the breadcrumb, and the hero's text column would be too narrow for its title (issue #110). The Rundgang-Eintrag route wraps onto a second row when its column is narrower than the route. The Stationsnavigation's Mobile variant drops the stop illustrations from its two buttons; at 390 they don't fit beside each other.
 
@@ -183,6 +184,8 @@ The theme maps no shadow tokens, so `shadow-*` utilities carry Tailwind's defaul
 
 Stadtplan tiles, Rundgang cards and the Thema-Kachel are square-cornered so their grid reads as one continuous surface rather than a set of cards.
 
+The Landingpage (issue #297, variant "Panorama") stands the Stadtplatz and the four Werke (`Illustration / Atelier / Vier Werke`) on one ground line joined by a dashed path. Stacked, each drawing stays with its own Strang's text. Both Strang links are secondary buttons, so neither Strang leads.
+
 **Illustrations** each sit on a full circle of Petrolschleier with a thin horizon line and a flat shadow at its base. The Figma page `Illustrationen` holds the catalogue and the reasoning.
 
 ### Shape rules
@@ -214,10 +217,12 @@ Feldlinie on Archivstein is 1.5:1, below the 3:1 that WCAG 2.2 AA asks for the b
 
 ### Navigation
 
-- **Desktop header:** six areas: Stadtplan, Rundgänge, Themen, Bibliothek, Chronik, Mitwirkende. The current area sits on a Pappe pill; the Startseite has none. A vertical Separator then the Werkzeugleiste close the row (Figma Header 36577:16643).
+- **Stränge:** the header Menu and the tagline follow the current Strang (issue #297; drawn on the Figma Components page, section "Header und Umschalter" `37181:59625`; the Landingpage is on the page "Landing page"). Legal pages, Sitemap, 404 and the Landingpage are outside both: their Menu lists the two Stränge, and the switcher stays beside the logo, with no Strang checked. "Ihre Wege" belongs to the Städte des Wissens only.
+- **Switcher:** a button of its own beside the logo, so the logo stays a link. Its menu checks the current Strang and ends with the Xeniapolis overview. It needs an accessible name and an open state; arrow keys move through it, and Escape closes it and returns focus to the button.
+- **Desktop header:** in the Städte des Wissens, six areas: Stadtplan, Rundgänge, Themen, Bibliothek, Chronik, Mitwirkende. The current area sits on a Pappe pill; the Startseite has none. A vertical Separator then the Werkzeugleiste close the row (Figma Header 36577:16643).
 - **Werkzeugleiste:** two ghost icon buttons for services that don't lead to content: the Darstellung control (sun icon) and the GitHub link. Figma `Xenia / Site / Werkzeugleiste` 36953:10402; its `Show GitHub` property hides the GitHub button. The Darstellung control opens a Dropdown of Hell, Dunkel and System with a check on the active choice (`Xenia / Site / Darstellung-Dropdown` 36953:10397, `Aktiv` variants). Light only: the icon is drawn as the sun and Dark has no frames.
-- **Mobile header:** below `lg` a menu button opens a panel under the navbar with the header Menu stacked full-width, the current area on the same Pappe pill. Escape closes it and returns focus to the button. The navbar holds the Wortmarke, the Werkzeugleiste and the menu button (Figma Header (Mobile) 36622:8752). At 390 the Werkzeugleiste has no GitHub button (`Show GitHub` off): the GitHub link moves to the top of the open panel, which is drawn only in Figma 36622:10621, not in a screen. From 428px the code shows the GitHub button in the navbar again.
-- **Footer:** every link is a Button link instance, the GitHub text link beside the copyright line (below it on mobile; Figma Footer 36622:8814). Kontakt is not in the header or the footer.
+- **Mobile header:** below `lg` a menu button opens a panel under the navbar with the header Menu stacked full-width, the current area on the same Pappe pill. Escape closes it and returns focus to the button. The navbar holds the compact Wortmarke (so that the Atelier tagline fits beside the switcher at 390), the switcher, the Werkzeugleiste and the menu button (Figma Header (Mobile) 36622:8752). At 390 the Werkzeugleiste has no GitHub button (`Show GitHub` off): the GitHub link moves to the top of the open panel, which is drawn only in Figma 36622:10621, not in a screen. From 428px the code shows the GitHub button in the navbar again.
+- **Footer:** one on every page, with a column per Strang and one for the legal pages. Every link is a Button link instance, the GitHub text link beside the copyright line (below it on mobile; Figma Footer 36622:8814). Kontakt is not in the header or the footer.
 
 ### Icons
 
