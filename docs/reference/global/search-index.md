@@ -52,7 +52,7 @@ A new block that repeats links or titles from other pages (a related list, a nei
 
 - `404`, the not-found page or the sitemap is in the index;
 - a built page is missing from the index;
-- a page's header, footer or nav text (two words or more) appears in its indexed content;
+- a page's header, footer or nav text (two words or more) appears in its indexed content more often than in the page's own text, which may repeat a title from the breadcrumb or a Menu;
 - the index holds a URL that is not a built page.
 
 `scripts/search-check.test.ts` covers each failure on small fixtures in `scripts/__fixtures__/search-check/`.

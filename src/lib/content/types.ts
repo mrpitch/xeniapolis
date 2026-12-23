@@ -1,8 +1,23 @@
-import type { ViertelSteckbrief, ZentrumSteckbrief, Zitat } from './schemas'
-import type { TocEintrag } from './toc'
+import type {
+	TeilRolle,
+	TeilZustand,
+	ViertelSteckbrief,
+	WerkZaehlung,
+	ZentrumSteckbrief,
+	Zitat,
+} from './schemas'
+import type { OutlineEintrag, TocEintrag } from './toc'
 
-export type { Site, ViertelSteckbrief, ZentrumSteckbrief, Zitat } from './schemas'
-export type { TocEintrag } from './toc'
+export type {
+	Site,
+	TeilRolle,
+	TeilZustand,
+	ViertelSteckbrief,
+	WerkZaehlung,
+	ZentrumSteckbrief,
+	Zitat,
+} from './schemas'
+export type { OutlineEintrag, TocEintrag } from './toc'
 
 // Every content type (glossary), named as the discriminant `kind` carries it
 // through resolveUrl, getLocalizedDocuments and the document index.
@@ -21,6 +36,8 @@ export type ContentKind =
 	| 'mosaikBaustein'
 	| 'ereignis'
 	| 'person'
+	| 'werk'
+	| 'teil'
 
 // What every resolved document carries, whatever its type. `url` follows the
 // type's URL rule (ADR-0003); `draft` is only ever true in a development
@@ -332,6 +349,32 @@ export interface Station extends BaseDocument {
 	readonly remainingMinutes: number
 }
 
+// A Werk (ADR-0008): a book of the Atelier. `gapCount` is the sum of its
+// published Teile's.
+export interface Werk extends BaseDocument {
+	readonly zaehlung: WerkZaehlung
+	readonly gapCount: number
+}
+
+// What is computed from a Teil's text (werk.ts): its length in words, the
+// reading time, its H2 and H3 with their anchors, and the gaps marked in it.
+export interface TeilText {
+	readonly wordCount: number
+	readonly readingTimeMinutes: number
+	readonly outline: readonly OutlineEintrag[]
+	readonly gapCount: number
+}
+
+// A Teil (ADR-0008): one part of a Werk on one page. `werkId` is its folder's
+// ID. `number` is written in the Werk's style ("2", "II") and undefined for a
+// Prolog and an Anhang.
+export interface Teil extends BaseDocument, TeilText {
+	readonly rolle: TeilRolle
+	readonly zustand: TeilZustand
+	readonly werkId: string
+	readonly number?: string
+}
+
 // One resolved document type per kind.
 export interface KindMap {
 	readonly seite: Seite
@@ -348,6 +391,8 @@ export interface KindMap {
 	readonly mosaikBaustein: MosaikBaustein
 	readonly ereignis: Ereignis
 	readonly person: Person
+	readonly werk: Werk
+	readonly teil: Teil
 }
 
 // A set of resolved documents, one list per kind. The German graph, each

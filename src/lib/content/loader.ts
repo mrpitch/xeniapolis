@@ -12,20 +12,24 @@ import {
 	FRONTMATTER_FIELD,
 	MENU_FIELD,
 	META_FIELD,
+	PARENT_FIELD,
 	SITE_FIELD,
 	SITE_FILE_NAME,
 	TRANSLATION_FIELD,
+	WERK_SLUG_FIELD,
 } from './errors'
 import { splitDocument } from './frontmatter'
 import {
 	areaFolderOutsideStrang,
 	deriveId,
 	documentFile,
+	isBelowTeil,
 	isNonSeiteMetaDir,
 	isTranslationPath,
 	kindOfPath,
 	STRAENGE,
 	translationLocale,
+	WERKGESCHICHTE_ID,
 } from './locations'
 import type { Meta } from './order'
 import type { MenuItem, Site, TranslationFrontmatter } from './schemas'
@@ -46,11 +50,13 @@ import {
 	seiteFrontmatterSchema,
 	siteSchema,
 	stationFrontmatterSchema,
+	teilFrontmatterSchema,
 	themaFrontmatterSchema,
 	themaTranslationFrontmatterSchema,
 	translationFrontmatterSchema,
 	viertelFrontmatterSchema,
 	viertelTranslationFrontmatterSchema,
+	werkFrontmatterSchema,
 	zentrumFrontmatterSchema,
 } from './schemas'
 import type { ContentKind } from './types'
@@ -76,6 +82,8 @@ export const FRONTMATTER_SCHEMAS = {
 	mosaikBaustein: mosaikBausteinFrontmatterSchema,
 	ereignis: ereignisFrontmatterSchema,
 	person: personFrontmatterSchema,
+	werk: werkFrontmatterSchema,
+	teil: teilFrontmatterSchema,
 } as const satisfies Record<ContentKind, z.ZodType>
 
 // A translation file may set exactly the keys of its type's translation
@@ -97,6 +105,8 @@ const TRANSLATION_SCHEMAS = {
 	mosaikBaustein: translationFrontmatterSchema,
 	ereignis: translationFrontmatterSchema,
 	person: translationFrontmatterSchema,
+	werk: translationFrontmatterSchema,
+	teil: translationFrontmatterSchema,
 } as const satisfies Record<ContentKind, z.ZodObject>
 
 // A document as read from disk, before its references, order and URL are
@@ -153,6 +163,19 @@ function listMdxFiles(contentDir: string): string[] {
 		.sort()
 }
 
+// The Werkgeschichte's folder can't hold a Werk (ADR-0008). A numbering style is
+// what only a Werk has; without this check the Seite schema would drop it. A
+// Teil in the folder fails in werk.ts.
+function assertNoWerk(file: string, frontmatter: unknown): void {
+	if (typeof frontmatter === 'object' && frontmatter !== null && 'zaehlung' in frontmatter) {
+		throw new ContentValidationError(
+			file,
+			WERK_SLUG_FIELD,
+			'this folder is the Werkgeschichte: a Werk needs another slug',
+		)
+	}
+}
+
 // The one document loader (issue #23): reads, splits and validates every
 // standalone .mdx file under the content directory against its type's schema
 // and derives its ID. Which type a file is comes from its location alone
@@ -174,6 +197,8 @@ export function loadDocuments(contentDir: string): LoadedContent {
 		mosaikBaustein: [],
 		ereignis: [],
 		person: [],
+		werk: [],
+		teil: [],
 	}
 
 	for (const relativePath of listMdxFiles(contentDir)) {
@@ -183,7 +208,16 @@ export function loadDocuments(contentDir: string): LoadedContent {
 		const raw = fs.readFileSync(path.join(contentDir, relativePath), 'utf8')
 		const { frontmatter, body } = splitDocument(relativePath, raw)
 		const data = validateFrontmatter(FRONTMATTER_SCHEMAS[kind], relativePath, frontmatter)
-		const document = { id: deriveId(relativePath), file: relativePath, body, ...data }
+		const id = deriveId(relativePath)
+		if (id === WERKGESCHICHTE_ID) assertNoWerk(relativePath, frontmatter)
+		if (isBelowTeil(id)) {
+			throw new ContentValidationError(
+				relativePath,
+				PARENT_FIELD,
+				'sits below a Teil, which is one page: make it a heading in the Teil',
+			)
+		}
+		const document = { id, file: relativePath, body, ...data }
 		;(result[kind] as unknown[]).push(document)
 	}
 

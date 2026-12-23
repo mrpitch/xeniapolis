@@ -1,7 +1,7 @@
 import { ContentValidationError, MENU_FIELD } from './errors'
 import type { RawMenu } from './loader'
-import type { Strang } from './locations'
-import { STRAENGE } from './locations'
+import type { Strang, StrangOrShared } from './locations'
+import { STRAENGE, strangOfId } from './locations'
 import { shortTitleOrTitle } from './presentation'
 import type { AnyTargets } from './references'
 import { resolveAnyReference } from './references'
@@ -35,25 +35,32 @@ export function isGroupedMenu(menu: ResolvedMenu): menu is readonly MenuGroupLin
 // type's published document resolves, with its URL and label — the same
 // any-type reference a Viertel's Hinweis names (issue #93), so both reuse
 // references.ts's resolveAnyReference and its target shape.
-export type MenuTargets = AnyTargets
+export interface MenuTargets extends AnyTargets {
+	// The Stränge without published content (strang.ts). An entry naming a
+	// document of one is left out, so a Menu can be written before its Strang is
+	// published. Empty in development, where the document shows like any Draft.
+	readonly unpublishedStraenge: ReadonlySet<StrangOrShared>
+}
 
 // A content entry's label is the target's Short title, else its title — the
 // same rule Navigation uses. An external entry's label is written in the
 // Menu file itself. A Menu entry is always strict (issue #33: a Menu can't
 // publish a link to an unpublished Draft) — there's no referring document of
 // its own to let a Draft target through.
-function resolveEntry(file: string, entry: MenuEntry, targets: MenuTargets): MenuLink {
-	if ('url' in entry) return { url: entry.url, label: entry.label }
+function resolveEntry(file: string, entry: MenuEntry, targets: MenuTargets): MenuLink[] {
+	if ('url' in entry) return [{ url: entry.url, label: entry.label }]
+	if (targets.known.has(entry.id) && targets.unpublishedStraenge.has(strangOfId(entry.id))) {
+		return []
+	}
 
 	const target = resolveAnyReference(file, entry.id, entry.id, targets, true)
-	return { url: target.document.url, label: shortTitleOrTitle(target.document) }
+	return [{ url: target.document.url, label: shortTitleOrTitle(target.document) }]
 }
 
-function resolveGroup(file: string, group: MenuGroup, targets: MenuTargets): MenuGroupLink {
-	return {
-		label: group.label,
-		links: group.entries.map((entry) => resolveEntry(file, entry, targets)),
-	}
+// A group left without an entry is left out with its label.
+function resolveGroup(file: string, group: MenuGroup, targets: MenuTargets): MenuGroupLink[] {
+	const links = group.entries.flatMap((entry) => resolveEntry(file, entry, targets))
+	return links.length === 0 ? [] : [{ label: group.label, links }]
 }
 
 // schemas.ts's menuSchema already rejects a Menu that mixes entries and
@@ -64,8 +71,8 @@ function resolveItems(
 	targets: MenuTargets,
 ): ResolvedMenu {
 	const groups = items.filter(isMenuGroup)
-	if (groups.length > 0) return groups.map((group) => resolveGroup(file, group, targets))
-	return items.filter(isMenuEntry).map((entry) => resolveEntry(file, entry, targets))
+	if (groups.length > 0) return groups.flatMap((group) => resolveGroup(file, group, targets))
+	return items.filter(isMenuEntry).flatMap((entry) => resolveEntry(file, entry, targets))
 }
 
 // The Menu file of a Strang's header (issue #301).

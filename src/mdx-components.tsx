@@ -1,8 +1,10 @@
 import type { MDXComponents } from 'mdx/types'
 import type * as React from 'react'
 
+import { Luecke } from '@/components/teil/luecke'
 import { Lead } from '@/components/ui/lead'
 import { ViertelTeaser } from '@/components/viertel/viertel-teaser'
+import type { TocEintrag } from '@/lib/content'
 import { isRelativeImagePath, resolveBodyAssetPath } from '@/lib/content'
 
 // The registered component set (issue #35): every component a body can use
@@ -13,8 +15,8 @@ import { isRelativeImagePath, resolveBodyAssetPath } from '@/lib/content'
 //
 // `Lead` (issue #138) marks a body's lead paragraph, the Kartei
 // Quotes-and-lead role (ui/lead.tsx); RichText (ui/rich-text.tsx) styles it
-// in context.
-const components: MDXComponents = { Lead, ViertelTeaser }
+// in context. `Luecke` (issue #312) marks a gap in the manuscript of a Teil.
+const components: MDXComponents = { Lead, Luecke, ViertelTeaser }
 
 export function useMDXComponents(): MDXComponents {
 	return components
@@ -44,4 +46,30 @@ function createBodyImage(documentId: string) {
 // to pass per-page data into an MDX component.
 export function bodyImageComponents(documentId: string): MDXComponents {
 	return { img: createBodyImage(documentId) }
+}
+
+// Gives each heading a body renders the ID of its entry in the document's own
+// table of contents (toc.ts), per level and by render order alone: both walk
+// the same body from top to bottom, so inline markdown in a heading can't make
+// them disagree. More headings than entries means the entries are another body's,
+// so it throws instead of leaving one without an anchor. A level left out keeps
+// its plain heading.
+export function headingAnchorComponents(
+	entries: Partial<Record<'h2' | 'h3', readonly TocEintrag[]>>,
+): MDXComponents {
+	function withAnchors(Heading: 'h2' | 'h3', headings: readonly TocEintrag[]) {
+		let index = 0
+		return function AnchoredHeading(props: React.ComponentProps<'h2'>) {
+			const entry = headings[index]
+			index += 1
+			if (!entry) {
+				throw new Error(`This body renders more ${Heading} than its table of contents lists`)
+			}
+			return <Heading id={entry.id} {...props} />
+		}
+	}
+	return {
+		...(entries.h2 && { h2: withAnchors('h2', entries.h2) }),
+		...(entries.h3 && { h3: withAnchors('h3', entries.h3) }),
+	}
 }
