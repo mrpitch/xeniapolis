@@ -4,13 +4,29 @@ title: Glossary
 description: Canonical definitions for domain terms — the shared vocabulary used by the codebase, docs, and AI agents.
 tags: [glossary, domain, language]
 status: stable
-last_reviewed: 2026-11-29
+last_reviewed: 2026-12-23
 authoritative: true
 ---
 
 # Glossary
 
 ## Site structure
+
+**Strang**
+One of the two bodies of work under the Xeniapolis brand: Städte des Wissens (`/wissensstadt`) and Atelier für Innovationen (`/atelier-fuer-innovationen`). Each has its own front page, tagline and header Menu. A document's top folder decides its Strang; a document in neither is shared, such as the Impressum ([ADR-0007](../adr/adr-0007-two-straenge-under-one-brand.md)).
+_Avoid_: Bereich, section, sub-site
+
+**Landingpage**
+The page at `/` that introduces Xeniapolis and leads to both Stränge. It belongs to neither.
+_Avoid_: Startseite (for this page), home
+
+**Startseite**
+The front page of the Städte des Wissens (`/wissensstadt`). Not the Landingpage.
+_Avoid_: Landingpage, homepage
+
+**Einstieg**
+The front page of the Atelier für Innovationen (`/atelier-fuer-innovationen`).
+_Avoid_: Startseite, Landingpage (for this page)
 
 **Navigation**
 The hierarchy of content as it sits in the site: parents, children, siblings and their order. Sidebars, breadcrumbs and previous/next links are views of it; nobody writes it down separately.

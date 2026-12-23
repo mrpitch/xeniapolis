@@ -9,6 +9,8 @@ date: 2026-11-20
 
 # ADR-0003: URLs come from per-type rules in the content graph
 
+> The addresses below have changed: [ADR-0007](adr-0007-two-straenge-under-one-brand.md) puts them behind `/wissensstadt` and holds the current table. The rest of this decision stands.
+
 ## Context and Problem Statement
 
 The site's URL scheme follows the reader's walk through the Wissensstadt, not the editorial structure. A Kapitel belongs to the Leitthema but is read inside its Viertel (`/stadt/inszenierung/kapitel-4`). Abschnitte and Stationen are addressed by number (`/stadt/inszenierung/kapitel-4/3`, `/rundgaenge/besuch-im-zentrum/3`). Deriving URLs from file paths would force content into folders that mirror URLs, and the Leitthema would be split across eight Viertel folders.
