@@ -4,7 +4,7 @@ title: Testing conventions
 description: Vitest setup, where test files and fixture content directories live, how content:check tests itself, and the e2e/ Playwright checks against the built export.
 tags: [testing, vitest, fixtures, content, playwright, e2e]
 status: stable
-last_reviewed: 2026-11-29
+last_reviewed: 2026-12-23
 authoritative: true
 ---
 
@@ -16,7 +16,7 @@ Vitest is the test runner (`pnpm test` → `vitest run`). `vitest.config.mts` at
 
 A test file sits next to the code it tests, named `<file>.test.ts` (`.test.tsx` for a component): `src/lib/content/graph.test.ts` tests `src/lib/content/graph.ts`, and `src/components/viertel/viertel-teaser-card.test.tsx` tests `viertel-teaser-card.tsx`. Each component gets its own test file, even when another component renders it. There is no separate `test/` or `__tests__/` tree.
 
-**Exception: `cdk/`.** The CDK subproject is its own package and uses Jest, not Vitest. Its tests live in `cdk/test/` (the layout of the sibling project ms-kanzlei), and one file covers both stacks through the synthesized CloudFormation template. Root Vitest excludes `cdk/**`; run them with `pnpm test` inside `cdk/`.
+**Exception: `cdk/`.** The CDK subproject is its own package and uses Jest, not Vitest. Its tests live in `cdk/test/` (the layout of the sibling project ms-kanzlei), and one file covers both stacks through the synthesized CloudFormation template. `url-function.test.ts` runs the CloudFront Function against a table of requests and expected answers. Root Vitest excludes `cdk/**`; run them with `pnpm test` inside `cdk/`.
 
 ## Fixture content directories
 
