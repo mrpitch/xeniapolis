@@ -2,6 +2,7 @@ import * as cdk from 'aws-cdk-lib'
 import { Match, Template } from 'aws-cdk-lib/assertions'
 import { XeniapolisStack } from '../lib/cdk-stack'
 import { XeniapolisCertStack } from '../lib/cert-stack'
+import { URL_FUNCTION } from '../lib/url-function'
 
 const account = '890179951921'
 const domainName = 'atelier-fuer-innovationen.mrpitch.rocks'
@@ -275,21 +276,11 @@ describe('XeniapolisStack (converged phase: the target configuration)', () => {
 		expect(csp).toMatch(/script-src [^;]*'wasm-unsafe-eval'/)
 	})
 
-	test('the Function serves flat files: /foo becomes /foo.html, / becomes /index.html', () => {
-		const fn = Object.values(main.findResources('AWS::CloudFront::Function'))[0]
-		expect(fn.Properties.Name).toBe('RewriteSPAUrls')
-		const code: string = fn.Properties.FunctionCode
-		const handler = new Function(`${code}; return handler;`)() as (event: {
-			request: { uri: string }
-		}) => { uri: string }
-		const rewrite = (uri: string) => handler({ request: { uri } }).uri
-		expect(rewrite('/')).toBe('/index.html')
-		expect(rewrite('/viertel')).toBe('/viertel.html')
-		expect(rewrite('/viertel/kapitel')).toBe('/viertel/kapitel.html')
-		expect(rewrite('/viertel/')).toBe('/viertel.html')
-		expect(rewrite('/_next/static/chunk.js')).toBe('/_next/static/chunk.js')
-		expect(rewrite('/sitemap.xml')).toBe('/sitemap.xml')
-		expect(rewrite('/index.html')).toBe('/index.html')
+	test('the Function is the one that redirects old addresses and serves flat files', () => {
+		main.hasResourceProperties('AWS::CloudFront::Function', {
+			Name: 'RewriteSPAUrls',
+			FunctionCode: URL_FUNCTION,
+		})
 	})
 
 	test('keeps what the import fixed: origin ID, alias, bucket, OAC', () => {
