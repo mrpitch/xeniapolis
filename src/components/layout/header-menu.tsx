@@ -13,6 +13,9 @@ import { t } from '@/lib/dictionary'
 interface HeaderMenuProps extends Omit<React.ComponentProps<typeof NavigationMenu>, 'children'> {
 	menu: readonly MenuLink[]
 	currentPath: string
+	// Whether the Menu lists areas, one of which can be the current one. False
+	// outside the two Stränge: a 404 page's address may still lie inside one.
+	hasAreas: boolean
 	// Classes for the list and each link, so a caller (the mobile header's open
 	// panel) can restyle the layout without a mode flag here.
 	listClassName?: string
@@ -37,6 +40,7 @@ function isCurrentMenuLink(url: string, currentPath: string): boolean {
 function HeaderMenu({
 	menu,
 	currentPath,
+	hasAreas,
 	listClassName,
 	linkClassName,
 	className,
@@ -49,7 +53,7 @@ function HeaderMenu({
 					<NavigationMenuItem key={item.url}>
 						<NavigationMenuLink
 							className={linkClassName}
-							active={isCurrentMenuLink(item.url, currentPath)}
+							active={hasAreas && isCurrentMenuLink(item.url, currentPath)}
 							render={<Link href={item.url} />}
 						>
 							{item.label}

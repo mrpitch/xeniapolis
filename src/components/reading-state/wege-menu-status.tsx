@@ -13,7 +13,7 @@ interface WegeMenuStatusProps {
 }
 
 // "Ihre Wege" in the header: every Rundgang and Themen-Weg the reader
-// started, newest first, on every page. Renders nothing until the reader's
+// started, newest first, on every page of the Wissensstadt. Renders nothing until the reader's
 // own visits are known after hydration, and nothing at all without a
 // Lesezeichen, so an Erstbesuch sees the plain header.
 function WegeMenuStatus({ daten, className }: WegeMenuStatusProps) {

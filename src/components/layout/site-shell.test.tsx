@@ -23,6 +23,11 @@ vi.mock('@/lib/content', async (importOriginal) => ({
 	contentGraph: () => current.graph ?? fixtureGraph,
 }))
 
+// Renders nothing before the reader's own visits are known; here only its place counts.
+vi.mock('@/components/reading-state/wege-menu-status', () => ({
+	WegeMenuStatus: () => 'Ihre Wege',
+}))
+
 const { SiteShell } = await import('./site-shell')
 
 describe('SiteShell', () => {
@@ -36,25 +41,25 @@ describe('SiteShell', () => {
 			documentId: 'atelier-fuer-innovationen/ein-werk',
 			tagline: 'Atelier-Tagline',
 			homeUrl: '/atelier-fuer-innovationen',
-			menuUrl: '/atelier-fuer-innovationen/ein-werk',
+			menuUrls: ['/atelier-fuer-innovationen/ein-werk'],
 		},
 		{
 			page: 'a page of the Wissensstadt',
 			documentId: 'wissensstadt/zweite-seite',
 			tagline: 'Test-Tagline',
 			homeUrl: '/wissensstadt',
-			menuUrl: '/wissensstadt/eine-seite',
+			menuUrls: ['/wissensstadt/eine-seite'],
 		},
 		{
 			page: 'a shared page',
 			documentId: 'impressum',
-			tagline: 'Test-Tagline',
+			tagline: undefined,
 			homeUrl: '/wissensstadt',
-			menuUrl: '/wissensstadt/eine-seite',
+			menuUrls: ['/wissensstadt', '/atelier-fuer-innovationen'],
 		},
 	])(
 		'shows tagline, logo link and header Menu of the Strang on $page',
-		({ documentId, tagline, homeUrl, menuUrl }) => {
+		({ documentId, tagline, homeUrl, menuUrls }) => {
 			current.graph = straengeGraph
 
 			const html = renderToStaticMarkup(
@@ -73,12 +78,30 @@ describe('SiteShell', () => {
 			expect(wortmarken).toHaveLength(3)
 			for (const wortmarke of wortmarken) {
 				expect(wortmarke).toContain(`href="${homeUrl}"`)
-				expect(wortmarke).toContain(`>${tagline}<`)
+				if (tagline) expect(wortmarke).toContain(`>${tagline}<`)
+				else expect(wortmarke).not.toMatch(/Tagline/)
 			}
 			// Desktop header and mobile panel.
-			expect(menus).toEqual([[menuUrl], [menuUrl]])
+			expect(menus).toEqual([menuUrls, menuUrls])
 		},
 	)
+
+	it('offers "Ihre Wege" in the Wissensstadt only', () => {
+		current.graph = straengeGraph
+		function render(documentId: string | undefined) {
+			return renderToStaticMarkup(
+				<SiteShell documentId={documentId}>
+					<main>content</main>
+				</SiteShell>,
+			)
+		}
+
+		// Desktop header and mobile panel.
+		expect(render('wissensstadt/eine-seite').match(/Ihre Wege/g)).toHaveLength(2)
+		expect(render('atelier-fuer-innovationen/ein-werk')).not.toContain('Ihre Wege')
+		expect(render('impressum')).not.toContain('Ihre Wege')
+		expect(render(undefined)).not.toContain('Ihre Wege')
+	})
 
 	it('wraps its children with the site Header and Footer, in that order', () => {
 		const html = renderToStaticMarkup(
