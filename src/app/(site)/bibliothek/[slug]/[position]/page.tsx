@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { DossierEintragDetail } from '@/components/dossier-eintrag/dossier-eintrag-detail'
-import { contentGraph, findDocument, placeOf, urlSegments } from '@/lib/content'
+import { contentGraph, findDocument, placeOf, routeSegments } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { pagefindMeta } from '@/lib/search'
 import { documentMetadata } from '@/lib/utils/document-metadata'
@@ -11,7 +11,7 @@ export function generateStaticParams() {
 	const graph = contentGraph()
 	return graph.dossiers.flatMap((dossier) =>
 		graph.getDossierEintraegeByDossier(dossier.id).map((eintrag) => {
-			const [, slug, position] = urlSegments(eintrag.url)
+			const [slug, position] = routeSegments('dossierEintrag', eintrag.url)
 			return { slug, position }
 		}),
 	)
@@ -19,7 +19,7 @@ export function generateStaticParams() {
 
 // The Dossier-Eintrag at `/bibliothek/{slug}/{position}`, or a 404.
 function eintragOf(slug: string, position: string) {
-	return findDocument('dossierEintrag', 'bibliothek', slug, position) ?? notFound()
+	return findDocument('dossierEintrag', slug, position) ?? notFound()
 }
 
 export async function generateMetadata({

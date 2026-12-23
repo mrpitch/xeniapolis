@@ -39,6 +39,31 @@ describe('buildContentGraph', () => {
 		}
 	})
 
+	describe('areaIds', () => {
+		it.each([
+			['start', '/'],
+			['stadt', '/stadt'],
+			['rundgaenge', '/rundgaenge'],
+			['themen', '/themen'],
+		] as const)('leads to the landing Seite of %s', (area, url) => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'drafts-all-types'))
+
+			expect(graph.getSeite(graph.areaIds[area])?.url).toBe(url)
+		})
+
+		it("names the folder each area's documents sit in", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'sitemap-all-types'))
+			const { areaIds } = graph
+
+			expect(graph.getViertel(`${areaIds.stadt}/ein-viertel`)).toBeDefined()
+			expect(graph.getKapitel(`${areaIds.leitthema}/ein-kapitel`)).toBeDefined()
+			expect(graph.getThema(`${areaIds.themen}/ein-thema`)).toBeDefined()
+			expect(graph.getRundgang(`${areaIds.rundgaenge}/ein-rundgang`)).toBeDefined()
+			expect(graph.getDossier(`${areaIds.bibliothek}/dossiers/ein-dossier`)).toBeDefined()
+			expect(graph.getEreignis(`${areaIds.chronik}/ein-ereignis`)).toBeDefined()
+		})
+	})
+
 	describe('Navigation', () => {
 		it('orders children by meta.json, builds the tree and resolves breadcrumbs and previous/next, preferring the Short title', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'navigation-ordered'))

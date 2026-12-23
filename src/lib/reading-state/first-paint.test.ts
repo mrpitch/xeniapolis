@@ -4,15 +4,18 @@ import { firstPaintScript } from './first-paint'
 import { STORAGE_KEY, VERSION } from './store'
 import { recordVisit } from './visits'
 
+const AREAS = { rundgaenge: 'rundgaenge', leitthema: 'leitthema' }
+
 // The script ships as literal text, so these run it the same way the
 // browser does: as a standalone function body against stubbed globals.
 function runScript(
 	getItem: (key: string) => string | null,
 	setAttribute: (name: string, value: string) => void,
+	areas = AREAS,
 ) {
 	vi.stubGlobal('localStorage', { getItem })
 	vi.stubGlobal('document', { documentElement: { setAttribute } })
-	new Function(firstPaintScript())()
+	new Function(firstPaintScript(areas))()
 }
 
 describe('firstPaintScript', () => {
@@ -21,7 +24,7 @@ describe('firstPaintScript', () => {
 	})
 
 	it('reads through the reading-state module key and version, not a copy', () => {
-		const script = firstPaintScript()
+		const script = firstPaintScript(AREAS)
 		expect(script).toContain(JSON.stringify(STORAGE_KEY))
 		expect(script).toContain(String(VERSION))
 	})
@@ -51,6 +54,23 @@ describe('firstPaintScript', () => {
 		runScript(() => raw, setAttribute)
 
 		expect(setAttribute).toHaveBeenCalledWith('data-returning', '')
+	})
+
+	it.each([
+		['oben/rundgaenge/besuch/station', 1],
+		['oben/leitthema/kapitel', 1],
+		['oben/leitthema/kapitel/abschnitt', 0],
+		['rundgaenge/besuch/station', 0],
+	])('follows the areas it is given (%s)', (id, times) => {
+		const raw = JSON.stringify({ version: VERSION, visits: { [id]: 1 } })
+
+		const setAttribute = vi.fn()
+		runScript(() => raw, setAttribute, {
+			rundgaenge: 'oben/rundgaenge',
+			leitthema: 'oben/leitthema',
+		})
+
+		expect(setAttribute).toHaveBeenCalledTimes(times)
 	})
 
 	it.each([

@@ -9,7 +9,7 @@ import {
 	resolveStartBibliothekIds,
 } from './bibliothek'
 import { validateViertelTeaserReferences } from './body'
-import { buildChronikTimeline, CHRONIK_SEITE_ID, validateChronikEintraege } from './chronik'
+import { buildChronikTimeline, validateChronikEintraege } from './chronik'
 import { flattenSet, lookupSet } from './documents'
 import { orderDossiers, summarizeDossier } from './dossier'
 import { orderDossierEintraege } from './dossier-eintrag'
@@ -37,14 +37,8 @@ import {
 	loadTranslations,
 	validateBodyImages,
 } from './loader'
-import {
-	BIBLIOTHEK_DIR,
-	BIBLIOTHEK_DOSSIERS_DIR,
-	BIBLIOTHEK_MOSAIK_DIR,
-	parentId,
-	RUNDGAENGE_DIR,
-	STADT_DIR,
-} from './locations'
+import type { Area } from './locations'
+import { AREA_IDS, BIBLIOTHEK_DOSSIERS_DIR, BIBLIOTHEK_MOSAIK_DIR, parentId } from './locations'
 import type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
 import { resolveMenus } from './menu'
 import { resolveMosaikBausteine } from './mosaik-baustein'
@@ -136,6 +130,10 @@ export interface ContentGraph {
 	// otherwise, and a `/<locale>`-prefixed URL (ADR-0001, ADR-0003) —
 	// undefined for an unconfigured locale, the same as an unknown `id`.
 	getSeite(id: string, locale?: string): Seite | undefined
+	// Each area's folder, which is its landing Seite's ID where it has one
+	// (locations.ts; the Kapitel's `leitthema` has none): how everything outside the content layer names an area, instead of a literal
+	// folder. `getSeite(areaIds.stadt)` is the Stadtplan-Hub's Seite.
+	readonly areaIds: Readonly<Record<Area, string>>
 
 	// Compiles a document's MDX body. With a configured locale whose
 	// translation file for this document exists, that file's body; the German
@@ -383,7 +381,7 @@ export function buildContentGraph(
 	const site = loadSite(contentDir)
 
 	const viertel = orderViertel(
-		loadOrder(contentDir, STADT_DIR, VIERTEL_ORDER_FIELD),
+		loadOrder(contentDir, AREA_IDS.stadt, VIERTEL_ORDER_FIELD),
 		loaded.viertel,
 		isVisible,
 	)
@@ -471,14 +469,14 @@ export function buildContentGraph(
 		mosaikBaustein: loaded.mosaikBaustein,
 	}
 	const bibliothekEintraege = orderBibliothekEintraege(
-		loadOptionalOrder(contentDir, BIBLIOTHEK_DIR, BIBLIOTHEK_ORDER_FIELD),
+		loadOptionalOrder(contentDir, AREA_IDS.bibliothek, BIBLIOTHEK_ORDER_FIELD),
 		loadedBibliothekDocuments,
 		{ aufsaetze, dossiers, mosaikBausteine },
 	)
 	validateChronikEintraege(loaded.seite, loaded.dossier, isVisible)
 	const chronikTimeline = buildChronikTimeline(
 		ereignisse,
-		seiten.find((seite) => seite.id === CHRONIK_SEITE_ID)?.eintraege ?? [],
+		seiten.find((seite) => seite.id === AREA_IDS.chronik)?.eintraege ?? [],
 		dossiers,
 	)
 
@@ -514,7 +512,7 @@ export function buildContentGraph(
 	// just its id — built once here rather than per Rundgang.
 	const ortTitleById = new Map(orte.map((ort) => [ort.id, shortTitleOrTitle(ort)]))
 	const orderedRundgaenge = orderRundgaenge(
-		loadOrder(contentDir, RUNDGAENGE_DIR, RUNDGANG_ORDER_FIELD),
+		loadOrder(contentDir, AREA_IDS.rundgaenge, RUNDGANG_ORDER_FIELD),
 		loaded.rundgang,
 		loaded.thema,
 		isVisible,
@@ -675,6 +673,7 @@ export function buildContentGraph(
 		locales,
 		seiten: seitenMitBibliothek,
 		getSeite: (id, locale) => find('seite', id, locale),
+		areaIds: AREA_IDS,
 		getBody(id, locale) {
 			const translated = locale !== undefined && translations.get(locale)?.has(id)
 			return importBody(id, translated ? locale : undefined)

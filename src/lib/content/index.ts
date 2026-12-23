@@ -4,11 +4,15 @@
 // import itself — no package to install (About the architecture).
 import 'server-only'
 
-export { BIBLIOTHEK_SEITE_ID } from './bibliothek'
 export type { BodyImage } from './body'
 export { extractBodyImages, isRelativeImagePath, resolveBodyAssetPath } from './body'
-export { CHRONIK_SEITE_ID } from './chronik'
-export { findDocument, urlFromSegments, urlSegments } from './document-route'
+export {
+	findDocument,
+	resolveInAreaOf,
+	routeSegments,
+	urlFromSegments,
+	urlSegments,
+} from './document-route'
 export { ContentValidationError } from './errors'
 export type { SplitDocument } from './frontmatter'
 export { splitDocument } from './frontmatter'
@@ -17,11 +21,10 @@ export { buildContentGraph, contentGraph } from './graph'
 export { FRONTMATTER_SCHEMAS } from './loader'
 export { deriveId, kindOfPath } from './locations'
 export type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
-export { MITWIRKENDE_SEITE_ID, sortPersonen } from './mitwirkende'
+export { sortPersonen } from './mitwirkende'
 export { placeOf } from './place'
 export type { ShortTitled } from './presentation'
 export { shortTitleOrTitle, siteWordmark } from './presentation'
-export { RUNDGAENGE_SEITE_ID, STADT_SEITE_ID, THEMEN_SEITE_ID } from './rundgang'
 export { flattenNavigation, SITEMAP_SEITE_ID } from './sitemap'
 export type {
 	Abschnitt,

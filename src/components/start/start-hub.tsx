@@ -20,13 +20,7 @@ import { fullBleedBackground } from '@/components/ui/full-bleed'
 import { Icon } from '@/components/ui/icons'
 import { Illustration } from '@/components/ui/illustration'
 import type { Seite } from '@/lib/content'
-import {
-	BIBLIOTHEK_SEITE_ID,
-	contentGraph,
-	RUNDGAENGE_SEITE_ID,
-	STADT_SEITE_ID,
-	THEMEN_SEITE_ID,
-} from '@/lib/content'
+import { contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 
@@ -46,10 +40,10 @@ interface StartHubProps extends React.ComponentProps<'div'> {
 // optional; the page renders only what's set and never the MDX body.
 function StartHub({ seite, className, ...props }: StartHubProps) {
 	const graph = contentGraph()
-	const stadt = graph.getSeite(STADT_SEITE_ID)
-	const rundgaenge = graph.getSeite(RUNDGAENGE_SEITE_ID)
-	const themen = graph.getSeite(THEMEN_SEITE_ID)
-	const bibliothek = graph.getSeite(BIBLIOTHEK_SEITE_ID)
+	const stadt = graph.getSeite(graph.areaIds.stadt)
+	const rundgaenge = graph.getSeite(graph.areaIds.rundgaenge)
+	const themen = graph.getSeite(graph.areaIds.themen)
+	const bibliothek = graph.getSeite(graph.areaIds.bibliothek)
 	const { viertel, zentrum, leitthema } = graph
 	// For "Aus der Bibliothek"'s own meta line (start-bibliothek.tsx), which
 	// ties each row back to its Viertel's number — the same `viertel` list
