@@ -63,7 +63,7 @@ export type Strang = (typeof STRAENGE)[number]
 export type StrangOrShared = Strang | 'shared'
 
 // The Strang whose top folder holds the root Seite in a tree without a document
-// at `/`, and whose header shared pages and the 404 page show.
+// at `/`, and whose front page the logo links to on shared pages and the 404 page.
 export const ROOT_STRANG: Strang = WISSENSSTADT
 
 // The Strang a document belongs to, by the top folder of its ID; a document in

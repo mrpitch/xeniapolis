@@ -14,14 +14,17 @@ import type { MenuLink } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 
 interface MobileHeaderProps extends React.ComponentProps<'header'> {
-	wortmarke: React.ReactNode
+	// The compact Wortmarke and the Strang switcher.
+	brand: React.ReactNode
 	menu: readonly MenuLink[]
+	hasAreas: boolean
 	repositoryUrl: string
 	wege?: React.ReactNode
 }
 
 // Xenia / Site / Header (Mobile) (Figma 36622:8752): an 80px navbar with the
-// Wortmarke, the Werkzeugleiste (issue #163) and a menu button; the open
+// compact Wortmarke, the Strang switcher, the Werkzeugleiste (issue #163) and a
+// menu button, without gaps, so that they fit at 390px; the open
 // panel (36622:10621) drops down under it with the header Menu, the current
 // area marked as on desktop. Takes the current path from the router and
 // hands it to HeaderMenu.
@@ -35,8 +38,9 @@ interface MobileHeaderProps extends React.ComponentProps<'header'> {
 // the Werkzeugleiste's own GitHub link hides below that width, this one
 // shows instead — the two share one breakpoint, 428px (werkzeugleiste.tsx).
 function MobileHeader({
-	wortmarke,
+	brand,
 	menu,
+	hasAreas,
 	repositoryUrl,
 	wege,
 	className,
@@ -71,10 +75,10 @@ function MobileHeader({
 			className={cn('relative bg-background', className)}
 			{...props}
 		>
-			<div className="flex h-20 items-center justify-between gap-4 px-6">
-				{wortmarke}
-				<div className="flex items-center gap-2">
-					<Werkzeugleiste repositoryUrl={repositoryUrl} />
+			<div className="flex h-20 items-center justify-between px-4">
+				<div className="flex min-w-0 items-center">{brand}</div>
+				<div className="flex shrink-0 items-center">
+					<Werkzeugleiste repositoryUrl={repositoryUrl} className="gap-0" />
 					<Button
 						ref={buttonRef}
 						variant="ghost"
@@ -88,21 +92,23 @@ function MobileHeader({
 					</Button>
 				</div>
 			</div>
-			{/* The header's own edge, as on desktop (header.tsx). */}
+			{/* The header's own edge, as on desktop (header.tsx). The open panel ends in it instead. */}
 			<div
 				aria-hidden="true"
+				hidden={open}
 				className="absolute inset-x-0 bottom-0 h-1 bg-secondary in-[body:has([data-place-bar])]:hidden"
 			/>
 			<div
 				id={panelId}
 				hidden={!open}
-				className="absolute inset-x-0 top-full z-50 border-b-4 border-secondary bg-background px-6 pb-4"
+				className="absolute inset-x-0 top-full z-50 border-b-4 border-secondary bg-background px-2 pb-4"
 			>
-				<GithubLink url={repositoryUrl} className="mb-4 min-[428px]:hidden" />
+				<GithubLink url={repositoryUrl} className="mb-2 ml-2 min-[428px]:hidden" />
 				{wege}
 				<HeaderMenu
 					menu={menu}
 					currentPath={currentPath}
+					hasAreas={hasAreas}
 					className="max-w-none"
 					listClassName="flex-col items-stretch justify-start"
 					linkClassName="w-full"
