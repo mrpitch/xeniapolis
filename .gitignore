@@ -23,6 +23,9 @@
 # Only public/content/ is generated: the rest of public/ is for hand-authored static assets.
 /public/content/
 
+# unreleased texts for a local build with CONTENT_DIR=content-local (content-layer.md)
+/content-local/
+
 # production
 /build
 

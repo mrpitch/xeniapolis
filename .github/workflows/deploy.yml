@@ -127,6 +127,8 @@ jobs:
       - run: pnpm build
       # Explicit once more, so the gate stays visible in this job's log.
       - run: pnpm export:flat-check
+      # Fails for a build with CONTENT_DIR set, so no fixture build and no unreleased text goes out.
+      - run: pnpm export:content-check
       - uses: actions/upload-artifact@v7
         with:
           name: out

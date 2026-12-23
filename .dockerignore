@@ -13,3 +13,5 @@ build
 *.pem
 *.key
 .DS_Store
+# Unreleased texts for a local build (docs/reference/content/content-layer.md).
+content-local

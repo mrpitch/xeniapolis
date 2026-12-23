@@ -45,6 +45,15 @@ A document's top folder under `src/content/` decides its Strang and the start of
 - `src/app/(site)/layout.tsx` gives every route in the group the header of the Wissensstadt, so only routes of that Strang go there. A Station page has the Rundgang-Leiste instead of the header and sits outside the group.
 - The areas of the Wissensstadt (`stadt/`, `leitthema/`, `themen/`, `rundgaenge/`, `bibliothek/`, `chronik/`, `mitwirkende/`) sit inside `wissensstadt/`. The build rejects them at the top of `src/content/`. What goes in each: [Content layer](../content/content-layer.md#content-types).
 
+## Content directories outside src
+
+| Path                        | Contents                                                               |
+| --------------------------- | ---------------------------------------------------------------------- |
+| `e2e/__fixtures__/content/` | A small Wissensstadt with invented text, built by `pnpm build:fixture` |
+| `content-local/`            | Unreleased texts for a local build, gitignored                         |
+
+A build reads them through `CONTENT_DIR`: [Content layer](../content/content-layer.md#building-another-content-directory).
+
 ## cdk/
 
 `cdk/` holds the AWS CDK app that defines the hosting (issue #4). It is a separate pnpm package with its own `package.json`, lockfile and `pnpm-workspace.yaml`, independent of the Next.js app's dependency tree. The root ESLint config, `tsconfig.json` and `vitest.config.mts` exclude it, so `pnpm check` does not cover it. One file is shared: `scripts/pages-check.mts` imports `cdk/lib/url-function.ts` for the redirect rules, so that file must stay free of imports. Its own `pnpm typecheck` and `pnpm test` run in the `cdk` job of the CI workflow. See `cdk/README.md`.
@@ -99,6 +108,6 @@ A concern gets a domain folder once it needs at least two of these:
 | `content/`    | The content layer of epic #23: loader, frontmatter schemas per content type, the content graph |
 | `dictionary/` | The German UI dictionary (issue #26): lookup by key, interpolation                             |
 
-A domain folder has an `index.ts` as its public API. Consumers import from `@/lib/<domain>`, never from a file inside it. Lint enforces this for every folder in `src/lib/` except the type-based `utils/`, `styles/` and `hooks/`, static and dynamic imports alike (`restrictions/lib-domain-deep-imports`, `restrictions/lib-domain-deep-dynamic-imports`).
+A domain folder has an `index.ts` as its public API. Consumers import from `@/lib/<domain>`, never from a file inside it. One exception: `next.config.ts` imports `src/lib/content/content-dir.ts` directly, because the entry imports `server-only`. Lint enforces this for every folder in `src/lib/` except the type-based `utils/`, `styles/` and `hooks/`, static and dynamic imports alike (`restrictions/lib-domain-deep-imports`, `restrictions/lib-domain-deep-dynamic-imports`).
 
 `src/lib/utils/` holds one pure function per file, named after it (`format-two-digits.ts` exports `formatTwoDigits`); lint rejects a second export (`restrictions/multiple-exports-syntax`). `src/lib/utils/cn.ts` re-exports `cn` from the `cn` package for registry items that import it through `aliases.utils`.
