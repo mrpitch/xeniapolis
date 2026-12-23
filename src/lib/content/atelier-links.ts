@@ -4,20 +4,20 @@ import { BODY_LINK_FIELD, ContentValidationError } from './errors'
 import { ATELIER_ID, strangOfId } from './locations'
 import type { Referenceable, Referrer } from './references'
 import { assertNotDraft } from './references'
-import type { OutlineEintrag, Visibility } from './types'
+import type { Visibility } from './types'
 
-// A document of the Atelier as a link's target. Only a Teil's page has anchors
-// so far, so every other outline is empty.
+// A document of the Atelier as a link's target, with the anchors on its page: the
+// headings of a Teil, the Werke in the Werkgeschichte (graph.ts).
 export interface AtelierLinkTarget extends Referenceable {
-	readonly outline: readonly OutlineEintrag[]
+	readonly anchors: readonly string[]
 }
 
-// The body a link stands in: its document's ID and, in the Atelier, its own
-// outline, which a translation has for itself.
+// The body a link stands in: its document's ID and, in the Atelier, the anchors
+// on its own page, which a translation has for itself.
 export interface LinkingBody extends Referrer {
 	readonly id: string
 	readonly body: string
-	readonly outline: readonly OutlineEintrag[]
+	readonly anchors: readonly string[]
 }
 
 // Stands in for the site's own host, which decides nothing here.
@@ -29,8 +29,8 @@ function linkOf(node: BodyNode): string | undefined {
 }
 
 // Every link in a body to an address of the Atelier, checked like a reference
-// (issue #312): the address has to be a document's, and an anchor one of its
-// headings. In every type of the Atelier the address is the document's folder
+// (issue #312): the address has to be a document's, and an anchor one on
+// its page. In every type of the Atelier the address is the document's folder
 // path (urls.ts), so its ID; a body there may also link relatively. A body
 // outside the Atelier that never names it isn't parsed.
 export function validateAtelierLinks(
@@ -59,8 +59,8 @@ export function validateAtelierLinks(
 		assertNotDraft(referrer, BODY_LINK_FIELD, target, isVisible)
 
 		const anchor = url.hash.slice(1)
-		const { outline } = id === referrer.id ? referrer : target
-		if (anchor !== '' && !outline.some((heading) => heading.id === anchor)) {
+		const { anchors } = id === referrer.id ? referrer : target
+		if (anchor !== '' && !anchors.includes(anchor)) {
 			throw new ContentValidationError(
 				referrer.file,
 				BODY_LINK_FIELD,
