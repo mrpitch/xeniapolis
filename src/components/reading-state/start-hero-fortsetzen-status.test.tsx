@@ -15,7 +15,7 @@ vi.mock('@/lib/hooks/use-storage-sync', () => ({
 const { StartHeroFortsetzenStatus } = await import('./start-hero-fortsetzen-status')
 
 // Real Illustration registry IDs, not placeholders: a Lesezeichen renders an
-// `Illustration`, a fixed map keyed by the real site's own IDs.
+// `Illustration`, a fixed map keyed by the real places' folder names.
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
 const graph = buildContentGraph(path.join(fixturesDir, 'start-wiederkehr-valid'))
 

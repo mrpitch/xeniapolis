@@ -29,11 +29,6 @@ export interface ResolvedBibliothekDocuments {
 	readonly mosaikBausteine: readonly MosaikBaustein[]
 }
 
-// The Bibliothek's own landing Seite (issue #190): `/bibliothek`, special-cased
-// by the catch-all route for its own full-page layout (issue #182), the same
-// way STADT_SEITE_ID and THEMEN_SEITE_ID are.
-export const BIBLIOTHEK_SEITE_ID = 'bibliothek'
-
 // Aufsatz, Dossier and Mosaik-Baustein all resolve to `/bibliothek/{slug}`
 // (issue #190, ADR-0005): their folder subfolder (aufsaetze/, dossiers/,
 // mosaik-bausteine/) only disambiguates the type on disk, not in the URL, so

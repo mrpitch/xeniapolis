@@ -24,6 +24,8 @@ export function generateMetadata(): Metadata {
 // route, so neither can live here unconditionally. The (site) route group's
 // layout.tsx wraps every other route with SiteShell instead (issue #139).
 export default function RootLayout({ children }: LayoutProps<'/'>) {
+	const { areaIds } = contentGraph()
+
 	return (
 		<html
 			lang="de"
@@ -35,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 				{/* Blocking inline script, before first paint (issue #195): sets
 				data-returning on <html> when the reading-state module finds stored
 				progress, so CSS shows Erstbesuch or Wiederkehr with no flash. */}
-				<script dangerouslySetInnerHTML={{ __html: firstPaintScript() }} />
+				<script dangerouslySetInnerHTML={{ __html: firstPaintScript(areaIds) }} />
 			</head>
 			{/* Font variables belong on <body>: docs/reference/design/font-system.md */}
 			<body

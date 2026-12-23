@@ -1,8 +1,6 @@
-import path from 'node:path'
-
 import { ContentValidationError, ZENTRUM_FIELD } from './errors'
 import type { Loaded } from './loader'
-import { STADT_DIR } from './locations'
+import { documentFile, ZENTRUM_ID } from './locations'
 import type { Meta } from './order'
 import { reconcileOrder } from './order'
 import { shortTitleOrTitle } from './presentation'
@@ -75,8 +73,7 @@ export function resolveZentrum(
 	isVisible: Visibility,
 ): Zentrum | undefined {
 	if (documents.length === 0) {
-		const file = path.join(STADT_DIR, 'zentrum', 'index.mdx')
-		throw new ContentValidationError(file, ZENTRUM_FIELD, 'file not found')
+		throw new ContentValidationError(documentFile(ZENTRUM_ID), ZENTRUM_FIELD, 'file not found')
 	}
 	return documents.filter(isVisible).map(({ file: _file, ...document }) => ({
 		...document,

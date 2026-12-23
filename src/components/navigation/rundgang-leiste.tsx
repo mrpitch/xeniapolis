@@ -8,7 +8,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { MonoLabel } from '@/components/ui/mono-label'
 import { Separator } from '@/components/ui/separator'
 import type { Rundgang, Station } from '@/lib/content'
-import { contentGraph, RUNDGAENGE_SEITE_ID, shortTitleOrTitle } from '@/lib/content'
+import { contentGraph, shortTitleOrTitle } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 
 interface RundgangLeisteProps extends React.ComponentProps<'div'> {
@@ -40,8 +40,8 @@ function RundgangLeiste({
 	// "Rundgang beenden" leads to the Rundgänge-Hub, distinct from `rundgang.url`,
 	// the one Rundgang's own Rundgang-Übersicht "Route" already links to.
 	const graph = contentGraph()
-	const hub = graph.getSeite(RUNDGAENGE_SEITE_ID)
-	if (!hub) throw new Error(`RundgangLeiste: unknown Seite ID: ${RUNDGAENGE_SEITE_ID}`)
+	const hub = graph.getSeite(graph.areaIds.rundgaenge)
+	if (!hub) throw new Error(`RundgangLeiste: unknown Seite ID: ${graph.areaIds.rundgaenge}`)
 
 	return (
 		<div
