@@ -7,6 +7,7 @@ Before writing or changing code, read the docs for its area in `docs/reference/`
 ## Architecture
 
 - MDX in `src/content` → content graph → pages, Menus, metadata, sitemap: [About the architecture](docs/explanation/about-architecture.md)
+- Xeniapolis has two Stränge, and a document's top folder under `src/content` decides which it belongs to: `wissensstadt/` is Städte des Wissens (`/wissensstadt`), `atelier-fuer-innovationen/` is Atelier für Innovationen (`/atelier-fuer-innovationen`), anything else is shared. Before adding a page, address or redirect: [ADR-0007](docs/adr/adr-0007-two-straenge-under-one-brand.md)
 - URLs and Navigation come from the content graph: [ADR-0003](docs/adr/adr-0003-urls-from-content-graph-rules.md)
 - UI strings come from the German dictionary, `src/lib/dictionary/`, not written inline in components: [Dictionary](docs/reference/i18n/dictionary.md)
 - Original Xenia texts stay verbatim, old spelling included: [PRODUCT.md](PRODUCT.md)

@@ -160,10 +160,10 @@ function kebabToCamel(name: string): string {
 	return name.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase())
 }
 
-// The module is named after the content ID it's registered under (issue #87:
-// "each in its own module named after the ID"), never after the Figma layer:
-// `stadt/maerkte-kooperation` becomes maerkte-kooperation.tsx exporting
-// MaerkteKooperation.
+// The module is named after the place's folder name, the last segment of its
+// content ID, which it's registered under (illustration.tsx), never after the
+// Figma layer: `wissensstadt/stadt/maerkte-kooperation` becomes
+// maerkte-kooperation.tsx exporting MaerkteKooperation.
 function moduleNames(contentId: string): { name: string; slug: string } {
 	const slug = contentId.split('/').pop() ?? ''
 	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {

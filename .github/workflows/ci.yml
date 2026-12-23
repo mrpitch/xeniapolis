@@ -39,6 +39,10 @@ jobs:
       # The same link check the Sandcastle sandbox runs; see docs/reference/content/content-layer.md#links.
       - run: scripts/install-lychee.sh "$HOME/.local/bin"
       - run: pnpm links:check
+      # The e2e/ specs run against the out/ that pnpm build wrote. They only need Chromium's
+      # headless shell, in the version the lockfile's playwright expects.
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm test:e2e
 
   cdk:
     name: CDK tests

@@ -17,14 +17,14 @@ const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__f
 describe('MobileHeader', () => {
 	it('lists every header Menu entry in the panel and marks only the current area', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'header-valid'))
-		const menu = graph.getMenu('header')
+		const menu = graph.getMenu('header-wissensstadt')
 		const rundgaenge = menu.find((item) => item.label === 'Rundgänge')
 		if (!rundgaenge) throw new Error('fixture header Menu is missing Rundgänge')
 
 		pathname.current = rundgaenge.url
 		const html = renderToStaticMarkup(
 			<MobileHeader
-				wortmarke={<Wortmarke site={graph.site} homeUrl={graph.navigation.url} />}
+				wortmarke={<Wortmarke name="Testname" tagline="Test-Tagline" homeUrl="/" />}
 				menu={menu}
 				repositoryUrl={graph.site.repository}
 			/>,
@@ -42,8 +42,8 @@ describe('MobileHeader', () => {
 		pathname.current = '/'
 		const html = renderToStaticMarkup(
 			<MobileHeader
-				wortmarke={<Wortmarke site={graph.site} homeUrl={graph.navigation.url} />}
-				menu={graph.getMenu('header')}
+				wortmarke={<Wortmarke name="Testname" tagline="Test-Tagline" homeUrl="/" />}
+				menu={graph.getMenu('header-wissensstadt')}
 				repositoryUrl={graph.site.repository}
 			/>,
 		)

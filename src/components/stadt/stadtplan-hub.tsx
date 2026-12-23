@@ -24,7 +24,7 @@ interface StadtplanHubProps extends React.ComponentProps<'div'> {
 	locale?: string
 }
 
-// /stadt, the Stadtplan-Hub (Figma T08 "Stadtplan-Hub", issue #95): the
+// /wissensstadt/stadt, the Stadtplan-Hub (Figma T08 "Stadtplan-Hub", issue #95): the
 // Bild-Hero, the Stadtplan and the "Was in jedem Viertel liegt" table — the
 // Stadt area's landing Seite, replacing the placeholder ViertelListe.
 async function StadtplanHub({ seite, locale, className, ...props }: StadtplanHubProps) {

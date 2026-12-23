@@ -21,18 +21,58 @@ import { recordVisit } from './visits'
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
 const graph = buildContentGraph(path.join(fixturesDir, 'valid'))
 
-const viertel = graph.getViertel('stadt/annaeherung')
-if (!viertel) throw new Error('fixture: no Viertel "stadt/annaeherung"')
-const kapitel = graph.getKapitel('leitthema/mein-kapitel')
-if (!kapitel) throw new Error('fixture: no Kapitel "leitthema/mein-kapitel"')
-const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
-if (!rundgang) throw new Error('fixture: no Rundgang "rundgaenge/besuch-im-zentrum"')
+const viertel = graph.getViertel('wissensstadt/stadt/annaeherung')
+if (!viertel) throw new Error('fixture: no Viertel "wissensstadt/stadt/annaeherung"')
+const kapitel = graph.getKapitel('wissensstadt/leitthema/mein-kapitel')
+if (!kapitel) throw new Error('fixture: no Kapitel "wissensstadt/leitthema/mein-kapitel"')
+const rundgang = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
+if (!rundgang) throw new Error('fixture: no Rundgang "wissensstadt/rundgaenge/besuch-im-zentrum"')
 const stationen = graph.getStationenByRundgang(rundgang.id)
 const [ersteStation, zweiteStation] = stationen
 if (!ersteStation || !zweiteStation) throw new Error('fixture: expected two Stationen')
 const abschnitte = graph.getAbschnitteByKapitel(kapitel.id)
 const [ersterAbschnitt, zweiterAbschnitt] = abschnitte
 if (!ersterAbschnitt || !zweiterAbschnitt) throw new Error('fixture: expected two Abschnitte')
+
+// IDs no document has: a page that was removed, one that never existed, and a
+// real Station's ID from before the Stränge under the current version.
+const UNKNOWN_IDS = [
+	'wissensstadt/rundgaenge/besuch-im-zentrum/entfernte-station',
+	'wissensstadt/leitthema/mein-kapitel/entfernter-abschnitt',
+	'wissensstadt/leitthema/entferntes-kapitel',
+	'nirgendwo',
+	'',
+	'__proto__',
+	ersteStation.id.replace('wissensstadt/', ''),
+]
+
+describe('with visits to unknown document IDs', () => {
+	function storageWithUnknownVisits() {
+		const storage = createFakeStorage()
+		for (const id of UNKNOWN_IDS) recordVisit(storage, id)
+		return storage
+	}
+
+	it('leaves every status and count as on an Erstbesuch', () => {
+		const storage = storageWithUnknownVisits()
+		expect(rundgangStatus(storage, stationen)).toBe('offen')
+		expect(kapitelStatus(storage, abschnitte)).toBe('offen')
+		expect(viertelStatus(storage, viertel)).toBe('offen')
+		expect(gelesenStationCount(storage, stationen)).toBe(0)
+		expect(gelesenKapitelCount(storage, graph.kapitel)).toBe(0)
+		expect(stationNavStatuses(storage, stationen)).toEqual({
+			[ersteStation.id]: 'offen',
+			[zweiteStation.id]: 'offen',
+		})
+	})
+
+	it('counts only the known pages next to them', () => {
+		const storage = storageWithUnknownVisits()
+		recordVisit(storage, ersteStation.id)
+		expect(rundgangStatus(storage, stationen)).toBe('aktuell')
+		expect(gelesenStationCount(storage, stationen)).toBe(1)
+	})
+})
 
 describe('stationStatus', () => {
 	it('is offen before any visit, gelesen once visited', () => {

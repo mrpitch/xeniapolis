@@ -34,8 +34,8 @@ const { RundgangBadgeStatus } = await import('./rundgang-badge-status')
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
 const graph = buildContentGraph(path.join(fixturesDir, 'rundgang-station-valid'))
 const rundgang = (() => {
-	const item = graph.getRundgang('rundgaenge/besuch-im-zentrum')
-	if (!item) throw new Error('fixture missing rundgaenge/besuch-im-zentrum')
+	const item = graph.getRundgang('wissensstadt/rundgaenge/besuch-im-zentrum')
+	if (!item) throw new Error('fixture missing wissensstadt/rundgaenge/besuch-im-zentrum')
 	return item
 })()
 const stationen = graph.getStationenByRundgang(rundgang.id)

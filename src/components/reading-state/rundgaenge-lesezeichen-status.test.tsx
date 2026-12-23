@@ -40,13 +40,13 @@ function rundgangMitStationen(id: string) {
 	return { rundgang, stationen: graph.getStationenByRundgang(rundgang.id) }
 }
 
-const erste = rundgangMitStationen('rundgaenge/erste-annaeherung')
-const zentrum = rundgangMitStationen('rundgaenge/besuch-im-zentrum')
+const erste = rundgangMitStationen('wissensstadt/rundgaenge/erste-annaeherung')
+const zentrum = rundgangMitStationen('wissensstadt/rundgaenge/besuch-im-zentrum')
 const rundgaenge = [erste, zentrum]
 
-const kontexte = graph.getViertel('stadt/kontexte')
-if (!kontexte) throw new Error('fixture missing stadt/kontexte')
-if (!graph.zentrum) throw new Error('fixture missing stadt/zentrum')
+const kontexte = graph.getViertel('wissensstadt/stadt/kontexte')
+if (!kontexte) throw new Error('fixture missing wissensstadt/stadt/kontexte')
+if (!graph.zentrum) throw new Error('fixture missing wissensstadt/stadt/zentrum')
 const zentrumOrt = graph.zentrum
 
 const ortTitelByStationId = Object.fromEntries(

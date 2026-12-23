@@ -27,16 +27,18 @@ async function render(kapitelId: string) {
 
 describe('KapitelDetail', () => {
 	it('shows the next-Kapitel link and marks the first Abschnitt "Hier beginnen"', async () => {
-		const html = await render('leitthema/erstes-kapitel')
+		const html = await render('wissensstadt/leitthema/erstes-kapitel')
 
-		expect(html).toContain(`href="${graph.getKapitel('leitthema/zweites-kapitel')!.url}"`)
+		expect(html).toContain(
+			`href="${graph.getKapitel('wissensstadt/leitthema/zweites-kapitel')!.url}"`,
+		)
 		expect(html).toContain('Zweites Kapitel')
 		expect(html).toContain('Weiter')
 		expect(html.match(/Hier beginnen/g)).toHaveLength(1)
 	})
 
 	it("shows the next Kapitel's Viertel illustration in its Item", async () => {
-		const html = await render('leitthema/erstes-kapitel')
+		const html = await render('wissensstadt/leitthema/erstes-kapitel')
 		const title = html.indexOf('Kapitel 2 · Zweites Kapitel')
 		const nextItem = html.slice(html.lastIndexOf('<a data-slot="item"', title), title)
 
@@ -45,7 +47,7 @@ describe('KapitelDetail', () => {
 	})
 
 	it('leaves out the next-Kapitel link on the last Kapitel, and "Hier beginnen" without Abschnitte', async () => {
-		const html = await render('leitthema/zweites-kapitel')
+		const html = await render('wissensstadt/leitthema/zweites-kapitel')
 
 		expect(html).not.toContain('Weiter')
 		expect(html).not.toContain('Hier beginnen')
@@ -53,8 +55,8 @@ describe('KapitelDetail', () => {
 
 	it('throws when the Kapitel names an unknown Viertel', async () => {
 		const kapitel = {
-			...graph.getKapitel('leitthema/erstes-kapitel')!,
-			viertelId: 'stadt/gibt-es-nicht',
+			...graph.getKapitel('wissensstadt/leitthema/erstes-kapitel')!,
+			viertelId: 'wissensstadt/stadt/gibt-es-nicht',
 		}
 
 		await expect(KapitelDetail({ kapitel })).rejects.toThrow('unknown Viertel ID')

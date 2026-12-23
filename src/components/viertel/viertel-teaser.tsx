@@ -7,7 +7,7 @@ interface ViertelTeaserProps {
 }
 
 // The first content-referencing component (issue #35): an author writes
-// <ViertelTeaser id="stadt/..." /> in any MDX body, without an import
+// <ViertelTeaser id="wissensstadt/stadt/..." /> in any MDX body, without an import
 // (content-layer.md). Unlike Breadcrumbs/PreviousNext, it reads the content
 // graph itself — a page can't hand it data, since it doesn't know in advance
 // which IDs a body's components reference.

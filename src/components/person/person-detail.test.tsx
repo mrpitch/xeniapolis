@@ -28,7 +28,7 @@ function getPerson(id: string) {
 describe('PersonDetail', () => {
 	it('renders the Team eyebrow, the name and the task as lead', async () => {
 		const html = renderToStaticMarkup(
-			await PersonDetail({ person: getPerson('mitwirkende/team-person') }),
+			await PersonDetail({ person: getPerson('wissensstadt/mitwirkende/team-person') }),
 		)
 
 		expect(html).toContain('Mitwirkende · Team')
@@ -38,7 +38,7 @@ describe('PersonDetail', () => {
 
 	it('renders the Partner eyebrow for a Partner', async () => {
 		const html = renderToStaticMarkup(
-			await PersonDetail({ person: getPerson('mitwirkende/partner-person') }),
+			await PersonDetail({ person: getPerson('wissensstadt/mitwirkende/partner-person') }),
 		)
 
 		expect(html).toContain('Mitwirkende · Partner')
@@ -46,10 +46,10 @@ describe('PersonDetail', () => {
 
 	it('walks the credits order in the Ortsleiste', async () => {
 		const html = renderToStaticMarkup(
-			await PersonDetail({ person: getPerson('mitwirkende/team-person') }),
+			await PersonDetail({ person: getPerson('wissensstadt/mitwirkende/team-person') }),
 		)
 
 		// "Anna Partner" sorts before "Erika Team".
-		expect(html).toContain('href="/mitwirkende/partner-person"')
+		expect(html).toContain('href="/wissensstadt/mitwirkende/partner-person"')
 	})
 })

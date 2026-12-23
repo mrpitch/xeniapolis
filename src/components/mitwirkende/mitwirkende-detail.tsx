@@ -40,10 +40,10 @@ function Eintrag({ person }: { person: Person }) {
 	)
 }
 
-// `/mitwirkende` (Figma page 5, section D, issue #221): an Ortsleiste, a
+// `/wissensstadt/mitwirkende` (Figma page 5, section D, issue #221): an Ortsleiste, a
 // Seitenkopf and the end credits of everyone who worked on the project, the
 // Team and the Partner, derived from the Personen documents
-// (mitwirkende/<slug>/), never listed by hand.
+// (wissensstadt/mitwirkende/<slug>/), never listed by hand.
 function MitwirkendeDetail({ seite, className, ...props }: MitwirkendeDetailProps) {
 	const graph = contentGraph()
 	const people = sortPersonen(graph.personen)

@@ -12,7 +12,7 @@ describe('ChronikZeitleistenEintrag', () => {
 				meta="März 1995 · Hannover"
 				title="CeBIT ’95 und Industriemesse"
 				text="Mit der Beteiligung gelang der Durchbruch für das Konzept."
-				action={{ label: 'Zur Ausstellung', href: '/chronik/cebit-95' }}
+				action={{ label: 'Zur Ausstellung', href: '/test-ausstellung' }}
 			/>,
 		)
 
@@ -23,7 +23,7 @@ describe('ChronikZeitleistenEintrag', () => {
 		expect(html).toContain('März 1995 · Hannover')
 		expect(html).toContain('CeBIT ’95 und Industriemesse')
 		expect(html).toContain('Mit der Beteiligung gelang der Durchbruch für das Konzept.')
-		expect(html).toContain('href="/chronik/cebit-95"')
+		expect(html).toContain('href="/test-ausstellung"')
 		expect(html).toContain('Zur Ausstellung')
 	})
 

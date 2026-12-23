@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import { STRAENGE } from './locations'
+
 // Every content type's frontmatter starts from these four fields (ADR-0002),
 // so a Draft (glossary) can be set on any type (issue #33): written and
 // checked but not yet published. A production build or content:check leaves a
@@ -28,13 +30,12 @@ export type Zitat = z.infer<typeof zitatSchema>
 // The first content type (ADR-0002). Each type gets its own schema here as the
 // content layer grows.
 //
-// `tagline`, `heading` and `intro` are the Start document's own Hero copy,
-// and `zitat` its own testimonial, in the shared Zitat shape above (issue
-// #129, epic #128). All four are optional on every Seite, since the schema
-// can't tell the root Seite (the Start document, ID `''`) from any other by
-// its frontmatter alone; only the Startseite reads `heading`, `intro` and
-// `zitat`. The Sitemap Seite's own Seitenkopf (issue #136) reads `tagline`
-// too, as its kicker.
+// `tagline`, `heading` and `intro` are the Startseite's own Hero copy, and
+// `zitat` its own testimonial, in the shared Zitat shape above (issue #129,
+// epic #128). All four are optional on every Seite, since the schema can't
+// tell the Startseite from any other by its frontmatter alone; only the
+// Startseite reads `heading`, `intro` and `zitat`. The Sitemap Seite's own
+// Seitenkopf (issue #136) reads `tagline` too, as its kicker.
 // One milestone of the Chronik (glossary: Chronik-Eintrag, issue #190): a
 // Projekt or Presse entry, embedded directly in the Chronik Seite's own
 // `eintraege` (below) rather than a document of its own — unlike an
@@ -79,18 +80,26 @@ export type SeiteFrontmatter = z.infer<typeof seiteFrontmatterSchema>
 // meta.json holds only an ordered list of child IDs (issue #26) — nothing else,
 // so the schema is the list itself, not a wrapping object. The same schema
 // reads every order file: a folder's Seite order, the Viertel order
-// (stadt/meta.json) and a Kapitel's Abschnitt order.
+// (wissensstadt/stadt/meta.json) and a Kapitel's Abschnitt order.
 export const metaSchema = z.array(z.string().min(1))
 
 // A Rundgang's Station order: the same list, but never empty. A Rundgang with
 // no Station has nowhere to start ("Rundgang starten") and no Route.
 export const stationOrderSchema = metaSchema.min(1, 'lists no Station')
 
+// What the site configures per Strang (glossary, issue #301): its tagline and
+// the ID of its front page, `""` for the document at `/`. front-page.ts checks
+// the ID against the loaded documents and says when a Strang can go without one.
+const strangSchema = z.strictObject({
+	tagline: z.string().min(1),
+	frontPageId: z.string().optional(),
+})
+
 // Site-wide facts (issue #27): one data file, read by the header, footer and
 // metadata instead of each restating the same facts.
 export const siteSchema = z.object({
 	name: z.string().min(1),
-	tagline: z.string().min(1),
+	straenge: z.record(z.enum(STRAENGE), strangSchema),
 	baseUrl: z.url(),
 	repository: z.url(),
 	copyright: z.string().min(1),
@@ -150,7 +159,7 @@ export const viertelSteckbriefSchema = z.object({
 
 export type ViertelSteckbrief = z.infer<typeof viertelSteckbriefSchema>
 
-// A Viertel's number comes from its position in stadt/meta.json
+// A Viertel's number comes from its position in wissensstadt/stadt/meta.json
 // (loader.ts), never from frontmatter — there is deliberately no `number`
 // field here, so one in a document's frontmatter is parsed and dropped.
 //
@@ -291,7 +300,7 @@ export const ereignisFrontmatterSchema = z.object({
 export type EreignisFrontmatter = z.infer<typeof ereignisFrontmatterSchema>
 
 // A Person (glossary) is someone who worked on the project: its own page
-// under `/mitwirkende/{slug}`, listed on the Mitwirkende credits page.
+// under `/wissensstadt/mitwirkende/{slug}`, listed on the Mitwirkende credits page.
 // `gruppe` splits that page into the Team and the Partner; `aufgabe` is the
 // task shown beside the name.
 export const personFrontmatterSchema = z.object({
@@ -374,7 +383,7 @@ export type AbschnittFrontmatter = z.infer<typeof abschnittFrontmatterSchema>
 // introduction — its body. Its Stationen sit in its own folder (issue #32),
 // ordered by their own meta.json; nothing here orders them, the same split
 // Kapitel/Abschnitt makes. Its own number and order come from
-// rundgaenge/meta.json instead (issue #116), also not read here.
+// wissensstadt/rundgaenge/meta.json instead (issue #116), also not read here.
 // `leitsatz` and `kennzeichen` are optional, free-standing fields (a pull
 // quote and a badge text); `themaId` is an optional reference to the Thema
 // this Rundgang tells, checked against the actual Thema by `references.ts`,

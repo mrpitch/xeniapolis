@@ -73,7 +73,7 @@ function Badge({
 }
 ```
 
-`<Badge render={<a href="/themen" />}>Themen</Badge>` then renders an `<a>` with the badge's classes and data attributes.
+`<Badge render={<a href="/wissensstadt/themen" />}>Themen</Badge>` then renders an `<a>` with the badge's classes and data attributes.
 
 ## A plain element
 

@@ -8,7 +8,7 @@ describe('StationGangartSwitch', () => {
 	it('shows the aktion item (illustration, title, "Gangart wechseln" description and action) and the Ort link', () => {
 		const gangart: StationGangart = {
 			aktion: {
-				illustrationId: 'themen/eine-welt-fuer-morgen',
+				illustrationId: 'wissensstadt/themen/eine-welt-fuer-morgen',
 				illustrationLabel: 'Eine Welt für morgen',
 				title: 'Kapitel 1 lesen',
 				aktionLabel: 'Kapitel 1 lesen',
