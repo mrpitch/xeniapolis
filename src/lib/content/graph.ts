@@ -61,7 +61,7 @@ import type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMe
 import { headerMenuName, resolveMenus } from './menu'
 import { resolveMosaikBausteine } from './mosaik-baustein'
 import { buildNavigation, orderSeiten } from './navigation'
-import { resolvePersonen } from './person'
+import { resolvePersonen, validateZurPerson } from './person'
 import { shortTitleOrTitle } from './presentation'
 import { orderRundgaenge, summarizeRundgang } from './rundgang'
 import { stationOrderSchema, teilOrderSchema } from './schemas'
@@ -498,6 +498,7 @@ export function buildContentGraph(
 	// together for a collision once every one of them has its own URL.
 	const ereignisse = resolveEreignisse(loaded.ereignis, loaded.thema, isVisible)
 	const personen = resolvePersonen(loaded.person, isVisible)
+	validateZurPerson(loaded.seite, loaded.person, isVisible)
 
 	// The order of the Werke is required as soon as there is one. Without a Werk
 	// the file may be missing, but what it lists still has to exist.

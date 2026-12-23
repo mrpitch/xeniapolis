@@ -22,7 +22,7 @@ src/
 │   └── <feature>/       project components by feature: layout/, viertel/, rundgang/ …
 ├── content/             MDX content (ADR-0002), one top folder per Strang (ADR-0007)
 │   ├── wissensstadt/               Städte des Wissens
-│   ├── atelier-fuer-innovationen/  Atelier für Innovationen, from its first Werk on
+│   ├── atelier-fuer-innovationen/  Atelier für Innovationen, not built until its first Werk is published
 │   ├── <seite>/                    shared Seiten: impressum/, datenschutz/, sitemap/
 │   └── menus/, site.json           Menus and site data
 └── lib/
