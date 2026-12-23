@@ -53,7 +53,7 @@ An optional shorter name a document carries for places where space is tight: Men
 _Avoid_: nav title, menu label
 
 **Seite**
-A plain standalone page outside the Wissensstadt model, such as Start, Impressum or Datenschutz.
+A plain page without a content type of its own, such as the Startseite, an area's landing page, Impressum or Datenschutz.
 _Avoid_: page (for the Wissensstadt types), Artikel
 
 **Draft**
