@@ -351,24 +351,65 @@ describe('buildContentGraph', () => {
 
 	describe('Header of a page (issue #301)', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'straenge'))
-		const wissensstadt = {
-			tagline: 'Test-Tagline',
-			homeUrl: '/wissensstadt',
-			menu: [{ url: '/wissensstadt/eine-seite', label: 'Eine Seite' }],
-		}
+		const straenge = [
+			{ strang: 'wissensstadt', url: '/wissensstadt', label: 'Test-Tagline' },
+			{
+				strang: 'atelier-fuer-innovationen',
+				url: '/atelier-fuer-innovationen',
+				label: 'Atelier-Tagline',
+			},
+		]
 
 		it('takes tagline, home link and header Menu from the Strang of the document', () => {
-			expect(graph.getHeader('wissensstadt/eine-seite')).toEqual(wissensstadt)
+			expect(graph.getHeader('wissensstadt/eine-seite')).toEqual({
+				strang: 'wissensstadt',
+				tagline: 'Test-Tagline',
+				homeUrl: '/wissensstadt',
+				menu: [{ url: '/wissensstadt/eine-seite', label: 'Eine Seite' }],
+				straenge,
+			})
 			expect(graph.getHeader('atelier-fuer-innovationen/ein-werk')).toEqual({
+				strang: 'atelier-fuer-innovationen',
 				tagline: 'Atelier-Tagline',
 				homeUrl: '/atelier-fuer-innovationen',
 				menu: [{ url: '/atelier-fuer-innovationen/ein-werk', label: 'Ein Werk' }],
+				straenge,
 			})
 		})
 
-		it('is the one of the Wissensstadt for a shared page and for no document', () => {
-			expect(graph.getHeader('impressum')).toEqual(wissensstadt)
-			expect(graph.getHeader(undefined)).toEqual(wissensstadt)
+		it('has no Strang, no tagline and the Stränge as its Menu for a shared page and for no document', () => {
+			const shared = {
+				strang: undefined,
+				tagline: undefined,
+				homeUrl: '/wissensstadt',
+				menu: straenge,
+				straenge,
+			}
+
+			expect(graph.getHeader('impressum')).toEqual(shared)
+			expect(graph.getHeader(undefined)).toEqual(shared)
+		})
+
+		it('leaves out a Strang without published content', () => {
+			const directory = path.join(fixturesDir, 'atelier-without-werk')
+			const { straenge, menu } = buildContentGraph(directory).getHeader(undefined)
+
+			expect(straenge.map(({ strang }) => strang)).toEqual(['wissensstadt'])
+			expect(menu).toEqual(straenge)
+		})
+
+		it('lists a Strang of Drafts in dev once it has a front page', () => {
+			function strangNames(fixture: string) {
+				return buildContentGraph(path.join(fixturesDir, fixture), { development: true })
+					.getHeader(undefined)
+					.straenge.map(({ strang }) => strang)
+			}
+
+			expect(strangNames('atelier-without-werk')).toEqual([
+				'wissensstadt',
+				'atelier-fuer-innovationen',
+			])
+			expect(strangNames('valid')).toEqual(['wissensstadt'])
 		})
 
 		it('links home to the configured front page from that page itself', () => {

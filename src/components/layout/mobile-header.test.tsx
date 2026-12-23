@@ -24,8 +24,9 @@ describe('MobileHeader', () => {
 		pathname.current = rundgaenge.url
 		const html = renderToStaticMarkup(
 			<MobileHeader
-				wortmarke={<Wortmarke name="Testname" tagline="Test-Tagline" homeUrl="/" />}
+				brand={<Wortmarke name="Testname" tagline="Test-Tagline" homeUrl="/" />}
 				menu={menu}
+				hasAreas
 				repositoryUrl={graph.site.repository}
 			/>,
 		)
@@ -42,8 +43,9 @@ describe('MobileHeader', () => {
 		pathname.current = '/'
 		const html = renderToStaticMarkup(
 			<MobileHeader
-				wortmarke={<Wortmarke name="Testname" tagline="Test-Tagline" homeUrl="/" />}
+				brand={<Wortmarke name="Testname" tagline="Test-Tagline" homeUrl="/" />}
 				menu={graph.getMenu('header-wissensstadt')}
+				hasAreas
 				repositoryUrl={graph.site.repository}
 			/>,
 		)
