@@ -415,10 +415,12 @@ export const stationFrontmatterSchema = z.object({
 export type StationFrontmatter = z.infer<typeof stationFrontmatterSchema>
 
 // A Werk (glossary, ADR-0008): `zaehlung` is its numbering style, set once for
-// all its Teile. Their numbers come from the Werk's order file (werk.ts).
+// all its Teile. Their numbers come from the Werk's order file (werk.ts). `vorstufen` says that
+// earlier versions of it are told in the Werkgeschichte.
 export const werkFrontmatterSchema = z.object({
 	...baseShape,
 	zaehlung: z.enum(['arabisch', 'roemisch']),
+	vorstufen: z.boolean().optional(),
 })
 
 export type WerkZaehlung = z.infer<typeof werkFrontmatterSchema>['zaehlung']
@@ -426,12 +428,14 @@ export type WerkZaehlung = z.infer<typeof werkFrontmatterSchema>['zaehlung']
 // A Teil (glossary, ADR-0008) belongs to its Werk by folder location. `rolle`
 // says where it stands in the Werk, `zustand` what to know about its
 // manuscript as a whole. A Teil that was never worked into the series is always
-// an Anhang.
+// an Anhang. `stand` is the date of the text as the manuscript gives it, so it is
+// display text ("Frühjahr 1999"), not a date.
 export const teilFrontmatterSchema = z
 	.object({
 		...baseShape,
 		rolle: z.enum(['prolog', 'teil', 'anhang']),
 		zustand: z.enum(['vollstaendig', 'luecke', 'nicht-eingearbeitet']),
+		stand: z.string().min(1).optional(),
 	})
 	.superRefine((teil, ctx) => {
 		if (teil.zustand === 'nicht-eingearbeitet' && teil.rolle !== 'anhang') {
