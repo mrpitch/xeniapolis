@@ -51,12 +51,14 @@ import {
 	siteSchema,
 	stationFrontmatterSchema,
 	teilFrontmatterSchema,
+	teilTranslationFrontmatterSchema,
 	themaFrontmatterSchema,
 	themaTranslationFrontmatterSchema,
 	translationFrontmatterSchema,
 	viertelFrontmatterSchema,
 	viertelTranslationFrontmatterSchema,
 	werkFrontmatterSchema,
+	werkTranslationFrontmatterSchema,
 	zentrumFrontmatterSchema,
 } from './schemas'
 import type { ContentKind } from './types'
@@ -105,8 +107,8 @@ const TRANSLATION_SCHEMAS = {
 	mosaikBaustein: translationFrontmatterSchema,
 	ereignis: translationFrontmatterSchema,
 	person: translationFrontmatterSchema,
-	werk: translationFrontmatterSchema,
-	teil: translationFrontmatterSchema,
+	werk: werkTranslationFrontmatterSchema,
+	teil: teilTranslationFrontmatterSchema,
 } as const satisfies Record<ContentKind, z.ZodObject>
 
 // A document as read from disk, before its references, order and URL are

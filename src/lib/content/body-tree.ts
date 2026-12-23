@@ -43,6 +43,11 @@ export function listNodes(node: BodyNode): BodyNode[] {
 	return [node, ...(node.children ?? []).flatMap(listNodes)]
 }
 
+// A gap in the manuscript, marked with `<Luecke />` (ADR-0008).
+export function isGap(node: BodyNode): boolean {
+	return node.name === 'Luecke'
+}
+
 const BLOCK_CONTAINERS = new Set(['root', 'blockquote', 'list', 'listItem', 'mdxJsxFlowElement'])
 
 // The words a reader sees in a node, without images and component tags.

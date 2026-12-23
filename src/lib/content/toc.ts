@@ -1,4 +1,5 @@
-import { listNodes, parseBody, textOf } from './body-tree'
+import type { BodyNode } from './body-tree'
+import { isGap, listNodes, parseBody, textOf } from './body-tree'
 
 export interface TocEintrag {
 	readonly id: string
@@ -6,8 +7,10 @@ export interface TocEintrag {
 }
 
 // One entry of a Teil's outline (issue #312): its chapters are H2, their parts H3.
+// `hasGap` says that a gap is marked between this heading and the next one.
 export interface OutlineEintrag extends TocEintrag {
 	readonly level: 2 | 3
+	readonly hasGap: boolean
 }
 
 // A slug good enough for an in-page `#fragment` jump link, not a URL
@@ -33,17 +36,29 @@ function uniqueId(base: string, used: Set<string>): string {
 	return id
 }
 
+// Whether a gap is marked after the heading, or in it, before the next one of
+// the outline. `rest` starts at the first node after the heading's own.
+function gapFollows(rest: readonly BodyNode[], isHeading: (node: BodyNode) => boolean): boolean {
+	const end = rest.findIndex(isHeading)
+	return (end === -1 ? rest : rest.slice(0, end)).some(isGap)
+}
+
 function extractHeadings(
 	file: string,
 	body: string,
 	levels: readonly OutlineEintrag['level'][],
 ): OutlineEintrag[] {
 	const used = new Set<string>()
-	return listNodes(parseBody(file, body)).flatMap((node) => {
-		const level = levels.find((item) => node.type === 'heading' && node.depth === item)
+	const nodes = listNodes(parseBody(file, body))
+	function levelOf(node: BodyNode) {
+		return levels.find((item) => node.type === 'heading' && node.depth === item)
+	}
+	return nodes.flatMap((node, index) => {
+		const level = levelOf(node)
 		if (level === undefined) return []
 		const title = textOf(node).replace(/\s+/g, ' ').trim()
-		return [{ id: uniqueId(slugify(title), used), title, level }]
+		const hasGap = gapFollows(nodes.slice(index + 1), (next) => levelOf(next) !== undefined)
+		return [{ id: uniqueId(slugify(title), used), title, level, hasGap }]
 	})
 }
 
