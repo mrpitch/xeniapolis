@@ -43,7 +43,7 @@ describe('useMDXComponents', () => {
 
 	it('renders a fixture MDX body with the Viertel teaser resolved from the fixture graph', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'body-valid'))
-		const start = graph.getSeite('')
+		const start = graph.getSeite('wissensstadt')
 		if (!start) throw new Error('fixture is missing the root Seite')
 
 		// ViertelTeaser itself reads the real content directory, so the fixture
@@ -79,7 +79,7 @@ describe('bodyImageComponents', () => {
 	it('resolves a relative image path against the document folder, under /content/', () => {
 		const html = render('![Alt](./bild.svg)\n', 'wissensstadt/stadt/annaeherung')
 
-		expect(html).toContain('src="/content/stadt/annaeherung/bild.svg"')
+		expect(html).toContain('src="/content/wissensstadt/stadt/annaeherung/bild.svg"')
 		expect(html).toContain('alt="Alt"')
 		expect(html).toContain('data-slot="body-image"')
 	})

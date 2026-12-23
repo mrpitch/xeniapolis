@@ -41,18 +41,17 @@ describe('HeaderMenu', () => {
 	})
 
 	it('marks the area of a nested path below a Strang prefix, and none on its front page', () => {
-		const menu = [
-			{ url: '/wissensstadt/stadt', label: 'Stadt' },
-			{ url: '/wissensstadt/themen', label: 'Themen' },
-		]
+		const stadt = { url: '/wissensstadt/stadt', label: 'Stadt' }
+		const themen = { url: '/wissensstadt/themen', label: 'Themen' }
+		const menu = [stadt, themen]
 
 		const nested = renderToStaticMarkup(
-			<HeaderMenu menu={menu} currentPath="/wissensstadt/stadt/zentrum" />,
+			<HeaderMenu menu={menu} currentPath={`${stadt.url}/zentrum`} />,
 		)
 		const frontPage = renderToStaticMarkup(<HeaderMenu menu={menu} currentPath="/wissensstadt" />)
 
-		expect(linkTag(nested, '/wissensstadt/stadt')).toContain('aria-current="page"')
-		expect(linkTag(nested, '/wissensstadt/themen')).not.toContain('aria-current')
+		expect(linkTag(nested, stadt.url)).toContain('aria-current="page"')
+		expect(linkTag(nested, themen.url)).not.toContain('aria-current')
 		expect(frontPage).not.toContain('aria-current')
 	})
 

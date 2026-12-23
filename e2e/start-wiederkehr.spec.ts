@@ -39,7 +39,7 @@ test('resumes the newest Lesezeichen in the hero and lists the others under "Wei
 		'wissensstadt/leitthema/einstimmung-zur-zukunftsgestaltung': now - 1 * DAY,
 	})
 
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 
 	// The Themen-Weg was opened last, so the hero resumes it.
 	await expect(startHero(page).getByRole('link', { name: 'Weiterlesen' })).toBeVisible()
@@ -73,7 +73,7 @@ test('lists every started Weg under "Ihre Wege" in the header, on any page', asy
 test('is the plain Erstbesuch, with no "Ihre Wege" and no layout shift, without progress', async ({
 	page,
 }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	const firstHeight = await page.evaluate(() => document.body.getBoundingClientRect().height)
 	await expect(startHero(page).getByRole('link', { name: 'Rundgang starten' })).toBeVisible()
 	await expect(page.getByRole('button', { name: /Ihre Wege/ })).not.toBeVisible()
@@ -81,7 +81,7 @@ test('is the plain Erstbesuch, with no "Ihre Wege" and no layout shift, without 
 	// A second, independent load of the same no-progress state: `localStorage`
 	// persists across navigations in the same browser context, so seeding a
 	// Lesezeichen in between would carry into it.
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	const secondHeight = await page.evaluate(() => document.body.getBoundingClientRect().height)
 
 	expect(secondHeight).toBe(firstHeight)
@@ -94,7 +94,7 @@ test('stays Erstbesuch for a Viertel-only visitor: no Lesezeichen, no "Ihre Wege
 	// Themen-Weg Kapitel (a Viertel, here).
 	await seedVisits(page, { 'wissensstadt/stadt/annaeherung': Date.now() })
 
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 
 	await expect(startHero(page).getByRole('link', { name: 'Rundgang starten' })).toBeVisible()
 	await expect(page.getByRole('button', { name: /Ihre Wege/ })).not.toBeVisible()

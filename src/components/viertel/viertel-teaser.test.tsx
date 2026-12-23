@@ -18,6 +18,6 @@ describe('ViertelTeaser', () => {
 	it('throws naming the ID when given an unknown Viertel', () => {
 		expect(() =>
 			renderToStaticMarkup(<ViertelTeaser id="wissensstadt/stadt/nichtvorhanden" />),
-		).toThrow(/stadt\/nichtvorhanden/)
+		).toThrow(/wissensstadt\/stadt\/nichtvorhanden/)
 	})
 })

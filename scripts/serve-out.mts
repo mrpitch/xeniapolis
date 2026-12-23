@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url'
 // Serves the static export in `out/` the way the host will, so a page can be
 // opened in a browser (Playwright, the sandbox's visual checks) after
 // `pnpm build`. `next start` does not serve an `output: 'export'` build, and
-// `file://` breaks the export's absolute asset paths.
+// `file://` breaks the export's absolute asset paths. Like the host's own URL
+// function (cdk/lib/url-function.ts), it answers `/` with a temporary redirect.
 //
 // Usage: node scripts/serve-out.mts [port]   (default 3000)
 
@@ -50,7 +51,11 @@ if (!fs.existsSync(outDir)) {
 
 http
 	.createServer((request, response) => {
-		const urlPath = new URL(request.url ?? '/', 'http://localhost').pathname
+		const { pathname: urlPath, search } = new URL(request.url ?? '/', 'http://localhost')
+		if (urlPath === '/') {
+			response.writeHead(302, { Location: `/wissensstadt${search}` }).end()
+			return
+		}
 		const file = resolveFile(urlPath)
 		const notFound = path.join(outDir, '404.html')
 		const status = file ? 200 : 404

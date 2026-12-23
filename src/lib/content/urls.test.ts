@@ -18,9 +18,14 @@ describe('pathUrl', () => {
 	})
 
 	it("uses an ancestor Seite's translated slug", () => {
-		const scope = { locale: 'xx', slugOf: (id: string) => (id === 'stadt' ? 'city' : undefined) }
-		expect(pathUrl('wissensstadt/stadt/kontexte', scope)).toBe('/xx/city/kontexte')
-		expect(pathUrl('wissensstadt/stadt/kontexte', scope, 'contexts')).toBe('/xx/city/contexts')
+		const scope = {
+			locale: 'xx',
+			slugOf: (id: string) => (id === 'wissensstadt/stadt' ? 'city' : undefined),
+		}
+		expect(pathUrl('wissensstadt/stadt/kontexte', scope)).toBe('/xx/wissensstadt/city/kontexte')
+		expect(pathUrl('wissensstadt/stadt/kontexte', scope, 'contexts')).toBe(
+			'/xx/wissensstadt/city/contexts',
+		)
 	})
 })
 

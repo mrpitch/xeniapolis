@@ -22,6 +22,10 @@ export const MENU_FIELD = '(menu)'
 // at `/` nor the one at the top folder of the Wissensstadt (issue #331).
 export const ROOT_SEITE_FIELD = '(root-seite)'
 
+// The field name when an area folder of the Wissensstadt sits outside its
+// Strang (issue #302). The error's `file` is that folder.
+export const AREA_FOLDER_FIELD = '(area-folder)'
+
 // The field name when the Zentrum document's problem isn't tied to one
 // frontmatter key: the file is missing, or a schema issue with no path of its
 // own (issue #28).
@@ -102,7 +106,7 @@ export const PARENT_FIELD = '(parent)'
 
 // The field name when a Bibliothek document's problem isn't one frontmatter
 // key but its resolved URL: an Aufsatz, Dossier or Mosaik-Baustein sharing
-// its `/wissensstadt/bibliothek/{slug}` with another of the three (issue #190, ADR-0005).
+// its `/wissensstadt/bibliothek/{slug}` with another of the three (issue #190, ADR-0007).
 export const BIBLIOTHEK_SLUG_FIELD = '(bibliothek-slug)'
 
 // The field name when the Bibliothek order file (wissensstadt/bibliothek/meta.json, issue

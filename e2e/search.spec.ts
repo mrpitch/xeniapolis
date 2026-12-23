@@ -10,7 +10,7 @@ import { expect, test } from 'playwright/test'
 test('opens from the header button, and the query and results survive closing and reopening', async ({
 	page,
 }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
@@ -44,7 +44,7 @@ test('opens from the Ctrl/Cmd+K shortcut', async ({ page }) => {
 test('matches on a prefix while typing, ranks results and shows their type, title and highlighted excerpt', async ({
 	page,
 }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 
@@ -61,7 +61,7 @@ test('matches on a prefix while typing, ranks results and shows their type, titl
 test('shows the count and "Mehr anzeigen", which loads the next page of results', async ({
 	page,
 }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 
@@ -76,7 +76,7 @@ test('shows the count and "Mehr anzeigen", which loads the next page of results'
 test('follows a result to its page, to the heading anchor when the hit is under one, and clears the query', async ({
 	page,
 }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 
@@ -96,7 +96,7 @@ test('follows a result to its page, to the heading anchor when the hit is under 
 test('shows the empty state, with the old-spelling hint, for a query with no hits', async ({
 	page,
 }) => {
-	await page.goto('/')
+	await page.goto('/wissensstadt')
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 

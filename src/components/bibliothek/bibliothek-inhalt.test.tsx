@@ -91,7 +91,7 @@ function render(typ: 'alle' | 'aufsatz' | 'dossier' | 'mosaikBaustein', ownEntri
 			typ={typ}
 			seite={seite}
 			breadcrumbsBase={[
-				{ id: '', url: '/', title: 'Start' },
+				{ id: 'wissensstadt', url: '/wissensstadt', title: 'Start' },
 				{ id: 'wissensstadt/bibliothek', url: '/wissensstadt/bibliothek', title: 'Bibliothek' },
 			]}
 			counts={countBibliothekRows(rows)}

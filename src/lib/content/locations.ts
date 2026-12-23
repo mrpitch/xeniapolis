@@ -52,14 +52,15 @@ function relativeDir(relativePath: string): string {
 }
 
 // The top folder of each Strang (ADR-0007), which is also its name in code.
-export const STRAENGE = ['wissensstadt', 'atelier-fuer-innovationen'] as const
+const WISSENSSTADT = 'wissensstadt'
+export const STRAENGE = [WISSENSSTADT, 'atelier-fuer-innovationen'] as const
 
 export type Strang = (typeof STRAENGE)[number]
 export type StrangOrShared = Strang | 'shared'
 
 // The Strang whose top folder holds the root Seite in a tree without a document
 // at `/`, and whose header shared pages and the 404 page show.
-export const ROOT_STRANG: Strang = 'wissensstadt'
+export const ROOT_STRANG: Strang = WISSENSSTADT
 
 // The Strang a document belongs to, by the top folder of its ID; a document in
 // neither folder is shared. Everything outside src/lib/content/ asks
@@ -76,29 +77,36 @@ export function canBeRoot(id: string): boolean {
 
 // Where each area of the Wissensstadt lives: the one place that knows its
 // folder. An area's folder is also the ID of its landing Seite (ADR-0003: a
-// Seite's URL is its folder path); `start` is the Startseite, the folder every
-// other area sits in, and `leitthema`, the Kapitel's, has no landing Seite.
+// Seite's URL is its folder path); `start` is the Startseite, the Strang's own
+// folder with every other area in it, and `leitthema`, the Kapitel's, has no
+// landing Seite.
 // The location rules below, the URL rules (urls.ts) and the Sitemap are built
 // from this map, and everything outside src/lib/content/ reads it
 // as `graph.areaIds`.
-const START_ID: string = 'wissensstadt'
-
-function inStart(folder: string): string {
-	return START_ID === '' ? folder : `${START_ID}/${folder}`
-}
-
 export const AREA_IDS = {
-	start: START_ID,
-	stadt: inStart('stadt'),
-	leitthema: inStart('leitthema'),
-	themen: inStart('themen'),
-	rundgaenge: inStart('rundgaenge'),
-	bibliothek: inStart('bibliothek'),
-	chronik: inStart('chronik'),
-	mitwirkende: inStart('mitwirkende'),
+	start: WISSENSSTADT,
+	stadt: `${WISSENSSTADT}/stadt`,
+	leitthema: `${WISSENSSTADT}/leitthema`,
+	themen: `${WISSENSSTADT}/themen`,
+	rundgaenge: `${WISSENSSTADT}/rundgaenge`,
+	bibliothek: `${WISSENSSTADT}/bibliothek`,
+	chronik: `${WISSENSSTADT}/chronik`,
+	mitwirkende: `${WISSENSSTADT}/mitwirkende`,
 } as const
 
 export type Area = keyof typeof AREA_IDS
+
+// Where an area folder of the Wissensstadt belongs when `folder` is one outside
+// its Strang: at the top of the content directory, or directly in another
+// Strang. No location rule covers its documents there, so they would all turn
+// into Seiten.
+export function areaFolderOutsideStrang(folder: string): string | undefined {
+	const parent = parentId(folder)
+	const isInOtherStrang = STRAENGE.some((strang) => strang !== WISSENSSTADT && strang === parent)
+	if (parent !== '' && !isInOtherStrang) return undefined
+	const areaId = `${WISSENSSTADT}/${folder.split('/').at(-1)}`
+	return Object.values(AREA_IDS).find((id) => id === areaId)
+}
 
 // The directories exactly `depth` levels below a folder, the last segment
 // captured.
@@ -208,8 +216,8 @@ export function isNonSeiteMetaDir(relativeMetaPath: string): boolean {
 	)
 }
 
-// A document's translation file (issue #36), e.g. idee/index.mdx's sibling
-// idee/index.xx.mdx for locale "xx" — excluded from the standalone-document
+// A document's translation file (issue #36), e.g. wissensstadt/idee/index.mdx's sibling
+// wissensstadt/idee/index.xx.mdx for locale "xx" — excluded from the standalone-document
 // listing by shape, so it's never mistaken for a separate document by any
 // type's location rule, configured locale or not.
 const TRANSLATION_FILE_PATTERN = /\.([a-z]{2,3})\.mdx$/
@@ -219,7 +227,7 @@ export function isTranslationPath(relativePath: string): boolean {
 }
 
 // The locale suffix of a translation file's path, e.g. "xx" for
-// idee/index.xx.mdx.
+// wissensstadt/idee/index.xx.mdx.
 export function translationLocale(relativePath: string): string | undefined {
 	return TRANSLATION_FILE_PATTERN.exec(relativePath)?.[1]
 }

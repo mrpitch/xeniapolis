@@ -79,7 +79,7 @@ The arrangement of the Zentrum and the eight Viertel on a 3×3 grid, the Zentrum
 _Avoid_: map, city map
 
 **Stadtplan-Hub**
-The `/stadt` page: the Stadtplan with its overview table, the landing page of the Stadt area. Not the Stadtplan itself (code: `StadtplanHub` vs `Stadtplan`).
+The `/wissensstadt/stadt` page: the Stadtplan with its overview table, the landing page of the Stadt area. Not the Stadtplan itself (code: `StadtplanHub` vs `Stadtplan`).
 _Avoid_: Stadtplan (for the page)
 
 **Leitsatz**
@@ -111,7 +111,7 @@ One place on a Rundgang, with the city guide's text for that place. It usually s
 _Avoid_: stop, step
 
 **Rundgänge-Hub**
-The landing Seite of the Rundgänge area (`/rundgaenge`): all Rundgänge in their order, each with its route, and a short explanation of how a Rundgang works. It is a Seite with its own layout.
+The landing Seite of the Rundgänge area (`/wissensstadt/rundgaenge`): all Rundgänge in their order, each with its route, and a short explanation of how a Rundgang works. It is a Seite with its own layout.
 _Avoid_: Rundgänge-Liste, Rundgang overview (that is a single Rundgang's page)
 
 **Rundgang-Leiste**
@@ -151,7 +151,7 @@ A Thema presented as a single place instead of a walk. It branches off from one 
 _Avoid_: Abzweig, Themenseite
 
 **Themen-Hub**
-The `/themen` page: the landing page of the Themen area, showing the Themen-Triptychon and the Rundgänge-Hinweis. Not the Thema pages it links to (code: `ThemenHub`).
+The `/wissensstadt/themen` page: the landing page of the Themen area, showing the Themen-Triptychon and the Rundgänge-Hinweis. Not the Thema pages it links to (code: `ThemenHub`).
 _Avoid_: Themen-Übersicht (the Figma name), Themen-Liste
 
 **Themen-Triptychon**

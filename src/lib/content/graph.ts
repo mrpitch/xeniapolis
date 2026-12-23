@@ -36,6 +36,7 @@ import {
 	loadOrder,
 	loadSite,
 	loadTranslations,
+	validateAreaFolders,
 	validateBodyImages,
 } from './loader'
 import type { Area, StrangOrShared } from './locations'
@@ -336,7 +337,7 @@ export interface ContentGraph {
 	// Chronik Seite's own `eintraege`, together in `jahr` order.
 	readonly chronikTimeline: readonly ChronikTimelineItem[]
 
-	// Every Person (glossary), each with its own page under /mitwirkende.
+	// Every Person (glossary), each with its own page under /wissensstadt/mitwirkende.
 	readonly personen: readonly Person[]
 	getPerson(id: string, locale?: string): Person | undefined
 
@@ -388,6 +389,7 @@ export function buildContentGraph(
 		return development || !document.draft
 	}
 
+	validateAreaFolders(contentDir)
 	const loaded = loadDocuments(contentDir)
 
 	const allSeiten: Seite[] = loaded.seite.map(({ file, ...document }) => {

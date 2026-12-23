@@ -450,7 +450,7 @@ netzwerk-der-wissensstaedte.png` copied twice under two different names —
 
 Written: the two Essays (`forschungsarbeit`, `projektgeschichte`) as
 `wissensstadt/bibliothek/aufsaetze/*` Aufsätze with `viertelId: wissensstadt/stadt/wertschoepfung`, and
-23 Partner-/Team-Bios as Personen under `mitwirkende/*` (`gruppe`, `aufgabe`;
+23 Partner-/Team-Bios as Personen under `wissensstadt/mitwirkende/*` (`gruppe`, `aufgabe`;
 no Viertel, no Bibliothek entry). The Bios were Aufsätze first and moved to
 the Person type afterwards.
 
@@ -485,7 +485,7 @@ the Person type afterwards.
 - **Not written here**: `/wer/idee0.html` (`die-idee.mdx`, "Zur Entstehung
   der Idee der Wissensstadt") — the mapping table's own `excluded` status,
   the issue says so explicitly. `/wer/werist0.html` (`mitwirkende.mdx`) also
-  stayed untouched here: its mapping target is `seite`/`mitwirkende`, not an
+  stayed untouched here: its mapping target is `seite`/`wissensstadt/mitwirkende`, not an
   Aufsatz, and this issue scopes this batch to Aufsätze only — written
   instead as part of "Zentrum und Wer ist Xenia" below (issue #237).
 
@@ -506,9 +506,9 @@ Die Dateien unter `xeniapolis-source/` wurden am 2026-12-18 byte-identisch aus d
 
 ## Themenstartseiten und Viertel-Steckbriefe vervollständigt (issue #238)
 
-Schließt die von #241/#243 offen gelassenen Lücken der 8 Viertel-Startseiten (`wissensstadt/stadt/annaeherung`, `wissensstadt/stadt/maerkte-kooperation`, `wissensstadt/stadt/kontexte`, `wissensstadt/stadt/inszenierung`, `wissensstadt/stadt/zukunft`, `wissensstadt/stadt/wertschoepfung`, `wissensstadt/stadt/potenziale`, `wissensstadt/stadt/fuehrung`) und der Stadt-Übersicht (`stadt`, Quelle `/ann/viertel9.html`).
+Schließt die von #241/#243 offen gelassenen Lücken der 8 Viertel-Startseiten (`wissensstadt/stadt/annaeherung`, `wissensstadt/stadt/maerkte-kooperation`, `wissensstadt/stadt/kontexte`, `wissensstadt/stadt/inszenierung`, `wissensstadt/stadt/zukunft`, `wissensstadt/stadt/wertschoepfung`, `wissensstadt/stadt/potenziale`, `wissensstadt/stadt/fuehrung`) und der Stadt-Übersicht (`wissensstadt/stadt`, Quelle `/ann/viertel9.html`).
 
-- **`stadt` (Übersicht)**: Body war Platzhalter, jetzt die beiden Absätze aus `die-stadtviertel-der-wissensstadt.mdx`s "Die Stadtviertel der Wissensstadt im Überblick" (vor der ersten `##`-Zwischenüberschrift), `[sic]` auf `Wissenstätten` wie bereits bei `wissensstadt/stadt/zentrum` (#237) für denselben Tippfehler.
+- **`wissensstadt/stadt` (Übersicht)**: Body war Platzhalter, jetzt die beiden Absätze aus `die-stadtviertel-der-wissensstadt.mdx`s "Die Stadtviertel der Wissensstadt im Überblick" (vor der ersten `##`-Zwischenüberschrift), `[sic]` auf `Wissenstätten` wie bereits bei `wissensstadt/stadt/zentrum` (#237) für denselben Tippfehler.
 - **`wissensstadt/stadt/annaeherung`**: live-eigener Eröffnungssatz "Informationsgesellschaft ist mehr als Indurstriegesellschaft [sic] plus Informationstechnik!" ergänzt; `die-stadtviertel-der-wissensstadt.mdx`s Konzept-/Angebote-Sätze ("Prozeßmethodik …", "Ausrüstung und Equipment …") unter "## Ansatz" ergänzt, der `<include>`-Verweis der Kopie wird damit erstmals ausgeschrieben.
 - **`wissensstadt/stadt/maerkte-kooperation`**: hatte gar keinen "## Ansatz"/"## Gestaltungsschwerpunkt"-Abschnitt (die eigene Startseiten-Kopie `idee-kontakt-begegnungen.mdx` kennt kein `<include>` dorthin, die Steckbrief-Zeile `/ann/viertel2.html` schon) — jetzt ergänzt mit Ansatz, den beiden "Konsequenzen"-Absätzen und der Perspektive, ohne den erfundenen `<include>`-Verweissatz der anderen 7 Seiten (den gibt es in dieser Kopie nicht).
 - **`wissensstadt/stadt/kontexte`**: drei Absätze der Live-Einleitung ergänzt ("Diesem Thema …", "Zunächst ist der Weg …", "In Xenia …"); neuer Abschnitt "## Präsentation zum Thema" mit dem bereits vorhandenen `eine-welt-fuer-morgen.gif` (jetzt dorthin verschoben, wo es laut #173/#175 "eigentlich" hingehört) und dem Präsentations-Titelblock; die Kurzformel "Nichts bewirkt mehr als menschliche Begegnung! …" und ein neuer Abschnitt "## Zum Geleit" mit dem Vorwort-Fließtext; der fehlende zweite Konzept-Absatz ("Ziel ist nicht die Universalstadt …") unter "## Ansatz" ergänzt. **Abweichende Reihenfolge**: anders als bei den übrigen 6 Startseiten (eigener Live-Abschnitt nach "Ansatz"/"Gestaltungsschwerpunkt") stehen "Präsentation zum Thema" und "Zum Geleit" hier davor — das ist die Reihenfolge der Live-Seite selbst (`index.live.txt`), nicht geändert.
@@ -783,7 +783,7 @@ Gerüst-Einträge #230 scaffolded before the real source pages were known.
   #175/#233's own self-referential migration notes are in. The Dossier's
   `index.mdx` states the same facts in its own words instead of transcribing
   it; `xeniapolis-content.test.ts`'s own word-order check excludes this
-  target for the same reason `wissensstadt/chronik/erlangen-1997`/`mitwirkende` already
+  target for the same reason `wissensstadt/chronik/erlangen-1997`/`wissensstadt/mitwirkende` already
   are.
 - **Missing fields**: none — `title`, `typ`, `quelle`, `minuten` are sourced
   or freely authored (not verbatim-bound) for all 57.
@@ -935,13 +935,13 @@ Vier Seiten behielten ihren Platzhalter-Body, obwohl die Quelle schon im Repo li
 
 - **`wissensstadt/chronik/cebit-95`**: die drei Absätze aus `archiv/cebit-95.mdx` (`/ins/cebit0.html`), ohne die beiden Linklisten, `[sic]` wie in der Quelle. Derselbe Text steht im Dossier-Eintrag `cebit0`. `originalUrl` ergänzt.
 - **`wissensstadt/chronik/telepolis-95`**: der erste Satz aus `archiv/telepolis/index.mdx` (`/ins/telepol0.html`). Der Rest der Quelldatei ist die Migrationsnotiz des alten Repos und bleibt draußen (siehe Dossier #234). `originalUrl` ergänzt.
-- **`rundgaenge`**: die drei Einleitungsabsätze des Abschnitts „Stadtrundgänge durch Xenia" aus `annaeherung/index.live.txt` (`/ann/annstart.html`), `[sic]` bei „Stadtvietel" und „Wissenstätten" (wie bei `wissensstadt/stadt/zentrum`, #237). Die vier Teaser darunter sind Navigation und entfallen, die Seite listet die Rundgänge selbst.
+- **`wissensstadt/rundgaenge`**: die drei Einleitungsabsätze des Abschnitts „Stadtrundgänge durch Xenia" aus `annaeherung/index.live.txt` (`/ann/annstart.html`), `[sic]` bei „Stadtvietel" und „Wissenstätten" (wie bei `wissensstadt/stadt/zentrum`, #237). Die vier Teaser darunter sind Navigation und entfallen, die Seite listet die Rundgänge selbst.
 - **`wissensstadt/rundgaenge/erste-annaeherung`**: der Teaser-Satz derselben Seite zu `/ann/kurzueb1.html`. Die Quelle kennt für diesen Rundgang keine eigene Übersichtsseite.
 - **`wissensstadt/themen/eine-welt-fuer-morgen`**: Body, `leitsatz` und `zitat` aus `/kon/konstart.html` (`kontexte/index.live.txt`, Abschnitt „XENIA-Thema: Eine Welt für morgen"; derselbe Text steht auf `wissensstadt/stadt/kontexte`). `leitsatz` ist die erste Zeile des Abschnitts. `zitat.text` ist das Motto „Nichts bewirkt mehr als menschliche Begegnung!" der Kontexte-Startseite. Die Quelle nennt keinen Urheber, `zitat.quelle` benennt darum die Seite. Maintainer-Entscheidung.
 - **`wissensstadt/themen/netzwerk-der-innovatoren`**: Body die fünf Absätze des Abschnitts „Netzwerk der Innovatoren" aus `/fue/fuestart.html` (ohne den Verweissatz „Mehr dazu …"), `leitsatz` die Unterzeile der Seite. Derselbe Text steht auf `wissensstadt/stadt/fuehrung`. Dass die Unterzeile der Leitsatz des Themas ist, ist eine Lesart (Maintainer-Entscheidung).
 - **`wissensstadt/themen/futursysteme`**: `leitsatz` ist der Satz, den die Quelle selbst „Leitgedanke" nennt. Body: die zwei Absätze ab „Zukunftsaufgaben …" und der Abschnitt „Das Futursystem Xenia" aus `/zuk/zukstart.html` (ohne den Satz zum XENIA-System). Derselbe Text steht auf `wissensstadt/stadt/zukunft`.
 - **`wissensstadt/rundgaenge/besuch-im-zentrum/am-zentrum`**: `<Lead>` ist der erste Absatz des Stadtführer-Textes „Ein Besuch im Zentrum der Wissensstadt" (`/ann/besuch9.html`), das Zitat der Schluss „Wir beenden unseren kleinen Rundgang …". Der volle Text steht weiterhin im Rundgang.
-- **`/` (Startseite)**: Platzhalter-Satz entfernt, Body bleibt leer. Die alte Seite hat keinen Startseiten-Text (Mapping: `chrome`). Das Startbild `startbild.svg` ist ein graues Rechteck und trägt weiter einen Platzhalter-Alt-Text, bis ein echtes Bild vorliegt.
+- **`wissensstadt` (Startseite)**: Platzhalter-Satz entfernt, Body bleibt leer. Die alte Seite hat keinen Startseiten-Text (Mapping: `chrome`). Das Startbild `startbild.svg` ist ein graues Rechteck und trägt weiter einen Platzhalter-Alt-Text, bis ein echtes Bild vorliegt.
 
 ## Scaffold-Seiten ohne Quelle entfernt (Nacharbeit zu #170)
 
@@ -953,8 +953,8 @@ Vier Seiten stammen aus dem Gerüst vor dem Import, hatten keine Mapping-Zeile u
 
 **Erledigt (Maintainer-Entscheidung).** Die letzten drei Platzhalter sind entschieden und kein offener Punkt mehr:
 
-- `bibliothek`: der Platzhalter-Body bleibt. Die Übersicht hat keine Entsprechung auf der alten Seite, und ein leerer Body bricht den Build (`Invalid reference` beim Prerender von `/wissensstadt/bibliothek`).
+- `wissensstadt/bibliothek`: der Platzhalter-Body bleibt. Die Übersicht hat keine Entsprechung auf der alten Seite, und ein leerer Body bricht den Build (`Invalid reference` beim Prerender von `/wissensstadt/bibliothek`).
 - `wissensstadt/rundgaenge/besuch-in-der-umgebung/die-umgebung-der-wissensstadt`: bleibt `draft` ohne Body. Die alte Seite kennt nur die Überblicksseite `/ann/umgeb1.html`, die im Rundgang steht, und ein Rundgang braucht mindestens eine Station (`station-order`).
-- `/` (Startseite): Alt-Text von `startbild.svg` ist „Xeniapolis - Städte des Wissens als Stätten der Begegnung".
+- `wissensstadt` (Startseite): Alt-Text von `startbild.svg` ist „Xeniapolis - Städte des Wissens als Stätten der Begegnung".
 
-`pnpm xeniapolis:check` listet `bibliothek` und die Station weiter unter „Pages with missing content", der Bericht ist nur informativ.
+`pnpm xeniapolis:check` listet `wissensstadt/bibliothek` und die Station weiter unter „Pages with missing content", der Bericht ist nur informativ.

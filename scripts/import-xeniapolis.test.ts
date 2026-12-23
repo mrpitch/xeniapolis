@@ -122,7 +122,7 @@ describe('import:xeniapolis dry run', () => {
 		})
 	})
 
-	it('maps Leitthema chapters under leitthema/ and sets chapter n in Viertel n', () => {
+	it('maps Leitthema chapters under wissensstadt/leitthema/ and sets chapter n in Viertel n', () => {
 		const { byId } = runFixture()
 
 		expect(byId.get('/kon/ewelt1.html')).toMatchObject({

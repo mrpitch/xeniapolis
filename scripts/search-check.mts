@@ -41,7 +41,7 @@ function readFragments(dir: string): Fragment[] {
 	})
 }
 
-// The URL Pagefind records for a built file: `/stadt.html`, and `/` for the root `index.html`.
+// The URL Pagefind records for a built file: `/impressum.html`, and `/` for the root `index.html`.
 function pagefindUrl(relativePath: string): string {
 	const url = `/${relativePath.split(path.sep).join('/')}`
 	return url.replace(/(^|\/)index\.html$/, '$1')

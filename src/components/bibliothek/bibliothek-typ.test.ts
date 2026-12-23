@@ -19,9 +19,11 @@ describe('parseBibliothekTyp', () => {
 describe('bibliothekTypHref', () => {
 	it('is the Bibliothek-Liste’s own URL for "alle", and a shareable `?typ=` address for the rest', () => {
 		expect(bibliothekTypHref('/wissensstadt/bibliothek', 'alle')).toBe('/wissensstadt/bibliothek')
-		expect(bibliothekTypHref('/wissensstadt/bibliothek', 'dossier')).toBe('/bibliothek?typ=dossier')
+		expect(bibliothekTypHref('/wissensstadt/bibliothek', 'dossier')).toBe(
+			'/wissensstadt/bibliothek?typ=dossier',
+		)
 		expect(bibliothekTypHref('/wissensstadt/bibliothek', 'mosaikBaustein')).toBe(
-			'/bibliothek?typ=mosaik',
+			'/wissensstadt/bibliothek?typ=mosaik',
 		)
 	})
 })

@@ -7,7 +7,7 @@
 			"sourceFile": null,
 			"target": { "kind": "seite", "id": "wissensstadt/bibliothek/mosaik-register" },
 			"viertel": null,
-			"note": "Zielvorschlag: seite bibliothek/mosaik-register.",
+			"note": "Zielvorschlag: seite wissensstadt/bibliothek/mosaik-register.",
 			"unclear": "Kein Schritt von #170 deckt MOSAIK ab."
 		}
 	]
