@@ -43,7 +43,7 @@ import {
 	validateAreaFolders,
 	validateBodyImages,
 } from './loader'
-import type { Area, StrangOrShared } from './locations'
+import type { Area, Strang, StrangOrShared } from './locations'
 import {
 	AREA_IDS,
 	ATELIER_ID,
@@ -53,6 +53,7 @@ import {
 	documentFile,
 	parentId,
 	ROOT_STRANG,
+	STRAENGE,
 	strangOfId,
 	WERKGESCHICHTE_ID,
 } from './locations'
@@ -135,12 +136,20 @@ export interface LesenGangart {
 	readonly leitthema: Thema
 }
 
-// What a page's header shows of its Strang (issue #301): the tagline under the
-// site name, the front page the logo links to, and the header Menu.
+// A link to the front page of a Strang, labelled with its tagline.
+export interface StrangLink extends MenuLink {
+	readonly strang: Strang
+}
+
+// What a page's header shows (issue #301): the page's Strang and its tagline,
+// both undefined outside the two Stränge, the page the logo links to, the
+// header Menu, and the Stränge the switcher offers.
 export interface StrangHeader {
-	readonly tagline: string
+	readonly strang: Strang | undefined
+	readonly tagline: string | undefined
 	readonly homeUrl: string
 	readonly menu: readonly MenuLink[]
+	readonly straenge: readonly StrangLink[]
 }
 
 export interface ContentGraph {
@@ -200,8 +209,9 @@ export interface ContentGraph {
 	// Seite for a Strang without one and for `'shared'`.
 	getFrontPage(strang: StrangOrShared): NavigationLink
 	// The header of the page of a document of any type, from its Strang. A shared
-	// document, an unknown ID and `undefined` (the 404 page) get the header of
-	// the Wissensstadt.
+	// document, an unknown ID and `undefined` (the 404 page) have no Strang:
+	// their header Menu lists the Stränge, and the logo links to the front page
+	// of the Wissensstadt.
 	getHeader(documentId: string | undefined): StrangHeader
 	// For a document of any type: its trail from the front page of its Strang (a
 	// shared document's from the root Seite), Seite ancestors and type ancestors
@@ -789,6 +799,18 @@ export function buildContentGraph(
 		return documents.filter((document) => !document.draft)
 	}
 
+	// The Stränge a reader can go to: those with published content, and in
+	// development also one of Drafts, once it has a front page to link to.
+	const straenge = STRAENGE.filter(
+		(strang) =>
+			!unpublishedStraenge.has(strang) ||
+			(development && site.straenge[strang].frontPageId !== undefined),
+	).map((strang) => ({
+		strang,
+		url: navigation.getFrontPage(strang).url,
+		label: site.straenge[strang].tagline,
+	}))
+
 	const getMenu = ((name: string) => menus.get(name) ?? []) as ContentGraph['getMenu']
 
 	return {
@@ -825,11 +847,13 @@ export function buildContentGraph(
 		getFrontPage: navigation.getFrontPage,
 		getHeader(documentId) {
 			const ownStrang = documentId === undefined ? undefined : strangById.get(documentId)
-			const strang = ownStrang === undefined || ownStrang === 'shared' ? ROOT_STRANG : ownStrang
+			const strang = ownStrang === 'shared' ? undefined : ownStrang
 			return {
-				tagline: site.straenge[strang].tagline,
-				homeUrl: navigation.getFrontPage(strang).url,
-				menu: getMenu(headerMenuName(strang)),
+				strang,
+				tagline: strang && site.straenge[strang].tagline,
+				homeUrl: navigation.getFrontPage(strang ?? ROOT_STRANG).url,
+				menu: strang ? getMenu(headerMenuName(strang)) : straenge,
+				straenge,
 			}
 		},
 		getBreadcrumbs: trail.getBreadcrumbs,

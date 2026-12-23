@@ -1,41 +1,52 @@
+import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
 import Link from 'next/link'
 import type * as React from 'react'
 
 import { LogoMarke } from '@/components/ui/logo-marke'
 
-interface WortmarkeProps extends Omit<React.ComponentProps<typeof Link>, 'href'> {
+const wortmarkeVariants = cva('inline-flex items-center', {
+	variants: {
+		size: {
+			// The desktop header and the footer (Figma 36577:16140).
+			default: 'gap-3 [&_[data-slot=logo-marke]]:size-12',
+			// The mobile header (Figma 37181:51184): leaves room for the Strang switcher at 390px.
+			kompakt: 'gap-2 [&_[data-slot=logo-marke]]:size-8',
+			// The Rundgang-Leiste's "Marke" (Figma 36625:9356).
+			leiste: 'gap-3 [&_[data-slot=logo-marke]]:size-8',
+		},
+	},
+	defaultVariants: { size: 'default' },
+})
+
+interface WortmarkeProps
+	extends Omit<React.ComponentProps<typeof Link>, 'href'>, VariantProps<typeof wortmarkeVariants> {
 	name: string
-	// The front page of the page's Strang, and its tagline (`graph.getHeader`).
+	// Both from `graph.getHeader`. No tagline outside the two Stränge, and none in
+	// the Rundgang-Leiste, where the Rundgang's own name stands beside the logo.
 	homeUrl: string
-	// The Rundgang-Leiste's own "Marke" (Figma 36625:9356, issue #120) passes no
-	// tagline, unlike every other caller: its "Xenia" stands beside the
-	// Rundgang's own name instead, so the tagline would repeat site context
-	// the Rundgang-Leiste no longer needs. Whether it is set also sizes the
-	// Marke and the name: smaller without it.
 	tagline?: string
 }
 
-// Xenia / Site / Wortmarke (Figma 36577:16140): the Marke (Variante B), then
-// the site name over its tagline, linking to the front page of the page's
-// Strang. Its own component (Kartei design system, Navigation) so the header,
-// the footer and the mobile header (#84) share one implementation instead of
-// each restating the two-line brand mark. The name's 28px is Figma's own size,
-// between the scale's text-2xl and text-3xl.
-function Wortmarke({ name, homeUrl, tagline, className, ...props }: WortmarkeProps) {
+// Xenia / Site / Wortmarke: the Marke (Variante B), then the site name over the
+// tagline of the page's Strang, one link. Its own component (Kartei design
+// system, Navigation) so the headers, the footer and the Rundgang-Leiste share
+// one implementation. The name's 28px is Figma's own size, between the scale's
+// text-2xl and text-3xl.
+function Wortmarke({ name, homeUrl, tagline, size, className, ...props }: WortmarkeProps) {
 	return (
 		<Link
 			data-slot="wortmarke"
 			href={homeUrl}
-			className={cn('inline-flex items-center gap-3', className)}
+			className={cn(wortmarkeVariants({ size }), className)}
 			{...props}
 		>
-			<LogoMarke className={tagline ? 'size-12 shrink-0' : 'size-8 shrink-0'} />
+			<LogoMarke className="shrink-0" />
 			<span className="flex flex-col">
 				<span
 					className={cn(
 						'font-heading leading-none tracking-[-0.01em] text-foreground',
-						tagline ? 'text-[28px]' : 'text-2xl',
+						size === 'leiste' ? 'text-2xl' : 'text-[28px]',
 					)}
 				>
 					{name}
@@ -46,4 +57,4 @@ function Wortmarke({ name, homeUrl, tagline, className, ...props }: WortmarkePro
 	)
 }
 
-export { Wortmarke }
+export { Wortmarke, wortmarkeVariants }
