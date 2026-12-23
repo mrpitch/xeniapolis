@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 import { ContentValidationError } from './errors'
+import type { ContentGraph } from './graph'
 import { buildContentGraph } from './graph'
 import { flattenNavigation } from './sitemap'
 
@@ -115,6 +116,147 @@ describe('buildContentGraph', () => {
 				kind: 'seite',
 				document: { id: 'atelier-fuer-innovationen/ein-werk' },
 			})
+		})
+	})
+
+	describe('Front page of a Strang (issue #331)', () => {
+		const withRoot = buildContentGraph(path.join(fixturesDir, 'straenge'))
+		const withoutRoot = buildContentGraph(path.join(fixturesDir, 'straenge-without-root'))
+		const trees = [
+			{ tree: 'with', graph: withRoot, root: '' },
+			{ tree: 'without', graph: withoutRoot, root: 'wissensstadt' },
+		]
+
+		function trailIds(graph: ContentGraph, id: string) {
+			return graph.getBreadcrumbs(id).map((link) => link.id)
+		}
+
+		it.each(trees)(
+			'starts the breadcrumbs of a document in a Strang there, $tree a document at "/"',
+			({ graph }) => {
+				expect(trailIds(graph, 'wissensstadt/eine-seite')).toEqual([
+					'wissensstadt',
+					'wissensstadt/eine-seite',
+				])
+				expect(trailIds(graph, 'wissensstadt')).toEqual(['wissensstadt'])
+				expect(trailIds(graph, 'atelier-fuer-innovationen/ein-werk')).toEqual([
+					'atelier-fuer-innovationen',
+					'atelier-fuer-innovationen/ein-werk',
+				])
+			},
+		)
+
+		it.each(trees)(
+			'starts the breadcrumbs of a shared page at the root Seite, $tree a document at "/"',
+			({ graph, root }) => {
+				expect(trailIds(graph, 'impressum')).toEqual([root, 'impressum'])
+				expect(trailIds(graph, 'stadt/zentrum')).toEqual([root, 'stadt/zentrum'])
+			},
+		)
+
+		it.each(trees)(
+			'keeps previous/next inside the Strang, below its front page, $tree a document at "/"',
+			({ graph }) => {
+				expect(graph.getPrevious('wissensstadt/eine-seite')).toBeUndefined()
+				expect(graph.getNext('wissensstadt/eine-seite')?.id).toBe('wissensstadt/zweite-seite')
+				expect(graph.getNext('wissensstadt/zweite-seite')).toBeUndefined()
+				for (const id of ['wissensstadt', 'atelier-fuer-innovationen']) {
+					expect(graph.getPrevious(id)).toBeUndefined()
+					expect(graph.getNext(id)).toBeUndefined()
+				}
+			},
+		)
+
+		it.each(trees)(
+			'walks previous/next of shared pages past the front pages, $tree a document at "/"',
+			({ graph }) => {
+				expect(graph.getPrevious('datenschutz')).toBeUndefined()
+				expect(graph.getNext('datenschutz')?.id).toBe('impressum')
+			},
+		)
+
+		it('keeps a Strang whose front page is a Draft apart from the shared pages', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'straenge-draft-front-page'))
+
+			expect(trailIds(graph, 'wissensstadt/eine-seite')).toEqual(['', 'wissensstadt/eine-seite'])
+			expect(graph.getPrevious('wissensstadt/eine-seite')).toBeUndefined()
+			expect(graph.getNext('wissensstadt/eine-seite')).toBeUndefined()
+		})
+
+		it('lists every published page once in the Sitemap with a document at "/"', () => {
+			expect(flattenNavigation(withRoot.sitemap).map((link) => link.id)).toEqual([
+				'',
+				'atelier-fuer-innovationen',
+				'atelier-fuer-innovationen/ein-werk',
+				'datenschutz',
+				'impressum',
+				'impressum/wissensstadt',
+				'wissensstadt-archiv',
+				'sitemap',
+				'wissensstadt',
+				'wissensstadt/eine-seite',
+				'wissensstadt/zweite-seite',
+				'stadt/zentrum',
+			])
+		})
+
+		it('lists every published page once in the Sitemap without a document at "/"', () => {
+			expect(flattenNavigation(withoutRoot.sitemap).map((link) => link.id)).toEqual([
+				'wissensstadt',
+				'wissensstadt/eine-seite',
+				'wissensstadt/zweite-seite',
+				'atelier-fuer-innovationen',
+				'atelier-fuer-innovationen/ein-werk',
+				'datenschutz',
+				'impressum',
+				'sitemap',
+				'stadt/zentrum',
+			])
+		})
+
+		it('treats a Draft at "/" as no document there, and keeps it out of the Sitemap in dev', () => {
+			const directory = path.join(fixturesDir, 'straenge-draft-root')
+			const production = buildContentGraph(directory)
+			const development = buildContentGraph(directory, { development: true })
+
+			expect(production.navigation.url).toBe('/wissensstadt')
+			expect(trailIds(production, 'impressum')).toEqual(['wissensstadt', 'impressum'])
+			expect(development.navigation.url).toBe('/')
+			expect(development.sitemap).toEqual(production.sitemap)
+		})
+
+		it('answers with the front page of a Strang, or the root Seite where there is none', () => {
+			const withoutStraenge = buildContentGraph(path.join(fixturesDir, 'valid'))
+
+			expect(withRoot.getFrontPage('wissensstadt').url).toBe('/wissensstadt')
+			expect(withRoot.getFrontPage('shared').url).toBe('/')
+			expect(withoutRoot.getFrontPage('atelier-fuer-innovationen').url).toBe(
+				'/atelier-fuer-innovationen',
+			)
+			expect(withoutRoot.getFrontPage('shared').url).toBe('/wissensstadt')
+			expect(withoutStraenge.getFrontPage('wissensstadt').url).toBe('/')
+		})
+
+		it('still builds in dev when the only front page is a Draft', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'straenge-without-front-page'), {
+				development: true,
+			})
+
+			expect(graph.navigation.url).toBe('/wissensstadt')
+			expect(graph.sitemap.children.map((link) => link.id)).toEqual(['impressum', 'stadt/zentrum'])
+		})
+
+		it('fails without a published document at "/" or at the top folder of the Wissensstadt', () => {
+			expect.assertions(3)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'straenge-without-front-page'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe('wissensstadt/index.mdx')
+				expect(validationError.field).toBe('(root-seite)')
+			}
 		})
 	})
 
