@@ -80,7 +80,8 @@ function indexByUrl(
 // subtree and URL come from `graph.sitemap`, never restated (ADR-0003). The
 // Startseite, the front page of the Wissensstadt, is the first bullet of the
 // first column. It is listed without its children, since those are the columns'
-// own entries.
+// own entries. The fallback to the Sitemap's root only applies in `next dev`
+// with a Draft front page, which the published-only Sitemap may not hold.
 function SitemapList({ className, ...props }: React.ComponentProps<'nav'>) {
 	const graph = contentGraph()
 	const nodesByUrl = indexByUrl(graph.sitemap)
