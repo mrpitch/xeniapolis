@@ -18,6 +18,17 @@ describe('measureTeilText', () => {
 		expect(measureTeilText(FILE, body).gapCount).toBe(2)
 	})
 
+	it.each([
+		['<Luecke />\n\n## Eins\n\nText.\n', true],
+		['Text <Luecke /> weiter.\n\n### Darunter\n\n<Luecke />\n', true],
+		['Text ohne Kapitel. <Luecke />\n', true],
+		['Text.\n\n## Eins <Luecke />\n', false],
+		['Text.\n\n## Eins\n\n<Luecke />\n', false],
+		['`<Luecke />`\n\n## Eins\n', false],
+	])('knows whether a gap stands before the first heading: %j', (body, expected) => {
+		expect(measureTeilText(FILE, body).hasOpeningGap).toBe(expected)
+	})
+
 	it('names the file of a text that is no valid MDX', () => {
 		expect(() => measureTeilText(FILE, 'Ein <Offenes Tag')).toThrow(/ein-teil.*invalid MDX/)
 	})

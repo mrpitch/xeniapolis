@@ -2,7 +2,7 @@ import { extractRelativeImages, isRelativeImagePath } from './body'
 import { isGap, listNodes, parseBody, textOf } from './body-tree'
 import { BODY_FIELD, BODY_IMAGE_FIELD, ContentValidationError } from './errors'
 import { readingTimeOf } from './reading-time'
-import { extractOutline } from './toc'
+import { extractOutline, hasOpeningGap } from './toc'
 import type { TeilText } from './types'
 
 // What a Teil's text says about itself (ADR-0008), never written in
@@ -17,6 +17,7 @@ export function measureTeilText(file: string, body: string): TeilText {
 		wordCount,
 		readingTimeMinutes: readingTimeOf(wordCount),
 		outline: extractOutline(file, body),
+		hasOpeningGap: hasOpeningGap(file, body),
 		gapCount: listNodes(tree).filter(isGap).length,
 	}
 }

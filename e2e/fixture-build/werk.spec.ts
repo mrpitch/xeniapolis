@@ -63,6 +63,12 @@ test('marks the gap and the Teil that is not worked in', async ({ page }) => {
 	await expect(zeilen.filter({ hasText: 'Lose Notizen' })).toContainText('Nicht eingearbeitet')
 })
 
+test('names a gap before the first chapter of a complete Teil', async ({ page }) => {
+	await page.goto(`${ATELIER}/der-zaun`)
+
+	await expect(page.locator('[data-slot="teil-vermerk"]')).toHaveText('Lücke')
+})
+
 test('lists the chapters of a Werk with one Teil directly', async ({ page }) => {
 	await page.goto(`${ATELIER}/der-zaun`)
 
