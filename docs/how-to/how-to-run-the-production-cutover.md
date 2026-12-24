@@ -29,13 +29,20 @@ Prerequisites: AWS credentials for account `123456789012` with CDK bootstrap in 
    Open question for the human: the ticket lists the account's GitHub OIDC provider as an import target, but the stack only references it by ARN (`fromOpenIdConnectProviderArn`). Decide before step 2 whether to keep the reference (then nothing to import) or declare and import it.
 
 3. Check for drift: `pnpm cdk diff -c phase=import`. It must show nothing unintended, no Route53 or certificate changes. Open the site; it must be unchanged. Stop here on any surprise.
-4. Build the new site on `main` (`pnpm build`) and keep `out/` ready. Then converge, immediately followed by the publish:
+4. Build the new site on `main` without `CONTENT_DIR`, check the export, and keep `out/` ready:
+
+   ```bash
+   pnpm build && pnpm export:content-check
+   ```
+
+   The check fails when `out/` holds fixtures or unreleased texts ([deploy-workflow](../reference/global/deploy-workflow.md#real-content-only)). Stop if it does, and build again without `CONTENT_DIR`. Then converge, immediately followed by the publish. The publish repeats the check, and uploads nothing if it fails:
 
    ```bash
    cd cdk && pnpm cdk diff -c phase=converged && pnpm cdk deploy --all -c phase=converged
-   cd .. && aws s3 sync out/_next/static s3://atelier-fuer-innovationen/_next/static --cache-control "public, max-age=31536000, immutable"
-   aws s3 sync out s3://atelier-fuer-innovationen --delete --exclude "_next/static/*" --cache-control "no-cache, must-revalidate"
-   aws cloudfront create-invalidation --distribution-id E30I3F0BZELYRM --paths "/*"
+   cd .. && pnpm export:content-check &&
+     aws s3 sync out/_next/static s3://atelier-fuer-innovationen/_next/static --cache-control "public, max-age=31536000, immutable" &&
+     aws s3 sync out s3://atelier-fuer-innovationen --delete --exclude "_next/static/*" --cache-control "no-cache, must-revalidate" &&
+     aws cloudfront create-invalidation --distribution-id E30I3F0BZELYRM --paths "/*"
    ```
 
    These are the same rules as the Deploy workflow ([deploy-workflow](../reference/global/deploy-workflow.md#caching-and-invalidation)). Old folder-style pages 404 between the deploy and the HTML sync; run the three commands without pausing.
