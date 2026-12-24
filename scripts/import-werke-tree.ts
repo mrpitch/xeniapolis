@@ -42,6 +42,9 @@ export interface ImportConfig {
 		readonly file: string
 		readonly rows?: readonly string[]
 	}[]
+	// Werke whose suggested pictures stand where the source has them. In every
+	// other one a picture stands only once it is confirmed.
+	readonly suggested?: readonly string[]
 	// Privacy rows that need nothing left out, each with the reason.
 	readonly handled?: Readonly<Record<string, string>>
 }
@@ -132,7 +135,7 @@ interface Picture {
 
 // The pictures that may be shown, by `<book>/<text>/<file name>`: only the web
 // column of the table, and never one that someone still has to look at.
-function usablePictures(source: string): Map<string, Picture> {
+function usablePictures(source: string, suggested: readonly string[]): Map<string, Picture> {
 	const directory = path.join(source, 'abbildungen')
 	const table = path.join(directory, 'abbildungen.csv')
 	const checks = path.join(directory, 'privat-bilder.csv')
@@ -152,6 +155,7 @@ function usablePictures(source: string): Map<string, Picture> {
 					row.bild_web &&
 					row.status !== 'ohne Zuordnung' &&
 					row.status !== 'manuell prüfen' &&
+					(row.status !== 'vorgeschlagen' || suggested.includes(row.buch)) &&
 					!toCheck.has(nameOf(row.bild)),
 			)
 			.map((row) => [
@@ -215,7 +219,7 @@ export function importWerke(
 	const books = readBooks(source)
 	const texts = readTexts(source)
 	assertPrivacyCovered(source, texts, config)
-	const pictures = usablePictures(source)
+	const pictures = usablePictures(source, config.suggested ?? [])
 	prepare(out, base)
 
 	const result: ImportResult = { written: [], skipped: [], notes: [] }

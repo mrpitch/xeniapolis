@@ -64,6 +64,8 @@ Geheime Zeile über eine erfundene Person.
 
 ![Ein gesperrtes Bild](abb/abb-2.webp)
 
+![](abb/abb-3.webp)
+
 <Fussnoten>
 <Fussnote n={1}>Eine erfundene Anmerkung.</Fussnote>
 </Fussnoten>
@@ -83,7 +85,8 @@ Geheime Zeile über eine erfundene Person.
 		'abbildungen/abbildungen.csv',
 		'buch,teil,anker,bild,unterschrift,beschreibung,status,bild_web\n' +
 			'muster,anfang,abb-1,muster/a.webp,"Abbildung 1 Der Turm",Turm,bestätigt,web/muster/a.webp\n' +
-			'muster,anfang,abb-2,muster/b.webp,,Plan,vorgeschlagen,web/muster/b.webp\n',
+			'muster,anfang,abb-2,muster/b.webp,,Plan,vorgeschlagen,web/muster/b.webp\n' +
+			'muster,anfang,abb-3,muster/c.webp,,Hof,vorgeschlagen,web/muster/a.webp\n',
 	)
 	write(
 		'abbildungen/privat-bilder.csv',
@@ -118,6 +121,15 @@ describe('importWerke', () => {
 		const folder = path.join(out, 'atelier-fuer-innovationen/muster/anfang')
 		expect(fs.readFileSync(path.join(folder, 'abb/abb-1.webp'), 'utf8')).toBe('bereinigt')
 		expect(fs.existsSync(path.join(folder, 'abb/abb-2.webp'))).toBe(false)
+	})
+
+	it('places a suggested picture only in a Werk that allows it', () => {
+		const file = 'atelier-fuer-innovationen/muster/anfang/abb/abb-3.webp'
+		expect(fs.existsSync(path.join(out, file))).toBe(false)
+		const allowed = path.join(root, 'allowed')
+		const omit = [{ text: 'muster/anfang', from: 9, to: 9, rows: ['muster:1'] }]
+		importWerke(source, allowed, { base: BASE, config: { omit, suggested: ['muster'] } })
+		expect(fs.existsSync(path.join(allowed, file))).toBe(true)
 	})
 
 	it('says why a text is not written', () => {
