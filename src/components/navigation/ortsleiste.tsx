@@ -41,7 +41,14 @@ function NeighbourLink({
 	direction: 'previous' | 'next'
 }) {
 	return (
-		<ReadingPlaceLink href={link.url} className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+		// The label is a whole title, which has to wrap on a phone.
+		<ReadingPlaceLink
+			href={link.url}
+			className={cn(
+				buttonVariants({ variant: 'ghost', size: 'sm' }),
+				'h-auto min-h-7 min-w-0 shrink py-1 whitespace-normal',
+			)}
+		>
 			{t(`ortsleiste.${direction}`, { label: neighbourLabel(link) })}
 		</ReadingPlaceLink>
 	)
@@ -94,7 +101,7 @@ function Ortsleiste({
 						</div>
 					)
 				: (previous !== undefined || next !== undefined) && (
-						<div data-pagefind-ignore="" className="flex items-center gap-2">
+						<div data-pagefind-ignore="" className="flex flex-wrap items-center gap-2">
 							{previous && <NeighbourLink link={previous} direction="previous" />}
 							{next && <NeighbourLink link={next} direction="next" />}
 						</div>
