@@ -19,6 +19,7 @@ function fakeData(
 		url: `/${slug}.html`,
 		excerpt: 'Ein <mark>Treffer</mark>.',
 		meta: { title: 'Seite', type: 'Aufsatz', place: 'Bibliothek' },
+		filters: {},
 		sub_results: [],
 		...rest,
 	}
@@ -42,6 +43,7 @@ describe('search', () => {
 						fakeData({
 							slug: 'der-grosse-basar',
 							meta: { title: 'Der große Basar', type: 'Aufsatz', place: 'Basar' },
+							filters: { strang: ['Städte des Wissens'] },
 						}),
 					),
 				],
@@ -59,7 +61,10 @@ describe('search', () => {
 				url: '/der-grosse-basar',
 				title: 'Der große Basar',
 				type: 'Aufsatz',
+				strang: 'Städte des Wissens',
 				place: 'Basar',
+				werk: undefined,
+				teil: undefined,
 				excerpt: 'Ein <mark>Treffer</mark>.',
 				subResults: [],
 			},
@@ -78,6 +83,7 @@ describe('search', () => {
 									title: '# Eine Überschrift',
 									url: '/der-grosse-basar.html#eine-ueberschrift',
 									excerpt: '… Überschrift-Auszug …',
+									weighted_locations: [{ balanced_score: 1 }],
 								},
 							],
 						}),
@@ -95,6 +101,70 @@ describe('search', () => {
 				excerpt: '… Überschrift-Auszug …',
 			},
 		])
+	})
+
+	it('reads Strang and Werk from the filters and the Teil from the metadata', async () => {
+		stubPagefind({
+			search: vi.fn().mockResolvedValue({
+				results: [
+					fakeResult(
+						'1',
+						fakeData({
+							meta: { title: 'Das Dach', type: 'Teil', teil: 'Teil II' },
+							filters: { strang: ['Atelier für Innovationen'], werk: ['Das Haus am Hang'] },
+						}),
+					),
+				],
+			}),
+		})
+
+		const { hits } = await search('Wind')
+
+		expect(hits[0]).toMatchObject({
+			strang: 'Atelier für Innovationen',
+			werk: 'Das Haus am Hang',
+			teil: 'Teil II',
+		})
+	})
+
+	it('sets no filter, so a search covers both Stränge', async () => {
+		const searchFn = vi.fn().mockResolvedValue({ results: [] })
+		stubPagefind({ search: searchFn })
+
+		await search('Wind')
+
+		expect(searchFn.mock.calls).toEqual([['Wind']])
+	})
+
+	it.each([
+		{ best: 'the chapter with the strongest matches', scores: [1, 2, 5], url: '/teil#zwei' },
+		{ best: 'the first of two equal chapters', scores: [1, 4, 4], url: '/teil#eins' },
+		{ best: 'the top of the page', scores: [7, 2, 5], url: '/teil' },
+	])('opens a hit at $best', async ({ scores, url }) => {
+		const urls = ['/teil.html', '/teil.html#eins', '/teil.html#zwei']
+		stubPagefind({
+			search: vi.fn().mockResolvedValue({
+				results: [
+					fakeResult(
+						'1',
+						fakeData({
+							slug: 'teil',
+							sub_results: urls.map((subUrl, index) => ({
+								title: subUrl,
+								url: subUrl,
+								excerpt: `Auszug ${subUrl}`,
+								weighted_locations: [{ balanced_score: scores[index] }],
+							})),
+						}),
+					),
+				],
+			}),
+		})
+
+		const { hits } = await search('Wind')
+
+		expect(hits[0]?.url).toBe(url)
+		expect(hits[0]?.excerpt).toBe(`Auszug ${url.replace('/teil', '/teil.html')}`)
 	})
 
 	it('pages through results 5 at a time and resolves the next page only when asked', async () => {

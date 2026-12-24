@@ -10,7 +10,10 @@ function hit(id: string, subResultCount = 0): SearchHit {
 		url: `/${id}`,
 		title: id,
 		type: 'Aufsatz',
+		strang: undefined,
 		place: undefined,
+		werk: undefined,
+		teil: undefined,
 		excerpt: '',
 		subResults: Array.from({ length: subResultCount }, (_, i) => ({
 			title: `h${i}`,

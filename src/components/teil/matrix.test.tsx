@@ -21,6 +21,14 @@ describe('Matrix', () => {
 		expect(html.match(/<th\b/g)).toHaveLength(1)
 	})
 
+	it('ends each header cell with a space, so the search index keeps its words apart', () => {
+		const html = renderBody(
+			'<Matrix>\n<tr><th>Kopf</th><th rowSpan={2}>*Fuß*</th></tr>\n</Matrix>\n',
+		)
+
+		expect(html).toContain('<th>Kopf </th><th rowSpan="2"><em>Fuß</em> </th>')
+	})
+
 	it('becomes a picture grid when it only arranges pictures', () => {
 		const html = renderBody(
 			'<Matrix titel="Die Aggregate">\n<tr><td>![Eins](./1.png)</td><td>![Zwei](./2.png)</td></tr>\n<tr>\n<td>\n\n<Abbildung unterschrift="Dritte">\n![Drei](./3.png)\n</Abbildung>\n\n</td>\n<td></td>\n</tr>\n</Matrix>\n',

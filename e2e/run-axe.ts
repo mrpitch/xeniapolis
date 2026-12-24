@@ -1,0 +1,44 @@
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+
+import type { Page } from 'playwright/test'
+
+const axeSource = readFileSync(
+	createRequire(import.meta.url).resolve('axe-core/axe.min.js'),
+	'utf8',
+)
+
+type AxeViolation = {
+	id: string
+	impact: string | null
+	help: string
+	nodes: { target: unknown }[]
+}
+interface AxeApi {
+	run: (context: unknown, options: unknown) => Promise<{ violations: AxeViolation[] }>
+}
+
+// Scans the open dialog for WCAG 2.x A/AA and best-practice violations. axe-core is injected as a
+// script so it needs no Playwright wrapper package; the page behind the modal dialog is inert, so
+// the scan is scoped to the dialog.
+export async function runAxe(page: Page): Promise<AxeViolation[]> {
+	await page.evaluate(axeSource)
+	return page.evaluate(async () => {
+		const axe = (window as unknown as { axe: AxeApi }).axe
+		const result = await axe.run(
+			{ include: [['[role="dialog"]']] },
+			{
+				runOnly: {
+					type: 'tag',
+					values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
+				},
+			},
+		)
+		return result.violations.map(({ id, impact, help, nodes }) => ({
+			id,
+			impact,
+			help,
+			nodes: nodes.map(({ target }) => ({ target })),
+		}))
+	})
+}

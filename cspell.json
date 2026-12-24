@@ -8,6 +8,9 @@
 	"language": "de",
 	"import": ["@cspell/dict-de-de/cspell-ext.json"],
 	"allowCompoundWords": true,
+	// The texts of the Werke are a manuscript in the author's own words and spelling (issue #324).
+	// The Einstieg and the Werkgeschichte beside them are the editors' and stay checked.
+	"ignorePaths": ["src/content/atelier-fuer-innovationen/!(werkgeschichte)/**/*.mdx"],
 	"overrides": [
 		{
 			"filename": "src/content/wissensstadt/bibliothek/aufsaetze/cities-of-knowledge/index.mdx",
