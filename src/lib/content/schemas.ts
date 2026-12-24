@@ -379,8 +379,7 @@ export type KapitelFrontmatter = z.infer<typeof kapitelFrontmatterSchema>
 // description come from the target, its URL from the graph (thema.ts).
 // `teaser` (issue #149) is any Thema's own optional, translatable one-line
 // lead, shown on its Thema-Kachel and Thema-Karte. The superRefine below
-// holds each to its own role — the same kind of within-schema cross-field
-// check menuSchema's superRefine makes for a Menu's entries and groups.
+// holds each to its own role.
 export const themaFrontmatterSchema = z
 	.object({
 		...baseShape,

@@ -313,7 +313,7 @@ Kapitel/Abschnitt slugs and each Kapitel's Viertel; the rename is 1:1 by
 - **Cross-references updated**: `wissensstadt/themen/futursysteme`'s and
   `wissensstadt/themen/netzwerk-der-innovatoren`'s own `kapitelId` (→
   `einstimmung-zur-zukunftsgestaltung` and `die-wiederbelebung-der-polis`),
-  `src/content/menus/sitemap.json`'s 8 Kapitel entries, and the 17 real
+  and the 17 real
   Mosaik-Bausteine's own `abschnittIds` (`src/content/wissensstadt/bibliothek/
 mosaik-bausteine/*/index.mdx`). **Decision**: each Mosaik-Baustein kept
   pointing at the same ordinal position within its own (renamed) Kapitel —
