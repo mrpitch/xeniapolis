@@ -13,10 +13,13 @@ import type {
 import { shortTitleOrTitle } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 
+import type { VerweisZeile } from './verweis-zeilen'
+
 interface MehrAusDemViertelProps extends React.ComponentProps<'nav'> {
 	aufsaetze: readonly Aufsatz[]
 	dossiers: readonly Dossier[]
 	mosaikBausteine: readonly MosaikBaustein[]
+	verweise: readonly VerweisZeile[]
 }
 
 // `nummer` plays no part in a Viertel's own list (it's the Bibliothek-Liste's
@@ -52,17 +55,19 @@ function toEintraege(
 // Bausteine by their derived one to the Aufsätze the Stadt epic already
 // showed here) — every list derived by the content graph from each
 // document's own Viertel reference, never listed by hand on the Viertel
-// itself. Left out entirely (epic #180's own "sections … left out when empty
-// leave no gap" rule) when a Viertel has none of the three.
+// itself. After them come the districts in the Werke that link to the Viertel
+// (issue #323). Left out entirely (epic #180's own "sections … left out when empty
+// leave no gap" rule) when a Viertel has none of them.
 function MehrAusDemViertel({
 	aufsaetze,
 	dossiers,
 	mosaikBausteine,
+	verweise,
 	className,
 	...props
 }: MehrAusDemViertelProps) {
 	const eintraege = toEintraege(aufsaetze, dossiers, mosaikBausteine)
-	if (eintraege.length === 0) return null
+	if (eintraege.length === 0 && verweise.length === 0) return null
 
 	return (
 		<PageSection
@@ -87,6 +92,11 @@ function MehrAusDemViertel({
 							meta={metaFor(entry)}
 							href={entry.document.url}
 						/>
+					</li>
+				))}
+				{verweise.map(({ title, meta, href }) => (
+					<li key={href}>
+						<BibliothekEintrag badge={t('werk.type')} title={title} meta={meta} href={href} />
 					</li>
 				))}
 			</ul>

@@ -184,6 +184,10 @@ _Avoid_: Buch, Band, Publikation
 One part of a Werk, read as a single page however long it is. Its chapters are headings on that page, not Kapitel, which belong to the Leitthema. A Teil has a role, a state and, in the role Teil, a number.
 _Avoid_: Kapitel, Abschnitt, Band
 
+**Viertel-Verweis**
+The link from a district described in the text of a Teil to the Viertel it became, set by hand for confirmed matches only. The Viertel links back to the district's heading.
+_Avoid_: Hinweis (a Viertel's own link to one other document), cross-reference
+
 **Role (of a Teil)**
 Where a Teil stands in its Werk: Prolog before the numbered series, Teil in it, Anhang after it. A Prolog and an Anhang have no number.
 _Avoid_: type, kind
