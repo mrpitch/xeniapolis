@@ -49,6 +49,14 @@ test('links the note on the person to their page', async ({ page }) => {
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Erika Muster')
 })
 
+test('links to the related texts in the Bibliothek', async ({ page }) => {
+	await page.goto(ATELIER)
+	await page.getByRole('link', { name: 'Zur Bibliothek' }).click()
+
+	await expect(page).toHaveURL(/\/wissensstadt\/bibliothek\?typ=aufsatz$/)
+	await expect(page.getByText('Rede vor dem Haus')).toBeVisible()
+})
+
 test('moves nothing when the reader asked for less motion', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' })
 	await page.goto(ATELIER)

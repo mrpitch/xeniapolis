@@ -43,9 +43,7 @@ function FassungEintrag({ fassung, showJahr = true, isLast, ...props }: FassungE
 			isLast={isLast}
 			{...props}
 		>
-			{aktuell && (
-				<WerkLink href={werk.url}>{t('werkgeschichte.zumWerk', { werk: werk.title })}</WerkLink>
-			)}
+			{aktuell && <WerkLink href={werk.url}>{t('werk.zumWerk', { werk: werk.title })}</WerkLink>}
 			{gliederung && <VorstufenSteckbrief gliederung={gliederung} describedBy={titleId} />}
 		</ChronikZeitleistenEintrag>
 	)

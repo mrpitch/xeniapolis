@@ -7,6 +7,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import { MonoLabel } from '@/components/ui/mono-label'
 import { RichText } from '@/components/ui/rich-text'
+import { Begleittexte } from '@/components/werk/begleittexte'
 import { Gliederung } from '@/components/werk/gliederung'
 import { TeilVermerke } from '@/components/werk/teil-vermerke'
 import { TeilZeile } from '@/components/werk/teil-zeile'
@@ -142,12 +143,15 @@ function WerkgeschichteHinweis({ url, jahre }: { url: string; jahre: readonly nu
 // the head with the button that starts reading, and the table of contents over
 // all its Teile. The search leaves the table out, because it repeats titles and
 // headings the Teile are found by. The Werk's own body, if it has one, stands
-// between the two. A Werk the Werkgeschichte names links to its place there, at
+// between the two. The related Aufsätze follow the table. A Werk the Werkgeschichte names links to its place there, at
 // the end and, with more than one Fassung, in the head too, as Figma draws it.
 async function WerkDetail({ werk, locale, ...props }: WerkDetailProps) {
 	const graph = contentGraph()
 	const Body = await graph.getBody(werk.id, locale)
 	const teile = graph.getTeileByWerk(werk.id).map((teil) => graph.getTeil(teil.id, locale) ?? teil)
+	const begleittexte = graph
+		.getAufsaetzeByWerk(werk.id)
+		.map((aufsatz) => graph.getAufsatz(aufsatz.id, locale) ?? aufsatz)
 	const fassungen = graph.getFassungenByWerk(werk.id)
 	const werkgeschichteUrl = graph.getWerkgeschichteUrl(werk.id, locale)
 
@@ -168,6 +172,7 @@ async function WerkDetail({ werk, locale, ...props }: WerkDetailProps) {
 				<div data-pagefind-ignore="" className="flex flex-col gap-14">
 					<Inhaltsverzeichnis teile={teile} />
 				</div>
+				<Begleittexte aufsaetze={begleittexte} />
 				{werkgeschichteUrl && (
 					<WerkgeschichteHinweis
 						url={werkgeschichteUrl}

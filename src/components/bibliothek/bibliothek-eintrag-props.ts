@@ -1,4 +1,4 @@
-import type { BibliothekEintrag } from '@/lib/content'
+import type { BibliothekEintrag, Werk } from '@/lib/content'
 import { shortTitleOrTitle } from '@/lib/content'
 import { pluralForm, t } from '@/lib/dictionary'
 
@@ -81,7 +81,8 @@ function actionLabelFor(entry: BibliothekEintrag): string {
 // every one of the three kinds gets mapped onto, so neither BibliothekInhalt
 // nor its Client Component ever switches on `kind` against a real document,
 // or imports the `server-only` content graph at all (bibliothek-typ.ts).
-function bibliothekRowFor(entry: BibliothekEintrag): BibliothekRow {
+// `werk` is the one an Aufsatz names, looked up by the caller.
+function bibliothekRowFor(entry: BibliothekEintrag, werk?: Werk): BibliothekRow {
 	return {
 		id: entry.document.id,
 		kind: entry.kind,
@@ -91,6 +92,7 @@ function bibliothekRowFor(entry: BibliothekEintrag): BibliothekRow {
 		title: shortTitleOrTitle(entry.document),
 		text: entry.document.description,
 		umfang: umfangFor(entry),
+		werk: werk && { title: werk.title, href: werk.url },
 		action: { label: actionLabelFor(entry), href: entry.document.url },
 	}
 }

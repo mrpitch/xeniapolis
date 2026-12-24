@@ -1,7 +1,14 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import type { Aufsatz, BibliothekEintrag, Dossier, MosaikBaustein, Seite } from '@/lib/content'
+import type {
+	Aufsatz,
+	BibliothekEintrag,
+	Dossier,
+	MosaikBaustein,
+	Seite,
+	Werk,
+} from '@/lib/content'
 
 import { bibliothekRowFor } from './bibliothek-eintrag-props'
 import { BibliothekInhalt } from './bibliothek-inhalt'
@@ -25,9 +32,12 @@ const aufsatz: Aufsatz = {
 	draft: false,
 	viertelId: 'wissensstadt/stadt/ein-viertel',
 	jahr: 1995,
+	wordCount: 4800,
 	readingTimeMinutes: 24,
 	toc: [],
 }
+
+const werk = { title: 'Ein Werk', url: '/ein-werk' } as Werk
 
 const dossier: Dossier = {
 	id: 'wissensstadt/bibliothek/dossiers/ein-dossier',
@@ -85,7 +95,9 @@ function listRows(html: string): string[] {
 }
 
 function render(typ: 'alle' | 'aufsatz' | 'dossier' | 'mosaikBaustein', ownEntries = entries) {
-	const rows = ownEntries.map(bibliothekRowFor)
+	const rows = ownEntries.map((entry) =>
+		bibliothekRowFor(entry, entry.kind === 'aufsatz' && entry.document.werkId ? werk : undefined),
+	)
 	return renderToStaticMarkup(
 		<BibliothekInhalt
 			typ={typ}
@@ -164,5 +176,14 @@ describe('BibliothekInhalt', () => {
 
 		expect(html).not.toContain('<ul')
 		expect(html).not.toContain('data-slot="bibliothek-listen-eintrag"')
+	})
+
+	it('names and links the Werk of an Aufsatz that has one (issue #322)', () => {
+		const html = render('alle', [
+			{ nummer: 1, kind: 'aufsatz', document: { ...aufsatz, viertelId: undefined, werkId: 'w' } },
+			{ nummer: 2, kind: 'aufsatz', document: aufsatz },
+		])
+
+		expect(html.match(/href="\/ein-werk"[^>]*>Zum Werk Ein Werk</g)).toHaveLength(1)
 	})
 })

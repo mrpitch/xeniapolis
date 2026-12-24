@@ -25,6 +25,8 @@ interface BibliothekRow {
 	readonly title: string
 	readonly text: string
 	readonly umfang: string
+	// The Werk an Aufsatz belongs to (ADR-0008), if it names one.
+	readonly werk?: { readonly title: string; readonly href: string }
 	readonly action: { readonly label: string; readonly href: string }
 }
 
