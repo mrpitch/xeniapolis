@@ -51,3 +51,13 @@ test('the link to the Werk follows the dark Darstellung and moves nothing', asyn
 	await expect(page.locator('html')).toHaveClass(/dark/)
 	expect(await link.evaluate((element) => getComputedStyle(element).color)).not.toBe(light)
 })
+
+// The previous and next links carry the whole title of the neighbour (issue #352).
+test('wraps a long title in the links to the neighbours at 390px', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 })
+	for (const slug of ['das-licht-im-haus', 'rede-vor-dem-haus', 'vom-bau-der-bruecke']) {
+		await page.goto(`${BIBLIOTHEK}/${slug}`)
+		const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+		expect(overflow, slug).toBeLessThanOrEqual(0)
+	}
+})
