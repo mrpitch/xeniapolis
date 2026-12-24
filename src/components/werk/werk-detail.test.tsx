@@ -91,4 +91,17 @@ describe('WerkDetail', () => {
 	it('has no such link without an entry in the Werkgeschichte', async () => {
 		expect(await render('kurzes-werk')).not.toContain('Werkgeschichte')
 	})
+
+	it('lists its related Aufsätze after the contents and before the Werkgeschichte', async () => {
+		const html = await render('ein-werk')
+		const position = html.indexOf('data-slot="begleittexte"')
+
+		expect(position).toBeGreaterThan(html.lastIndexOf('data-slot="werk-inhalt"'))
+		expect(position).toBeLessThan(html.indexOf('data-slot="werkgeschichte-hinweis"'))
+		expect(html).toContain('href="/wissensstadt/bibliothek/eine-rede"')
+	})
+
+	it('has no section for them without a related Aufsatz', async () => {
+		expect(await render('kurzes-werk')).not.toContain('Begleittexte')
+	})
 })

@@ -197,6 +197,7 @@ function BibliothekInhalt({
 									title={row.title}
 									text={row.text}
 									umfang={row.umfang}
+									werk={row.werk}
 									action={row.action}
 								/>
 							))}

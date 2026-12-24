@@ -260,12 +260,15 @@ export interface ContentGraph {
 	// site comparing the id against `zentrum?.id` by hand (issue #140).
 	// Undefined for an id naming neither.
 	getOrt(id: string): Ort | undefined
-	// Every Aufsatz (glossary), each resolved to its Viertel (issue #29).
+	// Every Aufsatz (glossary), each with its Viertel and Werk references checked.
 	readonly aufsaetze: readonly Aufsatz[]
 	getAufsatz(id: string, locale?: string): Aufsatz | undefined
 	// A Viertel's related Aufsätze ("Mehr aus dem Viertel") — derived from
 	// each Aufsatz's Viertel reference, never listed by hand.
 	getAufsaetzeByViertel(viertelId: string): readonly Aufsatz[]
+	// A Werk's related texts ("Begleittexte", ADR-0008), derived the same way
+	// from each Aufsatz's Werk reference.
+	getAufsaetzeByWerk(werkId: string): readonly Aufsatz[]
 	// Every Dossier (glossary, issue #190), each with its Ereignis references
 	// checked and its Umfang line computed.
 	readonly dossiers: readonly Dossier[]
@@ -468,7 +471,7 @@ export function buildContentGraph(
 		isVisible,
 	)
 	const zentrum = resolveZentrum(loaded.zentrum, isVisible)
-	const aufsaetze = resolveAufsaetze(loaded.aufsatz, loaded.viertel, isVisible)
+	const aufsaetze = resolveAufsaetze(loaded.aufsatz, loaded.viertel, loaded.werk, isVisible)
 
 	const kapitel = resolveKapitel(loaded.kapitel, loaded.viertel, viertel, isVisible)
 	const kapitelById = new Map(kapitel.map((item) => [item.id, item]))
@@ -892,6 +895,7 @@ export function buildContentGraph(
 		getAufsatz: (id, locale) => find('aufsatz', id, locale),
 		getAufsaetzeByViertel: (viertelId) =>
 			aufsaetze.filter((aufsatz) => aufsatz.viertelId === viertelId),
+		getAufsaetzeByWerk: (werkId) => aufsaetze.filter((aufsatz) => aufsatz.werkId === werkId),
 		dossiers,
 		getDossier: (id, locale) => find('dossier', id, locale),
 		getDossierByEreignis: (ereignisId) =>

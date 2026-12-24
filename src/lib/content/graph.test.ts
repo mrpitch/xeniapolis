@@ -1058,6 +1058,65 @@ describe('buildContentGraph', () => {
 			}
 		})
 
+		describe('with a Werk (issue #322)', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'aufsatz-werk-valid'))
+			const aufsaetze = 'wissensstadt/bibliothek/aufsaetze'
+
+			it('belongs to a Werk instead of a Viertel, or to both', () => {
+				expect(
+					graph
+						.getAufsaetzeByWerk('atelier-fuer-innovationen/ein-werk')
+						.map(({ id, viertelId }) => [id, viertelId]),
+				).toEqual([
+					[`${aufsaetze}/nur-werk`, undefined],
+					[`${aufsaetze}/viertel-und-werk`, 'wissensstadt/stadt/ein-viertel'],
+				])
+				expect(graph.getAufsaetzeByWerk('atelier-fuer-innovationen/ohne-texte')).toEqual([])
+			})
+
+			it('is in the Bibliothek and at its address there', () => {
+				expect(graph.bibliothekEintraege.map(({ document }) => document.url)).toContain(
+					'/wissensstadt/bibliothek/nur-werk',
+				)
+			})
+
+			it('carries its date as written and its length in words', () => {
+				expect(graph.getAufsatz(`${aufsaetze}/nur-werk`)).toMatchObject({
+					stand: 'Rede vom 1. Mai 1990',
+					wordCount: 3,
+				})
+			})
+		})
+
+		it.each([
+			['aufsatz-without-viertel-or-werk', 'ohne-ort', 'viertelId', 'a Werk (werkId)'],
+			[
+				'aufsatz-missing-werk',
+				'verwaister-aufsatz',
+				'werkId',
+				'atelier-fuer-innovationen/nichtvorhanden',
+			],
+			[
+				'draft-ref-werk',
+				'publiziert',
+				'werkId',
+				path.join('atelier-fuer-innovationen', 'entwurf', 'index.mdx'),
+			],
+		])('fails for %s, naming file, field and reason', (fixture, slug, field, reason) => {
+			let caught: unknown
+			try {
+				buildContentGraph(path.join(fixturesDir, fixture))
+			} catch (error) {
+				caught = error
+			}
+			expect(caught).toBeInstanceOf(ContentValidationError)
+			expect(caught).toMatchObject({
+				file: path.join('wissensstadt', 'bibliothek', 'aufsaetze', slug, 'index.mdx'),
+				field,
+				reason: expect.stringContaining(reason),
+			})
+		})
+
 		it('resolves autor, jahr, originalUrl and englischeFassungId, all optional (issue #190)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
 

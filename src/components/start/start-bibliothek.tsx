@@ -5,7 +5,7 @@ import { BibliothekEintrag as BibliothekEintragItem } from '@/components/bibliot
 import { PageSection } from '@/components/layout/page-section'
 import { SectionTitle } from '@/components/layout/section-title'
 import { buttonVariants } from '@/components/ui/button'
-import type { BibliothekEintrag, Viertel } from '@/lib/content'
+import type { BibliothekEintrag, Viertel, Werk } from '@/lib/content'
 import { shortTitleOrTitle } from '@/lib/content'
 import type { DictionaryKey } from '@/lib/dictionary'
 import { pluralForm, t } from '@/lib/dictionary'
@@ -14,6 +14,7 @@ import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 interface StartBibliothekProps extends React.ComponentProps<'div'> {
 	entries: readonly BibliothekEintrag[]
 	viertelById: ReadonlyMap<string, Viertel>
+	werkById: ReadonlyMap<string, Werk>
 	bibliothekUrl: string | undefined
 	aufsaetzeCount: number
 	mosaikBausteineCount: number
@@ -40,14 +41,22 @@ function badgeFor(entry: BibliothekEintrag): string {
 // year when it has one (Figma: "Viertel 04 · 1996", "Viertel 03 · 1995",
 // "Viertel 07") — ties every entry back to the Stadtplan section above it,
 // unlike the Bibliothek-Liste's own metaFor (zeitraum/quelle/jahr+reading
-// time), which this Startseite section doesn't reuse. A Dossier is the only
-// kind that may set no Viertel at all; its own `zeitraum` stands in then,
-// since nothing else here names it.
-function metaFor(entry: BibliothekEintrag, viertelById: ReadonlyMap<string, Viertel>): string {
+// time), which this Startseite section doesn't reuse. A Dossier may
+// set no Viertel at all; its own `zeitraum` stands in then, since nothing else
+// here names it. An Aufsatz without one shows the title of its Werk.
+function metaFor(
+	entry: BibliothekEintrag,
+	viertelById: ReadonlyMap<string, Viertel>,
+	werkById: ReadonlyMap<string, Werk>,
+): string {
 	const viertelId = entry.document.viertelId
 	const viertel = viertelId ? viertelById.get(viertelId) : undefined
 	if (!viertel) {
-		return entry.kind === 'dossier' ? entry.document.zeitraum : ''
+		if (entry.kind === 'dossier') return entry.document.zeitraum
+		if (entry.kind !== 'aufsatz') return ''
+		const { werkId, jahr } = entry.document
+		const werk = (werkId && werkById.get(werkId)?.title) || ''
+		return jahr === undefined ? werk : t('start.bibliothek.metaWerkMitJahr', { werk, jahr })
 	}
 	const number = formatTwoDigits(viertel.number)
 	if (entry.kind === 'aufsatz' && entry.document.jahr !== undefined) {
@@ -70,6 +79,7 @@ function countLabel(n: number, oneKey: DictionaryKey, otherKey: DictionaryKey): 
 function StartBibliothek({
 	entries,
 	viertelById,
+	werkById,
 	bibliothekUrl,
 	aufsaetzeCount,
 	mosaikBausteineCount,
@@ -113,7 +123,7 @@ function StartBibliothek({
 						<BibliothekEintragItem
 							badge={badgeFor(entry)}
 							title={shortTitleOrTitle(entry.document)}
-							meta={metaFor(entry, viertelById)}
+							meta={metaFor(entry, viertelById, werkById)}
 							href={entry.document.url}
 						/>
 					</li>

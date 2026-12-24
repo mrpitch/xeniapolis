@@ -14,21 +14,25 @@ function propText(node: BodyNode): string {
 	return TEXT_PROPS.map((name) => stringProp(node, name) ?? '').join(' ')
 }
 
-// What a Teil's text says about itself (ADR-0008), never written in
-// frontmatter. A translation has its own (translation.ts). `file` is the file holding the text.
-export function measureTeilText(file: string, body: string): TeilText {
+// The words a reader sees in a body, the ones in the props of its text components included.
+export function countWords(file: string, body: string): number {
 	const tree = parseBody(file, body)
-	const nodes = listNodes(tree)
-	const wordCount = [textOf(tree), ...nodes.map(propText)]
+	return [textOf(tree), ...listNodes(tree).map(propText)]
 		.join(' ')
 		.split(/\s+/)
 		.filter((word) => /[\p{L}\p{N}]/u.test(word)).length
+}
+
+// What a Teil's text says about itself (ADR-0008), never written in
+// frontmatter. A translation has its own (translation.ts). `file` is the file holding the text.
+export function measureTeilText(file: string, body: string): TeilText {
+	const wordCount = countWords(file, body)
 	return {
 		wordCount,
 		readingTimeMinutes: readingTimeOf(wordCount),
 		outline: extractOutline(file, body),
 		hasOpeningGap: hasOpeningGap(file, body),
-		gapCount: nodes.filter(isGap).length,
+		gapCount: listNodes(parseBody(file, body)).filter(isGap).length,
 	}
 }
 
