@@ -2,22 +2,33 @@ import { expect, test } from 'playwright/test'
 
 import { STORAGE_KEY, VERSION } from '../src/lib/reading-state/store'
 
-// The header of the real content. It has no published Werk yet, so nothing in it names the
-// Atelier. The first Werk (issue #335) brings the Strang in and changes this spec.
+// The header of the real content.
 for (const address of ['/', '/wissensstadt', '/impressum', '/gibt-es-nicht']) {
-	test(`names no Atelier at ${address}`, async ({ page }) => {
+	test(`offers both Stränge at ${address}`, async ({ page }) => {
 		await page.goto(address)
-		const header = page.locator('[data-slot="header"]')
 
-		await header.getByRole('button', { name: 'Strang wechseln' }).click()
+		await page
+			.locator('[data-slot="header"]')
+			.getByRole('button', { name: 'Strang wechseln' })
+			.click()
 		await expect(page.getByRole('menuitem')).toHaveText([
 			'Städte des Wissens',
+			'Atelier für Innovationen',
 			'Xeniapolis-Übersicht',
 		])
-		await expect(header).not.toContainText('Atelier')
-		await expect(page.locator('[data-slot="mobile-header"]')).not.toContainText('Atelier')
 	})
 }
+
+test('names Xenia in the Menu of the Atelier', async ({ page }) => {
+	await page.goto('/atelier-fuer-innovationen')
+
+	await page
+		.locator('[data-slot="header"]')
+		.getByRole('link', { name: 'Xenia', exact: true })
+		.click()
+	await expect(page).toHaveURL('/atelier-fuer-innovationen/xenia')
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Xenia')
+})
 
 test('keeps every area of the Wissensstadt and "Ihre Wege" on one row at 1024px', async ({
 	page,
