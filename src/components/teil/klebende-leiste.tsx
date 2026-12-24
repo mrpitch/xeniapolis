@@ -105,6 +105,11 @@ function KlebendeLeiste({
 		isOnArrowRef.current = isFocused
 	}
 
+	// A reader can reach an arrow before this script runs; React reports no focus for that.
+	React.useEffect(() => {
+		isOnArrowRef.current = navRef.current?.querySelector(`${ARROW}:focus`) != null
+	}, [])
+
 	// At the end of the Werk an arrow goes. If it had the focus, the other one takes it, or
 	// the next Tab would start at the top of the page.
 	React.useEffect(() => {
