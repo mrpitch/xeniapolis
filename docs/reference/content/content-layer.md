@@ -128,7 +128,7 @@ A document's type is decided by where its file sits under `src/content`, not by 
 
 ## Document IDs
 
-A document's ID is its path under `src/content` without extension or locale suffix. `index.mdx` stands for its folder: `src/content/impressum/index.mdx` is `impressum`, `src/content/wissensstadt/index.mdx` is `wissensstadt`, and an `index.mdx` at the top, the document at `/`, would be `''`. A translation (`index.<locale>.mdx`) shares its German document's ID. IDs are unique across types because paths are, and an ID is also the document's folder, which is what relative body image paths resolve against.
+A document's ID is its path under `src/content` without extension or locale suffix. `index.mdx` stands for its folder: `src/content/impressum/index.mdx` is `impressum`, `src/content/wissensstadt/index.mdx` is `wissensstadt`, and an `index.mdx` at the top, the document at `/`, is `''`. A translation (`index.<locale>.mdx`) shares its German document's ID. IDs are unique across types because paths are, and an ID is also the document's folder, which is what relative body image paths resolve against.
 
 Where each area of the Wissensstadt lives is written down once, in `AREA_IDS` (`src/lib/content/locations.ts`); the location rules, the area-based URL rules and the Sitemap are built from it. An area's folder is also the ID of its landing Seite, if it has one (`leitthema` doesn't). Code outside `src/lib/content/` never writes an area folder or the ID of a document of the Wissensstadt: it reads `graph.areaIds`, e.g. `graph.getSeite(graph.areaIds.stadt)`. Tests, fixtures, scripts and the route folders are exempt.
 
