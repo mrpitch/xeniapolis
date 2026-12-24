@@ -51,4 +51,40 @@ describe('Matrix', () => {
 		expect(html).toContain('<table')
 		expect(html).not.toContain('data-slot="bildraster"')
 	})
+
+	it('drops the rows and columns that only spaced the source layout', () => {
+		const html = renderBody(
+			'<Matrix>\n<tr><td></td><td></td><td></td></tr>\n<tr><td>Eins</td><td></td><td>Zwei</td></tr>\n<tr><td></td><td></td><td></td></tr>\n</Matrix>\n',
+		)
+
+		expect(html).toContain('<tbody><tr><td>Eins</td><td>Zwei</td></tr></tbody>')
+	})
+
+	it('shortens the cells that span a dropped row or column', () => {
+		const html = renderBody(
+			'<Matrix>\n<tr><td rowSpan={3}>Lang</td><td colSpan={3}>Breit</td></tr>\n<tr><td></td><td></td><td></td></tr>\n<tr><td>Eins</td><td></td><td>Zwei</td></tr>\n</Matrix>\n',
+		)
+
+		expect(html).toContain(
+			'<tbody><tr><td rowSpan="2">Lang</td><td colSpan="2">Breit</td></tr><tr><td>Eins</td><td>Zwei</td></tr></tbody>',
+		)
+	})
+
+	it('keeps an empty cell in a row and column that hold something', () => {
+		const html = renderBody(
+			'<Matrix>\n<tr><td>Eins</td><td>Zwei</td></tr>\n<tr><td>Drei</td><td></td></tr>\n</Matrix>\n',
+		)
+
+		expect(html).toContain('<tr><td>Drei</td><td></td></tr>')
+	})
+
+	it('lets a picture beside text be opened at full screen', () => {
+		const html = renderBody(
+			'<Matrix>\n<tr><td>![Eins](./1.png)</td><td>Text ![Zwei](./2.png)</td></tr>\n<tr>\n<td>\n\n<Abbildung>\n![Drei](./3.png)\n</Abbildung>\n\n</td></tr>\n</Matrix>\n',
+		)
+
+		expect(html).toContain('<table')
+		expect(html.match(/data-slot="vollbild-oeffnen"/g)).toHaveLength(3)
+		expect(html.match(/<img\b/g)).toHaveLength(3)
+	})
 })

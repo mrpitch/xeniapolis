@@ -9,7 +9,7 @@ describe('Uebersicht', () => {
 		)
 
 		expect(html).toMatch(/^<details(?![^>]*\sopen)/)
-		expect(html).toMatch(/<summary[^>]*>Übersicht des Autors/)
+		expect(html).toMatch(/<summary data-pagefind-ignore=""[^>]*>Übersicht des Autors/)
 		expect(visibleText(html)).toBe(
 			'Übersicht des Autors 4.4 Mega-Scenarien Vergleich und Schlußfolgerungen',
 		)
