@@ -58,6 +58,28 @@ describe('WerkTreffer', () => {
 		expect(hrefs(html)).toEqual(['/werk/dach#first', '/werk/dach#rinne'])
 	})
 
+	it('folds the further chapters of a long hit away', () => {
+		function renderWith(count: number) {
+			const subResults = Array.from({ length: count }, (_, index) => ({
+				title: `Ort ${index + 1}`,
+				url: `/werk/dach#ort-${index + 1}`,
+				excerpt: '',
+			}))
+			return render({
+				phase: 'results',
+				hits: [{ ...hit, url: '/werk/dach', subResults }],
+				total: 1,
+			})
+		}
+
+		const [shown, folded] = renderWith(9).split('<details')
+		expect(hrefs(shown)).toHaveLength(6)
+		expect(folded).toContain('4 weitere Überschriften')
+		expect(folded).toMatch(/<summary[^>]*>.*<svg.*<\/summary>/)
+		expect(hrefs(folded)).toEqual([6, 7, 8, 9].map((n) => `/werk/dach#ort-${n}`))
+		expect(renderWith(6)).not.toContain('<details')
+	})
+
 	it('says that a chapter has only a number', () => {
 		const subResults = [
 			{ title: '1.2', url: '/werk/dach#first', excerpt: '' },

@@ -24,7 +24,7 @@ function StandVermerk({
 }: StandVermerkProps) {
 	return (
 		<div data-slot="stand-vermerk" className={cn('flex flex-col gap-1', className)} {...props}>
-			<p className="font-mono text-xs text-muted-foreground">
+			<p data-pagefind-ignore="" className="font-mono text-xs text-muted-foreground">
 				{teilUmfang({ stand, wordCount, readingTimeMinutes })}
 			</p>
 			{werkgeschichteUrl && (
