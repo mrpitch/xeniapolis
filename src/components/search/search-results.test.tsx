@@ -67,6 +67,10 @@ describe('SearchResults', () => {
 		expect(html).toContain('tabindex="-1"')
 	})
 
+	it('names the spelling of 1996 when nothing is found', () => {
+		expect(render({ phase: 'empty' })).toContain('in der Schreibweise von 1996')
+	})
+
 	it('offers example queries in the hint phase', () => {
 		expect(render({})).toContain('data-example="Netzwerk"')
 	})

@@ -108,8 +108,12 @@ describe('WerkTreffer', () => {
 		expect(html).toContain('1 von 6 angezeigt')
 	})
 
-	it('gives a hint on the spelling when nothing is found', () => {
-		expect(render({ phase: 'empty' })).toContain('Thür')
+	// The spelling of 1996 is that of the Wissensstadt, so only the header search names it.
+	it('gives a hint on the spelling when nothing is found, without that of 1996', () => {
+		const html = render({ phase: 'empty' })
+
+		expect(html).toContain('eine andere Schreibweise.')
+		expect(html).not.toContain('1996')
 	})
 
 	it('shows no old hits after an error', () => {

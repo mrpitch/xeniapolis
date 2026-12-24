@@ -183,7 +183,7 @@ function WerkTreffer({
 				</div>
 			)}
 			{phase === 'empty' && (
-				<p className="px-2 text-sm text-muted-foreground">{t('search.noResults.hint')}</p>
+				<p className="px-2 text-sm text-muted-foreground">{t('werk.noResults.hint')}</p>
 			)}
 		</section>
 	)
