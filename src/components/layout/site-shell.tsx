@@ -7,6 +7,7 @@ import {
 	resolveRundgaengeMitStationen,
 } from '@/components/reading-state/rundgaenge-mit-stationen'
 import { WegeMenuStatus } from '@/components/reading-state/wege-menu-status'
+import { pagefindOrigin } from '@/components/search/pagefind-origin'
 import { SearchDialog } from '@/components/search/search-dialog'
 import { contentGraph } from '@/lib/content'
 
@@ -48,7 +49,11 @@ function SiteShell({ documentId, children }: SiteShellProps) {
 					hasWege && <WegeMenuStatus daten={wegeDaten} className="mb-2 w-full justify-start px-2" />
 				}
 			/>
-			<div data-slot="site-content" className="mx-auto w-full max-w-7xl">
+			<div
+				data-slot="site-content"
+				className="mx-auto w-full max-w-7xl"
+				{...pagefindOrigin(graph, documentId)}
+			>
 				{children}
 			</div>
 			<SiteFooter documentId={documentId} />

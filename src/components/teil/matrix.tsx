@@ -1,5 +1,5 @@
 import { cn } from 'cn'
-import type * as React from 'react'
+import * as React from 'react'
 
 import { Bildraster } from '@/components/teil/bildraster'
 import { MatrixRahmen } from '@/components/teil/matrix-rahmen'
@@ -8,6 +8,18 @@ import { t } from '@/lib/dictionary'
 
 interface MatrixProps extends React.ComponentProps<'figure'> {
 	titel?: string
+}
+
+// Ends the text of every header cell with a space. Pagefind sets a break after a
+// `<td>` but not after a `<th>`, so a header row would be indexed as one long word
+// and none of its words found (issue #324).
+function separateHeaderCells(children: React.ReactNode): React.ReactNode {
+	return React.Children.map(children, (child) => {
+		if (!React.isValidElement<React.PropsWithChildren>(child)) return child
+		if (child.type === 'th') return React.cloneElement(child, undefined, child.props.children, ' ')
+		if (child.type !== 'tr') return child
+		return React.cloneElement(child, undefined, separateHeaderCells(child.props.children))
+	})
 }
 
 // Xenia / Werk / Matrix (Figma 37122:10989): a table of the manuscript. A body
@@ -33,7 +45,7 @@ function Matrix({ titel, className, children, ...props }: MatrixProps) {
 			{titel && <figcaption className="font-medium">{titel}</figcaption>}
 			<MatrixRahmen label={titel ?? t('teil.matrix.ohneTitel')}>
 				<table className="w-full border-collapse border-hidden text-left wrap-normal [&_:is(td,th)]:border [&_:is(td,th)]:px-3 [&_:is(td,th)]:py-2 [&_:is(td,th)]:align-top [&_img]:min-w-40 [&_p+p]:mt-2 [&_th]:bg-muted [&_th]:font-medium">
-					<tbody>{children}</tbody>
+					<tbody>{separateHeaderCells(children)}</tbody>
 				</table>
 			</MatrixRahmen>
 		</figure>

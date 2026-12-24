@@ -90,6 +90,14 @@ describe('search:check', () => {
 		expect(stderrOfFailingRun(site)).toContain('/werk.html has its nav text in the search index')
 	})
 
+	it('exits non-zero, naming the page, when a page of a Strang has no strang filter', () => {
+		const site = indexedFixture('without-strang')
+		const stderr = stderrOfFailingRun(site)
+
+		expect(stderr).toContain('/wissensstadt/stadt.html has no strang filter in the search index')
+		expect(stderr).not.toContain('/impressum.html')
+	})
+
 	it('exits non-zero when a content page is missing from the index', () => {
 		const site = indexedFixture('valid')
 		fs.writeFileSync(

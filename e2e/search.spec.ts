@@ -54,6 +54,7 @@ test('matches on a prefix while typing, ranks results and shows their type, titl
 
 	const firstOption = dialog.getByRole('option').first()
 	await expect(firstOption).toContainText('Abschnitt')
+	await expect(firstOption).toContainText('Städte des Wissens · ')
 	await expect(firstOption).toContainText('Das SATORI-Konzept')
 	await expect(firstOption.locator('mark').first()).toBeVisible()
 })

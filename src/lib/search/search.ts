@@ -21,15 +21,34 @@ function toSubResult(raw: PagefindResultData['sub_results'][number]): SearchSubR
 	return { title: raw.title, url: toSiteUrl(raw.url), excerpt: raw.excerpt }
 }
 
+function scoreOf(subResult: PagefindResultData['sub_results'][number]): number {
+	return subResult.weighted_locations.reduce((sum, word) => sum + word.balanced_score, 0)
+}
+
+// Where a hit opens: the chapter with the strongest matches, the first of equal
+// ones. Pagefind lists the text before the first heading, the title included, as a
+// sub-result without an anchor, so the page itself can win. A Teil is one long
+// page, and its top would leave the reader to look for the match.
+// The excerpt comes from there too, so the reader lands at the text just read.
+function bestMatch(data: PagefindResultData): { url: string; excerpt: string } {
+	const [first, ...rest] = data.sub_results
+	if (!first) return data
+	return rest.reduce((best, item) => (scoreOf(item) > scoreOf(best) ? item : best), first)
+}
+
 function toHit(id: string, data: PagefindResultData): SearchHit {
 	const { type, place } = parsePagefindMeta(data.meta.type, data.meta.place)
+	const { url, excerpt } = bestMatch(data)
 	return {
 		id,
-		url: toSiteUrl(data.url),
+		url: toSiteUrl(url),
 		title: data.meta.title ?? '',
 		type,
+		strang: data.filters.strang?.[0],
 		place,
-		excerpt: data.excerpt,
+		werk: data.filters.werk?.[0],
+		teil: data.meta.teil,
+		excerpt,
 		subResults: data.sub_results.map(toSubResult),
 	}
 }

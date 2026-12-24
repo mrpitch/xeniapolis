@@ -16,14 +16,23 @@ interface SearchResultItemProps {
 }
 
 // A hit row and a heading-hit row differ only in padding; both mark the
-// active option with a Primary bar and a Muted wash.
+// active option with a Primary bar and a Muted wash, and break a word that is
+// longer than the row.
 const ROW_CLASS_NAME =
-	'flex flex-col gap-1 rounded-lg border-l-2 border-l-transparent data-active:border-l-primary data-active:bg-muted'
+	'flex flex-col gap-1 rounded-lg border-l-2 border-l-transparent wrap-break-word data-active:border-l-primary data-active:bg-muted'
 
-// One Treffer (Figma T18 · Suche · Treffer): the type Badge and place meta,
-// the title, the excerpt with Pagefind's own <mark> highlighting
-// (SearchExcerpt), and its heading hits as their own options, indented
-// under a Haarlinie. Every row is an option of the results listbox (the
+// Where the page belongs, from the Strang down; undefined for a shared page.
+function originOf({ strang, place, werk, teil }: SearchHit): string | undefined {
+	return [strang, place, werk, teil].reduce(
+		(origin, step) => (origin && step ? t('search.origin', { origin, step }) : (step ?? origin)),
+		undefined,
+	)
+}
+
+// One Treffer (Figma T18 · Suche · Treffer): the type Badge, where the page
+// belongs (Strang, then Viertel or Werk and Teil), the title, the excerpt with
+// Pagefind's own <mark> highlighting (SearchExcerpt), and its heading hits as
+// their own options, indented under a Haarlinie. Every row is an option of the results listbox (the
 // lists and items around them are role="none"), not a tab stop: arrow keys
 // move `aria-activedescendant` on the input instead.
 function SearchResultItem({
@@ -33,6 +42,8 @@ function SearchResultItem({
 	subResultDomIds,
 	activeSubResultIndex,
 }: SearchResultItemProps) {
+	const origin = originOf(hit)
+
 	function handleSelect() {
 		searchDialogHandle.close()
 	}
@@ -49,12 +60,10 @@ function SearchResultItem({
 				onClick={handleSelect}
 				className={cn(ROW_CLASS_NAME, 'px-3 py-2.5')}
 			>
-				{(hit.type || hit.place) && (
-					<span className="flex items-center gap-2">
+				{(hit.type || origin) && (
+					<span className="flex items-baseline gap-2">
 						{hit.type && <Badge variant="outline">{hit.type}</Badge>}
-						{hit.place && (
-							<span className="font-mono text-xs text-muted-foreground">{hit.place}</span>
-						)}
+						{origin && <span className="font-mono text-xs text-muted-foreground">{origin}</span>}
 					</span>
 				)}
 				<span className="font-heading text-xl text-foreground sm:text-2xl">{hit.title}</span>

@@ -5,6 +5,7 @@ import { RundgangLeiste } from '@/components/navigation/rundgang-leiste'
 import { Tagline } from '@/components/pro-blocks/landing-page/tagline'
 import { StationsnavigationStatus } from '@/components/reading-state/stationsnavigation-status'
 import { VisitRecorder } from '@/components/reading-state/visit-recorder'
+import { pagefindOrigin } from '@/components/search/pagefind-origin'
 import { RichText } from '@/components/ui/rich-text'
 import type { Station } from '@/lib/content'
 import { contentGraph } from '@/lib/content'
@@ -46,7 +47,7 @@ async function StationDetail({ station, locale, ...props }: StationDetailProps) 
 	const gangart = ort && buildStationGangart(graph, ort)
 
 	return (
-		<div data-slot="station-detail" {...props}>
+		<div data-slot="station-detail" {...pagefindOrigin(graph, station.id)} {...props}>
 			<VisitRecorder pageId={station.id} />
 			<div className="mx-auto flex w-full max-w-7xl flex-col xl:h-dvh">
 				<RundgangLeiste rundgang={rundgang} station={station} stationen={stationen} />
