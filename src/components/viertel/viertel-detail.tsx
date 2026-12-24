@@ -22,6 +22,7 @@ import { bodyImageComponents } from '@/mdx-components'
 import { buildLesenGangart, buildSchauenGangart } from './gangarten'
 import { MehrAusDemViertel } from './mehr-aus-dem-viertel'
 import { Steckbrief } from './steckbrief'
+import { buildVerweisZeilen } from './verweis-zeilen'
 
 interface ViertelDetailProps extends React.ComponentProps<'div'> {
 	viertel: Viertel
@@ -34,7 +35,8 @@ const WEGE_ANCHOR = 'wege-durch-dieses-viertel'
 
 // A Viertel's own page content (Figma T02, issues #96, #97): Bild-Hero,
 // Steckbrief, "Mehr aus dem Viertel" (its Aufsätze, Dossiers and
-// Mosaik-Bausteine together, epic #180 issue #185), "Wege durch dieses
+// Mosaik-Bausteine together, epic #180 issue #185, and the districts in the
+// Werke that link to it, issue #323), "Wege durch dieses
 // Viertel" and "Weiter im Stadtplan", shared between its dedicated German
 // route (src/app/(site)/wissensstadt/stadt/[viertel]/page.tsx) and the catch-all route's
 // prefixed, localized rendering (issue #36). Its Kapitel and its three
@@ -108,6 +110,7 @@ async function ViertelDetail({ viertel, locale, ...props }: ViertelDetailProps) 
 				aufsaetze={graph.getAufsaetzeByViertel(viertel.id)}
 				dossiers={graph.getDossiersByViertel(viertel.id)}
 				mosaikBausteine={graph.getMosaikBausteineByViertel(viertel.id)}
+				verweise={buildVerweisZeilen(graph, viertel.id)}
 			/>
 
 			{hasWege && (

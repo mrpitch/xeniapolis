@@ -9,6 +9,7 @@ import { Kasten } from '@/components/teil/kasten'
 import { Luecke } from '@/components/teil/luecke'
 import { Matrix } from '@/components/teil/matrix'
 import { Uebersicht } from '@/components/teil/uebersicht'
+import { ViertelVerweis } from '@/components/teil/viertel-verweis'
 import { Lead } from '@/components/ui/lead'
 import { ViertelTeaser } from '@/components/viertel/viertel-teaser'
 import type { TocEintrag } from '@/lib/content'
@@ -35,6 +36,7 @@ const components: MDXComponents = {
 	Matrix,
 	Uebersicht,
 	ViertelTeaser,
+	ViertelVerweis,
 }
 
 export function useMDXComponents(): MDXComponents {

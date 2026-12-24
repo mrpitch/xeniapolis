@@ -413,6 +413,14 @@ export interface Teil extends BaseDocument, TeilText {
 	readonly number?: string
 }
 
+// A district in the text of a Teil that links to its Viertel (viertel-verweis.ts):
+// the Viertel's way back to it. `ueberschrift` is the heading the link stands under.
+export interface ViertelVerweis {
+	readonly viertelId: string
+	readonly teil: Teil
+	readonly ueberschrift: TocEintrag
+}
+
 // One resolved document type per kind.
 export interface KindMap {
 	readonly seite: Seite

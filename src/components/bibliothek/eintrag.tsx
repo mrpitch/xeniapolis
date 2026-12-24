@@ -20,7 +20,8 @@ interface BibliothekEintragProps {
 // Xenia / Bibliothek / Eintrag (Figma 36578:8492, epic #180 issue #181): a
 // compact row for a Bibliothek document inside another list, such as a
 // Viertel's "Mehr aus dem Viertel" (epic #180's own extension of issue #92's
-// list to Dossiers and Mosaik-Bausteine). The whole row is the link; the
+// list to Dossiers and Mosaik-Bausteine), which also lists the districts in the
+// Werke (issue #323). The whole row is the link; the
 // ghost "Lesen" at its end only restates that destination, so it's Item's
 // own `decorativeCta`, not a second interactive element.
 function BibliothekEintrag({ badge, title, meta, href, className }: BibliothekEintragProps) {
