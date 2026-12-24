@@ -8,6 +8,7 @@ import type { ResultsState } from '@/components/search/results-state'
 import { SearchExcerpt } from '@/components/search/search-excerpt'
 import { baumFenster } from '@/components/teil/baum-fenster'
 import { baumZiel } from '@/components/teil/baum-ziel'
+import { ueberschriftTitel } from '@/components/teil/ueberschrift-titel'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import { t } from '@/lib/dictionary'
@@ -60,7 +61,7 @@ function Treffer({
 			<TrefferLink href={url} onHitOpen={handleHitOpen} className="flex flex-col gap-1">
 				<span className="font-mono text-xs text-muted-foreground">{teil ?? type}</span>
 				<span className="font-medium">{title}</span>
-				{best && <span>{best.title}</span>}
+				{best && <span>{ueberschriftTitel(best.title)}</span>}
 				<SearchExcerpt html={excerpt} />
 			</TrefferLink>
 			{others.length > 0 && (
@@ -68,7 +69,7 @@ function Treffer({
 					{others.map((item) => (
 						<li key={item.url}>
 							<TrefferLink href={item.url} onHitOpen={handleHitOpen} className="block">
-								{item.title}
+								{ueberschriftTitel(item.title)}
 							</TrefferLink>
 						</li>
 					))}
