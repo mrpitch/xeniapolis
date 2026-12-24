@@ -4,7 +4,18 @@ import { Vollbild } from '@/components/teil/vollbild'
 
 // Where a picture beside text can stand. An `<Abbildung>` has its own button, and
 // a link or a footnote can't hold one.
-const AROUND_A_PICTURE = new Set<unknown>([Fragment, 'tr', 'td', 'p', 'em', 'strong'])
+const AROUND_A_PICTURE = new Set<unknown>([
+	Fragment,
+	'tr',
+	'td',
+	'th',
+	'p',
+	'ul',
+	'ol',
+	'li',
+	'em',
+	'strong',
+])
 
 // Gives every plain `![alt](path)` in the cells of a table the button that opens
 // it at full screen: in a cell the picture is too small to read.

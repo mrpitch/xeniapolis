@@ -111,4 +111,19 @@ describe('WerkTreffer', () => {
 		expect(folded).toContain('2 weitere Überschriften')
 		expect(hrefs(folded)).toEqual(['/werk/dach#Vier', '/werk/dach#Fünf'])
 	})
+
+	it('counts a single folded chapter in the singular', () => {
+		const subResults = ['Eins', 'Zwei', 'Drei', 'Vier'].map((title) => ({
+			title,
+			url: `/werk/dach#${title}`,
+			excerpt: '',
+		}))
+		const html = render({
+			phase: 'results',
+			hits: [{ ...hit, url: '/werk/dach', subResults }],
+			total: 1,
+		})
+
+		expect(html).toContain('1 weitere Überschrift<')
+	})
 })

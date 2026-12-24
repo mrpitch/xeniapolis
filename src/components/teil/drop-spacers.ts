@@ -31,8 +31,8 @@ function placeCells(rows: ReactElement<CellProps>[]): Cell[][] {
 			.filter((child) => isValidElement<CellProps>(child))
 			.map((element) => {
 				while (taken[rowIndex].has(column)) column += 1
-				const columns = element.props.colSpan ?? 1
-				const span = element.props.rowSpan ?? 1
+				const columns = Number(element.props.colSpan ?? 1)
+				const span = Number(element.props.rowSpan ?? 1)
 				for (const covered of taken.slice(rowIndex, rowIndex + span)) {
 					for (let offset = 0; offset < columns; offset += 1) covered.add(column + offset)
 				}
@@ -49,13 +49,19 @@ function placeCells(rows: ReactElement<CellProps>[]): Cell[][] {
 	})
 }
 
+function isRow(node: ReactNode): boolean {
+	return isValidElement(node) && node.type === 'tr'
+}
+
 // Takes out the rows and columns in which nothing starts: a source that lays out
 // with a table uses them as spacers, and here they would be empty bordered cells.
-// A cell that spans one gets that much shorter.
+// A cell that spans one gets that much shorter. Anything but rows stays as it is.
 function dropSpacers(children: ReactNode): ReactNode {
-	const rows = Children.toArray(children).filter(
-		(child) => isValidElement<CellProps>(child) && child.type === 'tr',
-	) as ReactElement<CellProps>[]
+	const nodes = Children.toArray(children).filter(
+		(child) => typeof child !== 'string' || child.trim() !== '',
+	)
+	if (!nodes.every(isRow)) return children
+	const rows = nodes as ReactElement<CellProps>[]
 	const grid = placeCells(rows)
 	const keptRows = new Set(
 		grid.flatMap((cells, row) => (cells.some((c) => c.isFilled) ? [row] : [])),
@@ -64,24 +70,36 @@ function dropSpacers(children: ReactNode): ReactNode {
 		grid.flatMap((cells) => cells.filter((c) => c.isFilled).map((c) => c.column)),
 	)
 
-	function countKept(kept: Set<number>, from: number, length: number): number {
-		return Array.from({ length }, (_, offset) => from + offset).filter((i) => kept.has(i)).length
+	function keptOf(kept: Set<number>, from: number, length: number): number[] {
+		return Array.from({ length }, (_, offset) => from + offset).filter((i) => kept.has(i))
 	}
+
+	// A cell moves down to the first row it covers that stays: its own may be a spacer.
+	const moved = rows.map((): Cell[] => [])
+	grid.forEach((cells, rowIndex) => {
+		for (const cell of cells) {
+			const [first] = keptOf(keptRows, rowIndex, cell.rows)
+			if (first === undefined || keptOf(keptColumns, cell.column, cell.columns).length === 0) {
+				continue
+			}
+			// A span past the last row is the source's own.
+			const past = Math.max(0, rowIndex + cell.rows - rows.length)
+			moved[first].push({ ...cell, rows: keptOf(keptRows, rowIndex, cell.rows).length + past })
+		}
+	})
 
 	return rows.flatMap((row, rowIndex) => {
 		if (!keptRows.has(rowIndex)) return []
-		// A cell from a dropped row never starts here: it would have been filled.
-		const cells = grid[rowIndex].flatMap(({ element, column, columns, rows: span }) => {
-			const colSpan = countKept(keptColumns, column, columns)
-			// A span past the last row is the source's own.
-			const rowSpan =
-				countKept(keptRows, rowIndex, span) + Math.max(0, rowIndex + span - rows.length)
-			if (colSpan === 0) return []
-			return cloneElement(element, {
-				colSpan: colSpan > 1 ? colSpan : undefined,
-				rowSpan: rowSpan > 1 ? rowSpan : undefined,
+		const cells = moved[rowIndex]
+			.toSorted((a, b) => a.column - b.column)
+			.map(({ element, column, columns, rows: rowSpan }) => {
+				const colSpan = keptOf(keptColumns, column, columns).length
+				return cloneElement(element, {
+					key: column,
+					colSpan: colSpan > 1 ? colSpan : undefined,
+					rowSpan: rowSpan > 1 ? rowSpan : undefined,
+				})
 			})
-		})
 		return cloneElement(row, undefined, ...cells)
 	})
 }
