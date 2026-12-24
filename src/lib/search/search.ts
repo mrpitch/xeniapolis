@@ -6,7 +6,7 @@ import {
 } from './pagefind-client'
 import { parsePagefindMeta } from './pagefind-meta'
 import { rewriteQuery } from './rewrite-query'
-import type { SearchHit, SearchPage, SearchResponse, SearchSubResult } from './types'
+import type { SearchHit, SearchOptions, SearchPage, SearchResponse, SearchSubResult } from './types'
 
 // Figma T18 · Suche · Treffer: "5 per page, Mehr anzeigen".
 const PAGE_SIZE = 5
@@ -88,10 +88,14 @@ async function resolvePage(
 // `loadMore` resolves the next slice of the same result set Pagefind already
 // returned, not a new query — the ids are already known, only their
 // fragments (`.data()`) still have to load.
-export async function search(query: string): Promise<SearchResponse> {
+export async function search(query: string, { werk }: SearchOptions = {}): Promise<SearchResponse> {
 	const pagefind = await loadPagefind()
 	const queries = rewriteQuery(query)
-	const resultSets = await Promise.all(queries.map((q) => pagefind.search(q)))
+	const resultSets = await Promise.all(
+		queries.map((q) =>
+			werk === undefined ? pagefind.search(q) : pagefind.search(q, { filters: { werk } }),
+		),
+	)
 	const results = mergeResults(resultSets)
 	if (results.length === 0 && process.env.NODE_ENV === 'development') {
 		console.log(`search: no results for "${query}" (tried: ${queries.join(', ')})`)

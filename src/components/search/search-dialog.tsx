@@ -2,17 +2,13 @@
 
 import { usePathname, useRouter } from 'next/navigation'
 import type * as React from 'react'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef } from 'react'
 
-import {
-	announcedStatus,
-	appendPage,
-	HINT_STATE,
-	type ResultsState,
-} from '@/components/search/results-state'
+import { announcedStatus } from '@/components/search/results-state'
 import { searchDialogHandle } from '@/components/search/search-dialog-handle'
 import { layoutSearchOptions, searchOptionDomId } from '@/components/search/search-options'
 import { type SearchFallbackLinks, SearchResults } from '@/components/search/search-results'
+import { useSearch } from '@/components/search/use-search'
 import {
 	Dialog,
 	DialogBackdrop,
@@ -22,12 +18,6 @@ import {
 } from '@/components/ui/dialog'
 import { Icon } from '@/components/ui/icons'
 import { t } from '@/lib/dictionary'
-import { preloadSearch, search, type SearchPage } from '@/lib/search'
-
-// Figma T18 · Suche · Entscheidung und Verhalten: "the search starts at 2
-// letters, 150 ms after the last key".
-const MIN_QUERY_LENGTH = 2
-const DEBOUNCE_MS = 150
 
 function isEditableElement(target: EventTarget | null): boolean {
 	if (!(target instanceof HTMLElement)) return false
@@ -49,8 +39,8 @@ interface SearchDialogProps {
 	fallbackLinks: SearchFallbackLinks
 }
 
-// The one Suche dialog, mounted once in SiteShell: query, hits and loadMore
-// live in this component's own state, not in the Popup it renders, so they
+// The one Suche dialog, mounted once in SiteShell: query and hits
+// live in this component (useSearch), not in the Popup it renders, so they
 // survive the Popup unmounting on close and reopening on the same page
 // (ADR-0006, acceptance: "query and results survive close and reopen …
 // navigating to a result clears them"). SiteShell itself doesn't remount on
@@ -61,21 +51,15 @@ function SearchDialog({ fallbackLinks }: SearchDialogProps) {
 	const pathname = usePathname()
 	const listboxId = useId()
 	const inputRef = useRef<HTMLInputElement>(null)
-	const requestIdRef = useRef(0)
-	const loadMoreRef = useRef<(() => Promise<SearchPage>) | null>(null)
-	const preloadedRef = useRef(false)
 	const previousPathnameRef = useRef(pathname)
 
-	const [query, setQuery] = useState('')
-	const [results, setResults] = useState<ResultsState>(HINT_STATE)
+	const { query, results, setQuery, moveActive, loadMore: handleLoadMore, preload } = useSearch()
 
 	useEffect(() => {
 		if (previousPathnameRef.current === pathname) return
 		previousPathnameRef.current = pathname
-		requestIdRef.current += 1
 		setQuery('')
-		setResults(HINT_STATE)
-	}, [pathname])
+	}, [pathname, setQuery])
 
 	useEffect(() => {
 		function handleGlobalKeyDown(event: KeyboardEvent) {
@@ -89,52 +73,8 @@ function SearchDialog({ fallbackLinks }: SearchDialogProps) {
 		return () => document.removeEventListener('keydown', handleGlobalKeyDown)
 	}, [])
 
-	useEffect(() => {
-		function resetToHint() {
-			requestIdRef.current += 1
-			setResults(HINT_STATE)
-		}
-
-		function startLoading() {
-			requestIdRef.current += 1
-			setResults((previous) => ({ ...previous, phase: 'loading' }))
-			return requestIdRef.current
-		}
-
-		if (query.trim().length < MIN_QUERY_LENGTH) {
-			resetToHint()
-			return
-		}
-
-		const requestId = startLoading()
-
-		const timer = setTimeout(() => {
-			void search(query).then(
-				(response) => {
-					if (requestIdRef.current !== requestId) return
-					loadMoreRef.current = response.loadMore
-					setResults({
-						phase: response.total === 0 ? 'empty' : 'results',
-						hits: response.hits,
-						total: response.total,
-						hasMore: response.hasMore,
-						activeIndex: response.hits.length > 0 ? 0 : -1,
-					})
-				},
-				() => {
-					if (requestIdRef.current !== requestId) return
-					setResults((previous) => ({ ...previous, phase: 'error' }))
-				},
-			)
-		}, DEBOUNCE_MS)
-
-		return () => clearTimeout(timer)
-	}, [query])
-
 	function handleOpenChange(open: boolean) {
-		if (!open || preloadedRef.current) return
-		preloadedRef.current = true
-		void preloadSearch()
+		if (open) preload()
 	}
 
 	function handleClear() {
@@ -150,29 +90,16 @@ function SearchDialog({ fallbackLinks }: SearchDialogProps) {
 		setQuery(event.target.value)
 	}
 
-	async function handleLoadMore() {
-		const loadMore = loadMoreRef.current
-		if (!loadMore) return
-		const page = await loadMore()
-		setResults((previous) => appendPage(previous, page))
-	}
-
 	function handleInputKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
 		if (results.phase !== 'results') return
 		const { urls } = layoutSearchOptions(results.hits)
 
 		if (event.key === 'ArrowDown') {
 			event.preventDefault()
-			setResults((previous) => ({
-				...previous,
-				activeIndex: Math.min(previous.activeIndex + 1, urls.length - 1),
-			}))
+			moveActive(1)
 		} else if (event.key === 'ArrowUp') {
 			event.preventDefault()
-			setResults((previous) => ({
-				...previous,
-				activeIndex: previous.activeIndex <= 0 ? -1 : previous.activeIndex - 1,
-			}))
+			moveActive(-1)
 		} else if (event.key === 'Enter') {
 			event.preventDefault()
 			const target = urls[results.activeIndex] ?? urls[0]
