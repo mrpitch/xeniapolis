@@ -6,6 +6,8 @@ import 'server-only'
 
 export type { BodyImage } from './body'
 export { extractBodyImages, isRelativeImagePath, resolveBodyAssetPath } from './body'
+export type { BodyNode } from './body-tree'
+export { isFussnote, listNodes, parseBody, stringProp } from './body-tree'
 export {
 	CONTENT_DIR_META_NAME,
 	REAL_CONTENT_DIR,

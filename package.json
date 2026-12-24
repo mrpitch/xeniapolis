@@ -21,6 +21,7 @@
 		"content:images": "node scripts/content-images.mts",
 		"illustration:export": "node scripts/illustration-export.mts",
 		"docs:check": "node scripts/docs-check.mts",
+		"import:werke": "node scripts/import-werke.mts",
 		"import:xeniapolis": "node scripts/import-xeniapolis.mts",
 		"xeniapolis:check": "node scripts/xeniapolis-gate.mts",
 		"pages:check": "node scripts/pages-check.mts",

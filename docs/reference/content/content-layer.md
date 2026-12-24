@@ -40,8 +40,8 @@ The rules of the content layer and why they hold. For the API, read the code: `s
 
 ```bash
 pnpm build:fixture                      # CONTENT_DIR=e2e/__fixtures__/content pnpm build
-CONTENT_DIR=content-local pnpm build    # unreleased texts, ignored by git
-CONTENT_DIR=content-local pnpm dev
+CONTENT_DIR=content-local/content pnpm build    # unreleased texts, ignored by git
+CONTENT_DIR=content-local/content pnpm dev
 ```
 
 - **Fixtures.** `e2e/__fixtures__/content/` is a small complete Wissensstadt, four Werke, three of them with a single Teil, and a Werkgeschichte that leaves some of them out, with invented text. Pages whose real texts are unreleased are built and tested against it ([Testing conventions](../testing/testing-conventions.md#specs-for-the-fixture-build)).
@@ -298,6 +298,23 @@ The transcribed MDX of the Xeniapolis source site and its inventory live in this
   - The **source folder checks** (issue #241) do fail the run: a row's `sourceFile` that does not exist, a file under `docs/reference/xeniapolis-source/` (the inventory aside) that no row names, and a row without `sourceFile` and without a `note`. Several rows may name one file: the four Medienspiegel overview pages, the Steckbrief source of the Zentrum and the Viertel, and Kapitel 2 with its Abschnitte each share one.
 
 [Xeniapolis written pages](../xeniapolis-written-pages.md) tracks, per written page, which fields come from the source pages and which stay `Platzhalter`.
+
+## `import:werke` and the wording check
+
+The Werke and their related texts are prepared outside this repo and are unreleased. `pnpm import:werke <source-dir>` writes them as a content directory and compares the wording of what it wrote with the source. Both are git-ignored: nothing made from the material may be committed, and neither may its file list, titles or pictures.
+
+```bash
+pnpm import:werke <source-dir>                    # writes content-local/content and content-local/berichte
+CONTENT_DIR=content-local/content pnpm build      # or pnpm dev
+```
+
+- **Source.** One folder per Werk with a `buch.json`, one folder per Teil with `index.mdx` and `teil.json`, the related texts in `begleittexte/`, and the tables of the pictures in `abbildungen/` (`scripts/import-werke-source.ts`).
+- **Result.** A copy of `src/content` with the Werke in the Atelier, their Teile, and the related texts as Aufsätze. `--dir` names another ignored directory than `content-local`; the script writes into no directory git would pick up.
+- **`<dir>/import.json`** holds what the material doesn't say: the order of the Werke, texts held back, titles decided later, passages and pictures left out, the Werke whose unconfirmed pictures may stand (`ImportConfig`, `scripts/import-werke-tree.ts`). It names unreleased texts, so it stays with them.
+- **Privacy.** Each row of a `privat.csv` in the source has to be dealt with in `import.json`, or nothing is written. An address inside a picture needs no entry: a picture is taken only from the column of covered pictures, and never one still to be checked.
+- **What the import changes.** It writes footnotes at their marks, tables as `<Matrix>` rows, pictures with their captions as `<Abbildung>` and old overviews as `<Uebersicht>`. It drops the mark of an empty footnote and raises a heading that would skip a level. `berichte/import.json` lists those two, the pictures left out, footnotes that nothing marks and the texts not written.
+- **Not written.** A related text with footnotes: only a Teil can list them ([Bodies](#bodies)).
+- **Wording check.** `berichte/wording-check.md` lists every changed, missing and added word of the titles, texts and footnotes, a passage left out and a moved footnote mark (`[Fn]`) included; dates written otherwise are listed beside them. Alt texts are not compared. Old spelling and slips pass, since both sides are compared as written. The report quotes the texts.
 
 ## Content-graph boundaries
 
