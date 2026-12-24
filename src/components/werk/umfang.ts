@@ -48,6 +48,12 @@ function formatStand(stand: string, teile: readonly Teil[]): string {
 	return t('werk.stand', { stand, teile: formatAufbau(teile), woerter })
 }
 
+// A Teil in the state "luecke" without a mark in its text has a gap all the same,
+// which `gapCount` can't see.
+function countUnmarkedLuecken(teile: readonly Teil[]): number {
+	return teile.filter(({ zustand, gapCount }) => zustand === 'luecke' && gapCount === 0).length
+}
+
 // The same line on the Einstieg (issue #313), as Figma draws it there: it also
 // counts a single Teil ("1 Teil") and ends with the gaps, if there are any.
 function formatUmfang(
@@ -55,10 +61,11 @@ function formatUmfang(
 	teile: readonly Teil[],
 ): string {
 	const line = t('werk.stand', { stand, teile: formatAufbau(teile), woerter: formatLaenge(teile) })
-	if (gapCount === 0) return line
+	const luecken = gapCount + countUnmarkedLuecken(teile)
+	if (luecken === 0) return line
 	return t('werk.standMitLuecken', {
 		stand: line,
-		luecken: t(`werk.luecken.${pluralForm(gapCount)}`, { n: gapCount }),
+		luecken: t(`werk.luecken.${pluralForm(luecken)}`, { n: luecken }),
 	})
 }
 
