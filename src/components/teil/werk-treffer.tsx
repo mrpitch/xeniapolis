@@ -92,11 +92,18 @@ function Treffer({
 			</TrefferLink>
 			{listed > 0 && <ChapterLinks items={others.slice(0, listed)} onHitOpen={handleHitOpen} />}
 			{folded.length > 0 && (
-				<details>
+				<details className="group/weitere">
 					<summary
-						className={cn(baumZiel, 'block cursor-pointer px-2 py-3 text-sm font-medium lg:py-1.5')}
+						className={cn(
+							baumZiel,
+							'flex cursor-pointer list-none items-center gap-1 px-2 py-3 text-sm font-medium lg:py-1.5 [&::-webkit-details-marker]:hidden',
+						)}
 					>
 						{t('werk.weitereUeberschriften', { count: folded.length })}
+						<Icon
+							iconName="chevronDown"
+							className="size-4 shrink-0 group-open/weitere:rotate-180 motion-safe:transition-transform"
+						/>
 					</summary>
 					<ChapterLinks items={folded} onHitOpen={handleHitOpen} />
 				</details>

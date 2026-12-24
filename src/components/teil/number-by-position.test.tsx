@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
 import { evaluateBody } from '@/components/teil/__fixtures__/render-body'
-import { numberMatrizen, numberUebersichten } from '@/components/teil/number-matrizen'
+import { numberMatrizen, numberUebersichten } from '@/components/teil/number-by-position'
 
 const ROW = '<tr><td>Eins</td></tr>'
 

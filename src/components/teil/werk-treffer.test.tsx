@@ -75,6 +75,7 @@ describe('WerkTreffer', () => {
 		const [shown, folded] = renderWith(9).split('<details')
 		expect(hrefs(shown)).toHaveLength(6)
 		expect(folded).toContain('4 weitere Überschriften')
+		expect(folded).toMatch(/<summary[^>]*>.*<svg.*<\/summary>/)
 		expect(hrefs(folded)).toEqual([6, 7, 8, 9].map((n) => `/werk/dach#ort-${n}`))
 		expect(renderWith(6)).not.toContain('<details')
 	})
