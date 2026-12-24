@@ -131,17 +131,21 @@ export interface Zentrum extends BaseDocument {
 // (Viertel.kind, above); `graph.getOrt` resolves one by id (issue #140).
 export type Ort = Viertel | Zentrum
 
-// An Aufsatz (issue #29) with its Viertel reference checked, its reading
+// An Aufsatz (issue #29) with its Viertel and Werk references checked — at
+// least one of the two is set (ADR-0008) — its length in words and its reading
 // time computed (aufsatz.ts) and its "Inhalt" table of contents extracted
 // from the body's own H2 headings (toc.ts, issue #183) — empty when the body
-// sets none, never written in frontmatter either. `autor`, `jahr` and
-// `originalUrl` (issue #190) are its own optional, free-standing fields;
+// sets none, never written in frontmatter either. `autor`, `jahr`, `stand`
+// and `originalUrl` (issue #190) are its own optional, free-standing fields;
 // `englischeFassungId` is its own optional reference to its English version,
 // another Aufsatz, checked the same way `viertelId` is.
 export interface Aufsatz extends BaseDocument {
-	readonly viertelId: string
+	readonly viertelId?: string
+	readonly werkId?: string
 	readonly autor?: string
 	readonly jahr?: number
+	readonly stand?: string
+	readonly wordCount: number
 	readonly originalUrl?: string
 	readonly englischeFassungId?: string
 	readonly readingTimeMinutes: number

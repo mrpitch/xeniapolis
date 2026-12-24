@@ -29,7 +29,10 @@ async function BibliothekListe({ seite, locale, className, ...props }: Bibliothe
 	const graph = contentGraph()
 	const Body = await graph.getBody(seite.id, locale)
 
-	const rows = graph.bibliothekEintraege.map(bibliothekRowFor)
+	const rows = graph.bibliothekEintraege.map((entry) => {
+		const werkId = entry.kind === 'aufsatz' ? entry.document.werkId : undefined
+		return bibliothekRowFor(entry, werkId ? graph.getWerk(werkId, locale) : undefined)
+	})
 	const counts = countBibliothekRows(rows)
 	const shared = {
 		seite,

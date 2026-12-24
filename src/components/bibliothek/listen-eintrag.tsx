@@ -5,6 +5,8 @@ import type * as React from 'react'
 import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
+import { WerkLink } from '@/components/werk/werk-link'
+import { t } from '@/lib/dictionary'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 
 interface BibliothekListenEintragProps extends React.ComponentProps<'li'> {
@@ -14,6 +16,7 @@ interface BibliothekListenEintragProps extends React.ComponentProps<'li'> {
 	title: string
 	text: string
 	umfang: string
+	werk?: { title: string; href: string }
 	action: { label: string; href: string }
 }
 
@@ -25,7 +28,8 @@ interface BibliothekListenEintragProps extends React.ComponentProps<'li'> {
 // to a single line at `lg` (Kartei design system, Breakpoints), not two
 // separate trees. The action's label and destination are the caller's own
 // (epic #180: "Dossier lesen", "Aufsatz lesen", …), since this component
-// knows nothing about which content kind it lists.
+// knows nothing about which content kind it lists. A row with a `werk` links to
+// it below the Umfang line (issue #322).
 //
 // Below `lg`, Figma's own Mobile variant (36793:17089) pairs the number with
 // the Badge/meta/title block in one row ("Zeile"), not stacked below it; the
@@ -44,6 +48,7 @@ function BibliothekListenEintrag({
 	title,
 	text,
 	umfang,
+	werk,
 	action,
 	className,
 	...props
@@ -72,6 +77,11 @@ function BibliothekListenEintrag({
 			<div className="flex flex-1 flex-col gap-3.5">
 				<p className="font-serif text-xl text-foreground">{text}</p>
 				<p className="font-mono text-xs text-muted-foreground">{umfang}</p>
+				{werk && (
+					<WerkLink href={werk.href} data-pagefind-ignore="">
+						{t('werk.zumWerk', { werk: werk.title })}
+					</WerkLink>
+				)}
 			</div>
 			<Link href={action.href} className={cn(buttonVariants({ variant: 'default' }), 'self-start')}>
 				{action.label}

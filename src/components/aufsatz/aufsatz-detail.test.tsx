@@ -82,4 +82,21 @@ describe('AufsatzDetail', () => {
 		expect(html).not.toContain('Englische Fassung')
 		expect(html).not.toContain('Im Original')
 	})
+
+	it('names and links the Werk of an Aufsatz without a Viertel (issue #322)', async () => {
+		const html = await render('wissensstadt/bibliothek/aufsaetze/nur-werk')
+
+		expect(html).toContain('Aufsatz · ca. 1 Min. · Werk Ein Werk')
+		expect(html).toContain('href="/atelier-fuer-innovationen/ein-werk"')
+		expect(html).toContain('Der Aufsatz gehört zu diesem Werk')
+		expect(html).not.toContain('Viertel')
+	})
+
+	it('links both the Viertel and the Werk of an Aufsatz that names both', async () => {
+		const html = await render('wissensstadt/bibliothek/aufsaetze/viertel-und-werk')
+
+		expect(html).toContain('Aufsatz · ca. 1 Min. · Viertel 01 Kontexte')
+		expect(html).toContain('href="/wissensstadt/stadt/kontexte"')
+		expect(html).toContain('href="/atelier-fuer-innovationen/ein-werk"')
+	})
 })

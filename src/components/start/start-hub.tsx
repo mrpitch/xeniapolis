@@ -49,6 +49,7 @@ function StartHub({ seite, className, ...props }: StartHubProps) {
 	// ties each row back to its Viertel's number — the same `viertel` list
 	// above, by ID.
 	const viertelById = new Map(viertel.map((item) => [item.id, item]))
+	const werkById = new Map(graph.werke.map((item) => [item.id, item]))
 	// "Als Rundgang ansehen" below goes to Station 0 of the Zentrum's Schauen
 	// Rundgang — the same helper and destination the Leitthema page's own hero
 	// and the Stadtplan-Hub use (leitthema-detail.tsx, stadtplan-hub.tsx).
@@ -291,6 +292,7 @@ function StartHub({ seite, className, ...props }: StartHubProps) {
 			<StartBibliothek
 				entries={seite.bibliothek ?? []}
 				viertelById={viertelById}
+				werkById={werkById}
 				bibliothekUrl={bibliothek?.url}
 				aufsaetzeCount={graph.aufsaetze.length}
 				mosaikBausteineCount={graph.mosaikBausteine.length}
