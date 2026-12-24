@@ -51,7 +51,7 @@ export interface ImportConfig {
 
 export interface ImportResult {
 	readonly written: string[]
-	readonly skipped: { text: string; reason: 'held' | 'footnotes' | 'no-werk' }[]
+	readonly skipped: { text: string; reason: 'held' | 'no-werk' }[]
 	readonly notes: (BodyNote & { text: string })[]
 }
 
@@ -230,15 +230,9 @@ export function importWerke(
 		const { meta, slug, book } = text
 		const isRelated = text.text.startsWith(`${RELATED}/`)
 		const buch = books.get(book)
-		const reason = config.held?.includes(text.text)
-			? 'held'
-			: !buch
-				? 'no-werk'
-				: isRelated && text.body.includes('<Fussnote')
-					? 'footnotes'
-					: undefined
-		if (reason || !buch) {
-			result.skipped.push({ text: text.text, reason: reason ?? 'no-werk' })
+		const isHeld = config.held?.includes(text.text) ?? false
+		if (isHeld || !buch) {
+			result.skipped.push({ text: text.text, reason: isHeld ? 'held' : 'no-werk' })
 			continue
 		}
 
