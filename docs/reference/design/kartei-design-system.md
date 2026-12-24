@@ -101,7 +101,7 @@ Sizes per screen are in Figma; the roles decide which face a text gets.
 
 ### Typography rules
 
-**The Source Text Rule.** Original Xenia texts are always set in Literata at 18px or larger, in a column no wider than 608px, and interface copy never is. A reader can tell at a glance what is source and what is site. Exceptions, as drawn in Figma for the Werke (Components page, section `37121:10446`): the cells of a Matrix, its title, picture captions, the author's overview and the footnotes are source text in Schibsted Grotesk at 14px (a Kasten's title and an H4 on a Leseseite at 16px), and a Matrix, a Bildraster and a large Abbildung may be 896px wide.
+**The Source Text Rule.** Original Xenia texts are always set in Literata at 18px or larger, in a column no wider than 608px, and interface copy never is. A reader can tell at a glance what is source and what is site. Exceptions, as drawn in Figma for the Werke (Components page, section `37121:10446`): the cells of a Matrix, the title of a Matrix or a Bildraster, picture captions, the author's overview and the footnotes are source text in Schibsted Grotesk at 14px (a Kasten's title and an H4 on a Leseseite at 16px), and a Matrix, a Bildraster and a large Abbildung may be 896px wide.
 
 **The Label Rule.** A heading gets at most one label row above it. Page titles carry an uppercase DM Mono eyebrow that names the place and its position ("VIERTEL 03", "RUNDGANG 02 · STATION 0–8 · CA. 20 MIN.", "LEITTHEMA · 8 KAPITEL IN 8 VIERTELN"); a Schibsted Grotesk badge may sit next to it. Section headings carry a Schibsted Grotesk 500 section label ("Der Stadtplan", "Wege durch dieses Viertel"). Cards may carry a mono meta line above their title.
 
