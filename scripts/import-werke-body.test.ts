@@ -123,4 +123,12 @@ describe('convertBody', () => {
 		expect(body).toBe('Wort.\n')
 		expect(notes).toEqual([])
 	})
+
+	it('lets a note go with the omitted passage that marks it', () => {
+		const source =
+			'Geheim<Fn n={1} />.\nWort.\n\n<Fussnoten>\n<Fussnote n={1}>Note.</Fussnote>\n</Fussnoten>\n'
+		const { body, notes } = convert(source, { omit: [{ from: 1, to: 1 }] })
+		expect(body).not.toContain('Note.')
+		expect(notes).toEqual([])
+	})
 })

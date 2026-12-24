@@ -55,7 +55,7 @@ export function readCsv(file: string): Record<string, string>[] {
 	return records.map((row) => Object.fromEntries(header.map((name, i) => [name, row[i] ?? ''])))
 }
 
-const folders = (directory: string): string[] =>
+export const folders = (directory: string): string[] =>
 	fs
 		.readdirSync(directory, { withFileTypes: true })
 		.filter((entry) => entry.isDirectory())
@@ -86,9 +86,16 @@ function readText(source: string, parent: string, slug: string): SourceText {
 // Every text with a manuscript: the Teile of each book in its order, then the
 // related texts. A profile without a text (`nur_steckbrief`) is none.
 export function readTexts(source: string): SourceText[] {
-	const teile = [...readBooks(source)].flatMap(([book, buch]) =>
-		(buch.teile ?? buch.reihenfolge ?? []).map((slug) => readText(source, book, slug)),
-	)
+	const teile = [...readBooks(source)].flatMap(([book, buch]) => {
+		const listed = buch.teile ?? buch.reihenfolge ?? []
+		const unlisted = folders(path.join(source, book)).filter(
+			(slug) => !listed.includes(slug) && fs.existsSync(path.join(source, book, slug, 'teil.json')),
+		)
+		if (unlisted.length > 0) {
+			throw new Error(`${book}: buch.json does not list ${unlisted.join(', ')}`)
+		}
+		return listed.map((slug) => readText(source, book, slug))
+	})
 	const relatedRoot = path.join(source, RELATED)
 	const related = fs.existsSync(relatedRoot)
 		? folders(relatedRoot).map((slug) => readText(source, RELATED, slug))

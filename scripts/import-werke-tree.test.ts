@@ -141,6 +141,31 @@ describe('importWerke', () => {
 		expect(() => importWerke(source, out, { base: BASE, config: {} })).toThrow('muster:1')
 	})
 
+	it('refuses an omission that does not hold the line a row names', () => {
+		const config = { omit: [{ text: 'muster/anfang', from: 1, to: 1, rows: ['muster:1'] }] }
+		expect(() => importWerke(source, out, { base: BASE, config })).toThrow('muster:1')
+	})
+
+	it('refuses an omission of a text that is not there', () => {
+		const config = { omit: [{ text: 'muster/fort', from: 1, to: 1 }] }
+		expect(() => importWerke(source, out, { base: BASE, config })).toThrow('muster/fort')
+	})
+
+	it('finds a changed word in a title and in a footnote of a written document', () => {
+		const file = path.join(out, 'atelier-fuer-innovationen/muster/anfang/index.mdx')
+		const written = fs.readFileSync(file, 'utf8')
+		fs.writeFileSync(
+			file,
+			written.replace('Der Anfang', 'Ein Anfang').replace('erfundene Anmerkung', 'neue Anmerkung'),
+		)
+		const text = checkWording(source, out).find(({ text }) => text === 'muster/anfang')
+		fs.writeFileSync(file, written)
+		expect(text?.deviations).toContainEqual(
+			expect.objectContaining({ source: 'Der', result: 'Ein' }),
+		)
+		expect(text?.footnoteDeviations).toMatchObject([{ source: 'erfundene', result: 'neue' }])
+	})
+
 	it('writes into no directory that it has not written before', () => {
 		const config = { handled: { 'muster:1': 'invented' } }
 		expect(() => importWerke(source, source, { base: BASE, config })).toThrow('not empty')
