@@ -179,3 +179,25 @@ test('sets title and headings in the sizes of the Leseseite', async ({ page }) =
 	await page.setViewportSize({ width: 390, height: 900 })
 	expect((await sizeOf('h1')).fontSize).toBe('36px')
 })
+
+test('sets an H2 that opens the text 40px below the head or the Übersicht', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 })
+
+	function spaceAboveFirstH2(above: string) {
+		return page.evaluate((selector) => {
+			const upper = document.querySelector(selector)
+			const heading = document.querySelector('[data-slot="rich-text"] > h2')
+			if (!upper || !heading) throw new Error(`no H2 or no ${selector}`)
+			return Math.round(heading.getBoundingClientRect().top - upper.getBoundingClientRect().bottom)
+		}, above)
+	}
+
+	await page.goto('/atelier-fuer-innovationen/kleines-heft/das-heft')
+	expect(await spaceAboveFirstH2('[data-slot="inhaltsseite-head"]')).toBe(40)
+
+	await page.goto('/atelier-fuer-innovationen/die-bank/der-text')
+	expect(await spaceAboveFirstH2('[data-slot="uebersicht"]')).toBe(40)
+
+	await page.goto(`${WERK}/das-fundament`)
+	expect(await spaceAboveFirstH2('[data-slot="rich-text"] > :has(+ h2)')).toBe(48)
+})
