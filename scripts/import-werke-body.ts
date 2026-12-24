@@ -25,6 +25,7 @@ export interface BodyNote {
 	readonly kind:
 		| 'footnote-empty'
 		| 'footnote-picture'
+		| 'footnote-unmarked'
 		| 'heading-raised'
 		| 'picture-left-out'
 		| 'picture-without-description'
@@ -71,11 +72,20 @@ export function convertBody(source: string, options: BodyOptions): ConvertedBody
 		else if (line.text.trim() === '</Fussnoten>') inList = false
 		else if (inList) {
 			const match = FOOTNOTE.exec(line.text)
+			if (match && footnotes.has(match[1])) {
+				throw new Error(`line ${line.number}: footnote ${match[1]} is listed twice`)
+			}
 			if (match) footnotes.set(match[1], within(options.omit ?? [], line) ? null : match[2])
 			else if (line.text.trim()) throw new Error(`line ${line.number}: not a footnote of one line`)
 		} else if (!within(options.omit ?? [], line) && !TABLE_TAG.test(line.text)) {
 			lines.push({ ...line })
 		}
+	}
+
+	const unused = new Set([...footnotes].filter(([, note]) => note?.trim()).map(([n]) => n))
+	// A note whose mark sits in an omitted passage goes with it.
+	for (const line of all.filter((line) => within(options.omit ?? [], line))) {
+		for (const [, n] of line.text.matchAll(/<Fn n=\{(\d+)\}/g)) unused.delete(n)
 	}
 
 	// An <Uebersicht> around each old overview.
@@ -138,6 +148,7 @@ export function convertBody(source: string, options: BodyOptions): ConvertedBody
 		text = text.replaceAll(/<Fn n=\{(\d+)\} \/>/g, (_, n: string) => {
 			let note = footnotes.get(n)
 			if (note === undefined) throw new Error(`line ${number}: footnote ${n} is not listed`)
+			unused.delete(n)
 			if (note === null) return ''
 			note = note.replaceAll(IMAGE, (__, alt: string, path: string) => {
 				const image = picture(path, alt, number)
@@ -167,6 +178,10 @@ export function convertBody(source: string, options: BodyOptions): ConvertedBody
 		write(number, text)
 	}
 	flush(all.length)
+	for (const n of unused) {
+		const listed = all.find(({ text }) => FOOTNOTE.exec(text)?.[1] === n)!
+		notes.push({ kind: 'footnote-unmarked', line: listed.number })
+	}
 
 	// A heading may not skip a level (validateAtelierText). One that would is raised.
 	const levels: [written: number, used: number][] = []

@@ -45,7 +45,7 @@ Der junge Gärtner giesst Rosen im Hofe, und zwar stets allmorgentlich.
 		const inline = `Ein Wort<Fussnote>Erste Anmerkung.</Fussnote> und noch eines.<Fussnote>Zweite Anmerkung.</Fussnote>
 `
 		expect(wordsOf(inline)).toEqual(wordsOf(listed))
-		expect(wordsOf(inline).text).toEqual(['Ein', 'Wort', 'und', 'noch', 'eines.'])
+		expect(wordsOf(inline).text).toEqual(['Ein', 'Wort', '[Fn]', 'und', 'noch', 'eines.', '[Fn]'])
 	})
 
 	it('reads the words in captions, titles and table cells', () => {
@@ -78,5 +78,20 @@ Abbildung 1 Der Plan
 			'unten',
 			'genau.',
 		])
+	})
+
+	it('shows a footnote mark that moved to another word', () => {
+		const at = (body: string) => wordsOf(body).text
+		expect(
+			compareWords(
+				at('Eins<Fussnote>Note.</Fussnote> zwei.'),
+				at('Eins zwei.<Fussnote>Note.</Fussnote>'),
+			),
+		).not.toEqual([])
+	})
+
+	it('keeps a listed footnote that nothing marks', () => {
+		const source = 'Wort.\n\n<Fussnoten>\n<Fussnote n={1}>Verwaist.</Fussnote>\n</Fussnoten>\n'
+		expect(wordsOf(source).footnotes).toContain('Verwaist.')
 	})
 })

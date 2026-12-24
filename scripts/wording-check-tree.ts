@@ -3,10 +3,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { splitDocument } from '../src/lib/content/frontmatter'
+import { splitDocument } from '../src/lib/content/index'
 import { readBooks, readTexts } from './import-werke-source'
-import { contentFile } from './import-werke-tree'
-import { compareWords, type Deviation, splitWords, wordsOf } from './wording-check'
+import { ATELIER, contentFile } from './import-werke-tree'
+import { compareWords, type Deviation, MARK, splitWords, wordsOf } from './wording-check'
 
 export interface CheckedText {
 	readonly text: string
@@ -15,6 +15,9 @@ export interface CheckedText {
 	readonly words: number
 	readonly deviations: Deviation[]
 	readonly footnoteDeviations: Deviation[]
+	// The date of the text where the document writes it otherwise, or not at all.
+	// Counted apart from the wording.
+	readonly date?: { readonly source: string; readonly result: string }
 	// Lines of the source's title page that the content format has no place for.
 	readonly titleBlock: string[]
 }
@@ -37,7 +40,7 @@ const wordsIn = (value: unknown): string[] => splitWords(String(value ?? ''))
 
 export function checkWording(source: string, content: string): CheckedText[] {
 	const werke = [...readBooks(source)].map(([book, buch]): CheckedText => {
-		const document = read(path.join(content, 'atelier-fuer-innovationen', book, 'index.mdx'))
+		const document = read(path.join(content, ATELIER, book, 'index.mdx'))
 		const written = WERK_FIELDS.flatMap(([, field]) => wordsIn(document?.frontmatter[field]))
 		const expected = WERK_FIELDS.flatMap(([field]) => wordsIn(buch[field]))
 		return {
@@ -58,7 +61,13 @@ export function checkWording(source: string, content: string): CheckedText[] {
 		return {
 			text,
 			written: document !== undefined,
-			words: title.length + expected.text.length + expected.footnotes.length,
+			words:
+				title.length +
+				[...expected.text, ...expected.footnotes].filter((word) => word !== MARK).length,
+			date:
+				document && meta.stand && meta.stand !== document.frontmatter.stand
+					? { source: meta.stand, result: String(document.frontmatter.stand ?? '') }
+					: undefined,
 			deviations: document
 				? compareWords(
 						[...title, ...expected.text],
@@ -80,12 +89,13 @@ export function wordingReport(checked: readonly CheckedText[]): string {
 				`- **${kind}** after "${after}": source "${source}", result "${result}"`,
 		)
 	const sections = checked.map(
-		({ text, written, words, deviations, footnoteDeviations, titleBlock }) =>
+		({ text, written, words, deviations, footnoteDeviations, titleBlock, date }) =>
 			[
 				`## ${text}`,
 				written
 					? `${words} words, ${deviations.length + footnoteDeviations.length} deviation(s)`
 					: `NOT WRITTEN: all ${words} words are missing`,
+				...(date ? [`Date: source "${date.source}", document "${date.result}"`] : []),
 				...list(deviations),
 				...(footnoteDeviations.length ? ['', 'Footnotes:', ...list(footnoteDeviations)] : []),
 				...(titleBlock.length

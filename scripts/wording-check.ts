@@ -1,8 +1,12 @@
 // The wording check of the import (issue #334): the words a reader sees in a
 // prepared text against the words of the document written from it. Every
 // difference is listed; nothing is normalised away but white space.
-import type { BodyNode } from '../src/lib/content/body-tree'
-import { isFussnote, listNodes, parseBody, stringProp } from '../src/lib/content/body-tree'
+import type { BodyNode } from '../src/lib/content/index'
+import { isFussnote, listNodes, parseBody, stringProp } from '../src/lib/content/index'
+
+// Stands where a footnote is marked, so a mark that moved shows, and before each
+// footnote, so words that moved from one to the next show.
+export const MARK = '[Fn]'
 
 export interface Words {
 	readonly text: string[]
@@ -42,6 +46,7 @@ export function wordsOf(body: string, file = 'wording check'): Words {
 			.map((node) => [numberOf(node), node]),
 	)
 	const footnotes: string[] = []
+	const marked = new Set<BodyNode>()
 
 	const childText = (node: BodyNode): string =>
 		(node.children ?? []).map(read).join(BLOCKS.has(node.type) ? '\n' : '')
@@ -51,8 +56,12 @@ export function wordsOf(body: string, file = 'wording check'): Words {
 		if (name === 'Fussnoten') return ''
 		if (name === 'Fn' || name === 'Fussnote') {
 			const note = name === 'Fn' ? listed.get(numberOf(node)) : node
-			if (note) footnotes.push(...splitWords(childText(note)))
-			return ''
+			if (!note) return ''
+			marked.add(note)
+			const words = splitWords(childText(note))
+			if (words.length === 0) return ''
+			footnotes.push(MARK, ...words)
+			return ` ${MARK} `
 		}
 		if (type === 'text' || type === 'inlineCode' || type === 'code') return node.value ?? ''
 		if (type === 'break' || name === 'br') return ' '
@@ -65,7 +74,12 @@ export function wordsOf(body: string, file = 'wording check'): Words {
 			: text
 	}
 
-	return { text: splitWords(read(tree)), footnotes }
+	const text = splitWords(read(tree))
+	// A listed footnote that nothing marks is text of the source all the same.
+	for (const note of listed.values()) {
+		if (note && !marked.has(note)) footnotes.push(MARK, ...splitWords(childText(note)))
+	}
+	return { text, footnotes }
 }
 
 // The pairs of equal words in a shortest edit script (Myers).

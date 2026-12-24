@@ -40,8 +40,8 @@ The rules of the content layer and why they hold. For the API, read the code: `s
 
 ```bash
 pnpm build:fixture                      # CONTENT_DIR=e2e/__fixtures__/content pnpm build
-CONTENT_DIR=content-local pnpm build    # unreleased texts, ignored by git
-CONTENT_DIR=content-local pnpm dev
+CONTENT_DIR=content-local/content pnpm build    # unreleased texts, ignored by git
+CONTENT_DIR=content-local/content pnpm dev
 ```
 
 - **Fixtures.** `e2e/__fixtures__/content/` is a small complete Wissensstadt, four Werke, three of them with a single Teil, and a Werkgeschichte that leaves some of them out, with invented text. Pages whose real texts are unreleased are built and tested against it ([Testing conventions](../testing/testing-conventions.md#specs-for-the-fixture-build)).
@@ -312,9 +312,9 @@ CONTENT_DIR=content-local/content pnpm build      # or pnpm dev
 - **Result.** A copy of `src/content` with the Werke in the Atelier, their Teile, and the related texts as Aufsätze. `--dir` names another ignored directory than `content-local`; the script writes into no directory git would pick up.
 - **`<dir>/import.json`** holds what the material doesn't say: the order of the Werke, texts held back, titles decided later, passages and pictures left out (`ImportConfig`, `scripts/import-werke-tree.ts`). It names unreleased texts, so it stays with them.
 - **Privacy.** Each row of a `privat.csv` in the source has to be dealt with in `import.json`, or nothing is written. An address inside a picture needs no entry: a picture is taken only from the column of covered pictures, and never one still to be checked.
-- **What the import changes.** It writes footnotes at their marks, tables as `<Matrix>` rows, pictures with their captions as `<Abbildung>` and old overviews as `<Uebersicht>`. It drops the mark of an empty footnote and raises a heading that would skip a level. `berichte/import.json` lists these, and the texts it did not write.
+- **What the import changes.** It writes footnotes at their marks, tables as `<Matrix>` rows, pictures with their captions as `<Abbildung>` and old overviews as `<Uebersicht>`. It drops the mark of an empty footnote and raises a heading that would skip a level. `berichte/import.json` lists those two, the pictures left out, footnotes that nothing marks and the texts not written.
 - **Not written.** A related text with footnotes: only a Teil can list them ([Bodies](#bodies)).
-- **Wording check.** `berichte/wording-check.md` lists every changed, missing and added word of the titles, texts and footnotes, a passage left out included. Old spelling and slips pass, since both sides are compared as written. The report quotes the texts.
+- **Wording check.** `berichte/wording-check.md` lists every changed, missing and added word of the titles, texts and footnotes, a passage left out and a moved footnote mark (`[Fn]`) included; dates written otherwise are listed beside them. Alt texts are not compared. Old spelling and slips pass, since both sides are compared as written. The report quotes the texts.
 
 ## Content-graph boundaries
 

@@ -8,6 +8,7 @@ import path from 'node:path'
 import { type BodyNote, convertBody, type LineRange } from './import-werke-body'
 import {
 	type Buch,
+	folders,
 	readBooks,
 	readCsv,
 	readJson,
@@ -16,7 +17,7 @@ import {
 	type SourceText,
 } from './import-werke-source'
 
-const ATELIER = 'atelier-fuer-innovationen'
+export const ATELIER = 'atelier-fuer-innovationen'
 const AUFSAETZE = 'wissensstadt/bibliothek/aufsaetze'
 const MARKER = '.import-werke'
 
@@ -67,27 +68,56 @@ export function cleanStand(stand: string | undefined): string {
 	)
 }
 
-// Every row of the privacy lists is dealt with, or nothing is written.
+// An address inside a picture and nowhere else: the picture comes from the web
+// column, where the address is covered.
+const onlyInPicture = (art: string): boolean =>
+	art.startsWith('Privatanschrift') && /im Bild\)?$/.test(art) && !art.includes('Text')
+
+// Every row of the privacy lists is dealt with, or nothing is written. A row is
+// named by its position, so what deals with it must match its text and, where the
+// row names a line, hold that line: a list that changed does not pass unnoticed.
 function assertPrivacyCovered(
 	source: string,
 	texts: readonly SourceText[],
 	config: ImportConfig,
 ): void {
-	const covered = new Set([
-		...(config.omit ?? []).flatMap(({ rows = [] }) => rows),
-		...(config.omitPictures ?? []).flatMap(({ rows = [] }) => rows),
-		...Object.keys(config.handled ?? {}),
-	])
+	const bodies = new Map(texts.map(({ text, body }) => [text, body.split('\n')]))
+	for (const { text, from, to } of config.omit ?? []) {
+		const lines = bodies.get(text)
+		if (!lines || from < 1 || to < from || to > lines.length) {
+			throw new Error(`omit: no lines ${from} to ${to} in ${text}`)
+		}
+	}
+	for (const { text, file } of config.omitPictures ?? []) {
+		if (!bodies.get(text)?.some((line) => line.includes(`/${file}.`))) {
+			throw new Error(`omitPictures: ${text} shows no ${file}`)
+		}
+	}
+
 	const open: string[] = []
-	const lists = new Set(texts.map(({ text }) => text.split('/')[0]))
-	for (const list of lists) {
-		readCsv(path.join(source, list, 'privat.csv')).forEach(({ teil, art }, index) => {
+	for (const list of folders(source)) {
+		const file = path.join(source, list, 'privat.csv')
+		if (!fs.existsSync(file)) continue
+		const rows = readCsv(file)
+		const hasContent = fs.readFileSync(file, 'utf8').trim().split('\n').length > 1
+		if (hasContent && !(rows[0] && 'teil' in rows[0] && 'art' in rows[0])) {
+			throw new Error(`${list}/privat.csv: expected the comma-separated columns teil, art`)
+		}
+		rows.forEach(({ teil, art, fundstelle = '' }, index) => {
 			const row = `${list}:${index + 1}`
-			// An address in a picture: the picture comes from the web column, where it is covered.
-			const inPicture = art.includes('Privatanschrift') && art.includes('im Bild')
-			if (!inPicture && !covered.has(row) && !config.held?.includes(`${list}/${teil}`)) {
-				open.push(row)
-			}
+			const text = `${list}/${teil}`
+			if (onlyInPicture(art) || config.held?.includes(text) || config.handled?.[row]) return
+			const line = /Zeile (\d+)/.exec(fundstelle)?.[1]
+			const isOmitted = config.omit?.some(
+				(entry) =>
+					entry.rows?.includes(row) &&
+					entry.text === text &&
+					(!line || (entry.from <= Number(line) && entry.to >= Number(line))),
+			)
+			const isPictureOmitted = config.omitPictures?.some(
+				(entry) => entry.rows?.includes(row) && entry.text === text,
+			)
+			if (!isOmitted && !isPictureOmitted) open.push(row)
 		})
 	}
 	if (open.length > 0) {
@@ -104,19 +134,25 @@ interface Picture {
 // column of the table, and never one that someone still has to look at.
 function usablePictures(source: string): Map<string, Picture> {
 	const directory = path.join(source, 'abbildungen')
+	const table = path.join(directory, 'abbildungen.csv')
+	const checks = path.join(directory, 'privat-bilder.csv')
+	if (fs.existsSync(table) && !fs.existsSync(checks)) {
+		throw new Error(`${checks} is missing: it names the pictures still to be checked`)
+	}
+	const nameOf = (bild: string) => bild.replace(/^abbildungen\//, '').replace(/\.\w+$/, '')
 	const toCheck = new Set(
-		readCsv(path.join(directory, 'privat-bilder.csv'))
+		readCsv(checks)
 			.filter(({ status }) => status === 'manuell prüfen')
-			.map(({ bild }) => bild.replace(/^abbildungen\//, '').replace(/\.\w+$/, '')),
+			.map(({ bild }) => nameOf(bild)),
 	)
 	return new Map(
-		readCsv(path.join(directory, 'abbildungen.csv'))
+		readCsv(table)
 			.filter(
 				(row) =>
 					row.bild_web &&
 					row.status !== 'ohne Zuordnung' &&
 					row.status !== 'manuell prüfen' &&
-					!toCheck.has(row.bild.replace(/\.\w+$/, '')),
+					!toCheck.has(nameOf(row.bild)),
 			)
 			.map((row) => [
 				`${row.buch}/${row.teil}/${row.anker}`,
