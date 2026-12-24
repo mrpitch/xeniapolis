@@ -4,8 +4,7 @@ import { InhaltsseiteLayout } from '@/components/navigation/inhaltsseite-layout'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { RailCard } from '@/components/navigation/rail-card'
 import { FussnotenListe } from '@/components/teil/fussnoten-liste'
-import { fussnotenOf } from '@/components/teil/fussnoten-of'
-import { numberMatrizen, numberUebersichten } from '@/components/teil/number-by-position'
+import { numberedBody } from '@/components/teil/numbered-body'
 import { Illustration } from '@/components/ui/illustration'
 import { Item, ItemTitle } from '@/components/ui/item'
 import { Lead } from '@/components/ui/lead'
@@ -59,17 +58,13 @@ async function AufsatzDetail({ aufsatz, locale, ...props }: AufsatzDetailProps) 
 	const renderBody = await graph.getBody(aufsatz.id, locale)
 	// Called, not rendered as an element, as for a Teil, so that both can read
 	// what it returns.
-	const { body, fussnoten } = fussnotenOf(
-		numberUebersichten(
-			numberMatrizen(
-				renderBody({
-					components: {
-						...bodyImageComponents(aufsatz.id),
-						...headingAnchorComponents({ h2: aufsatz.toc }),
-					},
-				}),
-			),
-		),
+	const { body, fussnoten } = numberedBody(
+		renderBody({
+			components: {
+				...bodyImageComponents(aufsatz.id),
+				...headingAnchorComponents({ h2: aufsatz.toc }),
+			},
+		}),
 	)
 
 	const viertel = aufsatz.viertelId ? graph.getViertel(aufsatz.viertelId) : undefined
