@@ -6,9 +6,11 @@ import { STORAGE_KEY, VERSION } from '../src/lib/reading-state/store'
 for (const address of ['/', '/wissensstadt', '/impressum', '/gibt-es-nicht']) {
 	test(`offers both Stränge at ${address}`, async ({ page }) => {
 		await page.goto(address)
-		const header = page.locator('[data-slot="header"]')
 
-		await header.getByRole('button', { name: 'Strang wechseln' }).click()
+		await page
+			.locator('[data-slot="header"]')
+			.getByRole('button', { name: 'Strang wechseln' })
+			.click()
 		await expect(page.getByRole('menuitem')).toHaveText([
 			'Städte des Wissens',
 			'Atelier für Innovationen',
@@ -16,6 +18,17 @@ for (const address of ['/', '/wissensstadt', '/impressum', '/gibt-es-nicht']) {
 		])
 	})
 }
+
+test('names Xenia in the Menu of the Atelier', async ({ page }) => {
+	await page.goto('/atelier-fuer-innovationen')
+
+	await page
+		.locator('[data-slot="header"]')
+		.getByRole('link', { name: 'Xenia', exact: true })
+		.click()
+	await expect(page).toHaveURL('/atelier-fuer-innovationen/xenia')
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Xenia')
+})
 
 test('keeps every area of the Wissensstadt and "Ihre Wege" on one row at 1024px', async ({
 	page,
