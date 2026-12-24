@@ -299,6 +299,23 @@ The transcribed MDX of the Xeniapolis source site and its inventory live in this
 
 [Xeniapolis written pages](../xeniapolis-written-pages.md) tracks, per written page, which fields come from the source pages and which stay `Platzhalter`.
 
+## `import:werke` and the wording check
+
+The Werke and their related texts are prepared outside this repo and are unreleased. `pnpm import:werke <source-dir>` writes them as a content directory and compares the wording of what it wrote with the source. Both are git-ignored: nothing made from the material may be committed, and neither may its file list, titles or pictures.
+
+```bash
+pnpm import:werke <source-dir>                    # writes content-local/content and content-local/berichte
+CONTENT_DIR=content-local/content pnpm build      # or pnpm dev
+```
+
+- **Source.** One folder per Werk with a `buch.json`, one folder per Teil with `index.mdx` and `teil.json`, the related texts in `begleittexte/`, and the tables of the pictures in `abbildungen/` (`scripts/import-werke-source.ts`).
+- **Result.** A copy of `src/content` with the Werke in the Atelier, their Teile, and the related texts as Aufsätze. `--dir` names another ignored directory than `content-local`; the script writes into no directory git would pick up.
+- **`<dir>/import.json`** holds what the material doesn't say: the order of the Werke, texts held back, titles decided later, passages and pictures left out (`ImportConfig`, `scripts/import-werke-tree.ts`). It names unreleased texts, so it stays with them.
+- **Privacy.** Each row of a `privat.csv` in the source has to be dealt with in `import.json`, or nothing is written. An address inside a picture needs no entry: a picture is taken only from the column of covered pictures, and never one still to be checked.
+- **What the import changes.** It writes footnotes at their marks, tables as `<Matrix>` rows, pictures with their captions as `<Abbildung>` and old overviews as `<Uebersicht>`. It drops the mark of an empty footnote and raises a heading that would skip a level. `berichte/import.json` lists these, and the texts it did not write.
+- **Not written.** A related text with footnotes: only a Teil can list them ([Bodies](#bodies)).
+- **Wording check.** `berichte/wording-check.md` lists every changed, missing and added word of the titles, texts and footnotes, a passage left out included. Old spelling and slips pass, since both sides are compared as written. The report quotes the texts.
+
 ## Content-graph boundaries
 
 `eslint.config.mjs` enforces "only `src/lib/content/` reads content" ([About the architecture](../../explanation/about-architecture.md)) under `src/`:
