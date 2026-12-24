@@ -126,12 +126,11 @@ test('sends the real index a Wissensgesellschaft query when searching the root G
 	await expect(option).toBeVisible()
 
 	// `wissensgesellschaft` only reaches Pagefind because rewriteQuery adds it
-	// (vocabulary.ts's compound-root group); its result, from the real index,
-	// is the one page in the corpus with that compound word — the same page
-	// `revealOption` above just confirmed actually renders in the dialog.
+	// (vocabulary.ts's compound-root group), and it has results in the real index.
 	const calls = await pagefindCalls(page)
-	expect(calls).toContainEqual({ term: 'Gesellschaft', total: 89 })
-	expect(calls).toContainEqual({ term: 'wissensgesellschaft', total: 1 })
+	expect(calls).toContainEqual({ term: 'Gesellschaft', total: expect.any(Number) })
+	const compound = calls.find(({ term }) => term === 'wissensgesellschaft')
+	expect(compound?.total).toBeGreaterThan(0)
 })
 
 test('sends the real index an umlaut variant query when searching its ASCII fallback', async ({
