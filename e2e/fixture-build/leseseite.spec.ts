@@ -4,8 +4,7 @@ import { createRequire } from 'node:module'
 import type { Page } from 'playwright/test'
 import { expect, test } from 'playwright/test'
 
-// The left column of the Leseseite (issue #318). It runs on the fixture
-// Werke, whose invented text stays the same.
+// The left column of the Leseseite (issue #318).
 const WERK = '/atelier-fuer-innovationen/haus-am-hang'
 const DACH = `${WERK}/das-dach`
 const HEFT = '/atelier-fuer-innovationen/kleines-heft'

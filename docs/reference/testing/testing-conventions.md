@@ -51,7 +51,7 @@ A locator that means one section of a page is scoped to that section, for exampl
 
 ### Specs for the fixture build
 
-Specs in `e2e/fixture-build/` run against an export of the fixture content directory, `e2e/__fixtures__/content/` ([Building another content directory](../content/content-layer.md#building-another-content-directory)). Put a spec there when its page has no released text yet, and add the fixture documents it needs.
+Specs in `e2e/fixture-build/` run against an export of the fixture content directory, `e2e/__fixtures__/content/` ([Building another content directory](../content/content-layer.md#building-another-content-directory)). Put a spec there when it asserts on a page's text or structure that an edit to the real content would change, and add the fixture documents it needs.
 
 ```bash
 pnpm build:fixture && pnpm test:e2e:fixture
