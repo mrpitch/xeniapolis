@@ -6,10 +6,12 @@ export interface PagefindResultData {
 	url: string
 	excerpt: string
 	meta: Readonly<Record<string, string>>
+	filters: Readonly<Record<string, readonly string[]>>
 	sub_results: readonly {
 		title: string
 		url: string
 		excerpt: string
+		weighted_locations: readonly { balanced_score: number }[]
 	}[]
 }
 
@@ -22,8 +24,12 @@ export interface PagefindSearchResponse {
 	results: readonly PagefindResultRef[]
 }
 
+export interface PagefindSearchOptions {
+	filters: Readonly<Record<string, string>>
+}
+
 export interface PagefindApi {
-	search: (term: string) => Promise<PagefindSearchResponse>
+	search: (term: string, options?: PagefindSearchOptions) => Promise<PagefindSearchResponse>
 	preload: (term: string) => Promise<void>
 }
 

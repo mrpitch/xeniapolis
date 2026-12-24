@@ -53,15 +53,20 @@ function relativeDir(relativePath: string): string {
 }
 
 const WISSENSSTADT = 'wissensstadt'
+// The folder of the Atelier, which is also the ID of its Einstieg.
+export const ATELIER_ID = 'atelier-fuer-innovationen'
+
+// The ID of the document at `/`, the Landingpage (issue #328).
+export const LANDINGPAGE_ID = ''
 
 // The top folder of each Strang (ADR-0007), which is also its name in code.
-export const STRAENGE = [WISSENSSTADT, 'atelier-fuer-innovationen'] as const
+export const STRAENGE = [WISSENSSTADT, ATELIER_ID] as const
 
 export type Strang = (typeof STRAENGE)[number]
 export type StrangOrShared = Strang | 'shared'
 
 // The Strang whose top folder holds the root Seite in a tree without a document
-// at `/`, and whose header shared pages and the 404 page show.
+// at `/`, and whose front page the 404 page links to.
 export const ROOT_STRANG: Strang = WISSENSSTADT
 
 // The Strang a document belongs to, by the top folder of its ID; a document in
@@ -74,7 +79,7 @@ export function strangOfId(id: string): StrangOrShared {
 
 // Whether a Seite can be the root of Navigation (navigation.ts).
 export function canBeRoot(id: string): boolean {
-	return id === '' || id === ROOT_STRANG
+	return id === LANDINGPAGE_ID || id === ROOT_STRANG
 }
 
 // Where each area of the Wissensstadt lives: the one place that knows its
@@ -172,6 +177,22 @@ const EREIGNIS_CHILD_PATTERN = below(AREA_IDS.chronik)
 // falls through to 'seite' below, the same way wissensstadt/chronik/index.mdx does.
 const PERSON_CHILD_PATTERN = below(AREA_IDS.mitwirkende)
 
+// Werk and Teil (ADR-0008): a Werk directly inside src/content/atelier-fuer-innovationen/,
+// its Teile one level deeper. `werkgeschichte` is reserved: that folder is the
+// Werkgeschichte, a Seite with its own `fassungen` (issue #321), and never a Werk.
+const WERK_CHILD_PATTERN = below(ATELIER_ID)
+const TEIL_CHILD_PATTERN = below(ATELIER_ID, 2)
+export const WERKGESCHICHTE_ID = `${ATELIER_ID}/werkgeschichte`
+
+// Whether a document sits below a Teil, where none can: a Teil is one page.
+export function isBelowTeil(id: string): boolean {
+	return strangOfId(id) === ATELIER_ID && id.split('/').length > 3
+}
+
+function isWerkDir(dir: string): boolean {
+	return WERK_CHILD_PATTERN.test(dir) && dir !== WERKGESCHICHTE_ID
+}
+
 // The content type a (non-translation) file under src/content belongs to.
 export function kindOfPath(relativePath: string): ContentKind {
 	const dir = relativeDir(relativePath)
@@ -188,6 +209,8 @@ export function kindOfPath(relativePath: string): ContentKind {
 	if (THEMA_CHILD_PATTERN.test(dir)) return 'thema'
 	if (EREIGNIS_CHILD_PATTERN.test(dir)) return 'ereignis'
 	if (PERSON_CHILD_PATTERN.test(dir)) return 'person'
+	if (isWerkDir(dir)) return 'werk'
+	if (TEIL_CHILD_PATTERN.test(dir)) return 'teil'
 	return 'seite'
 }
 
@@ -199,8 +222,9 @@ export function kindOfPath(relativePath: string): ContentKind {
 // (wissensstadt/bibliothek/dossiers/meta.json, issue #184, same optional fallback), the
 // Mosaik-Bausteine's own number (wissensstadt/bibliothek/mosaik-bausteine/meta.json, issue
 // #185, same optional fallback), a Kapitel's Abschnitte, a Rundgang's
-// Stationen and a Dossier's own Dossier-Einträge (issue #230, the same
-// optional fallback its own number gets) — and is read by its own
+// Stationen, a Dossier's own Dossier-Einträge (issue #230, the same
+// optional fallback its own number gets), the Werke
+// (atelier-fuer-innovationen/meta.json) and a Werk's Teile — and is read by its own
 // order loader (loader.ts's loadOrder/loadOptionalOrder). The generic
 // Seite-order scan skips it, so Navigation's strict Seite-only validation
 // never sees it.
@@ -214,7 +238,9 @@ export function isNonSeiteMetaDir(relativeMetaPath: string): boolean {
 		dir === BIBLIOTHEK_MOSAIK_DIR ||
 		KAPITEL_CHILD_PATTERN.test(dir) ||
 		RUNDGANG_CHILD_PATTERN.test(dir) ||
-		DOSSIER_CHILD_PATTERN.test(dir)
+		DOSSIER_CHILD_PATTERN.test(dir) ||
+		dir === ATELIER_ID ||
+		isWerkDir(dir)
 	)
 }
 

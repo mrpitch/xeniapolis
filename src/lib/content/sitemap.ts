@@ -1,4 +1,5 @@
-import { AREA_IDS, parentId } from './locations'
+import type { StrangOrShared } from './locations'
+import { AREA_IDS, ATELIER_ID, parentId, STRAENGE, strangOfId } from './locations'
 import { toLink } from './presentation'
 import type {
 	Abschnitt,
@@ -13,8 +14,10 @@ import type {
 	Person,
 	Rundgang,
 	Station,
+	Teil,
 	Thema,
 	Viertel,
+	Werk,
 	Zentrum,
 } from './types'
 
@@ -51,6 +54,9 @@ export interface SitemapInput {
 	readonly ereignisse: readonly Ereignis[]
 	// Mitwirkende: every Person.
 	readonly personen: readonly Person[]
+	// Atelier: each Werk in its order, with its own Teile.
+	readonly werke: readonly Werk[]
+	readonly teile: readonly Teil[]
 }
 
 // Children are built before the node is returned, so a node's list is
@@ -64,7 +70,8 @@ function node(document: Parameters<typeof toLink>[0], children: MutableNode[] = 
 }
 
 // The Sitemap (glossary: Sitemap): a published-only tree of every content
-// type, nested by area (issue #60). The Sitemap page renders it nested;
+// type, nested by area (issue #60). The Sitemap page renders it nested, one
+// group per Strang (`groupByStrang`);
 // sitemap.xml flattens it depth-first with `flattenNavigation`:
 //
 //   Seite tree (Navigation order), where each area's Seite is followed by —
@@ -77,6 +84,7 @@ function node(document: Parameters<typeof toLink>[0], children: MutableNode[] = 
 //     Rundgänge   → Rundgänge, each followed by its Stationen (number order)
 //     Chronik     → Ereignisse (issue #190)
 //     Mitwirkende → Personen
+//     Atelier     → Werke, each followed by its Teile (order files, issue #312)
 //
 // An area is the folder its type's documents sit in (AREA_IDS, locations.ts).
 // With no published Seite at that folder — real content has none for the
@@ -158,6 +166,15 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 		AREA_IDS.mitwirkende,
 		input.personen.map((item) => node(item)),
 	)
+	attach(
+		ATELIER_ID,
+		input.werke.map((werk) =>
+			node(
+				werk,
+				input.teile.filter((teil) => teil.werkId === werk.id).map((teil) => node(teil)),
+			),
+		),
+	)
 
 	return root
 }
@@ -167,4 +184,30 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 export function flattenNavigation(root: NavigationNode): readonly NavigationLink[] {
 	const { children, ...link } = root
 	return [link, ...children.flatMap(flattenNavigation)]
+}
+
+// The pages of one Strang, or the shared ones, for the Sitemap page.
+export interface SitemapGroup {
+	readonly strang: StrangOrShared
+	readonly nodes: readonly NavigationNode[]
+}
+
+// The Sitemap tree as one group per Strang, then the shared pages; a group
+// without a page is left out. The root and the top page of each Strang stand
+// before their children instead of above them. The root has to, since the
+// pages below it belong to every group.
+export function groupByStrang(root: NavigationNode): readonly SitemapGroup[] {
+	function unnest({ children, ...link }: NavigationNode): NavigationNode[] {
+		return [{ ...link, children: [] }, ...children]
+	}
+	const [rootNode, ...topNodes] = unnest(root)
+	const nodes = [
+		rootNode,
+		...topNodes.flatMap((item) =>
+			STRAENGE.some((strang) => strang === item.id) ? unnest(item) : [item],
+		),
+	]
+	return [...STRAENGE, 'shared' as const]
+		.map((strang) => ({ strang, nodes: nodes.filter(({ id }) => strangOfId(id) === strang) }))
+		.filter((group) => group.nodes.length > 0)
 }

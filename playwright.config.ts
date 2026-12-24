@@ -5,11 +5,13 @@ import { defineConfig } from 'playwright/test'
 // `output: 'export'` build) and runs the e2e/ specs against it.
 export default defineConfig({
 	testDir: 'e2e',
+	// These need a build of the fixture content directory (playwright.fixture.config.ts).
+	testIgnore: 'fixture-build/**',
 	// A stray `test.only` would skip every other spec and still pass in CI.
 	forbidOnly: Boolean(process.env.CI),
 	webServer: {
 		command: 'pnpm serve:out',
-		url: 'http://127.0.0.1:3000/wissensstadt',
+		url: 'http://127.0.0.1:3000/',
 		reuseExistingServer: !process.env.CI,
 	},
 	use: {

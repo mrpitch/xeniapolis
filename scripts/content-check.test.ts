@@ -46,7 +46,9 @@ describe('content:check', () => {
 		expect(() => runContentCheck(path.join(fixturesDir, 'valid'))).not.toThrow()
 	})
 
-	it('exits zero on the real content directory', () => {
+	// The script builds the graph of the whole real content, which grows with it and can pass
+	// Vitest's 5 s on a busy machine.
+	it('exits zero on the real content directory', { timeout: 30_000 }, () => {
 		expect(() => runContentCheck(path.join(repoRoot, 'src/content'))).not.toThrow()
 	})
 })

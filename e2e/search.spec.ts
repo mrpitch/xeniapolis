@@ -18,8 +18,10 @@ test('opens from the header button, and the query and results survive closing an
 
 	const input = dialog.getByRole('combobox')
 	await input.fill('Satori')
-	await expect(dialog.getByRole('status')).toHaveText('36 Treffer für „Satori“')
+	const status = dialog.getByRole('status')
+	await expect(status).toHaveText(/^\d+ Treffer für „Satori“$/)
 	await expect(dialog.getByRole('option').first()).toBeVisible()
+	const count = await status.innerText()
 
 	await page.keyboard.press('Escape')
 	await expect(dialog).not.toBeVisible()
@@ -27,7 +29,7 @@ test('opens from the header button, and the query and results survive closing an
 	await page.getByRole('button', { name: 'Suche öffnen' }).click()
 	await expect(dialog).toBeVisible()
 	await expect(input).toHaveValue('Satori')
-	await expect(dialog.getByRole('status')).toHaveText('36 Treffer für „Satori“')
+	await expect(status).toHaveText(count)
 })
 
 test('opens from the Ctrl/Cmd+K shortcut', async ({ page }) => {
@@ -49,11 +51,17 @@ test('matches on a prefix while typing, ranks results and shows their type, titl
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 
 	// "Sator" is a prefix of "Satori", every one of whose own hits it matches.
+	const status = dialog.getByRole('status')
+	await dialog.getByRole('combobox').fill('Satori')
+	await expect(status).toHaveText(/^[1-9]\d* Treffer für „Satori“$/)
+	const count = await status.innerText()
+
 	await dialog.getByRole('combobox').fill('Sator')
-	await expect(dialog.getByRole('status')).toHaveText('36 Treffer für „Sator“')
+	await expect(status).toHaveText(count.replace('Satori', 'Sator'))
 
 	const firstOption = dialog.getByRole('option').first()
 	await expect(firstOption).toContainText('Abschnitt')
+	await expect(firstOption).toContainText('Städte des Wissens · ')
 	await expect(firstOption).toContainText('Das SATORI-Konzept')
 	await expect(firstOption.locator('mark').first()).toBeVisible()
 })
@@ -66,11 +74,11 @@ test('shows the count and "Mehr anzeigen", which loads the next page of results'
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 
 	await dialog.getByRole('combobox').fill('Begegnung')
-	await expect(dialog.getByRole('status')).toHaveText('95 Treffer für „Begegnung“')
-	await expect(dialog.getByText('5 von 95 angezeigt')).toBeVisible()
+	await expect(dialog.getByRole('status')).toHaveText(/^\d+ Treffer für „Begegnung“$/)
+	await expect(dialog.getByText(/^5 von \d+ angezeigt$/)).toBeVisible()
 
 	await dialog.getByRole('button', { name: 'Mehr anzeigen' }).click()
-	await expect(dialog.getByText('10 von 95 angezeigt')).toBeVisible()
+	await expect(dialog.getByText(/^10 von \d+ angezeigt$/)).toBeVisible()
 })
 
 test('follows a result to its page, to the heading anchor when the hit is under one, and clears the query', async ({

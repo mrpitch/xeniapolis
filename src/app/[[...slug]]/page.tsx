@@ -7,8 +7,10 @@ import { BibliothekListe } from '@/components/bibliothek/bibliothek-liste'
 import { ChronikDetail } from '@/components/chronik/chronik-detail'
 import { DossierDetail } from '@/components/dossier/dossier-detail'
 import { DossierEintragDetail } from '@/components/dossier-eintrag/dossier-eintrag-detail'
+import { EinstiegDetail } from '@/components/einstieg/einstieg-detail'
 import { EreignisDetail } from '@/components/ereignis/ereignis-detail'
 import { KapitelDetail } from '@/components/kapitel/kapitel-detail'
+import { LandingpageDetail } from '@/components/landingpage/landingpage-detail'
 import { SiteShell } from '@/components/layout/site-shell'
 import { LegalDetail } from '@/components/legal/legal-detail'
 import { MitwirkendeDetail } from '@/components/mitwirkende/mitwirkende-detail'
@@ -22,17 +24,23 @@ import { RundgangDetail } from '@/components/rundgang/rundgang-detail'
 import { StationDetail } from '@/components/rundgang/station-detail'
 import { StadtplanHub } from '@/components/stadt/stadtplan-hub'
 import { StartHub } from '@/components/start/start-hub'
+import { TeilDetail } from '@/components/teil/teil-detail'
 import { ThemaDetail } from '@/components/thema/thema-detail'
 import { ThemenHub } from '@/components/thema/themen-hub'
 import { ViertelDetail } from '@/components/viertel/viertel-detail'
+import { WerkDetail } from '@/components/werk/werk-detail'
+import { WerkgeschichteDetail } from '@/components/werkgeschichte/werkgeschichte-detail'
 import { ZentrumDetail } from '@/components/zentrum/zentrum-detail'
 import type { Seite } from '@/lib/content'
 import {
+	ATELIER_ID,
 	contentGraph,
+	LANDINGPAGE_ID,
 	placeOf,
 	SITEMAP_SEITE_ID,
 	urlFromSegments,
 	urlSegments,
+	WERKGESCHICHTE_ID,
 } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { pagefindMeta } from '@/lib/search'
@@ -54,15 +62,19 @@ function resolveSlug(slug: string[] | undefined) {
 	return resolved
 }
 
-// This route serves every Seite, German or localized, and every localized
-// document of any other type (issue #36, ADR-0001): a German Viertel,
-// Kapitel, … has its own dedicated route, so the only non-Seite URLs here are
+// This route serves every Seite, Werk and Teil, German or localized, and every
+// localized document of any other type (issue #36, ADR-0001). A Werk and a Teil
+// have no dedicated route because the export fails for a dynamic route without a
+// page, and the content may hold no Werk (issue #312). A German Viertel,
+// Kapitel, … has its own dedicated route, so its only URLs here are
 // the prefixed ones, one per `getLocalizedDocuments(locale)` entry for each
 // configured locale — none in production, so a production build has no
 // prefixed route.
 export function generateStaticParams() {
 	const graph = contentGraph()
-	const german = graph.seiten.map((seite) => ({ slug: urlSegments(seite.url) }))
+	const german = [...graph.seiten, ...graph.werke, ...graph.teile].map(({ url }) => ({
+		slug: urlSegments(url),
+	}))
 	const localized = graph.locales.flatMap((locale) =>
 		graph
 			.getLocalizedDocuments(locale)
@@ -83,6 +95,17 @@ export async function generateMetadata({ params }: PageProps<'/[[...slug]]'>): P
 // set change (issue #36).
 async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	const graph = contentGraph()
+
+	// The Landingpage (issue #328) leads to both Stränge; its MDX body is never rendered.
+	if (seite.id === LANDINGPAGE_ID) {
+		return (
+			<SiteShell documentId={seite.id}>
+				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
+					<LandingpageDetail seite={seite} />
+				</main>
+			</SiteShell>
+		)
+	}
 
 	// The Startseite (issue #129) is its own full-page layout — the StartHub —
 	// not the generic Seite shape every other landing Seite below still gets;
@@ -173,6 +196,28 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 			<SiteShell documentId={seite.id}>
 				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
 					<MitwirkendeDetail seite={seite} locale={locale} />
+				</main>
+			</SiteShell>
+		)
+	}
+
+	// The Einstieg (issue #313), the front page of the Atelier: the list of the Werke.
+	if (seite.id === ATELIER_ID) {
+		return (
+			<SiteShell documentId={seite.id}>
+				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
+					<EinstiegDetail seite={seite} locale={locale} />
+				</main>
+			</SiteShell>
+		)
+	}
+
+	// The Werkgeschichte (issue #321) has its own layout: the timeline over every Werk.
+	if (seite.id === WERKGESCHICHTE_ID) {
+		return (
+			<SiteShell documentId={seite.id}>
+				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
+					<WerkgeschichteDetail seite={seite} locale={locale} />
 				</main>
 			</SiteShell>
 		)
@@ -354,6 +399,22 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 				<main data-pagefind-meta={`type:${t('search.resultType.station')}`}>
 					<StationDetail station={resolved.document} locale={locale} />
 				</main>
+			)
+		case 'werk':
+			return (
+				<SiteShell documentId={resolved.document.id}>
+					<main data-pagefind-meta={`type:${t('search.resultType.werk')}`}>
+						<WerkDetail werk={resolved.document} locale={locale} />
+					</main>
+				</SiteShell>
+			)
+		case 'teil':
+			return (
+				<SiteShell documentId={resolved.document.id}>
+					<main data-pagefind-meta={`type:${t('search.resultType.teil')}`}>
+						<TeilDetail teil={resolved.document} locale={locale} />
+					</main>
+				</SiteShell>
 			)
 		case 'seite':
 			return <SeitePage seite={resolved.document} locale={locale} />

@@ -22,7 +22,7 @@ export function childUrl(parentUrl: string, segment: string): string {
 	return parentUrl === '/' ? `/${segment}` : `${parentUrl}/${segment}`
 }
 
-// Seite, Viertel, Zentrum, Aufsatz, Rundgang and Thema: the URL is the
+// Seite, Viertel, Zentrum, Rundgang, Thema and Werk: the URL is the
 // document's folder path (ADR-0003; the location rules put each of them at
 // exactly the path its URL rule names). Each ancestor segment uses the
 // ancestor Seite's translated slug when one exists; the document's own final
@@ -49,6 +49,12 @@ export function abschnittUrl(kapitelUrl: string, position: number, slug?: string
 	return childUrl(kapitelUrl, slug ?? String(position))
 }
 
+// Teil: its Werk's URL plus its own folder slug. Its number isn't in it, so a new
+// order breaks no link (ADR-0008).
+export function teilUrl(werkUrl: string, id: string, slug?: string): string {
+	return childUrl(werkUrl, slug ?? ownSlug(id))
+}
+
 // Station: its Rundgang's URL plus its number.
 export function stationUrl(rundgangUrl: string, number: number, slug?: string): string {
 	return childUrl(rundgangUrl, slug ?? String(number))
@@ -62,15 +68,15 @@ export function dossierEintragUrl(dossierUrl: string, number: number, slug?: str
 
 // A document's own folder slug: the last segment of its ID, regardless of
 // which subfolder its location rule puts it in (locations.ts).
-function ownSlug(id: string): string {
+export function ownSlug(id: string): string {
 	const segments = id.split('/')
 	return segments[segments.length - 1]
 }
 
 // The area whose URL every document of a type continues. Where the files sit
 // can differ: a Kapitel is in the Leitthema's folder and has its Viertel's
-// address. A Seite belongs to no single area.
-const URL_AREAS: Record<Exclude<ContentKind, 'seite'>, Area> = {
+// address. A Seite belongs to no single area, and the Atelier has none.
+const URL_AREAS: Record<Exclude<ContentKind, 'seite' | 'werk' | 'teil'>, Area> = {
 	viertel: 'stadt',
 	zentrum: 'stadt',
 	kapitel: 'stadt',

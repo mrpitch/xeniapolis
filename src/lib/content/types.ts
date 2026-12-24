@@ -1,8 +1,25 @@
-import type { ViertelSteckbrief, ZentrumSteckbrief, Zitat } from './schemas'
-import type { TocEintrag } from './toc'
+import type { Strang } from './locations'
+import type {
+	FassungFrontmatter,
+	TeilRolle,
+	TeilZustand,
+	ViertelSteckbrief,
+	WerkZaehlung,
+	ZentrumSteckbrief,
+	Zitat,
+} from './schemas'
+import type { OutlineEintrag, TocEintrag } from './toc'
 
-export type { Site, ViertelSteckbrief, ZentrumSteckbrief, Zitat } from './schemas'
-export type { TocEintrag } from './toc'
+export type {
+	Site,
+	TeilRolle,
+	TeilZustand,
+	ViertelSteckbrief,
+	WerkZaehlung,
+	ZentrumSteckbrief,
+	Zitat,
+} from './schemas'
+export type { OutlineEintrag, TocEintrag } from './toc'
 
 // Every content type (glossary), named as the discriminant `kind` carries it
 // through resolveUrl, getLocalizedDocuments and the document index.
@@ -21,6 +38,8 @@ export type ContentKind =
 	| 'mosaikBaustein'
 	| 'ereignis'
 	| 'person'
+	| 'werk'
+	| 'teil'
 
 // What every resolved document carries, whatever its type. `url` follows the
 // type's URL rule (ADR-0003); `draft` is only ever true in a development
@@ -56,6 +75,12 @@ export interface ChronikEintrag {
 	readonly dossierId?: string
 }
 
+// What the Landingpage says about a Strang: a sentence and the label of its link.
+export interface StrangText {
+	readonly text: string
+	readonly link: string
+}
+
 export interface Seite extends BaseDocument {
 	readonly tagline?: string
 	readonly heading?: string
@@ -71,6 +96,12 @@ export interface Seite extends BaseDocument {
 	// Viertel's `hinweisId`/`hinweis` makes, undefined on every other Seite.
 	readonly bibliothekIds?: readonly string[]
 	readonly bibliothek?: readonly BibliothekEintrag[]
+	// The Einstieg's own note on the author of the Werke (issue #313), its
+	// reference checked while the graph is built (person.ts).
+	readonly zurPerson?: { readonly personId: string; readonly text: string }
+	// The Landingpage's own sentence and link label per Strang (issue #328),
+	// complete for the Stränge it shows (landingpage.ts).
+	readonly strangTexte?: Readonly<Partial<Record<Strang, StrangText>>>
 }
 
 // A Hinweis (issue #93): a Viertel's optional link to a document of any
@@ -110,17 +141,21 @@ export interface Zentrum extends BaseDocument {
 // (Viertel.kind, above); `graph.getOrt` resolves one by id (issue #140).
 export type Ort = Viertel | Zentrum
 
-// An Aufsatz (issue #29) with its Viertel reference checked, its reading
+// An Aufsatz (issue #29) with its Viertel and Werk references checked — at
+// least one of the two is set (ADR-0008) — its length in words and its reading
 // time computed (aufsatz.ts) and its "Inhalt" table of contents extracted
 // from the body's own H2 headings (toc.ts, issue #183) — empty when the body
-// sets none, never written in frontmatter either. `autor`, `jahr` and
-// `originalUrl` (issue #190) are its own optional, free-standing fields;
+// sets none, never written in frontmatter either. `autor`, `jahr`, `stand`
+// and `originalUrl` (issue #190) are its own optional, free-standing fields;
 // `englischeFassungId` is its own optional reference to its English version,
 // another Aufsatz, checked the same way `viertelId` is.
 export interface Aufsatz extends BaseDocument {
-	readonly viertelId: string
+	readonly viertelId?: string
+	readonly werkId?: string
 	readonly autor?: string
 	readonly jahr?: number
+	readonly stand?: string
+	readonly wordCount: number
 	readonly originalUrl?: string
 	readonly englischeFassungId?: string
 	readonly readingTimeMinutes: number
@@ -332,6 +367,58 @@ export interface Station extends BaseDocument {
 	readonly remainingMinutes: number
 }
 
+// A Werk (ADR-0008): a book of the Atelier. `gapCount` is the sum of its
+// published Teile's. Where its texts stand is written at the schema (schemas.ts).
+export interface Werk extends BaseDocument {
+	readonly zaehlung: WerkZaehlung
+	readonly untertitel: string
+	readonly autor: string
+	readonly entstehung: string
+	readonly jahre: string
+	readonly stand: string
+	readonly gapCount: number
+}
+
+// One version of a Werk in the timeline of the Werkgeschichte (werkgeschichte.ts).
+// `anchor` is set on the first Fassung of each Werk only: the Werk's place there.
+export interface Fassung extends Omit<FassungFrontmatter, 'werkId'> {
+	readonly werk: Werk
+	readonly jahr: number
+	readonly anchor?: string
+}
+
+// What is computed from a Teil's text (teil-text.ts): its length in words, the
+// reading time, its H2 and H3 with their anchors, whether a gap is marked before
+// the first of them, and the number of gaps marked in it.
+export interface TeilText {
+	readonly wordCount: number
+	readonly readingTimeMinutes: number
+	readonly outline: readonly OutlineEintrag[]
+	readonly hasOpeningGap: boolean
+	readonly gapCount: number
+}
+
+// A Teil (ADR-0008): one part of a Werk on one page. `werkId` is its folder's
+// ID. `number` is written in the Werk's style ("2", "II") and undefined for a
+// Prolog and an Anhang. `vermerk` is the note under its title on the Werk's page,
+// `stand` the date of its text, as display text.
+export interface Teil extends BaseDocument, TeilText {
+	readonly rolle: TeilRolle
+	readonly zustand: TeilZustand
+	readonly vermerk?: string
+	readonly stand?: string
+	readonly werkId: string
+	readonly number?: string
+}
+
+// A district in the text of a Teil that links to its Viertel (viertel-verweis.ts):
+// the Viertel's way back to it. `ueberschrift` is the heading the link stands under.
+export interface ViertelVerweis {
+	readonly viertelId: string
+	readonly teil: Teil
+	readonly ueberschrift: TocEintrag
+}
+
 // One resolved document type per kind.
 export interface KindMap {
 	readonly seite: Seite
@@ -348,6 +435,8 @@ export interface KindMap {
 	readonly mosaikBaustein: MosaikBaustein
 	readonly ereignis: Ereignis
 	readonly person: Person
+	readonly werk: Werk
+	readonly teil: Teil
 }
 
 // A set of resolved documents, one list per kind. The German graph, each

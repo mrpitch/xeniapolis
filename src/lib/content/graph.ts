@@ -1,6 +1,7 @@
 import path from 'node:path'
 
 import { orderAbschnitte } from './abschnitt'
+import { validateAtelierLinks } from './atelier-links'
 import { resolveAufsaetze } from './aufsatz'
 import type { LoadedBibliothekDocuments } from './bibliothek'
 import {
@@ -10,6 +11,7 @@ import {
 } from './bibliothek'
 import { validateViertelTeaserReferences } from './body'
 import { buildChronikTimeline, validateChronikEintraege } from './chronik'
+import { resolveContentDir } from './content-dir'
 import { flattenSet, lookupSet } from './documents'
 import { orderDossiers, summarizeDossier } from './dossier'
 import { orderDossierEintraege } from './dossier-eintrag'
@@ -23,10 +25,13 @@ import {
 	MOSAIK_BAUSTEIN_ORDER_FIELD,
 	RUNDGANG_ORDER_FIELD,
 	STATION_ORDER_FIELD,
+	TEIL_ORDER_FIELD,
 	VIERTEL_ORDER_FIELD,
+	WERK_ORDER_FIELD,
 } from './errors'
 import { validateFrontPages } from './front-page'
 import { resolveKapitel } from './kapitel'
+import { validateLandingpage } from './landingpage'
 import {
 	listLoaded,
 	loadDocuments,
@@ -39,28 +44,35 @@ import {
 	validateAreaFolders,
 	validateBodyImages,
 } from './loader'
-import type { Area, StrangOrShared } from './locations'
+import type { Area, Strang, StrangOrShared } from './locations'
 import {
 	AREA_IDS,
+	ATELIER_ID,
 	BIBLIOTHEK_DOSSIERS_DIR,
 	BIBLIOTHEK_MOSAIK_DIR,
 	canBeRoot,
 	documentFile,
+	LANDINGPAGE_ID,
 	parentId,
-	ROOT_STRANG,
+	STRAENGE,
 	strangOfId,
+	WERKGESCHICHTE_ID,
 } from './locations'
-import type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
+import type { MenuLink, MenuName } from './menu'
 import { headerMenuName, resolveMenus } from './menu'
 import { resolveMosaikBausteine } from './mosaik-baustein'
 import { buildNavigation, orderSeiten } from './navigation'
-import { resolvePersonen } from './person'
+import { resolvePersonen, validateZurPerson } from './person'
 import { shortTitleOrTitle } from './presentation'
 import { orderRundgaenge, summarizeRundgang } from './rundgang'
-import { stationOrderSchema } from './schemas'
-import { listSitemap, SITEMAP_SEITE_ID } from './sitemap'
+import { stationOrderSchema, teilOrderSchema } from './schemas'
+import type { SitemapGroup } from './sitemap'
+import { groupByStrang, listSitemap, SITEMAP_SEITE_ID } from './sitemap'
 import { orderStationen } from './station'
+import { findUnpublishedStraenge, holdBackSeiten } from './strang'
+import { validateAtelierText, validateNoFussnote, validateTeilMarkup } from './teil-text'
 import { resolveThemen } from './thema'
+import { extractOutline } from './toc'
 import { buildTrail } from './trail'
 import { localizeSet } from './translation'
 import type {
@@ -73,6 +85,7 @@ import type {
 	Dossier,
 	DossierEintrag,
 	Ereignis,
+	Fassung,
 	Kapitel,
 	KindMap,
 	MosaikBaustein,
@@ -85,13 +98,19 @@ import type {
 	Seite,
 	Site,
 	Station,
+	Teil,
 	Thema,
 	ThemenOrt,
 	Viertel,
+	ViertelVerweis,
+	Werk,
 	Zentrum,
 } from './types'
 import { bibliothekUrl, pathUrl } from './urls'
 import { orderViertel, resolveHinweise, resolveZentrum } from './viertel'
+import { listViertelVerweise, validateViertelVerweise } from './viertel-verweis'
+import { resolveWerke } from './werk'
+import { listWerkAnchors, resolveFassungen } from './werkgeschichte'
 
 // Compiles a document's MDX body through Next's MDX pipeline (ADR-0002) — the
 // one place in the module that imports `@/content` dynamically, so pages
@@ -100,7 +119,8 @@ import { orderViertel, resolveHinweise, resolveZentrum } from './viertel'
 // covers every file, German or translated, at the root (issue #25) or in a
 // folder: Turbopack fails the build for a template that matches no file, which
 // one for the root alone does in a tree without a document at `/` (issue #331)
-// and one for translations alone does while none ship.
+// and one for translations alone does while none ship. next.config.ts points
+// the alias at the directory `CONTENT_DIR` names, if it is set.
 async function importBody(id: string, locale?: string) {
 	const name = documentFile(id, locale).replace(/\.mdx$/, '')
 	return (await import(`@/content/${name}.mdx`)).default
@@ -120,12 +140,29 @@ export interface LesenGangart {
 	readonly leitthema: Thema
 }
 
-// What a page's header shows of its Strang (issue #301): the tagline under the
-// site name, the front page the logo links to, and the header Menu.
+// A link to the front page of a Strang, labelled with its tagline.
+export interface StrangLink extends MenuLink {
+	readonly strang: Strang
+}
+
+// A Strang's header Menu under its tagline: its column in the footer.
+export interface StrangMenu {
+	readonly strang: Strang
+	readonly label: string
+	readonly links: readonly MenuLink[]
+}
+
+// What a page's header shows (issue #301): the page's Strang and its tagline,
+// both undefined outside the two Stränge, the page the logo links to, the
+// header Menu, and the Stränge the switcher offers, with the address of the
+// Landingpage as its overview, undefined without a document at `/`.
 export interface StrangHeader {
-	readonly tagline: string
+	readonly strang: Strang | undefined
+	readonly tagline: string | undefined
 	readonly homeUrl: string
 	readonly menu: readonly MenuLink[]
+	readonly straenge: readonly StrangLink[]
+	readonly overviewUrl: string | undefined
 }
 
 export interface ContentGraph {
@@ -175,18 +212,22 @@ export interface ContentGraph {
 	// one at `/`, or the one at the top folder of the Wissensstadt in a tree
 	// without one (issue #331).
 	readonly navigation: NavigationNode
-	// The Sitemap page and sitemap.xml both read this instead of re-deriving
+	// What sitemap.xml and `sitemapGroups` read instead of re-deriving
 	// it: every published document of every type as a tree rooted at the root
 	// Seite, each type nested under its area's Seite (issue #34, #60);
 	// `flattenNavigation` turns it into the depth-first list sitemap.xml needs.
 	// Published only, in or out of development.
 	readonly sitemap: NavigationNode
+	// Every page of `sitemap` once, under its Strang: what the Sitemap page shows.
+	// The shared pages come last. A Strang without published content has no group.
+	readonly sitemapGroups: readonly SitemapGroup[]
 	// The front page of a Strang: the Seite `site.json` configures, or the root
 	// Seite for a Strang without one and for `'shared'`.
 	getFrontPage(strang: StrangOrShared): NavigationLink
 	// The header of the page of a document of any type, from its Strang. A shared
-	// document, an unknown ID and `undefined` (the 404 page) get the header of
-	// the Wissensstadt.
+	// document, an unknown ID and `undefined` (the 404 page) have no Strang:
+	// their header Menu lists the Stränge, and the logo links to the root
+	// Seite.
 	getHeader(documentId: string | undefined): StrangHeader
 	// For a document of any type: its trail from the front page of its Strang (a
 	// shared document's from the root Seite), Seite ancestors and type ancestors
@@ -205,16 +246,13 @@ export interface ContentGraph {
 	getNext(id: string): NavigationLink | undefined
 
 	readonly site: Site
-	// name is the Menu file's basename (footer, header-wissensstadt, …). An
+	// name is the Menu file's basename (footer-legal, header-wissensstadt, …). An
 	// unlisted Menu returns an empty list rather than throwing. An entry's ID may
-	// name a published document of any type. A grouped Menu resolves to labelled
-	// groups of links instead of a flat list (glossary: Menu group).
-	// The names SiteShell and SiteFooter read resolve to a known shape (menu.ts's
-	// FLAT_MENU_NAMES/GROUPED_MENU_NAMES, checked while the graph is built), so
-	// they type as that shape; any other name stays a ResolvedMenu.
-	getMenu(name: FlatMenuName): readonly MenuLink[]
-	getMenu(name: GroupedMenuName): readonly MenuGroupLink[]
-	getMenu(name: string): ResolvedMenu
+	// name a published document of any type.
+	getMenu(name: MenuName): readonly MenuLink[]
+	// The header Menu of each Strang in `getHeader`'s `straenge`; a link to its
+	// front page for a Strang without one.
+	readonly strangMenus: readonly StrangMenu[]
 
 	// The Viertel (glossary), ordered and numbered by wissensstadt/stadt/meta.json.
 	readonly viertel: readonly Viertel[]
@@ -227,12 +265,15 @@ export interface ContentGraph {
 	// site comparing the id against `zentrum?.id` by hand (issue #140).
 	// Undefined for an id naming neither.
 	getOrt(id: string): Ort | undefined
-	// Every Aufsatz (glossary), each resolved to its Viertel (issue #29).
+	// Every Aufsatz (glossary), each with its Viertel and Werk references checked.
 	readonly aufsaetze: readonly Aufsatz[]
 	getAufsatz(id: string, locale?: string): Aufsatz | undefined
 	// A Viertel's related Aufsätze ("Mehr aus dem Viertel") — derived from
 	// each Aufsatz's Viertel reference, never listed by hand.
 	getAufsaetzeByViertel(viertelId: string): readonly Aufsatz[]
+	// A Werk's related texts ("Begleittexte", ADR-0008), derived the same way
+	// from each Aufsatz's Werk reference.
+	getAufsaetzeByWerk(werkId: string): readonly Aufsatz[]
 	// Every Dossier (glossary, issue #190), each with its Ereignis references
 	// checked and its Umfang line computed.
 	readonly dossiers: readonly Dossier[]
@@ -342,6 +383,25 @@ export interface ContentGraph {
 	readonly personen: readonly Person[]
 	getPerson(id: string, locale?: string): Person | undefined
 
+	// Every Werk (ADR-0008), in the order of atelier-fuer-innovationen/meta.json.
+	readonly werke: readonly Werk[]
+	getWerk(id: string, locale?: string): Werk | undefined
+	// Every Teil, Werk by Werk, and one Werk's own, both in the order of the
+	// Werk's meta.json.
+	readonly teile: readonly Teil[]
+	getTeileByWerk(werkId: string): readonly Teil[]
+	getTeil(id: string, locale?: string): Teil | undefined
+	// The districts in the text of the Teile that link to a Viertel (issue #323),
+	// in the order of `teile` — derived from each `<ViertelVerweis id>` in their
+	// bodies, never listed by hand on the Viertel. Of the German text only.
+	getVerweiseByViertel(viertelId: string): readonly ViertelVerweis[]
+	// The timeline of the Werkgeschichte (issue #321), by date, and one Werk's own
+	// part of it. Empty without a published Werkgeschichte.
+	readonly fassungen: readonly Fassung[]
+	getFassungenByWerk(werkId: string): readonly Fassung[]
+	// The Werk's place in the Werkgeschichte, undefined for a Werk it doesn't name.
+	getWerkgeschichteUrl(werkId: string, locale?: string): string | undefined
+
 	// Every relative image a published document's body references (translations
 	// included), resolved to its path under the content directory (body.ts) —
 	// content-images.mts copies each one into public/content/ before next
@@ -391,7 +451,9 @@ export function buildContentGraph(
 	}
 
 	validateAreaFolders(contentDir)
-	const loaded = loadDocuments(contentDir)
+	const loadedDocuments = loadDocuments(contentDir)
+	const unpublishedStraenge = findUnpublishedStraenge(loadedDocuments)
+	const loaded = holdBackSeiten(loadedDocuments, unpublishedStraenge)
 
 	const allSeiten: Seite[] = loaded.seite.map(({ file, ...document }) => {
 		// The Sitemap Seite's own Seitenkopf (issue #136, SitemapHub) reads
@@ -418,7 +480,7 @@ export function buildContentGraph(
 		isVisible,
 	)
 	const zentrum = resolveZentrum(loaded.zentrum, isVisible)
-	const aufsaetze = resolveAufsaetze(loaded.aufsatz, loaded.viertel, isVisible)
+	const aufsaetze = resolveAufsaetze(loaded.aufsatz, loaded.viertel, loaded.werk, isVisible)
 
 	const kapitel = resolveKapitel(loaded.kapitel, loaded.viertel, viertel, isVisible)
 	const kapitelById = new Map(kapitel.map((item) => [item.id, item]))
@@ -456,6 +518,24 @@ export function buildContentGraph(
 	// together for a collision once every one of them has its own URL.
 	const ereignisse = resolveEreignisse(loaded.ereignis, loaded.thema, isVisible)
 	const personen = resolvePersonen(loaded.person, isVisible)
+	validateZurPerson(loaded.seite, loaded.person, isVisible)
+
+	// The order of the Werke is required as soon as there is one. Without a Werk
+	// the file may be missing, but what it lists still has to exist.
+	const { werke, teileByWerk } = resolveWerke(
+		(loaded.werk.length > 0 ? loadOrder : loadOptionalOrder)(
+			contentDir,
+			ATELIER_ID,
+			WERK_ORDER_FIELD,
+		),
+		loaded.werk,
+		loaded.teil,
+		(werkId) => loadOrder(contentDir, werkId, TEIL_ORDER_FIELD, teilOrderSchema),
+		isVisible,
+	)
+	const teile = werke.flatMap((werk) => teileByWerk.get(werk.id) ?? [])
+	const fassungen = resolveFassungen(loaded.seite, loaded.werk, werke, isVisible)
+
 	// Dossier and Dossier-Eintrag (issue #230): the same two-step split
 	// Rundgang/Station make below — a Dossier's own Dossier-Einträge need its
 	// shell (id, draft, and, once visible, url) resolved first, since a
@@ -605,6 +685,8 @@ export function buildContentGraph(
 		mosaikBaustein: mosaikBausteine,
 		ereignis: ereignisse,
 		person: personen,
+		werk: werke,
+		teil: teile,
 	}
 	const everyLoaded = listLoaded(loaded)
 	const kindById = new Map<string, ContentKind>(
@@ -667,16 +749,47 @@ export function buildContentGraph(
 	const menus = resolveMenus(loadMenus(contentDir), {
 		known: new Set(kindById.keys()),
 		visible: new Map(entries.map((entry) => [entry.document.id, entry])),
+		unpublishedStraenge: development ? new Set() : unpublishedStraenge,
 	})
 
 	// Every body of every document, Draft included, is checked for
-	// content-referencing components and relative images (issue #35) — after
+	// content-referencing components, links into the Atelier (issue #312) and
+	// relative images (issue #35) — after
 	// every type above is loaded, since a Viertel teaser can appear in any of
 	// their bodies, not just a Seite's. A translation's body is checked like
 	// the German one; only a published document's images are exposed.
 	const bodyImages = new Set<string>()
+	const werkAnchors = listWerkAnchors(loaded.seite.find(({ id }) => id === WERKGESCHICHTE_ID))
+	function anchorsOf(id: string, file: string, body: string): readonly string[] {
+		if (id === WERKGESCHICHTE_ID) return werkAnchors
+		if (kindById.get(id) !== 'teil') return []
+		return extractOutline(file, body).map((heading) => heading.id)
+	}
+	const atelierLinkTargets = new Map(
+		everyLoaded
+			.filter(({ id }) => strangOfId(id) === ATELIER_ID)
+			.map(({ id, file, body, draft }) => [id, { id, draft, anchors: anchorsOf(id, file, body) }]),
+	)
+	// A text about a Werk is read like one of its own (issue #339).
+	const werkTextIds = new Set(loaded.aufsatz.filter(({ werkId }) => werkId).map(({ id }) => id))
 	function checkBody(id: string, file: string, body: string, draft: boolean) {
+		// The pages that list footnotes at their end take the same markup.
+		const kind = kindById.get(id)
+		if (kind === 'teil' || kind === 'aufsatz') validateTeilMarkup(file, body)
+		else validateNoFussnote(file, body)
+		if (strangOfId(id) === ATELIER_ID || werkTextIds.has(id)) validateAtelierText(file, body)
+		validateAtelierLinks(
+			{ id, file, draft, body, anchors: anchorsOf(id, file, body) },
+			atelierLinkTargets,
+			isVisible,
+		)
 		validateViertelTeaserReferences({ file, draft }, body, loaded.viertel, isVisible)
+		validateViertelVerweise(
+			{ file, draft, isTeil: kindById.get(id) === 'teil' },
+			body,
+			loaded.viertel,
+			isVisible,
+		)
 		const images = validateBodyImages(contentDir, id, file, body)
 		if (isVisible({ draft })) images.forEach((image) => bodyImages.add(image))
 	}
@@ -687,6 +800,8 @@ export function buildContentGraph(
 			if (translation) checkBody(document.id, translation.file, translation.body, document.draft)
 		}
 	}
+
+	const viertelVerweise = listViertelVerweise(teile)
 
 	// After every document is validated, so a problem in one is reported before
 	// a missing root Seite.
@@ -719,7 +834,51 @@ export function buildContentGraph(
 		return documents.filter((document) => !document.draft)
 	}
 
-	const getMenu = ((name: string) => menus.get(name) ?? []) as ContentGraph['getMenu']
+	// The Stränge a reader can go to: those with published content, and in
+	// development also one of Drafts, once it has a front page to link to.
+	const straenge = STRAENGE.filter(
+		(strang) =>
+			!unpublishedStraenge.has(strang) ||
+			(development && site.straenge[strang].frontPageId !== undefined),
+	).map((strang) => ({
+		strang,
+		url: navigation.getFrontPage(strang).url,
+		label: site.straenge[strang].tagline,
+	}))
+
+	const landingpage = find('seite', LANDINGPAGE_ID)
+	validateLandingpage(landingpage, straenge)
+
+	const sitemap = listSitemap({
+		tree: publishedNavigation.tree,
+		zentrum: zentrum?.draft ? undefined : zentrum,
+		viertel: published(viertel),
+		aufsaetze: published(aufsaetze),
+		dossiers: published(dossiers),
+		dossierEintraege: published(dossierEintraege),
+		mosaikBausteine: published(mosaikBausteine),
+		kapitel: published(kapitel),
+		abschnitte: published(abschnitte),
+		themen: published(themen),
+		rundgaenge: published(rundgaenge),
+		stationen: published(stationen),
+		ereignisse: published(ereignisse),
+		personen: published(personen),
+		werke: published(werke),
+		teile: published(teile),
+	})
+	function getMenu(name: MenuName) {
+		return menus.get(name) ?? []
+	}
+	const strangMenus = straenge.map(({ strang, label }) => {
+		const menu = getMenu(headerMenuName(strang))
+		const frontPage = navigation.getFrontPage(strang)
+		return {
+			strang,
+			label,
+			links: menu.length > 0 ? menu : [{ url: frontPage.url, label: frontPage.title }],
+		}
+	})
 
 	return {
 		locales,
@@ -734,30 +893,19 @@ export function buildContentGraph(
 		resolveUrl: (url) => urlIndex.get(url),
 		getLocalizedDocuments: (locale) => localized.get(locale)?.documents ?? [],
 		navigation: navigation.tree,
-		sitemap: listSitemap({
-			tree: publishedNavigation.tree,
-			zentrum: zentrum?.draft ? undefined : zentrum,
-			viertel: published(viertel),
-			aufsaetze: published(aufsaetze),
-			dossiers: published(dossiers),
-			dossierEintraege: published(dossierEintraege),
-			mosaikBausteine: published(mosaikBausteine),
-			kapitel: published(kapitel),
-			abschnitte: published(abschnitte),
-			themen: published(themen),
-			rundgaenge: published(rundgaenge),
-			stationen: published(stationen),
-			ereignisse: published(ereignisse),
-			personen: published(personen),
-		}),
+		sitemap,
+		sitemapGroups: groupByStrang(sitemap),
 		getFrontPage: navigation.getFrontPage,
 		getHeader(documentId) {
 			const ownStrang = documentId === undefined ? undefined : strangById.get(documentId)
-			const strang = ownStrang === undefined || ownStrang === 'shared' ? ROOT_STRANG : ownStrang
+			const strang = ownStrang === 'shared' ? undefined : ownStrang
 			return {
-				tagline: site.straenge[strang].tagline,
-				homeUrl: navigation.getFrontPage(strang).url,
-				menu: getMenu(headerMenuName(strang)),
+				strang,
+				tagline: strang && site.straenge[strang].tagline,
+				homeUrl: navigation.getFrontPage(strang ?? 'shared').url,
+				menu: strang ? getMenu(headerMenuName(strang)) : straenge,
+				straenge,
+				overviewUrl: landingpage?.url,
 			}
 		},
 		getBreadcrumbs: trail.getBreadcrumbs,
@@ -765,6 +913,7 @@ export function buildContentGraph(
 		getNext: trail.getNext,
 		site,
 		getMenu,
+		strangMenus,
 		viertel: set.viertel,
 		getViertel: (id, locale) => find('viertel', id, locale),
 		zentrum,
@@ -773,6 +922,7 @@ export function buildContentGraph(
 		getAufsatz: (id, locale) => find('aufsatz', id, locale),
 		getAufsaetzeByViertel: (viertelId) =>
 			aufsaetze.filter((aufsatz) => aufsatz.viertelId === viertelId),
+		getAufsaetzeByWerk: (werkId) => aufsaetze.filter((aufsatz) => aufsatz.werkId === werkId),
 		dossiers,
 		getDossier: (id, locale) => find('dossier', id, locale),
 		getDossierByEreignis: (ereignisId) =>
@@ -824,6 +974,20 @@ export function buildContentGraph(
 		chronikTimeline,
 		personen,
 		getPerson: (id, locale) => find('person', id, locale),
+		werke,
+		getWerk: (id, locale) => find('werk', id, locale),
+		teile,
+		getTeileByWerk: (werkId) => teileByWerk.get(werkId) ?? [],
+		getTeil: (id, locale) => find('teil', id, locale),
+		getVerweiseByViertel: (viertelId) =>
+			viertelVerweise.filter((verweis) => verweis.viertelId === viertelId),
+		fassungen,
+		getFassungenByWerk: (werkId) => fassungen.filter(({ werk }) => werk.id === werkId),
+		getWerkgeschichteUrl: (werkId, locale) => {
+			const anchor = fassungen.find(({ werk }) => werk.id === werkId)?.anchor
+			const seite = find('seite', WERKGESCHICHTE_ID, locale)
+			return anchor && seite && `${seite.url}#${anchor}`
+		},
 		bodyImages: [...bodyImages],
 	}
 }
@@ -835,7 +999,8 @@ const CONFIGURED_LOCALES: readonly string[] = []
 
 let memoized: ContentGraph | undefined
 
-// The content graph of the real `src/content`, for routes and components
+// The content graph of the build's content directory, `src/content` unless
+// `CONTENT_DIR` names another (content-dir.ts), for routes and components
 // (the one place they build it, instead of each passing a path): `development`
 // follows `next dev` (see ContentGraphOptions), the locales are the
 // configured ones. A production build or `next build` memoizes it, since
@@ -843,13 +1008,15 @@ let memoized: ContentGraph | undefined
 // call so an edited file shows up on the next request.
 export function contentGraph(): ContentGraph {
 	const development = process.env.NODE_ENV === 'development'
-	if (development) return buildRealGraph(development)
-	memoized ??= buildRealGraph(development)
+	if (development) return buildSiteGraph(development)
+	memoized ??= buildSiteGraph(development)
 	return memoized
 }
 
-function buildRealGraph(development: boolean): ContentGraph {
-	return buildContentGraph(path.join(process.cwd(), 'src/content'), {
+function buildSiteGraph(development: boolean): ContentGraph {
+	const repoRoot = process.cwd()
+	const contentDir = path.join(/* turbopackIgnore: true */ repoRoot, resolveContentDir(repoRoot))
+	return buildContentGraph(contentDir, {
 		development,
 		locales: CONFIGURED_LOCALES,
 	})

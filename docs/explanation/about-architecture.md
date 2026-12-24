@@ -15,11 +15,11 @@ The site is a Next.js static export with no CMS and no server. Content is MDX in
 
 ## Two Stränge, one build
 
-Xeniapolis is the umbrella over two Stränge ([ADR-0007](../adr/adr-0007-two-straenge-under-one-brand.md)). Städte des Wissens lives in `src/content/wissensstadt/` and is read at `/wissensstadt`. Atelier für Innovationen gets `src/content/atelier-fuer-innovationen/` and `/atelier-fuer-innovationen`; its first pages come with issue #297. Every other document is shared, such as the Impressum at `/impressum`.
+Xeniapolis is the umbrella over two Stränge ([ADR-0007](../adr/adr-0007-two-straenge-under-one-brand.md)). Städte des Wissens lives in `src/content/wissensstadt/` and is read at `/wissensstadt`. Atelier für Innovationen lives in `src/content/atelier-fuer-innovationen/` and is read at `/atelier-fuer-innovationen`. Every other document is shared, such as the Impressum at `/impressum`.
 
 The top folder is the only thing that says which Strang a document belongs to, so the answer can't contradict the address. Pages ask the content graph for it and get the tagline, the logo's link and the header Menu that go with it. Everything else exists once: one repository, one export, one design system and one search index over both Stränge.
 
-The address `/` belongs to neither Strang. It is kept for the Landingpage, also part of issue #297, and until then the host redirects it to `/wissensstadt`. The host also redirects the addresses from before the move, such as `/stadt/zentrum`, to the same path below `/wissensstadt`. That happens in a CloudFront Function, because a static export can't redirect by itself.
+The address `/` belongs to neither Strang. It is the Landingpage, the document `src/content/index.mdx`, which leads to each Strang with published content. The host redirects the addresses from before the move, such as `/stadt/zentrum`, to the same path below `/wissensstadt`. That happens in a CloudFront Function, because a static export can't redirect by itself.
 
 ## From MDX to static HTML
 

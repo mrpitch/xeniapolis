@@ -4,16 +4,17 @@ import type * as React from 'react'
 
 import { BreadcrumbTrail } from '@/components/navigation/breadcrumb-trail'
 import { PlaceBar } from '@/components/navigation/place-bar'
+import { ReadingPlaceLink } from '@/components/navigation/reading-place-link'
 import { buttonVariants } from '@/components/ui/button'
 import type { MenuLink, NavigationLink } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 
 interface OrtsleisteProps extends React.ComponentProps<'div'> {
-	// The breadcrumb trail (graph.getBreadcrumbs), front page included — it
-	// never shows here (issue #82, Figma): every Ortsleiste screen draws
-	// it starting at the area's own hub Seite (Stadtplan, Rundgänge, Themen).
+	// The breadcrumb trail (graph.getBreadcrumbs), front page included. The
+	// front page shows only with `showFrontPage` (BreadcrumbTrail).
 	breadcrumbs: readonly NavigationLink[]
+	showFrontPage?: boolean
 	previous?: NavigationLink
 	next?: NavigationLink
 	// The other footer-legal pages (graph.getMenu('footer-legal'), minus the
@@ -40,9 +41,16 @@ function NeighbourLink({
 	direction: 'previous' | 'next'
 }) {
 	return (
-		<Link href={link.url} className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+		// The label is a whole title, which has to wrap on a phone.
+		<ReadingPlaceLink
+			href={link.url}
+			className={cn(
+				buttonVariants({ variant: 'ghost', size: 'sm' }),
+				'h-auto min-h-7 min-w-0 shrink py-1 whitespace-normal',
+			)}
+		>
 			{t(`ortsleiste.${direction}`, { label: neighbourLabel(link) })}
-		</Link>
+		</ReadingPlaceLink>
 	)
 }
 
@@ -69,6 +77,7 @@ function ActionLink({ action }: { action: MenuLink }) {
 // neighbour pair with the other footer-legal pages for a legal page.
 function Ortsleiste({
 	breadcrumbs,
+	showFrontPage,
 	previous,
 	next,
 	actions,
@@ -82,7 +91,7 @@ function Ortsleiste({
 			className={cn('xl:justify-between', className)}
 			{...props}
 		>
-			<BreadcrumbTrail breadcrumbs={breadcrumbs} />
+			<BreadcrumbTrail breadcrumbs={breadcrumbs} showFrontPage={showFrontPage} />
 			{actions !== undefined
 				? actions.length > 0 && (
 						<div data-pagefind-ignore="" className="flex flex-wrap items-center gap-6">
@@ -92,7 +101,7 @@ function Ortsleiste({
 						</div>
 					)
 				: (previous !== undefined || next !== undefined) && (
-						<div data-pagefind-ignore="" className="flex items-center gap-2">
+						<div data-pagefind-ignore="" className="flex flex-wrap items-center gap-2">
 							{previous && <NeighbourLink link={previous} direction="previous" />}
 							{next && <NeighbourLink link={next} direction="next" />}
 						</div>

@@ -55,7 +55,7 @@ function RundgangLeiste({
 			{...props}
 		>
 			<div className="flex shrink-0 items-center gap-4">
-				<Wortmarke name={graph.site.name} homeUrl={homeUrl} className="shrink-0" />
+				<Wortmarke name={graph.site.name} homeUrl={homeUrl} size="leiste" className="shrink-0" />
 				<Separator orientation="vertical" role="presentation" className="h-8" />
 				<div className="flex flex-col gap-0.5">
 					<MonoLabel>{t('rundgangLeiste.eyebrow')}</MonoLabel>

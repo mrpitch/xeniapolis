@@ -17,7 +17,10 @@ function hit(id: string): SearchHit {
 		url: `/${id}`,
 		title: `Titel ${id}`,
 		type: 'Seite',
+		strang: undefined,
 		place: undefined,
+		werk: undefined,
+		teil: undefined,
 		excerpt: '',
 		subResults: [],
 	}
@@ -62,6 +65,10 @@ describe('SearchResults', () => {
 		const html = render({ phase: 'results', hits: [hit('a')], total: 1, hasMore: false })
 
 		expect(html).toContain('tabindex="-1"')
+	})
+
+	it('names the spelling of 1996 when nothing is found', () => {
+		expect(render({ phase: 'empty' })).toContain('in der Schreibweise von 1996')
 	})
 
 	it('offers example queries in the hint phase', () => {

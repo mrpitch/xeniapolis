@@ -1,6 +1,10 @@
 import createMDX from '@next/mdx'
 import type { NextConfig } from 'next'
 
+import { REAL_CONTENT_DIR, resolveContentDir } from './src/lib/content/content-dir'
+
+const contentDir = resolveContentDir(import.meta.dirname)
+
 const nextConfig: NextConfig = {
 	output: 'export',
 	// Next's random build ID is embedded in every page, so each build would change every
@@ -16,6 +20,11 @@ const nextConfig: NextConfig = {
 				as: '*.css',
 			},
 		},
+		// The MDX bodies come from the same directory as the content graph (content-dir.ts).
+		// Without the switch there is no alias here: tsconfig.json's `@/*` path resolves them.
+		...(contentDir !== REAL_CONTENT_DIR && {
+			resolveAlias: { '@/content/*': `./${contentDir}/*` },
+		}),
 	},
 }
 

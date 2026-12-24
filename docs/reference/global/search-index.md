@@ -4,13 +4,13 @@ title: Search index
 description: How pnpm build produces the German Pagefind index in out/, what it leaves out and why, the search:check and search:budget backstops, and how to try search on a served build because next dev has none.
 tags: [search, pagefind, static-export, build]
 status: stable
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-24
 authoritative: true
 ---
 
 # Search index
 
-`pnpm build` ends with a German [Pagefind](https://pagefind.app) index in `out/pagefind/`. The decision is [ADR-0006](../../adr/adr-0006-search-with-pagefind-and-own-ui.md). The search UI that queries the index is a separate piece of work; the query-rewrite layer it uses to work around Pagefind's literal matching is documented in [Search query-rewrite vocabulary](search-vocabulary.md).
+`pnpm build` ends with a German [Pagefind](https://pagefind.app) index in `out/pagefind/`. The decision is [ADR-0006](../../adr/adr-0006-search-with-pagefind-and-own-ui.md). The Suche dialog and the search field of the Leseseite query it; the query-rewrite layer they use to work around Pagefind's literal matching is documented in [Search query-rewrite vocabulary](search-vocabulary.md).
 
 ## Build steps
 
@@ -34,17 +34,44 @@ Pagefind is a pinned dev dependency (exact version in `package.json`). `search:i
 
 ## What stays out
 
-| Content                                                                                                                   | How it stays out                                                                                      |
-| ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Header, footer, every `nav`                                                                                               | `exclude_selectors` in `pagefind.yml`.                                                                |
-| Previous/next links (`PreviousNext`, the Ortsleiste neighbours and actions, the Gangart-Karte row, "Weiter im Stadtplan") | `data-pagefind-ignore` on the block.                                                                  |
-| Related lists ("Mehr aus dem Viertel", "Weiterführend")                                                                   | `data-pagefind-ignore` on the block.                                                                  |
-| `404.html` and `_not-found.html`                                                                                          | `data-pagefind-ignore` on `<main>` in `src/app/not-found.tsx`. Pagefind then drops the page entirely. |
-| `/sitemap`                                                                                                                | `data-pagefind-ignore` on the root of `SitemapHub`.                                                   |
+| Content                                                                                                                   | How it stays out                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Header, footer, every `nav`                                                                                               | `exclude_selectors` in `pagefind.yml`.                                                                                               |
+| Previous/next links (`PreviousNext`, the Ortsleiste neighbours and actions, the Gangart-Karte row, "Weiter im Stadtplan") | `data-pagefind-ignore` on the block.                                                                                                 |
+| Related lists ("Mehr aus dem Viertel", "Weiterführend", "Begleittexte")                                                   | `data-pagefind-ignore` on the block.                                                                                                 |
+| The table of contents of a Werk (`WerkDetail`)                                                                            | `data-pagefind-ignore` on the block.                                                                                                 |
+| The list of Werke and the note "Weitere Texte" on the Einstieg (`EinstiegDetail`)                                         | `data-pagefind-ignore` on each block: the Werke are found by their own pages.                                                        |
+| The note on the state of a Teil's manuscript (`ZustandVermerk`)                                                           | `data-pagefind-ignore` on the note.                                                                                                  |
+| The links to the Werkgeschichte on a Teil (`StandVermerk`) and in the head and at the end of a Werk (`WerkDetail`)        | `data-pagefind-ignore` on the link, at the end of a Werk on the section.                                                             |
+| The link from a district in a Teil to its Viertel (`ViertelVerweis`)                                                      | `data-pagefind-ignore` on the link.                                                                                                  |
+| The "Vergrößern" button of an Abbildung (`Vollbild`)                                                                      | `data-pagefind-ignore` on the button.                                                                                                |
+| The "Zurück zum Text" links of the footnotes (`FussnoteZurueck`)                                                          | `data-pagefind-ignore` on the link.                                                                                                  |
+| The number of a footnote in the text (`Fussnote`)                                                                         | `data-pagefind-ignore` on its `<sup>`, and CSS writes the digit (`FussnoteZiffer`): Pagefind would add it to the title of a heading. |
+| `404.html` and `_not-found.html`                                                                                          | `data-pagefind-ignore` on `<main>` in `src/app/not-found.tsx`. Pagefind then drops the page entirely.                                |
+| The Stand line of a Werk and a Teil (date and length), and the label of an author's overview                              | `data-pagefind-ignore`: an excerpt would start with them (issue #337).                                                               |
+| `/sitemap`                                                                                                                | `data-pagefind-ignore` on the root of `SitemapHub`.                                                                                  |
 
 Hub list pages, Kapitel pages and the legal pages carry no marker and stay in. Pagefind's `glob` option cannot exclude files, which is why the exclusions are markers in the markup.
 
 A new block that repeats links or titles from other pages (a related list, a neighbour row) gets `data-pagefind-ignore=""` too, or it fills the results with duplicates.
+
+## What a result knows about its page
+
+| Key      | Kind     | Value                                                             | Set by                           |
+| -------- | -------- | ----------------------------------------------------------------- | -------------------------------- |
+| `strang` | filter   | the Strang's tagline; none on a shared page                       | `pagefindOrigin`                 |
+| `werk`   | filter   | the title of the Werk, on its own page and on its Teile           | `pagefindOrigin`                 |
+| `teil`   | metadata | "Teil II", "Prolog" or "Anhang"; none for the only Teil of a Werk | `pagefindOrigin`                 |
+| `type`   | metadata | the content type, shown as the Badge                              | `data-pagefind-meta` on `<main>` |
+| `place`  | metadata | the title of the Viertel                                          | `pagefindMeta` on `<main>`       |
+
+`pagefindOrigin` (`src/components/search/pagefind-origin.ts`) returns the attributes. `SiteShell` puts them around every page and `StationDetail` on its own root, because a Station page has no `SiteShell`. A new route needs nothing as long as it renders one of the two.
+
+Pagefind cuts an inline value such as `werk:Titel` at a comma when another key follows, so each value has its own attribute, and `data-pagefind-filter` names it: `werk[data-search-werk]`.
+
+`search(query)` sets no filter, so it covers both Stränge; the Suche dialog calls it this way. `search(query, { werk })` finds only pages of one Werk, by its German title. The field in the tree of the Leseseite uses it (issue #325). A hit's `url` is the chapter with the highest sum of Pagefind's match scores, or the page when the title or the text before the first heading scores highest. Its excerpt comes from the same place.
+
+Pagefind separates the cells of a table row at `<td>` but not at `<th>`. `Matrix` ends its header cells with a space, or the index would hold the header row as one word.
 
 ## The build check
 
@@ -52,7 +79,8 @@ A new block that repeats links or titles from other pages (a related list, a nei
 
 - `404`, the not-found page or the sitemap is in the index;
 - a built page is missing from the index;
-- a page's header, footer or nav text (two words or more) appears in its indexed content;
+- a page of a Strang has no `strang` filter;
+- a page's header, footer or nav text (two words or more) appears in its indexed content more often than in the page's own text, which may repeat a title from the breadcrumb or a Menu;
 - the index holds a URL that is not a built page.
 
 `scripts/search-check.test.ts` covers each failure on small fixtures in `scripts/__fixtures__/search-check/`.
@@ -63,8 +91,8 @@ A new block that repeats links or titles from other pages (a related list, a nei
 
 The limit, `DEFAULT_LIMIT_BYTES` in `scripts/search-budget-check.mts`, is fixed from a real measurement, not recomputed per build:
 
-- Measured 2026-12-20 on the full site build (276 pages): 1,706,318 bytes total, 16 index chunks.
-- The limit is 7 MiB (7,340,032 bytes), about 4.3x that measurement. ADR-0006 already uses 4x corpus growth to size other engines in its "Considered Options", so the budget reuses that headroom here.
+- Measured 2026-12-24 with all four Werke and the related texts in (312 pages, issue #330): 3,509,535 bytes total, 39 index chunks. Before the Werke it was 1,706,318 bytes (2026-12-20).
+- The limit stays at 7 MiB (7,340,032 bytes), about 2.1x that measurement. The 4x headroom it was first set with was for the corpus to grow, and the Werke were that growth. What is left fails the build once the index passes 2.1x, more than a second body of text as large as all of today's would add.
 
 Raising the limit is a deliberate change: measure the new built index (`du -sh out/pagefind` or sum `out/pagefind/**` with `find -printf '%s\n'`), update this section with the new measurement and date, and move `DEFAULT_LIMIT_BYTES` with the same reasoning.
 
@@ -79,6 +107,6 @@ pnpm build
 pnpm serve:out
 ```
 
-`serve:out` serves `out/` on port 3000 the way the host does, including the temporary redirect from `/` to `/wissensstadt`, with `/pagefind/pagefind.js` available to the page. The e2e suite works the same way.
+`serve:out` serves `out/` on port 3000 the way the host does, without its redirects from old addresses, with `/pagefind/pagefind.js` available to the page. The e2e suite works the same way.
 
 To rebuild only the index after a build, run `pnpm search:index`.

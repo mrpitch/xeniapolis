@@ -16,13 +16,14 @@ src/
 ├── app/                 routes: layouts, pages, metadata, generateStaticParams
 ├── components/
 │   ├── ui/              shadcn primitives and the registries keyed by name or ID (icons.tsx, illustration.tsx)
-│   │   └── illustrations/  one generated drawing module per illustration ID, plus IllustrationFrame
+│   │   └── illustrations/  one generated module per drawing, plus IllustrationFrame
 │   ├── pro-blocks/      shadcndesign Pro Blocks, one folder per block category
 │   ├── utils/           providers without markup of their own (theme-provider.tsx)
 │   └── <feature>/       project components by feature: layout/, viertel/, rundgang/ …
 ├── content/             MDX content (ADR-0002), one top folder per Strang (ADR-0007)
+│   ├── index.mdx                   the Landingpage at /
 │   ├── wissensstadt/               Städte des Wissens
-│   ├── atelier-fuer-innovationen/  Atelier für Innovationen, from issue #297 on
+│   ├── atelier-fuer-innovationen/  Atelier für Innovationen: the Einstieg and one folder per released Werk
 │   ├── <seite>/                    shared Seiten: impressum/, datenschutz/, sitemap/
 │   └── menus/, site.json           Menus and site data
 └── lib/
@@ -39,11 +40,21 @@ A document's top folder under `src/content/` decides its Strang and the start of
 | Folder in `src/content/`     | Strang                   | Address                      | Routes in `src/app/`                                                                            |
 | ---------------------------- | ------------------------ | ---------------------------- | ----------------------------------------------------------------------------------------------- |
 | `wissensstadt/`              | Städte des Wissens       | `/wissensstadt`              | `(site)/wissensstadt/`, the Station pages in `wissensstadt/`, and `[[...slug]]/` for the Seiten |
-| `atelier-fuer-innovationen/` | Atelier für Innovationen | `/atelier-fuer-innovationen` | `[[...slug]]/`; dedicated routes, when issue #297 needs them, go outside `(site)/`              |
+| `atelier-fuer-innovationen/` | Atelier für Innovationen | `/atelier-fuer-innovationen` | `[[...slug]]/` for every type: the export fails for a dedicated route without a page            |
+| none, `index.mdx` itself     | shared                   | `/`                          | `[[...slug]]/`                                                                                  |
 | any other folder             | shared                   | `/<folder>`                  | `[[...slug]]/`                                                                                  |
 
 - `src/app/(site)/layout.tsx` gives every route in the group the header of the Wissensstadt, so only routes of that Strang go there. A Station page has the Rundgang-Leiste instead of the header and sits outside the group.
 - The areas of the Wissensstadt (`stadt/`, `leitthema/`, `themen/`, `rundgaenge/`, `bibliothek/`, `chronik/`, `mitwirkende/`) sit inside `wissensstadt/`. The build rejects them at the top of `src/content/`. What goes in each: [Content layer](../content/content-layer.md#content-types).
+
+## Content directories outside src
+
+| Path                        | Contents                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------- |
+| `e2e/__fixtures__/content/` | A small Wissensstadt and four Werke with invented text, built by `pnpm build:fixture` |
+| `content-local/`            | Unreleased texts for a local build, gitignored                                        |
+
+A build reads them through `CONTENT_DIR`: [Content layer](../content/content-layer.md#building-another-content-directory).
 
 ## cdk/
 
@@ -65,13 +76,13 @@ A document's top folder under `src/content/` decides its Strang and the start of
 
 ## src/components
 
-| Folder              | Contents                                                                                                                                | Written by                                                                       |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `ui/`               | shadcn primitives, `icons.tsx`, `illustration.tsx`, and the project's own presentational primitives (`GangartKarte`, `ViertelKachel`)   | `shadcn add`, then adapted; the project's own primitives by hand                 |
-| `ui/illustrations/` | One generated module per illustration ID plus its test, `illustration-frame.tsx`, the shared test helper `expect-token-coloured-svg.ts` | `pnpm illustration:export`; by hand only `illustration-frame.tsx` and the helper |
-| `pro-blocks/`       | Pro Blocks (`shadcn.proBlocksDir` in `agents.yaml`)                                                                                     | `shadcn add @shadcndesign/<block>`, then adapted the same way                    |
-| `utils/`            | Client providers and wrappers                                                                                                           | the project                                                                      |
-| `<feature>/`        | Project components, named after the glossary term they show                                                                             | the project                                                                      |
+| Folder              | Contents                                                                                                                              | Written by                                                                       |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `ui/`               | shadcn primitives, `icons.tsx`, `illustration.tsx`, and the project's own presentational primitives (`GangartKarte`, `ViertelKachel`) | `shadcn add`, then adapted; the project's own primitives by hand                 |
+| `ui/illustrations/` | One generated module per drawing plus its test, `illustration-frame.tsx`, the shared test helper `expect-token-coloured-svg.ts`       | `pnpm illustration:export`; by hand only `illustration-frame.tsx` and the helper |
+| `pro-blocks/`       | Pro Blocks (`shadcn.proBlocksDir` in `agents.yaml`)                                                                                   | `shadcn add @shadcndesign/<block>`, then adapted the same way                    |
+| `utils/`            | Client providers and wrappers                                                                                                         | the project                                                                      |
+| `<feature>/`        | Project components, named after the glossary term they show                                                                           | the project                                                                      |
 
 Feature folders use the domain language of [the glossary](../glossary.md): `viertel/`, `rundgang/`, `thema/`, `layout/` for header, footer and Menus, plus the page-level layout components (`PageSection`, `SectionTitle`) every other feature composes its own sections from — not `ui/`, since `SectionTitle` builds on a Pro Block (`Tagline`), and `ui-layer-imports` keeps a shadcn primitive from depending on one.
 
@@ -94,11 +105,15 @@ A concern gets a domain folder once it needs at least two of these:
 | `utils/`          | Pure functions                                                                       |
 | `hooks/`          | React hooks (`aliases.hooks` in `components.json` points here)                       |
 
-| Domain folder | What it owns                                                                                   |
-| ------------- | ---------------------------------------------------------------------------------------------- |
-| `content/`    | The content layer of epic #23: loader, frontmatter schemas per content type, the content graph |
-| `dictionary/` | The German UI dictionary (issue #26): lookup by key, interpolation                             |
+A hook built on modules of one feature stays in that feature's folder, because `src/lib/` doesn't import from `src/components/`: `components/search/use-search.ts`.
 
-A domain folder has an `index.ts` as its public API. Consumers import from `@/lib/<domain>`, never from a file inside it. Lint enforces this for every folder in `src/lib/` except the type-based `utils/`, `styles/` and `hooks/`, static and dynamic imports alike (`restrictions/lib-domain-deep-imports`, `restrictions/lib-domain-deep-dynamic-imports`).
+| Domain folder    | What it owns                                                                                                                                                     |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `content/`       | The content layer of epic #23: loader, frontmatter schemas per content type, the content graph                                                                   |
+| `reading-place/` | Where the reader jumped from on a page, kept in the history entry for Back (issue #319), and the jumps to a chapter or a footnote that the router would not make |
+| `picture-zoom/`  | Zooming and moving a picture at full screen: the arithmetic, and the hook with keys and pointers (issue #317)                                                    |
+| `dictionary/`    | The German UI dictionary (issue #26): lookup by key, interpolation                                                                                               |
+
+A domain folder has an `index.ts` as its public API. Consumers import from `@/lib/<domain>`, never from a file inside it. One exception: `next.config.ts` imports `src/lib/content/content-dir.ts` directly, because the entry imports `server-only`. Lint enforces this for every folder in `src/lib/` except the type-based `utils/`, `styles/` and `hooks/`, static and dynamic imports alike (`restrictions/lib-domain-deep-imports`, `restrictions/lib-domain-deep-dynamic-imports`).
 
 `src/lib/utils/` holds one pure function per file, named after it (`format-two-digits.ts` exports `formatTwoDigits`); lint rejects a second export (`restrictions/multiple-exports-syntax`). `src/lib/utils/cn.ts` re-exports `cn` from the `cn` package for registry items that import it through `aliases.utils`.

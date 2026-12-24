@@ -6,6 +6,14 @@ import 'server-only'
 
 export type { BodyImage } from './body'
 export { extractBodyImages, isRelativeImagePath, resolveBodyAssetPath } from './body'
+export type { BodyNode } from './body-tree'
+export { isFussnote, listNodes, parseBody, stringProp } from './body-tree'
+export {
+	CONTENT_DIR_META_NAME,
+	REAL_CONTENT_DIR,
+	rejectContentDirInEnvFile,
+	resolveContentDir,
+} from './content-dir'
 export {
 	findDocument,
 	resolveInAreaOf,
@@ -16,15 +24,30 @@ export {
 export { ContentValidationError } from './errors'
 export type { SplitDocument } from './frontmatter'
 export { splitDocument } from './frontmatter'
-export type { ContentGraph, ContentGraphOptions, LesenGangart, SchauenGangart } from './graph'
+export type {
+	ContentGraph,
+	ContentGraphOptions,
+	LesenGangart,
+	SchauenGangart,
+	StrangHeader,
+	StrangLink,
+} from './graph'
 export { buildContentGraph, contentGraph } from './graph'
 export { FRONTMATTER_SCHEMAS } from './loader'
-export { deriveId, kindOfPath } from './locations'
-export type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
+export {
+	ATELIER_ID,
+	deriveId,
+	kindOfPath,
+	LANDINGPAGE_ID,
+	ROOT_STRANG,
+	STRAENGE,
+	WERKGESCHICHTE_ID,
+} from './locations'
+export type { MenuLink, MenuName } from './menu'
 export { sortPersonen } from './mitwirkende'
 export { placeOf } from './place'
 export type { ShortTitled } from './presentation'
-export { shortTitleOrTitle, siteWordmark } from './presentation'
+export { shortTitleOrTitle } from './presentation'
 export { flattenNavigation, SITEMAP_SEITE_ID } from './sitemap'
 export type {
 	Abschnitt,
@@ -39,12 +62,14 @@ export type {
 	Dossier,
 	DossierEintrag,
 	Ereignis,
+	Fassung,
 	Hinweis,
 	Kapitel,
 	MosaikBaustein,
 	NavigationLink,
 	NavigationNode,
 	Ort,
+	OutlineEintrag,
 	Person,
 	PersonGruppe,
 	ResolvedDocument,
@@ -52,11 +77,16 @@ export type {
 	Seite,
 	Site,
 	Station,
+	StrangText,
+	Teil,
+	TeilZustand,
 	Thema,
 	ThemenOrt,
 	TocEintrag,
 	Viertel,
 	ViertelSteckbrief,
+	ViertelVerweis,
+	Werk,
 	Zentrum,
 	ZentrumSteckbrief,
 	Zitat,

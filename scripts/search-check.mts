@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import { register } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import zlib from 'node:zlib'
@@ -9,11 +10,16 @@ import zlib from 'node:zlib'
 //   - 404, the not-found page and the sitemap are not in the index;
 //   - every other built page is (Hub lists, Kapitel pages and the legal pages
 //     included);
+//   - every page of a Strang has its strang filter, which its result shows;
 //   - no page's header, footer or nav text ended up in its fragment.
+
+register('./ts-extension-loader.mjs', import.meta.url)
 
 const scriptsDir = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(scriptsDir, '..')
 const outDir = path.resolve(process.argv[2] ?? path.join(repoRoot, 'out'))
+
+const { STRAENGE } = await import('../src/lib/content/index')
 
 // Pages that must stay out of the index: Next's own pages and the generated sitemap.
 const EXCLUDED_PAGES = new Set(['/404.html', '/_not-found.html', '/sitemap.html'])
@@ -27,6 +33,7 @@ const FRAGMENT_PREFIX_LENGTH = 'pagefind_dcd'.length
 interface Fragment {
 	url: string
 	content: string
+	filters: Record<string, string[]>
 }
 
 function readFragments(dir: string): Fragment[] {
@@ -45,6 +52,12 @@ function readFragments(dir: string): Fragment[] {
 function pagefindUrl(relativePath: string): string {
 	const url = `/${relativePath.split(path.sep).join('/')}`
 	return url.replace(/(^|\/)index\.html$/, '$1')
+}
+
+// Whether a page belongs to a Strang: its first segment is the Strang's top folder (ADR-0007).
+function isInStrang(url: string): boolean {
+	const [, topSegment] = url.replace(/\.html$/, '').split('/')
+	return STRAENGE.some((strang) => strang === topSegment)
 }
 
 function listPages(dir: string): string[] {
@@ -87,6 +100,21 @@ function chromeTexts(html: string): { tag: string; text: string }[] {
 	)
 }
 
+// The page's own text, chrome left out.
+function ownText(html: string): string {
+	const [body] = /<body\b[\s\S]*/.exec(html) ?? [html]
+	return textOf(
+		CHROME_TAGS.reduce(
+			(rest, tag) => rest.replace(new RegExp(`<${tag}\\b[^>]*>[\\s\\S]*?</${tag}>`, 'g'), ' '),
+			body,
+		),
+	)
+}
+
+function occurrences(text: string, part: string): number {
+	return text.split(part).length - 1
+}
+
 const fragments = new Map(readFragments(outDir).map((fragment) => [fragment.url, fragment]))
 const pages = listPages(outDir)
 const problems: string[] = []
@@ -104,10 +132,16 @@ for (const page of pages) {
 		continue
 	}
 
+	if (isInStrang(url) && !fragment.filters.strang) {
+		problems.push(`${url} has no strang filter in the search index`)
+	}
+
 	const content = fragment.content.replace(/\s+/g, ' ')
 	const html = fs.readFileSync(path.join(outDir, page), 'utf8')
+	const own = ownText(html)
 	for (const { tag, text } of chromeTexts(html)) {
-		if (content.includes(text)) {
+		// A breadcrumb or a Menu can hold nothing but a title the page shows too.
+		if (occurrences(content, text) > occurrences(own, text)) {
 			problems.push(`${url} has its ${tag} text in the search index: "${text.slice(0, 60)}"`)
 		}
 	}

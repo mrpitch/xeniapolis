@@ -55,6 +55,49 @@ export const chronikEintragSchema = z.object({
 
 export type ChronikEintragFrontmatter = z.infer<typeof chronikEintragSchema>
 
+// A date as precise as it is known: a year, a month or a day ("1993", "2022-08",
+// "2015-09-05"). YAML reads a bare year as a number.
+const datumSchema = z
+	.union([z.number(), z.string()])
+	.transform(String)
+	.refine(
+		(datum) => {
+			if (!/^\d{4}(-\d{2}){0,2}$/.test(datum)) return false
+			const date = new Date(datum)
+			return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(datum)
+		},
+		{ message: 'expected a date as YYYY, YYYY-MM or YYYY-MM-DD' },
+	)
+
+// One version of a Werk (glossary: Fassung, issue #321), an entry of the
+// Werkgeschichte's own `fassungen` without a page of its own. `woerter` is the
+// length, if it is known. `aktuell` marks the published version. `gliederung` is
+// the outline of an earlier version whose text is not published.
+const fassungSchema = z
+	.object({
+		werkId: z.string().min(1),
+		datum: datumSchema,
+		titel: z.string().min(1),
+		text: z.string().min(1),
+		woerter: z.number().int().positive().optional(),
+		aktuell: z.boolean().default(false),
+		gliederung: z
+			.array(
+				z.object({
+					titel: z.string().min(1),
+					unterpunkte: z.array(z.string().min(1)).default([]),
+				}),
+			)
+			.min(1)
+			.optional(),
+	})
+	.refine(({ aktuell, gliederung }) => !(aktuell && gliederung), {
+		path: ['gliederung'],
+		message: 'only an earlier Fassung has an outline: the current one is published',
+	})
+
+export type FassungFrontmatter = z.infer<typeof fassungSchema>
+
 // `eintraege` (issue #190) is the Chronik Seite's own typed list of
 // Chronik-Einträge, optional on every Seite for the same reason `tagline`,
 // `heading`, `intro` and `zitat` are (above): the schema can't single out one
@@ -64,7 +107,10 @@ export type ChronikEintragFrontmatter = z.infer<typeof chronikEintragSchema>
 // resolved and checked for a missing or Draft target at build time
 // (bibliothek.ts's resolveStartBibliothekIds) — optional for the same reason,
 // and left empty to leave the section out entirely. Only the Startseite sets
-// it.
+// it. `fassungen` (issue #321) is the Werkgeschichte's own; on any other Seite it
+// fails (werkgeschichte.ts). `zurPerson` (issue #313) is the Einstieg's own short
+// note on the author of the Werke, with a reference to that Person. `strangTexte`
+// (issue #328) is the Landingpage's sentence and link label per Strang (landingpage.ts).
 export const seiteFrontmatterSchema = z.object({
 	...baseShape,
 	tagline: z.string().min(1).optional(),
@@ -73,6 +119,14 @@ export const seiteFrontmatterSchema = z.object({
 	zitat: zitatSchema.optional(),
 	eintraege: z.array(chronikEintragSchema).optional(),
 	bibliothekIds: z.array(z.string().min(1)).max(3).optional(),
+	fassungen: z.array(fassungSchema).optional(),
+	zurPerson: z.object({ personId: z.string().min(1), text: z.string().min(1) }).optional(),
+	strangTexte: z
+		.partialRecord(
+			z.enum(STRAENGE),
+			z.strictObject({ text: z.string().min(1), link: z.string().min(1) }),
+		)
+		.optional(),
 })
 
 export type SeiteFrontmatter = z.infer<typeof seiteFrontmatterSchema>
@@ -86,6 +140,9 @@ export const metaSchema = z.array(z.string().min(1))
 // A Rundgang's Station order: the same list, but never empty. A Rundgang with
 // no Station has nowhere to start ("Rundgang starten") and no Route.
 export const stationOrderSchema = metaSchema.min(1, 'lists no Station')
+
+// A Werk's Teil order, never empty either: a Werk has at least one Teil (ADR-0008).
+export const teilOrderSchema = metaSchema.min(1, 'lists no Teil')
 
 // What the site configures per Strang (glossary, issue #301): its tagline and
 // the ID of its front page, `""` for the document at `/`. front-page.ts checks
@@ -116,33 +173,7 @@ const menuExternalEntrySchema = z.strictObject({ url: z.url(), label: z.string()
 export const menuEntrySchema = z.union([menuContentEntrySchema, menuExternalEntrySchema])
 export type MenuEntry = z.infer<typeof menuEntrySchema>
 
-// A Menu group (glossary: Menu group): a label with its own ordered,
-// non-empty list of Menu entries, such as a footer column (issue #79). A
-// Menu holds either entries or groups, never both — menuSchema's superRefine
-// below is what enforces that, since the two shapes don't otherwise overlap.
-export const menuGroupSchema = z.strictObject({
-	label: z.string().min(1),
-	entries: z.array(menuEntrySchema).min(1, 'menu group has no entries'),
-})
-export type MenuGroup = z.infer<typeof menuGroupSchema>
-
-const menuItemSchema = z.union([menuEntrySchema, menuGroupSchema])
-export type MenuItem = z.infer<typeof menuItemSchema>
-
-export function isMenuGroup(item: MenuItem): item is MenuGroup {
-	return 'entries' in item
-}
-
-export function isMenuEntry(item: MenuItem): item is MenuEntry {
-	return !isMenuGroup(item)
-}
-
-export const menuSchema = z.array(menuItemSchema).superRefine((items, ctx) => {
-	const groupCount = items.filter(isMenuGroup).length
-	if (groupCount > 0 && groupCount < items.length) {
-		ctx.addIssue({ code: 'custom', message: 'menu mixes Menu entries and Menu groups' })
-	}
-})
+export const menuSchema = z.array(menuEntrySchema)
 
 // A Viertel's short profile (glossary: Steckbrief). Structured fields, not
 // prose, so the Viertel page can render each one under its own label
@@ -198,10 +229,10 @@ export const zentrumFrontmatterSchema = z.object({
 
 export type ZentrumFrontmatter = z.infer<typeof zentrumFrontmatterSchema>
 
-// An Aufsatz (glossary) belongs to one Viertel, named by reference (issue
-// #29): `viertelId` holds another document's ID, checked against the actual
-// Viertel by `references.ts`, not here — a schema can't see the rest of the
-// graph. The `...Id` suffix also keeps the value out of the spell check
+// An Aufsatz (glossary) belongs to a Viertel, a Werk or both, named by
+// reference (issue #29, ADR-0008): `viertelId` and `werkId` hold another
+// document's ID, checked against the actual document by `references.ts`, not
+// here — a schema can't see the rest of the graph. The `...Id` suffix also keeps the value out of the spell check
 // (cspell.json's frontmatter-identifier pattern).
 //
 // `autor`, `jahr` and `originalUrl` (issue #190) are its own optional,
@@ -209,15 +240,28 @@ export type ZentrumFrontmatter = z.infer<typeof zentrumFrontmatterSchema>
 // in the same spirit as an Abschnitt's own `jahr` (PRODUCT.md: original Xenia
 // texts stay verbatim). `englischeFassungId` optionally names this Aufsatz's
 // English version, another Aufsatz, checked against the actual Aufsatz the
-// same way `viertelId` is.
-export const aufsatzFrontmatterSchema = z.object({
-	...baseShape,
-	viertelId: z.string().min(1),
-	autor: z.string().min(1).optional(),
-	jahr: z.number().int().optional(),
-	originalUrl: z.url().optional(),
-	englischeFassungId: z.string().min(1).optional(),
-})
+// same way `viertelId` is. `stand` is the date of the text as display text
+// ("Rede vom 19. Oktober 1995"), for the list on the page of its Werk.
+export const aufsatzFrontmatterSchema = z
+	.object({
+		...baseShape,
+		viertelId: z.string().min(1).optional(),
+		werkId: z.string().min(1).optional(),
+		autor: z.string().min(1).optional(),
+		jahr: z.number().int().optional(),
+		stand: z.string().min(1).optional(),
+		originalUrl: z.url().optional(),
+		englischeFassungId: z.string().min(1).optional(),
+	})
+	.superRefine((aufsatz, ctx) => {
+		if (aufsatz.viertelId === undefined && aufsatz.werkId === undefined) {
+			ctx.addIssue({
+				code: 'custom',
+				path: ['viertelId'],
+				message: 'an Aufsatz names a Viertel (viertelId), a Werk (werkId) or both',
+			})
+		}
+	})
 
 export type AufsatzFrontmatter = z.infer<typeof aufsatzFrontmatterSchema>
 
@@ -335,8 +379,7 @@ export type KapitelFrontmatter = z.infer<typeof kapitelFrontmatterSchema>
 // description come from the target, its URL from the graph (thema.ts).
 // `teaser` (issue #149) is any Thema's own optional, translatable one-line
 // lead, shown on its Thema-Kachel and Thema-Karte. The superRefine below
-// holds each to its own role — the same kind of within-schema cross-field
-// check menuSchema's superRefine makes for a Menu's entries and groups.
+// holds each to its own role.
 export const themaFrontmatterSchema = z
 	.object({
 		...baseShape,
@@ -411,6 +454,53 @@ export const stationFrontmatterSchema = z.object({
 
 export type StationFrontmatter = z.infer<typeof stationFrontmatterSchema>
 
+// A Werk (glossary, ADR-0008): `zaehlung` is its numbering style, set once for
+// all its Teile. Their numbers come from the Werk's order file (werk.ts). The
+// others are written as they read. `untertitel`, `autor`, `entstehung` and
+// `stand` stand in the head of its page (issue #314): `entstehung` is a line on
+// its years ("Entstanden 2019 bis 2025"), `stand` the date of the text, which can
+// carry a note ("1998, unvollendet"). `jahre` is the years alone ("2019 bis
+// 2025"), for its entry on the Einstieg (issue #313).
+export const werkFrontmatterSchema = z.object({
+	...baseShape,
+	zaehlung: z.enum(['arabisch', 'roemisch']),
+	untertitel: z.string().min(1),
+	autor: z.string().min(1),
+	entstehung: z.string().min(1),
+	jahre: z.string().min(1),
+	stand: z.string().min(1),
+})
+
+export type WerkZaehlung = z.infer<typeof werkFrontmatterSchema>['zaehlung']
+
+// A Teil (glossary, ADR-0008) belongs to its Werk by folder location. `rolle`
+// says where it stands in the Werk, `zustand` what to know about its
+// manuscript as a whole. A Teil that was never worked into the series is always
+// an Anhang. `vermerk` is a short note under its title on the page of the Werk,
+// such as "Zehn von zwölf Kapiteln fehlen" (issue #314). `stand` is the date of
+// the text as the manuscript gives it, so it is display text ("Frühjahr 1999"),
+// not a date.
+export const teilFrontmatterSchema = z
+	.object({
+		...baseShape,
+		rolle: z.enum(['prolog', 'teil', 'anhang']),
+		zustand: z.enum(['vollstaendig', 'luecke', 'nicht-eingearbeitet']),
+		vermerk: z.string().min(1).optional(),
+		stand: z.string().min(1).optional(),
+	})
+	.superRefine((teil, ctx) => {
+		if (teil.zustand === 'nicht-eingearbeitet' && teil.rolle !== 'anhang') {
+			ctx.addIssue({
+				code: 'custom',
+				path: ['rolle'],
+				message: 'a Teil in the state "nicht-eingearbeitet" has the role "anhang"',
+			})
+		}
+	})
+
+export type TeilRolle = z.infer<typeof teilFrontmatterSchema>['rolle']
+export type TeilZustand = z.infer<typeof teilFrontmatterSchema>['zustand']
+
 // A translation file's frontmatter (issue #36, ADR-0001): every field is
 // optional, since a translation need not repeat one it doesn't change.
 // Title, Short title, description and slug are translatable on every type;
@@ -448,12 +538,27 @@ export const abschnittTranslationFrontmatterSchema = translationFrontmatterSchem
 	jahr: z.number().int().optional(),
 })
 
+// A Werk additionally translates its subtitle, years and Stand, but not its
+// author, and a Teil its Vermerk (issue #314).
+export const werkTranslationFrontmatterSchema = translationFrontmatterSchema.extend({
+	untertitel: z.string().min(1).optional(),
+	entstehung: z.string().min(1).optional(),
+	jahre: z.string().min(1).optional(),
+	stand: z.string().min(1).optional(),
+})
+
+export const teilTranslationFrontmatterSchema = translationFrontmatterSchema.extend({
+	vermerk: z.string().min(1).optional(),
+})
+
 // The widest shape across every type's translation schema, inferred from
-// all three rather than hand-duplicating their fields, so one of them
+// all of them rather than hand-duplicating their fields, so one of them
 // growing a field can't silently drift from this type. Used only as
 // Translation's frontmatter type (loader.ts); each type's own schema above
 // still enforces which fields its translation file may actually set.
 export type TranslationFrontmatter = z.infer<typeof viertelTranslationFrontmatterSchema> &
 	z.infer<typeof kapitelTranslationFrontmatterSchema> &
 	z.infer<typeof abschnittTranslationFrontmatterSchema> &
-	z.infer<typeof themaTranslationFrontmatterSchema>
+	z.infer<typeof themaTranslationFrontmatterSchema> &
+	z.infer<typeof werkTranslationFrontmatterSchema> &
+	z.infer<typeof teilTranslationFrontmatterSchema>

@@ -1,9 +1,10 @@
-import type { MDXComponents } from 'mdx/types'
 import type * as React from 'react'
 
 import { InhaltsseiteLayout } from '@/components/navigation/inhaltsseite-layout'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { RailCard } from '@/components/navigation/rail-card'
+import { FussnotenListe } from '@/components/teil/fussnoten-liste'
+import { numberedBody } from '@/components/teil/numbered-body'
 import { Illustration } from '@/components/ui/illustration'
 import { Item, ItemTitle } from '@/components/ui/item'
 import { Lead } from '@/components/ui/lead'
@@ -13,7 +14,7 @@ import { contentGraph, shortTitleOrTitle } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { displayUrl } from '@/lib/utils/display-url'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
-import { bodyImageComponents } from '@/mdx-components'
+import { bodyImageComponents, headingAnchorComponents } from '@/mdx-components'
 
 interface AufsatzDetailProps extends React.ComponentProps<'div'> {
 	aufsatz: Aufsatz
@@ -40,47 +41,34 @@ function InhaltRail({ toc }: { toc: readonly TocEintrag[] }) {
 	)
 }
 
-// Assigns each rendered H2 the matching `toc` entry's own `id`, by render
-// order alone: toc.ts's extractToc already walked this same body, top to
-// bottom, to build `toc`, so the Nth H2 MDX renders is always the Nth
-// heading extractToc found — matching by position avoids re-deriving a
-// slug from the rendered heading's own children, which inline markdown
-// emphasis in a heading would otherwise have to match exactly. A local `h2`
-// override, mdx-components.tsx's own documented way for a page to extend
-// the globally registered set, merged with bodyImageComponents below.
-function headingComponents(toc: readonly TocEintrag[]): MDXComponents {
-	let index = 0
-	function h2WithId(props: React.ComponentProps<'h2'>) {
-		const entry = toc[index]
-		index += 1
-		// The heading's text is `props.children`, not a literal child of this
-		// JSX element; jsx-a11y can't see past the spread.
-		// eslint-disable-next-line jsx-a11y/heading-has-content
-		return <h2 id={entry?.id} {...props} />
-	}
-	return { h2: h2WithId }
-}
-
 // The Aufsatz page (Figma template B, Inhaltsseite; epic #180 issue #183):
 // InhaltsseiteLayout filled with an Aufsatz's own Seitenkopf (eyebrow, title,
 // its author byline in `meta` instead of the Lead subtitle —
 // InhaltsseiteLayout's own comment on this), body, a left "Inhalt" rail of
 // jump links to the body's H2 headings (left out entirely without one,
 // InhaltsseiteLayout's "both together, or neither" rule) and a right "Zum
-// Aufsatz" rail: the Viertel it belongs to (always — `viertelId` is
-// required, unlike the other two cards), its English version and its
-// original address, the latter two only when set. Shared between its
+// Aufsatz" rail: the Viertel and the Werk it belongs to (at least one
+// of them, ADR-0008), its English version and its original address, each only
+// when set. The eyebrow names one place: the Viertel, or the Werk without one. Shared between its
 // dedicated German route (src/app/(site)/wissensstadt/bibliothek/[slug]/page.tsx) and the
 // catch-all route's prefixed, localized rendering (issue #36), the same
 // split the Dossier and Mosaik-Baustein pages make.
 async function AufsatzDetail({ aufsatz, locale, ...props }: AufsatzDetailProps) {
 	const graph = contentGraph()
-	const Body = await graph.getBody(aufsatz.id, locale)
+	const renderBody = await graph.getBody(aufsatz.id, locale)
+	// Called, not rendered as an element, as for a Teil, so that both can read
+	// what it returns.
+	const { body, fussnoten } = numberedBody(
+		renderBody({
+			components: {
+				...bodyImageComponents(aufsatz.id),
+				...headingAnchorComponents({ h2: aufsatz.toc }),
+			},
+		}),
+	)
 
-	const viertel = graph.getViertel(aufsatz.viertelId)
-	if (!viertel) {
-		throw new Error(`AufsatzDetail: unknown Viertel ID: ${aufsatz.viertelId}`)
-	}
+	const viertel = aufsatz.viertelId ? graph.getViertel(aufsatz.viertelId) : undefined
+	const werk = aufsatz.werkId ? graph.getWerk(aufsatz.werkId, locale) : undefined
 	const englischeFassung = aufsatz.englischeFassungId
 		? graph.getAufsatz(aufsatz.englischeFassungId)
 		: undefined
@@ -92,8 +80,12 @@ async function AufsatzDetail({ aufsatz, locale, ...props }: AufsatzDetailProps) 
 	// dictionary has no syntax of its own for an omittable placeholder.
 	const eyebrowParams = {
 		n: aufsatz.readingTimeMinutes,
-		number: formatTwoDigits(viertel.number),
-		title: viertel.title,
+		ort: viertel
+			? t('aufsatz.eyebrow.viertel', {
+					number: formatTwoDigits(viertel.number),
+					title: viertel.title,
+				})
+			: t('aufsatz.eyebrow.werk', { title: werk?.title ?? '' }),
 	}
 	const eyebrow =
 		aufsatz.jahr !== undefined
@@ -116,20 +108,33 @@ async function AufsatzDetail({ aufsatz, locale, ...props }: AufsatzDetailProps) 
 				rightRailLabel={t('aufsatz.rightRailLabel')}
 				rightRail={
 					<ul className="flex flex-col gap-2">
-						<RailCard
-							href={viertel.url}
-							// Every other Illustration caller sets its own size-* class
-							// (illustration.tsx's own SVG has no intrinsic one); without
-							// it, the SVG renders at 0×0.
-							media={
-								<Illustration id={viertel.id} label={viertel.title} className="size-10 shrink-0" />
-							}
-							title={t('aufsatz.rightRail.viertelTitle', {
-								number: formatTwoDigits(viertel.number),
-								title: viertel.title,
-							})}
-							description={t('aufsatz.rightRail.viertelDescription')}
-						/>
+						{viertel && (
+							<RailCard
+								href={viertel.url}
+								// Every other Illustration caller sets its own size-* class
+								// (illustration.tsx's own SVG has no intrinsic one); without
+								// it, the SVG renders at 0×0.
+								media={
+									<Illustration
+										id={viertel.id}
+										label={viertel.title}
+										className="size-10 shrink-0"
+									/>
+								}
+								title={t('aufsatz.rightRail.viertelTitle', {
+									number: formatTwoDigits(viertel.number),
+									title: viertel.title,
+								})}
+								description={t('aufsatz.rightRail.viertelDescription')}
+							/>
+						)}
+						{werk && (
+							<RailCard
+								href={werk.url}
+								title={werk.title}
+								description={t('aufsatz.rightRail.werkDescription')}
+							/>
+						)}
 						{englischeFassung && (
 							<RailCard
 								href={englischeFassung.url}
@@ -147,11 +152,13 @@ async function AufsatzDetail({ aufsatz, locale, ...props }: AufsatzDetailProps) 
 					</ul>
 				}
 			>
-				<RichText>
-					<Body
-						components={{ ...bodyImageComponents(aufsatz.id), ...headingComponents(aufsatz.toc) }}
-					/>
+				{/* A jump to a footnote stops 24px below the top edge. */}
+				<RichText className="wrap-break-word [&_h4]:font-sans [&_h4]:text-base [&_h4]:font-medium [&_sup]:scroll-mt-6">
+					{body}
 				</RichText>
+				{fussnoten.length > 0 && (
+					<FussnotenListe fussnoten={fussnoten} className="[&_li]:scroll-mt-6" />
+				)}
 			</InhaltsseiteLayout>
 		</div>
 	)

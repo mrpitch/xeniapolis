@@ -1,5 +1,15 @@
 import type { Translation } from './loader'
-import type { Abschnitt, BaseDocument, ContentSet, Kapitel, Thema, Viertel } from './types'
+import { measureTeilText } from './teil-text'
+import type {
+	Abschnitt,
+	BaseDocument,
+	ContentSet,
+	Kapitel,
+	Teil,
+	Thema,
+	Viertel,
+	Werk,
+} from './types'
 import type { UrlScope } from './urls'
 import {
 	abschnittUrl,
@@ -10,6 +20,7 @@ import {
 	mitwirkendeUrl,
 	pathUrl,
 	stationUrl,
+	teilUrl,
 } from './urls'
 
 // A document translated into a locale (issue #36): title, Short title,
@@ -83,6 +94,23 @@ export function localizeKapitel(
 export function localizeThema(thema: Thema, translation: Translation | undefined, url: string) {
 	return localize(thema, translation, url, (frontmatter, document) => ({
 		teaser: frontmatter?.teaser ?? document.teaser,
+	}))
+}
+
+// A Werk additionally translates its subtitle, years and Stand (issue #314).
+export function localizeWerk(werk: Werk, translation: Translation | undefined, url: string) {
+	return localize(werk, translation, url, (frontmatter, document) => ({
+		untertitel: frontmatter?.untertitel ?? document.untertitel,
+		entstehung: frontmatter?.entstehung ?? document.entstehung,
+		jahre: frontmatter?.jahre ?? document.jahre,
+		stand: frontmatter?.stand ?? document.stand,
+	}))
+}
+
+// A Teil additionally translates its Vermerk (issue #314).
+export function localizeTeil(teil: Teil, translation: Translation | undefined, url: string) {
+	return localize(teil, translation, url, (frontmatter, document) => ({
+		vermerk: frontmatter?.vermerk ?? document.vermerk,
 	}))
 }
 
@@ -231,6 +259,27 @@ export function localizeSet(
 		),
 	)
 
+	// Teil: its Werk's translated URL plus its own slug, and the length, outline
+	// and gaps of the text it shows.
+	const werk = set.werk.map((document) =>
+		localizeWerk(
+			document,
+			translations.get(document.id),
+			pathUrl(document.id, scope, slugOf(document.id)),
+		),
+	)
+	const werkUrls = new Map(werk.map((item) => [item.id, item.url]))
+	const teil = set.teil.map((document) => {
+		const translation = translations.get(document.id)
+		const localized = localizeTeil(
+			document,
+			translation,
+			teilUrl(werkUrls.get(document.werkId) ?? '', document.id, slugOf(document.id)),
+		)
+		if (!translation) return localized
+		return { ...localized, ...measureTeilText(translation.file, localized.body) }
+	})
+
 	return {
 		seite: localizeAtPath(set.seite),
 		viertel,
@@ -246,5 +295,7 @@ export function localizeSet(
 		mosaikBaustein,
 		ereignis,
 		person,
+		werk,
+		teil,
 	}
 }

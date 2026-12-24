@@ -171,6 +171,8 @@ const eslintConfig = defineConfig([
 		'next-env.d.ts',
 		// The CDK subproject is its own package with its own tsc and Jest (issue #4).
 		'cdk/**',
+		// Unreleased texts for a local build, ignored by git too (content-layer.md).
+		'content-local/**',
 		// Source texts copied verbatim from the old repo (issue #241), never edited here.
 		'docs/reference/xeniapolis-source/**',
 	]),
@@ -954,7 +956,7 @@ const eslintConfig = defineConfig([
 	{
 		// Content layer (content-layer.md): content MDX only uses the registered component set
 		// (passed to the MDX provider), never its own imports or exports.
-		files: ['src/content/**/*.mdx'],
+		files: ['src/content/**/*.mdx', 'e2e/__fixtures__/content/**/*.mdx'],
 		plugins: { restrictions },
 		rules: {
 			'restrictions/content-mdx-import-export': [

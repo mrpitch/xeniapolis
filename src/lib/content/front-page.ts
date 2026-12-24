@@ -5,9 +5,9 @@ import type { Seite, Site } from './types'
 
 // Checks the front page each Strang configures in site.json (issue #301): its
 // ID must name a Seite. A Strang with published content also needs one, and not
-// a Draft; until then it may leave it out, as the Atelier does before issue
-// #297. The Wissensstadt always needs one, since shared pages and the 404 page
-// show its header.
+// a Draft; until then it may leave it out, as the Atelier does before its first
+// Werk. The Wissensstadt always needs one, since the 404 page
+// links to it.
 export function validateFrontPages(
 	site: Site,
 	seiten: readonly Seite[],

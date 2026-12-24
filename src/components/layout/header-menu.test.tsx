@@ -34,7 +34,7 @@ describe('HeaderMenu', () => {
 		const idee = menu.find((item) => item.label === 'Idee')
 		if (!rundgaenge || !idee) throw new Error('fixture header Menu is missing an entry')
 
-		const html = renderToStaticMarkup(<HeaderMenu menu={menu} currentPath={station.url} />)
+		const html = renderToStaticMarkup(<HeaderMenu menu={menu} currentPath={station.url} hasAreas />)
 
 		expect(linkTag(html, rundgaenge.url)).toContain('aria-current="page"')
 		expect(linkTag(html, idee.url)).not.toContain('aria-current')
@@ -46,9 +46,11 @@ describe('HeaderMenu', () => {
 		const menu = [stadt, themen]
 
 		const nested = renderToStaticMarkup(
-			<HeaderMenu menu={menu} currentPath={`${stadt.url}/zentrum`} />,
+			<HeaderMenu menu={menu} currentPath={`${stadt.url}/zentrum`} hasAreas />,
 		)
-		const frontPage = renderToStaticMarkup(<HeaderMenu menu={menu} currentPath="/wissensstadt" />)
+		const frontPage = renderToStaticMarkup(
+			<HeaderMenu menu={menu} currentPath="/wissensstadt" hasAreas />,
+		)
 
 		expect(linkTag(nested, stadt.url)).toContain('aria-current="page"')
 		expect(linkTag(nested, themen.url)).not.toContain('aria-current')
@@ -59,7 +61,9 @@ describe('HeaderMenu', () => {
 		const graph = buildFixtureGraph()
 		const menu = headerMenu(graph)
 
-		const html = renderToStaticMarkup(<HeaderMenu menu={menu} currentPath={graph.navigation.url} />)
+		const html = renderToStaticMarkup(
+			<HeaderMenu menu={menu} currentPath={graph.navigation.url} hasAreas />,
+		)
 
 		expect(html).not.toContain('aria-current')
 	})

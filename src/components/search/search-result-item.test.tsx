@@ -10,7 +10,10 @@ const hit: SearchHit = {
 	url: '/ziel',
 	title: 'Der große Basar',
 	type: 'Aufsatz',
+	strang: 'Städte des Wissens',
 	place: 'Märkte',
+	werk: undefined,
+	teil: undefined,
 	excerpt: 'Ein <mark>Treffer</mark>.',
 	subResults: [{ title: 'Handel', url: '/ziel#handel', excerpt: 'Der <mark>Handel</mark>' }],
 }
@@ -40,8 +43,30 @@ describe('SearchResultItem', () => {
 		expect(render({ place: undefined })).not.toContain('Märkte')
 	})
 
-	it('shows neither Badge nor meta line without a type and a place', () => {
-		const html = render({ type: undefined, place: undefined })
+	it('says that a chapter of a Werk has only a number', () => {
+		const subResults = [{ title: '1.2', url: '/ziel#1-2', excerpt: '' }]
+
+		expect(render({ werk: 'Das Haus am Hang', subResults })).toContain('1.2 Ohne Titel')
+		expect(render({ subResults })).not.toContain('Ohne Titel')
+	})
+
+	it('names the Strang before the place', () => {
+		expect(render()).toContain('>Städte des Wissens · Märkte<')
+	})
+
+	it('names Strang, Werk and Teil of a hit in the Atelier', () => {
+		const html = render({
+			strang: 'Atelier für Innovationen',
+			place: undefined,
+			werk: 'Das Haus am Hang',
+			teil: 'Teil II',
+		})
+
+		expect(html).toContain('>Atelier für Innovationen · Das Haus am Hang · Teil II<')
+	})
+
+	it('shows neither Badge nor meta line without a type and an origin', () => {
+		const html = render({ type: undefined, strang: undefined, place: undefined })
 
 		expect(html).not.toContain('font-mono')
 		expect(html).not.toContain('Aufsatz')

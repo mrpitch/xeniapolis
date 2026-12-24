@@ -33,12 +33,8 @@ The hierarchy of content as it sits in the site: parents, children, siblings and
 _Avoid_: sitemap (for this meaning), menu
 
 **Menu**
-A hand-curated, ordered list of links, such as the header or footer links. It points at content or external addresses and takes titles and addresses from its targets instead of restating them. A Menu may instead hold labelled Menu groups, never a mix of the two.
+A hand-curated, ordered list of links, such as the header links of a Strang or the legal pages. It points at content or external addresses and takes titles and addresses from its targets instead of restating them.
 _Avoid_: navigation, nav
-
-**Menu group**
-A labelled, ordered set of Menu entries inside a Menu, such as a footer column. A Menu holds either entries or groups, never both.
-_Avoid_: column, section
 
 **Werkzeugleiste**
 The icon buttons in the header that call a site service — such as choosing the Darstellung — or leave the site for a service link, such as the GitHub link, rather than lead to content. Not a Menu, which points at content, and not Navigation.
@@ -61,7 +57,7 @@ A document that is written and checked but not yet published.
 _Avoid_: Entwurf, unpublished, hidden
 
 **Sitemap**
-A generated page and `sitemap.xml` file that list every published document in Navigation order, derived from the content graph. Distinct from Navigation, which is the hierarchy itself.
+A generated page and `sitemap.xml` file that list every published document in Navigation order, derived from the content graph; the page groups them by Strang. Distinct from Navigation, which is the hierarchy itself.
 _Avoid_: site map
 
 ## The Wissensstadt
@@ -175,13 +171,47 @@ The closing box of the Themen-Hub ("Lieber geführt als selbst gewählt?") with 
 _Avoid_: Hinweis (for this box)
 
 **Aufsatz**
-A self-contained essay belonging to a Viertel.
+A self-contained essay belonging to a Viertel or a Werk, at least one of them. It is always read in the Bibliothek ([ADR-0008](../adr/adr-0008-werk-teil-and-werkgeschichte.md)).
 _Avoid_: article, Artikel, Text
+
+## The Atelier
+
+**Werk**
+One of the books published in the Atelier für Innovationen, such as VitaFutur or Xenia, made up of one or more Teile ([ADR-0008](../adr/adr-0008-werk-teil-and-werkgeschichte.md)).
+_Avoid_: Buch, Band, Publikation
+
+**Teil**
+One part of a Werk, read as a single page however long it is. Its chapters are headings on that page, not Kapitel, which belong to the Leitthema. A Teil has a role, a state and, in the role Teil, a number.
+_Avoid_: Kapitel, Abschnitt, Band
+
+**Viertel-Verweis**
+The link from a district described in the text of a Teil to the Viertel it became, set by hand for confirmed matches only. The Viertel links back to the district's heading.
+_Avoid_: Hinweis (a Viertel's own link to one other document), cross-reference
+
+**Role (of a Teil)**
+Where a Teil stands in its Werk: Prolog before the numbered series, Teil in it, Anhang after it. A Prolog and an Anhang have no number.
+_Avoid_: type, kind
+
+**State (of a Teil)**
+What to know about the manuscript of a Teil as a whole: vollständig, Lücke (text is missing) or nicht eingearbeitet (belongs to the Werk, but was never worked into its series). A Teil has one state; single gaps are marked in its text as well. Not Draft: a Teil in any of these states can be published.
+_Avoid_: status, Draft (for an incomplete manuscript), Stand (the date of a text)
+
+**Numbering style**
+How a Werk counts its Teile, following the manuscript: Arabic (1, 2, 3) or Roman (I, II, III). One Werk has one style.
+_Avoid_: number format
+
+**Werkgeschichte**
+The one page that tells how all the Werke came to be, as a timeline of their published and earlier versions. It gives no text of an earlier version. Not the Chronik, which tells the history of the Wissensstadt project.
+_Avoid_: Chronik (for the Werke), Versionsgeschichte, changelog
+
+**Fassung**
+One version of a Werk, an entry in the Werkgeschichte with a date as precise as it is known. The current one is the version published here. An earlier one is not a document, and its text is not published. One whose outline is shown is also called a Vorstufe.
+_Avoid_: Version, Ausgabe, Stand (the date of a text)
 
 ## Bibliothek and Chronik
 
 **Bibliothek**
-The site's archive of self-contained texts about the Wissensstadt — Aufsätze, Dossiers and Mosaik-Bausteine — read outside the guided Rundgang or the Leitthema walk.
+The site's archive of self-contained texts: Aufsätze, Dossiers and Mosaik-Bausteine. They are read outside the guided Rundgang or the Leitthema walk. It belongs to the Wissensstadt and also holds the Aufsätze related to the Werke, but not the Werke themselves.
 _Avoid_: library
 
 **Dossier**

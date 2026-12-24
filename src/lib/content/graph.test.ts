@@ -1,14 +1,29 @@
+import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { describe, expect, it } from 'vitest'
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
 
 import { ContentValidationError } from './errors'
 import type { ContentGraph } from './graph'
-import { buildContentGraph } from './graph'
+import { buildContentGraph, contentGraph } from './graph'
 import { flattenNavigation } from './sitemap'
 
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
+
+describe('contentGraph', () => {
+	afterEach(() => {
+		vi.unstubAllEnvs()
+	})
+
+	it('reads the directory CONTENT_DIR names', () => {
+		vi.stubEnv('NODE_ENV', 'development')
+		vi.stubEnv('CONTENT_DIR', 'src/lib/content/__fixtures__/valid')
+
+		expect(contentGraph().getSeite('wissensstadt/kontakt')).toBeDefined()
+	})
+})
 
 describe('buildContentGraph', () => {
 	it('resolves a valid Seite to its ID and URL', () => {
@@ -135,11 +150,10 @@ describe('buildContentGraph', () => {
 			expect(development.getStrang('wissensstadt/ein-entwurf')).toBe('wissensstadt')
 		})
 
-		it('keeps a document in the Atelier folder a plain Seite at its folder path', () => {
-			expect(graph.resolveUrl('/atelier-fuer-innovationen/ein-werk')).toMatchObject({
-				kind: 'seite',
-				document: { id: 'atelier-fuer-innovationen/ein-werk' },
-			})
+		it('decides by location what is an Einstieg, a Werk and a Teil', () => {
+			expect(graph.resolveUrl('/atelier-fuer-innovationen')?.kind).toBe('seite')
+			expect(graph.resolveUrl('/atelier-fuer-innovationen/ein-werk')?.kind).toBe('werk')
+			expect(graph.resolveUrl('/atelier-fuer-innovationen/ein-werk/ein-teil')?.kind).toBe('teil')
 		})
 	})
 
@@ -216,6 +230,7 @@ describe('buildContentGraph', () => {
 				'',
 				'atelier-fuer-innovationen',
 				'atelier-fuer-innovationen/ein-werk',
+				'atelier-fuer-innovationen/ein-werk/ein-teil',
 				'datenschutz',
 				'impressum',
 				'impressum/wissensstadt',
@@ -235,10 +250,68 @@ describe('buildContentGraph', () => {
 				'wissensstadt/zweite-seite',
 				'atelier-fuer-innovationen',
 				'atelier-fuer-innovationen/ein-werk',
+				'atelier-fuer-innovationen/ein-werk/ein-teil',
 				'datenschutz',
 				'impressum',
 				'sitemap',
 				'wissensstadt/stadt/zentrum',
+			])
+		})
+
+		it.each([
+			['with', withRoot, ['', 'datenschutz', 'impressum', 'wissensstadt-archiv', 'sitemap']],
+			['without', withoutRoot, ['datenschutz', 'impressum', 'sitemap']],
+		])(
+			'groups the Sitemap by Strang, front page first, the shared pages last: %s a document at "/"',
+			(_, graph, shared) => {
+				expect(
+					graph.sitemapGroups.map(({ strang, nodes }) => [strang, nodes.map(({ id }) => id)]),
+				).toEqual([
+					[
+						'wissensstadt',
+						[
+							'wissensstadt',
+							'wissensstadt/eine-seite',
+							'wissensstadt/zweite-seite',
+							'wissensstadt/stadt/zentrum',
+						],
+					],
+					[
+						'atelier-fuer-innovationen',
+						['atelier-fuer-innovationen', 'atelier-fuer-innovationen/ein-werk'],
+					],
+					['shared', shared],
+				])
+			},
+		)
+
+		it('lists every page of the Sitemap once in its groups, under its own Strang', () => {
+			for (const graph of [withRoot, withoutRoot]) {
+				const listed = graph.sitemapGroups.flatMap(({ strang, nodes }) =>
+					nodes.flatMap(flattenNavigation).map(({ id }) => ({ id, strang })),
+				)
+
+				expect(listed.map(({ id }) => id).toSorted()).toEqual(
+					flattenNavigation(graph.sitemap)
+						.map(({ id }) => id)
+						.toSorted(),
+				)
+				for (const { id, strang } of listed) expect(graph.getStrang(id)).toBe(strang)
+			}
+		})
+
+		it('has a Menu per Strang, labelled with its tagline', () => {
+			expect(withRoot.strangMenus).toEqual([
+				{
+					strang: 'wissensstadt',
+					label: 'Test-Tagline',
+					links: [expect.objectContaining({ url: '/wissensstadt/eine-seite' })],
+				},
+				{
+					strang: 'atelier-fuer-innovationen',
+					label: 'Atelier-Tagline',
+					links: [expect.objectContaining({ url: '/atelier-fuer-innovationen/ein-werk' })],
+				},
 			])
 		})
 
@@ -337,24 +410,82 @@ describe('buildContentGraph', () => {
 
 	describe('Header of a page (issue #301)', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'straenge'))
-		const wissensstadt = {
-			tagline: 'Test-Tagline',
-			homeUrl: '/wissensstadt',
-			menu: [{ url: '/wissensstadt/eine-seite', label: 'Eine Seite' }],
-		}
+		const straenge = [
+			{ strang: 'wissensstadt', url: '/wissensstadt', label: 'Test-Tagline' },
+			{
+				strang: 'atelier-fuer-innovationen',
+				url: '/atelier-fuer-innovationen',
+				label: 'Atelier-Tagline',
+			},
+		]
 
 		it('takes tagline, home link and header Menu from the Strang of the document', () => {
-			expect(graph.getHeader('wissensstadt/eine-seite')).toEqual(wissensstadt)
+			expect(graph.getHeader('wissensstadt/eine-seite')).toEqual({
+				strang: 'wissensstadt',
+				tagline: 'Test-Tagline',
+				homeUrl: '/wissensstadt',
+				menu: [{ url: '/wissensstadt/eine-seite', label: 'Eine Seite' }],
+				straenge,
+				overviewUrl: '/',
+			})
 			expect(graph.getHeader('atelier-fuer-innovationen/ein-werk')).toEqual({
+				strang: 'atelier-fuer-innovationen',
 				tagline: 'Atelier-Tagline',
 				homeUrl: '/atelier-fuer-innovationen',
 				menu: [{ url: '/atelier-fuer-innovationen/ein-werk', label: 'Ein Werk' }],
+				straenge,
+				overviewUrl: '/',
 			})
 		})
 
-		it('is the one of the Wissensstadt for a shared page and for no document', () => {
-			expect(graph.getHeader('impressum')).toEqual(wissensstadt)
-			expect(graph.getHeader(undefined)).toEqual(wissensstadt)
+		it('has no Strang, no tagline and the Stränge as its Menu for a shared page and for no document', () => {
+			const shared = {
+				strang: undefined,
+				tagline: undefined,
+				homeUrl: '/',
+				menu: straenge,
+				straenge,
+				overviewUrl: '/',
+			}
+
+			expect(graph.getHeader('')).toEqual(shared)
+			expect(graph.getHeader('impressum')).toEqual(shared)
+			expect(graph.getHeader(undefined)).toEqual(shared)
+		})
+
+		it('has no overview, and the Wissensstadt as home of shared pages, without a document at "/"', () => {
+			const header = buildContentGraph(path.join(fixturesDir, 'valid')).getHeader(undefined)
+
+			expect(header.overviewUrl).toBeUndefined()
+			expect(header.homeUrl).toBe('/wissensstadt')
+		})
+
+		it('fails when the Landingpage has no text for a Strang it shows', () => {
+			expect(() =>
+				buildContentGraph(path.join(fixturesDir, 'landingpage-missing-strang-text')),
+			).toThrow(/index\.mdx.*strangTexte\.wissensstadt/)
+		})
+
+		it('leaves out a Strang without published content', () => {
+			const directory = path.join(fixturesDir, 'atelier-without-werk')
+			const { straenge, menu } = buildContentGraph(directory).getHeader(undefined)
+
+			expect(straenge.map(({ strang }) => strang)).toEqual(['wissensstadt'])
+			expect(menu).toEqual(straenge)
+		})
+
+		it('lists a Strang of Drafts in dev once it has a front page', () => {
+			function strangNames(fixture: string) {
+				return buildContentGraph(path.join(fixturesDir, fixture), { development: true })
+					.getHeader(undefined)
+					.straenge.map(({ strang }) => strang)
+			}
+
+			expect(strangNames('atelier-without-werk')).toEqual([
+				'wissensstadt',
+				'atelier-fuer-innovationen',
+			])
+			expect(strangNames('valid')).toEqual(['wissensstadt'])
 		})
 
 		it('links home to the configured front page from that page itself', () => {
@@ -656,7 +787,7 @@ describe('buildContentGraph', () => {
 		it('returns an empty list for a Menu with no file', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'menu-valid'))
 
-			expect(graph.getMenu('footer')).toEqual([])
+			expect(graph.getMenu('footer-legal')).toEqual([])
 		})
 
 		it('fails when a Menu lists an unknown ID, naming the Menu file and the ID', () => {
@@ -673,88 +804,16 @@ describe('buildContentGraph', () => {
 			}
 		})
 
-		it('resolves a grouped Menu to labelled groups of links', () => {
-			const graph = buildContentGraph(path.join(fixturesDir, 'menu-groups-valid'))
-
-			expect(graph.getMenu('footer')).toEqual([
-				{
-					label: 'Entdecken',
-					links: [
-						{ url: '/wissensstadt/mit-kurztitel', label: 'Kurz' },
-						{ url: 'https://extern.example.com', label: 'Extern' },
-					],
-				},
-				{
-					label: 'Lesen',
-					links: [{ url: '/wissensstadt/ohne-kurztitel', label: 'Testseite ohne Kurztitel' }],
-				},
-			])
-		})
-
-		it('fails when a Menu mixes Menu entries and Menu groups', () => {
+		it('fails when a Menu groups its entries', () => {
 			expect.assertions(3)
 
 			try {
-				buildContentGraph(path.join(fixturesDir, 'menu-groups-mixed'))
+				buildContentGraph(path.join(fixturesDir, 'menu-grouped'))
 			} catch (error) {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
 				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
-				expect(validationError.reason).toMatch(/mix/i)
-			}
-		})
-
-		it('fails when a Menu group is empty', () => {
-			expect.assertions(3)
-
-			try {
-				buildContentGraph(path.join(fixturesDir, 'menu-groups-empty'))
-			} catch (error) {
-				expect(error).toBeInstanceOf(ContentValidationError)
-				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
-				expect(validationError.reason).toMatch(/no entries/i)
-			}
-		})
-
-		it('fails when a Menu group entry lists an unknown ID, the same way a flat entry does', () => {
-			expect.assertions(4)
-
-			try {
-				buildContentGraph(path.join(fixturesDir, 'menu-groups-unknown-id'))
-			} catch (error) {
-				expect(error).toBeInstanceOf(ContentValidationError)
-				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
-				expect(validationError.field).toBe('nichtvorhanden')
-				expect(validationError.reason).toMatch(/unknown|no matching/i)
-			}
-		})
-
-		it('fails when a Menu group entry references a Draft in production, the same way a flat entry does', () => {
-			expect.assertions(4)
-
-			try {
-				buildContentGraph(path.join(fixturesDir, 'menu-groups-draft'))
-			} catch (error) {
-				expect(error).toBeInstanceOf(ContentValidationError)
-				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
-				expect(validationError.field).toBe('wissensstadt/entwurf')
-				expect(validationError.reason).toContain(path.join('wissensstadt', 'entwurf', 'index.mdx'))
-			}
-		})
-
-		it('fails when header, which must resolve flat, is grouped instead', () => {
-			expect.assertions(3)
-
-			try {
-				buildContentGraph(path.join(fixturesDir, 'menu-shape-mismatch'))
-			} catch (error) {
-				expect(error).toBeInstanceOf(ContentValidationError)
-				const validationError = error as ContentValidationError
-				expect(validationError.file).toBe(path.join('menus', 'header-wissensstadt.json'))
-				expect(validationError.reason).toMatch(/flat/i)
+				expect(validationError.field).toBe('(menu)')
 			}
 		})
 	})
@@ -1016,6 +1075,65 @@ describe('buildContentGraph', () => {
 				expect(validationError.field).toBe('viertelId')
 				expect(validationError.reason).toContain('wissensstadt/stadt/nichtvorhanden')
 			}
+		})
+
+		describe('with a Werk (issue #322)', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'aufsatz-werk-valid'))
+			const aufsaetze = 'wissensstadt/bibliothek/aufsaetze'
+
+			it('belongs to a Werk instead of a Viertel, or to both', () => {
+				expect(
+					graph
+						.getAufsaetzeByWerk('atelier-fuer-innovationen/ein-werk')
+						.map(({ id, viertelId }) => [id, viertelId]),
+				).toEqual([
+					[`${aufsaetze}/nur-werk`, undefined],
+					[`${aufsaetze}/viertel-und-werk`, 'wissensstadt/stadt/ein-viertel'],
+				])
+				expect(graph.getAufsaetzeByWerk('atelier-fuer-innovationen/ohne-texte')).toEqual([])
+			})
+
+			it('is in the Bibliothek and at its address there', () => {
+				expect(graph.bibliothekEintraege.map(({ document }) => document.url)).toContain(
+					'/wissensstadt/bibliothek/nur-werk',
+				)
+			})
+
+			it('carries its date as written and its length in words', () => {
+				expect(graph.getAufsatz(`${aufsaetze}/nur-werk`)).toMatchObject({
+					stand: 'Rede vom 1. Mai 1990',
+					wordCount: 3,
+				})
+			})
+		})
+
+		it.each([
+			['aufsatz-without-viertel-or-werk', 'ohne-ort', 'viertelId', 'a Werk (werkId)'],
+			[
+				'aufsatz-missing-werk',
+				'verwaister-aufsatz',
+				'werkId',
+				'atelier-fuer-innovationen/nichtvorhanden',
+			],
+			[
+				'draft-ref-werk',
+				'publiziert',
+				'werkId',
+				path.join('atelier-fuer-innovationen', 'entwurf', 'index.mdx'),
+			],
+		])('fails for %s, naming file, field and reason', (fixture, slug, field, reason) => {
+			let caught: unknown
+			try {
+				buildContentGraph(path.join(fixturesDir, fixture))
+			} catch (error) {
+				caught = error
+			}
+			expect(caught).toBeInstanceOf(ContentValidationError)
+			expect(caught).toMatchObject({
+				file: path.join('wissensstadt', 'bibliothek', 'aufsaetze', slug, 'index.mdx'),
+				field,
+				reason: expect.stringContaining(reason),
+			})
 		})
 
 		it('resolves autor, jahr, originalUrl and englischeFassungId, all optional (issue #190)', () => {
@@ -3265,6 +3383,237 @@ describe('buildContentGraph', () => {
 		})
 	})
 
+	describe('Werk and Teil (issue #312)', () => {
+		const atelier = 'atelier-fuer-innovationen'
+		const directory = path.join(fixturesDir, 'atelier-valid')
+		const graph = buildContentGraph(directory)
+		const roman = `${atelier}/xenia`
+
+		it('orders Werke and Teile by their order files and leaves Drafts out', () => {
+			expect(graph.werke.map(({ id }) => id)).toEqual([roman, `${atelier}/vita`])
+			expect(graph.getTeileByWerk(`${atelier}/vita`).map(({ title }) => title)).toEqual(['B', 'A'])
+			expect(graph.teile.map(({ title }) => title)).toEqual([
+				'Vorweg',
+				'Zuerst',
+				'Danach',
+				'Anhang',
+				'Ungenutzt',
+				'B',
+				'A',
+			])
+		})
+
+		it("numbers only the role Teil, in the Werk's numbering style", () => {
+			const facts = graph
+				.getTeileByWerk(roman)
+				.map(({ rolle, zustand, number }) => [rolle, zustand, number])
+
+			expect(facts).toEqual([
+				['prolog', 'vollstaendig', undefined],
+				['teil', 'luecke', 'I'],
+				['teil', 'vollstaendig', 'II'],
+				['anhang', 'vollstaendig', undefined],
+				['anhang', 'nicht-eingearbeitet', undefined],
+			])
+			expect(graph.getTeileByWerk(`${atelier}/vita`).map(({ number }) => number)).toEqual([
+				'1',
+				'2',
+			])
+		})
+
+		it('gives a Werk and a Teil their folder path as address, without a number', () => {
+			expect(graph.getWerk(roman)?.url).toBe(`/${roman}`)
+			expect(graph.getTeil(`${roman}/danach`)?.url).toBe(`/${roman}/danach`)
+			expect(graph.resolveUrl(`/${roman}/danach`)?.kind).toBe('teil')
+			expect(graph.resolveUrl(`/${roman}/entwurf`)).toBeUndefined()
+		})
+
+		it('lists every H2 and H3 with an anchor of its own, equal headings included', () => {
+			expect(graph.getTeil(`${roman}/zuerst`)?.outline).toEqual([
+				{ id: 'der-anfang', title: 'Der Anfang', level: 2, hasGap: true },
+				{ id: 'ein-kleiner-schritt', title: 'Ein kleiner Schritt', level: 3, hasGap: false },
+				{ id: 'der-anfang-2', title: 'Der Anfang', level: 2, hasGap: true },
+				{ id: 'das-ende', title: 'Das Ende', level: 2, hasGap: false },
+			])
+		})
+
+		it('counts the marked gaps of a Teil and of its Werk, but none in a code block', () => {
+			expect(graph.getTeil(`${roman}/zuerst`)?.gapCount).toBe(2)
+			expect(graph.getTeil(`${roman}/danach`)?.gapCount).toBe(1)
+			expect(graph.getWerk(roman)?.gapCount).toBe(3)
+		})
+
+		it('computes length and reading time from the text', () => {
+			expect(graph.getTeil(`${roman}/danach`)).toMatchObject({
+				wordCount: 3,
+				readingTimeMinutes: 1,
+			})
+		})
+
+		it('walks previous/next inside the Werk, past a Teil that is not worked in', () => {
+			expect(graph.getPrevious(`${roman}/prolog`)).toBeUndefined()
+			expect(graph.getNext(`${roman}/prolog`)?.title).toBe('Zuerst')
+			expect(graph.getNext(`${roman}/danach`)?.title).toBe('Anhang')
+			expect(graph.getNext(`${roman}/anhang`)).toBeUndefined()
+			expect(graph.getPrevious(`${roman}/ungenutzt`)).toBeUndefined()
+			expect(graph.getNext(`${roman}/ungenutzt`)).toBeUndefined()
+		})
+
+		it('nests Teile under Werk and Einstieg in breadcrumbs and Sitemap', () => {
+			expect(graph.getBreadcrumbs(`${roman}/danach`).map(({ id }) => id)).toEqual([
+				atelier,
+				roman,
+				`${roman}/danach`,
+			])
+			const einstieg = graph.sitemap.children.find(({ id }) => id === atelier)
+			expect(einstieg?.children.map(({ id }) => id)).toEqual([
+				`${atelier}/werkgeschichte`,
+				roman,
+				`${atelier}/vita`,
+			])
+			expect(einstieg?.children[1].children).toHaveLength(5)
+		})
+
+		it("continues the Werk's translated address and describes the translated text", () => {
+			const translated = buildContentGraph(directory, { locales: ['xx'] })
+
+			expect(translated.getTeil(`${roman}/danach`, 'xx')).toMatchObject({
+				url: `/xx/${atelier}/xenia-xx/danach`,
+				outline: [{ id: 'folgendes', title: 'Folgendes', level: 2, hasGap: false }],
+				gapCount: 0,
+				number: 'II',
+				vermerk: 'Note',
+			})
+			expect(translated.getWerk(roman, 'xx')).toMatchObject({
+				untertitel: 'Subtitle',
+				entstehung: 'Entstanden 1990 bis 1991',
+				jahre: '1990 to 1991',
+				autor: 'Testperson',
+			})
+		})
+
+		it("links a Werk to its place in the Werkgeschichte, by the page's address in the locale", () => {
+			const translated = buildContentGraph(directory, { locales: ['xx'] })
+
+			expect(translated.getWerkgeschichteUrl(roman)).toBe(`/${atelier}/werkgeschichte#xenia`)
+			expect(translated.getWerkgeschichteUrl(roman, 'xx')).toBe(`/xx/${atelier}/history#xenia`)
+			expect(graph.getFassungenByWerk(roman).map(({ datum }) => datum)).toEqual(['1999'])
+			expect(graph.getWerkgeschichteUrl(`${atelier}/vita`)).toBeUndefined()
+		})
+
+		it('fails when the note on a Person names an unknown one (issue #313)', () => {
+			expect(() => buildContentGraph(path.join(fixturesDir, 'zur-person-missing'))).toThrow(
+				/zurPerson.*wissensstadt\/mitwirkende\/nicht-vorhanden/,
+			)
+		})
+
+		it('has no Fassungen and no link without a published Werkgeschichte', () => {
+			const withoutWerk = buildContentGraph(path.join(fixturesDir, 'atelier-without-werk'))
+
+			expect(withoutWerk.fassungen).toEqual([])
+			expect(withoutWerk.getWerkgeschichteUrl(roman)).toBeUndefined()
+		})
+
+		it('hides a Strang without a published Werk: no page, no Menu entry, no Sitemap group', () => {
+			const withoutWerk = buildContentGraph(path.join(fixturesDir, 'atelier-without-werk'))
+
+			expect(withoutWerk.resolveUrl(`/${atelier}`)).toBeUndefined()
+			expect(withoutWerk.resolveUrl(`/${atelier}/werkgeschichte`)).toBeUndefined()
+			expect(withoutWerk.seiten.map(({ id }) => id)).toEqual(['wissensstadt'])
+			expect(flattenNavigation(withoutWerk.sitemap).map(({ id }) => id)).toEqual([
+				'wissensstadt',
+				'wissensstadt/stadt/zentrum',
+			])
+			expect(withoutWerk.getMenu(`header-${atelier}`)).toEqual([])
+			expect(withoutWerk.sitemapGroups.map(({ strang }) => strang)).toEqual(['wissensstadt'])
+			// It has no header Menu, so its one link is its front page.
+			expect(withoutWerk.strangMenus).toEqual([
+				{
+					strang: 'wissensstadt',
+					label: withoutWerk.site.straenge.wissensstadt.tagline,
+					links: [{ url: '/wissensstadt', label: 'Start' }],
+				},
+			])
+		})
+
+		it('still shows a Strang without a published Werk in dev, except in the Sitemap', () => {
+			const development = buildContentGraph(path.join(fixturesDir, 'atelier-without-werk'), {
+				development: true,
+			})
+
+			expect(development.resolveUrl(`/${atelier}`)?.kind).toBe('seite')
+			expect(development.getMenu(`header-${atelier}`)).not.toEqual([])
+			expect(development.sitemapGroups.map(({ strang }) => strang)).toEqual(['wissensstadt'])
+			expect(flattenNavigation(development.sitemap).map(({ id }) => id)).not.toContain(atelier)
+		})
+
+		it('leads from a Viertel back to the headings that link to it, except in a Draft (issue #323)', () => {
+			const directory = path.join(fixturesDir, 'atelier-viertel-verweis')
+			const viertelId = 'wissensstadt/stadt/ein-viertel'
+			function verweise(development: boolean) {
+				return buildContentGraph(directory, { development })
+					.getVerweiseByViertel(viertelId)
+					.map(({ teil, ueberschrift }) => [teil.id, ueberschrift.id])
+			}
+
+			expect(verweise(false)).toEqual([[`${atelier}/ein-werk/ein-teil`, 'rundgang-2']])
+			expect(verweise(true)).toHaveLength(2)
+			expect(graph.getVerweiseByViertel(viertelId)).toEqual([])
+		})
+
+		const werk = `${atelier}/ein-werk`
+		it.each([
+			['atelier-missing-teil', `${werk}/meta.json`, `${werk}/fehlt`, /no matching Teil/],
+			['atelier-missing-teil-link', `${werk}/ein-teil/index.mdx`, '(body-link)', /fehlt/],
+			['atelier-missing-image', `${werk}/ein-teil/index.mdx`, '(body-image)', /fehlt\.png/],
+			['atelier-missing-anchor', `${werk}/ein-teil/index.mdx`, '(body-link)', /#der-schluss/],
+			['atelier-missing-anchor-in-teil', 'impressum/index.mdx', '(body-link)', /#der-schluss/],
+			[
+				'atelier-viertel-verweis-missing',
+				`${werk}/ein-teil/index.mdx`,
+				'ViertelVerweis.id',
+				/unknown ID: wissensstadt\/stadt\/fehlt/,
+			],
+			['atelier-teil-order-missing-file', `${werk}/meta.json`, '(teil-order)', /not found/],
+			['atelier-werk-order-missing-file', `${atelier}/meta.json`, '(werk-order)', /not found/],
+			['atelier-teil-order-against-rolle', `${werk}/meta.json`, `${werk}/prolog`, /role/],
+			['atelier-nicht-eingearbeitet-in-series', `${werk}/ein-teil/index.mdx`, 'rolle', /anhang/],
+			['atelier-teil-without-werk', `${atelier}/kein-werk/ein-teil/index.mdx`, '(parent)', /Werk/],
+			[
+				'atelier-werk-without-published-teil',
+				`${werk}/index.mdx`,
+				'(teil-order)',
+				/published Teil/,
+			],
+			['atelier-below-teil', `${werk}/ein-teil/kapitel/index.mdx`, '(parent)', /one page/],
+			['atelier-draft-werk', `${werk}/ein-teil/index.mdx`, '(parent)', /Draft/],
+			[
+				'atelier-werkgeschichte-with-teil',
+				`${atelier}/werkgeschichte/ein-teil/index.mdx`,
+				'(werk-slug)',
+				/another slug/,
+			],
+			[
+				'atelier-werkgeschichte-with-zaehlung',
+				`${atelier}/werkgeschichte/index.mdx`,
+				'(werk-slug)',
+				/another slug/,
+			],
+		])('fails for %s, naming file and field', (fixture, file, field, reason) => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, fixture))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe(file)
+				expect(validationError.field).toBe(field)
+				expect(validationError.reason).toMatch(reason)
+			}
+		})
+	})
+
 	describe('Person', () => {
 		it('resolves a Person under /wissensstadt/mitwirkende and keeps it out of the Bibliothek', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
@@ -3286,5 +3635,33 @@ describe('buildContentGraph', () => {
 				/gruppe/,
 			)
 		})
+	})
+})
+
+// An invented site with one Werk, to which each test adds its own Aufsatz body.
+const AUFSATZ_SITE = fileURLToPath(
+	new URL('../../components/aufsatz/__fixtures__/aufsatz-detail-valid', import.meta.url),
+)
+const aufsatzRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'aufsatz-footnotes-'))
+
+afterAll(() => fs.rmSync(aufsatzRoot, { recursive: true, force: true }))
+
+function buildWithAufsatz(name: string, body: string) {
+	const directory = path.join(aufsatzRoot, name)
+	fs.cpSync(AUFSATZ_SITE, directory, { recursive: true })
+	fs.writeFileSync(
+		path.join(directory, 'wissensstadt/bibliothek/aufsaetze/nur-werk/index.mdx'),
+		`---\ntitle: T\ndescription: D\nwerkId: atelier-fuer-innovationen/ein-werk\n---\n\n${body}\n`,
+	)
+	return () => buildContentGraph(directory)
+}
+
+describe('the text of an Aufsatz', () => {
+	it('fails for a footnote that could not be listed properly, as in a Teil', () => {
+		expect(buildWithAufsatz('alone', '<Fussnote>Eins</Fussnote>')).toThrow(/on a line of its own/)
+	})
+
+	it('needs a description of each picture when it belongs to a Werk', () => {
+		expect(buildWithAufsatz('alt', '![](./bild.svg)')).toThrow(/without a description/)
 	})
 })

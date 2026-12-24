@@ -2,9 +2,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { renderToStaticMarkup } from 'react-dom/server'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
-import type { ContentGraph } from '@/lib/content'
 import { buildContentGraph } from '@/lib/content'
 
 const pathname = vi.hoisted(() => ({ current: '/' }))
@@ -14,49 +13,46 @@ vi.mock('next/navigation', () => ({
 }))
 
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
-const fixtureGraph = buildContentGraph(path.join(fixturesDir, 'footer-valid'))
-const straengeGraph = buildContentGraph(path.join(fixturesDir, 'straenge'))
-const current = vi.hoisted(() => ({ graph: undefined as ContentGraph | undefined }))
+const graph = buildContentGraph(path.join(fixturesDir, 'straenge'))
 
 vi.mock('@/lib/content', async (importOriginal) => ({
 	...(await importOriginal<typeof import('@/lib/content')>()),
-	contentGraph: () => current.graph ?? fixtureGraph,
+	contentGraph: () => graph,
+}))
+
+// Renders nothing before the reader's own visits are known; here only its place counts.
+vi.mock('@/components/reading-state/wege-menu-status', () => ({
+	WegeMenuStatus: () => 'Ihre Wege',
 }))
 
 const { SiteShell } = await import('./site-shell')
 
 describe('SiteShell', () => {
-	afterEach(() => {
-		current.graph = undefined
-	})
-
 	it.each([
 		{
 			page: 'a page of the Atelier',
 			documentId: 'atelier-fuer-innovationen/ein-werk',
 			tagline: 'Atelier-Tagline',
 			homeUrl: '/atelier-fuer-innovationen',
-			menuUrl: '/atelier-fuer-innovationen/ein-werk',
+			menuUrls: ['/atelier-fuer-innovationen/ein-werk'],
 		},
 		{
 			page: 'a page of the Wissensstadt',
 			documentId: 'wissensstadt/zweite-seite',
 			tagline: 'Test-Tagline',
 			homeUrl: '/wissensstadt',
-			menuUrl: '/wissensstadt/eine-seite',
+			menuUrls: ['/wissensstadt/eine-seite'],
 		},
 		{
 			page: 'a shared page',
 			documentId: 'impressum',
-			tagline: 'Test-Tagline',
-			homeUrl: '/wissensstadt',
-			menuUrl: '/wissensstadt/eine-seite',
+			tagline: undefined,
+			homeUrl: '/',
+			menuUrls: ['/wissensstadt', '/atelier-fuer-innovationen'],
 		},
 	])(
 		'shows tagline, logo link and header Menu of the Strang on $page',
-		({ documentId, tagline, homeUrl, menuUrl }) => {
-			current.graph = straengeGraph
-
+		({ documentId, tagline, homeUrl, menuUrls }) => {
 			const html = renderToStaticMarkup(
 				<SiteShell documentId={documentId}>
 					<main>content</main>
@@ -73,12 +69,29 @@ describe('SiteShell', () => {
 			expect(wortmarken).toHaveLength(3)
 			for (const wortmarke of wortmarken) {
 				expect(wortmarke).toContain(`href="${homeUrl}"`)
-				expect(wortmarke).toContain(`>${tagline}<`)
+				if (tagline) expect(wortmarke).toContain(`>${tagline}<`)
+				else expect(wortmarke).not.toMatch(/Tagline/)
 			}
 			// Desktop header and mobile panel.
-			expect(menus).toEqual([[menuUrl], [menuUrl]])
+			expect(menus).toEqual([menuUrls, menuUrls])
 		},
 	)
+
+	it('offers "Ihre Wege" in the Wissensstadt only', () => {
+		function render(documentId: string | undefined) {
+			return renderToStaticMarkup(
+				<SiteShell documentId={documentId}>
+					<main>content</main>
+				</SiteShell>,
+			)
+		}
+
+		// Desktop header and mobile panel.
+		expect(render('wissensstadt/eine-seite').match(/Ihre Wege/g)).toHaveLength(2)
+		expect(render('atelier-fuer-innovationen/ein-werk')).not.toContain('Ihre Wege')
+		expect(render('impressum')).not.toContain('Ihre Wege')
+		expect(render(undefined)).not.toContain('Ihre Wege')
+	})
 
 	it('wraps its children with the site Header and Footer, in that order', () => {
 		const html = renderToStaticMarkup(
@@ -114,7 +127,7 @@ describe('SiteShell', () => {
 			</SiteShell>,
 		)
 
-		const repositoryUrl = fixtureGraph.site.repository
+		const repositoryUrl = graph.site.repository
 		const links = [
 			...html.matchAll(new RegExp(`<a[^>]*href="${repositoryUrl}"[^>]*>.*?</a>`, 'g')),
 		].map((match) => match[0])

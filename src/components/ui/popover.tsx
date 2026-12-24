@@ -32,7 +32,7 @@ function PopoverContent({
 				<PopoverPrimitive.Popup
 					data-slot="popover-content"
 					className={cn(
-						'z-50 w-72 origin-(--transform-origin) rounded-lg bg-popover p-2 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+						'z-50 w-72 origin-(--transform-origin) rounded-lg bg-popover p-2 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 outline-none data-open:fade-in-0 data-open:zoom-in-95 motion-safe:data-open:animate-in data-closed:fade-out-0 data-closed:zoom-out-95 motion-safe:data-closed:animate-out',
 						className,
 					)}
 					{...props}
@@ -42,4 +42,12 @@ function PopoverContent({
 	)
 }
 
-export { Popover, PopoverContent, PopoverTrigger }
+function PopoverTitle({ ...props }: PopoverPrimitive.Title.Props) {
+	return <PopoverPrimitive.Title data-slot="popover-title" {...props} />
+}
+
+function PopoverDescription({ ...props }: PopoverPrimitive.Description.Props) {
+	return <PopoverPrimitive.Description data-slot="popover-description" {...props} />
+}
+
+export { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger }

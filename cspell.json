@@ -8,6 +8,13 @@
 	"language": "de",
 	"import": ["@cspell/dict-de-de/cspell-ext.json"],
 	"allowCompoundWords": true,
+	// The texts of the Werke are a manuscript in the author's own words and spelling (issue #324).
+	// The Einstieg and the Werkgeschichte beside them are the editors' and stay checked.
+	// The same holds for the related texts of the Werke, which are Aufsätze (issue #339).
+	"ignorePaths": [
+		"src/content/atelier-fuer-innovationen/!(werkgeschichte)/**/*.mdx",
+		"src/content/wissensstadt/bibliothek/aufsaetze/{die-schwebende-infothek,gestalt-analyse-kapitel-1,kunst-der-natur,maerchen-und-mythen-zur-informationsgesellschaft,marianne-der-unternehmer-und-gantenbein,sisyphos-erzaehlt,von-bedenkentraegern-und-innovatoren,wege-zur-wissens-und-zivilgesellschaft}/index.mdx"
+	],
 	"overrides": [
 		{
 			"filename": "src/content/wissensstadt/bibliothek/aufsaetze/cities-of-knowledge/index.mdx",
@@ -19,7 +26,7 @@
 		// `customId: foo-bar`, `weiterfuehrendIds: [foo-bar]`. Anchored to the key itself, not any
 		// key ending in "id"/"slug"/"ids", so a real word like `valid` or `uuid` doesn't exempt its
 		// whole line.
-		"/^\\s*(?:id|slug|[a-zA-Z]+Ids?)\\s*:\\s*.*$/gm",
+		"/^\\s*(?:-\\s+)?(?:id|slug|[a-zA-Z]+Ids?)\\s*:\\s*.*$/gm",
 		// The same, as a flow sequence Prettier wrapped over several lines.
 		"/^\\s*[a-zA-Z]+Ids\\s*:\\s*\\[[^\\]]*\\]/gm",
 		// JSX tags and their props aren't prose either: `<ViertelCard id="01" />`.
@@ -30,6 +37,10 @@
 		"/\\S+(?=\\s\\[sic\\])/g"
 	],
 	"words": [
+		// Proper nouns of the Werkgeschichte (issue #330).
+		"Raabe",
+		"Sisyphos",
+		"WHALEX",
 		// docs/reference/glossary.md headwords.
 		"Navigation",
 		"Menu",
@@ -57,6 +68,22 @@
 		"inhalt",
 		"nummer",
 		"minuten",
+		// Frontmatter keys and values of a Werk and a Teil (issue #312).
+		"zaehlung",
+		"jahre",
+		"datum",
+		"fassungen",
+		"strang",
+		"Strang",
+		"Landingpage",
+		"gliederung",
+		"woerter",
+		"entstehung",
+		"roemisch",
+		"arabisch",
+		"luecke",
+		"vollstaendig",
+		"anhang",
 		// A frontmatter key (issue #124), lowercase like every other one here;
 		// first used in real content by issue #126's Leitthema Zitat.
 		"zitat",
@@ -134,8 +161,7 @@
 		// The Inhaltsseite layout's own "Lead" role (component fixtures: Dossier,
 		// Mosaik-Baustein) in their placeholder "Ein Lead-Text für Tests."
 		// descriptions — a common loanword in German editorial use, not
-		// previously caught since `spellcheck` only scans src/content, where no
-		// fixture lives.
+		// caught by `spellcheck`, which doesn't scan the component fixtures.
 		"Lead",
 		// The Chronik's own placeholder Projekt/Presse entries (issue #187,
 		// Figma): "Zukünfte", the magazine the Figma template's "Die erste

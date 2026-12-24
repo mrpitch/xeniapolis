@@ -15,7 +15,8 @@ import { useHydrated } from '@/lib/hooks/use-hydrated'
 // JavaScript the dialog can never open, so this stays hidden until
 // hydrated, and `useHydrated`'s own server-rendered "false" lets the
 // adjacent `<noscript>` note show in its place (acceptance: "No search
-// button without JavaScript, or a note that search needs it").
+// button without JavaScript, or a note that search needs it"). On a phone the note
+// has no room beside the Wortmarke, so there it is only the missing button.
 function SearchTrigger({ className, ...props }: React.ComponentProps<'button'>) {
 	const hydrated = useHydrated()
 
@@ -37,7 +38,7 @@ function SearchTrigger({ className, ...props }: React.ComponentProps<'button'>) 
 			>
 				<Icon iconName="search" />
 			</DialogTrigger>
-			{!hydrated && <noscript>{t('search.needsJavaScript')}</noscript>}
+			{!hydrated && <noscript className="hidden sm:inline">{t('search.needsJavaScript')}</noscript>}
 		</>
 	)
 }

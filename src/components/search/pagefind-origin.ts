@@ -1,0 +1,42 @@
+import { teilBezeichnung } from '@/components/teil/teil-bezeichnung'
+import type { ContentGraph } from '@/lib/content'
+
+// Where a page belongs, as the attributes Pagefind indexes (ADR-0006): Strang and
+// Werk as filters, which a result carries too, and the Teil as metadata. Each value
+// has an attribute of its own, because Pagefind would cut an inline one at a comma.
+interface PagefindOrigin {
+	'data-pagefind-filter'?: string
+	'data-pagefind-meta'?: string
+	'data-search-strang'?: string
+	'data-search-werk'?: string
+	'data-search-teil'?: string
+}
+
+type OriginGraph = Pick<ContentGraph, 'getHeader' | 'getTeil' | 'getTeileByWerk' | 'getWerk'>
+
+// Empty for a page outside the Stränge. The titles are always the German ones, so a
+// Werk is one filter value in every locale.
+function pagefindOrigin(graph: OriginGraph, documentId: string | undefined): PagefindOrigin {
+	const strang = graph.getHeader(documentId).tagline
+	if (documentId === undefined || strang === undefined) return {}
+
+	const teil = graph.getTeil(documentId)
+	const werk = graph.getWerk(teil?.werkId ?? documentId)
+	if (!werk) {
+		return { 'data-pagefind-filter': 'strang[data-search-strang]', 'data-search-strang': strang }
+	}
+
+	const isOnlyTeil = graph.getTeileByWerk(werk.id).length === 1
+	const teilLabel = teil && !isOnlyTeil && teilBezeichnung(teil)
+	return {
+		'data-pagefind-filter': 'strang[data-search-strang], werk[data-search-werk]',
+		'data-search-strang': strang,
+		'data-search-werk': werk.title,
+		...(teilLabel && {
+			'data-pagefind-meta': 'teil[data-search-teil]',
+			'data-search-teil': teilLabel,
+		}),
+	}
+}
+
+export { pagefindOrigin }

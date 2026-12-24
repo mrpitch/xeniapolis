@@ -8,6 +8,8 @@ import { MonoLabel } from '@/components/ui/mono-label'
 interface InhaltsseiteLayoutProps extends React.ComponentProps<'div'> {
 	eyebrow: React.ReactNode
 	title: string
+	// Figma draws the title of the Leseseite one step smaller than the others.
+	titleSize?: 'lg' | 'xl'
 	// An Aufsatz sets none (its byline sits in `meta` instead); a Dossier,
 	// Mosaik-Baustein and Ereignis set the Italic subtitle (Kartei design
 	// system, Layout: "Seitenkopf … an Italic subtitle").
@@ -59,6 +61,7 @@ interface InhaltsseiteLayoutProps extends React.ComponentProps<'div'> {
 function InhaltsseiteLayout({
 	eyebrow,
 	title,
+	titleSize = 'xl',
 	lead,
 	meta,
 	leftRailLabel,
@@ -110,7 +113,14 @@ function InhaltsseiteLayout({
 			<div data-slot="inhaltsseite-content" className="flex min-w-0 flex-col gap-10">
 				<div data-slot="inhaltsseite-head" className="flex flex-col gap-4">
 					<MonoLabel>{eyebrow}</MonoLabel>
-					<h1 className="heading-xl text-foreground">{title}</h1>
+					<h1
+						className={cn(
+							titleSize === 'lg' ? 'heading-lg' : 'heading-xl',
+							'wrap-break-word hyphens-auto text-foreground',
+						)}
+					>
+						{title}
+					</h1>
 					{lead && <Lead>{lead}</Lead>}
 					{meta && <div className="flex flex-wrap items-center gap-3">{meta}</div>}
 				</div>
