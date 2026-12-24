@@ -67,11 +67,11 @@ test('shows the count and "Mehr anzeigen", which loads the next page of results'
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 
 	await dialog.getByRole('combobox').fill('Begegnung')
-	await expect(dialog.getByRole('status')).toHaveText('95 Treffer für „Begegnung“')
-	await expect(dialog.getByText('5 von 95 angezeigt')).toBeVisible()
+	await expect(dialog.getByRole('status')).toHaveText('96 Treffer für „Begegnung“')
+	await expect(dialog.getByText('5 von 96 angezeigt')).toBeVisible()
 
 	await dialog.getByRole('button', { name: 'Mehr anzeigen' }).click()
-	await expect(dialog.getByText('10 von 95 angezeigt')).toBeVisible()
+	await expect(dialog.getByText('10 von 96 angezeigt')).toBeVisible()
 })
 
 test('follows a result to its page, to the heading anchor when the hit is under one, and clears the query', async ({
