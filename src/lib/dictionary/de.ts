@@ -373,6 +373,7 @@ export const de = {
 	'mitwirkende.eyebrow': 'Stand 1996',
 	'mitwirkende.team': 'Das Team',
 	'mitwirkende.partner': 'Mit Partnern',
+	'werk.type': 'Werk',
 	'werk.eyebrow': 'Werk · {teile}',
 	'werk.eyebrow.mitProlog': 'Werk · Prolog und {teile}',
 	// \u00a0: a number stays on the line of its unit, as in Figma (issue #313).
@@ -437,6 +438,7 @@ export const de = {
 	'teil.zumWerk': 'Zum Werk',
 	'teil.ohneTitel': '{number} Ohne Titel',
 	'teil.weiterlesen': 'Weiterlesen',
+	'teil.zumViertel': 'Zum Viertel {viertel}',
 	'teil.numberedTitle': 'Teil {number}: {title}',
 	'teil.zustand.luecke': 'In diesem Teil fehlt Text.',
 	'teil.zustand.nichtEingearbeitet':

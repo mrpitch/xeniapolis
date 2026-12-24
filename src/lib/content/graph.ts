@@ -102,11 +102,13 @@ import type {
 	Thema,
 	ThemenOrt,
 	Viertel,
+	ViertelVerweis,
 	Werk,
 	Zentrum,
 } from './types'
 import { bibliothekUrl, pathUrl } from './urls'
 import { orderViertel, resolveHinweise, resolveZentrum } from './viertel'
+import { listViertelVerweise, validateViertelVerweise } from './viertel-verweis'
 import { resolveWerke } from './werk'
 import { listWerkAnchors, resolveFassungen } from './werkgeschichte'
 
@@ -389,6 +391,10 @@ export interface ContentGraph {
 	readonly teile: readonly Teil[]
 	getTeileByWerk(werkId: string): readonly Teil[]
 	getTeil(id: string, locale?: string): Teil | undefined
+	// The districts in the text of the Teile that link to a Viertel (issue #323),
+	// in the order of `teile` — derived from each `<ViertelVerweis id>` in their
+	// bodies, never listed by hand on the Viertel. Of the German text only.
+	getVerweiseByViertel(viertelId: string): readonly ViertelVerweis[]
 	// The timeline of the Werkgeschichte (issue #321), by date, and one Werk's own
 	// part of it. Empty without a published Werkgeschichte.
 	readonly fassungen: readonly Fassung[]
@@ -773,6 +779,12 @@ export function buildContentGraph(
 			isVisible,
 		)
 		validateViertelTeaserReferences({ file, draft }, body, loaded.viertel, isVisible)
+		validateViertelVerweise(
+			{ file, draft, isTeil: kindById.get(id) === 'teil' },
+			body,
+			loaded.viertel,
+			isVisible,
+		)
 		const images = validateBodyImages(contentDir, id, file, body)
 		if (isVisible({ draft })) images.forEach((image) => bodyImages.add(image))
 	}
@@ -783,6 +795,8 @@ export function buildContentGraph(
 			if (translation) checkBody(document.id, translation.file, translation.body, document.draft)
 		}
 	}
+
+	const viertelVerweise = listViertelVerweise(teile)
 
 	// After every document is validated, so a problem in one is reported before
 	// a missing root Seite.
@@ -960,6 +974,8 @@ export function buildContentGraph(
 		teile,
 		getTeileByWerk: (werkId) => teileByWerk.get(werkId) ?? [],
 		getTeil: (id, locale) => find('teil', id, locale),
+		getVerweiseByViertel: (viertelId) =>
+			viertelVerweise.filter((verweis) => verweis.viertelId === viertelId),
 		fassungen,
 		getFassungenByWerk: (werkId) => fassungen.filter(({ werk }) => werk.id === werkId),
 		getWerkgeschichteUrl: (werkId, locale) => {

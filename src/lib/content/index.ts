@@ -83,6 +83,7 @@ export type {
 	TocEintrag,
 	Viertel,
 	ViertelSteckbrief,
+	ViertelVerweis,
 	Werk,
 	Zentrum,
 	ZentrumSteckbrief,
