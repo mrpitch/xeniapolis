@@ -81,7 +81,7 @@ function BaumTeilZeile({
 						onClick={handleToggle}
 						className={cn(
 							baumZiel,
-							'flex size-11 shrink-0 cursor-pointer items-center justify-center lg:size-8',
+							'flex size-11 shrink-0 cursor-pointer items-center justify-center lg:size-8 noscript:hidden',
 							isCurrent ? 'text-secondary-foreground' : 'text-muted-foreground',
 						)}
 					>

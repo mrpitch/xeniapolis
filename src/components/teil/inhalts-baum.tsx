@@ -106,7 +106,8 @@ function InhaltsBaum({
 		inputRef.current?.focus()
 	}
 
-	// Escape first empties the field, also from a hit. Only the next one reaches the
+	// Escape first empties the field, also from a hit or the link
+	// above the hits. Only the next one reaches the
 	// sheet and closes it.
 	function handleSearchKeyDown(event: React.KeyboardEvent) {
 		if (event.key !== 'Escape' || query === '') return
@@ -144,6 +145,7 @@ function InhaltsBaum({
 				<Link
 					href={werk.url}
 					onNavigate={handleWerkOpen}
+					onKeyDown={handleSearchKeyDown}
 					className={cn(baumZiel, 'px-2 py-3 text-sm lg:py-1.5')}
 				>
 					{t('leseseite.zurWerkseite')}

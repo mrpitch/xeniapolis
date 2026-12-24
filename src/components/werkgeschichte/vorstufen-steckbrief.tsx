@@ -17,7 +17,8 @@ interface VorstufenSteckbriefProps extends React.ComponentProps<'div'> {
 
 // What the Werkgeschichte shows of an earlier Fassung whose text is not published
 // (Figma "Xenia / Werk / Vorstufen-Steckbrief" 37135:11859, issue #321): a note
-// that says so, and its outline behind a switch. Nothing in it is a link.
+// that says so, and its outline behind a switch, or in
+// view without JavaScript. Nothing in it is a link.
 function VorstufenSteckbrief({
 	gliederung,
 	describedBy,
@@ -47,7 +48,7 @@ function VorstufenSteckbrief({
 			>
 				{t(open ? 'werkgeschichte.gliederungAusblenden' : 'werkgeschichte.gliederungZeigen')}
 			</GliederungSchalter>
-			<ul id={listId} hidden={!open} className="space-y-3">
+			<ul id={listId} className={cn('space-y-3', !open && 'hidden noscript:block')}>
 				{gliederung.map(({ titel, unterpunkte }, index) => (
 					// Titles repeat in a manuscript, and the list never changes.
 					// eslint-disable-next-line restrictions/array-index-key

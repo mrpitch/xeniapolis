@@ -8,6 +8,9 @@ import { t } from '@/lib/dictionary'
 
 interface MatrixProps extends React.ComponentProps<'figure'> {
 	titel?: string
+	// Its position among the tables without a title, from numberMatrizen. A body never
+	// writes it.
+	nummer?: number
 }
 
 // Ends the text of every header cell with a space. Pagefind sets a break after a
@@ -26,7 +29,7 @@ function separateHeaderCells(children: React.ReactNode): React.ReactNode {
 // writes its rows as `<tr>`, `<td>` and `<th>`, because a markdown table always
 // has a header row, and few of the source's tables do. `border-hidden` keeps the
 // outer cell lines from doubling the frame's.
-function Matrix({ titel, className, children, ...props }: MatrixProps) {
+function Matrix({ titel, nummer, className, children, ...props }: MatrixProps) {
 	if (picturesOf(children)) {
 		return (
 			<Bildraster titel={titel} className={className} {...props}>
@@ -34,6 +37,9 @@ function Matrix({ titel, className, children, ...props }: MatrixProps) {
 			</Bildraster>
 		)
 	}
+
+	const ohneTitel =
+		nummer === undefined ? t('teil.matrix.ohneTitel') : t('teil.matrix.ohneTitelNummer', { nummer })
 
 	return (
 		<figure
@@ -43,7 +49,7 @@ function Matrix({ titel, className, children, ...props }: MatrixProps) {
 			{...props}
 		>
 			{titel && <figcaption className="font-medium">{titel}</figcaption>}
-			<MatrixRahmen label={titel ?? t('teil.matrix.ohneTitel')}>
+			<MatrixRahmen label={titel ?? ohneTitel}>
 				<table className="w-full border-collapse border-hidden text-left wrap-normal [&_:is(td,th)]:border [&_:is(td,th)]:px-3 [&_:is(td,th)]:py-2 [&_:is(td,th)]:align-top [&_img]:min-w-40 [&_p+p]:mt-2 [&_th]:bg-muted [&_th]:font-medium">
 					<tbody>{separateHeaderCells(children)}</tbody>
 				</table>

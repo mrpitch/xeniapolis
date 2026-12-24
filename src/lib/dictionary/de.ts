@@ -449,6 +449,7 @@ export const de = {
 	'teil.vermerk.abbildungFehlt': 'Die Abbildung fehlt in der Vorlage.',
 	'teil.uebersicht': 'Übersicht des Autors',
 	'teil.matrix.ohneTitel': 'Tabelle',
+	'teil.matrix.ohneTitelNummer': 'Tabelle ohne Titel {nummer}',
 	'teil.matrix.verschieben': 'Tabelle seitlich verschieben',
 	'teil.fussnote.titel': 'Fußnote {nummer}',
 	'teil.fussnote.liste': 'Fußnoten',

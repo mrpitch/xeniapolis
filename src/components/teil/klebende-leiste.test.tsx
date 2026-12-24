@@ -39,6 +39,6 @@ describe('KlebendeLeiste', () => {
 	})
 
 	it('has no arrow where the Werk has no further Teil', () => {
-		expect(render()).not.toContain('<a')
+		expect(render()).not.toContain('klebende-leiste-pfeil')
 	})
 })

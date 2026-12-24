@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { measureTeilText, validateNoFussnote, validateTeilMarkup } from './teil-text'
+import {
+	measureTeilText,
+	validateAtelierText,
+	validateNoFussnote,
+	validateTeilMarkup,
+} from './teil-text'
 
 const FILE = 'atelier-fuer-innovationen/ein-werk/ein-teil/index.mdx'
 
@@ -81,8 +86,6 @@ describe('validateTeilMarkup', () => {
 		'<Abbildung>\nText\n</Abbildung>',
 		'<Abbildung>\n![Bild](./a.png)\n\nText\n</Abbildung>',
 		'<Abbildung>\n![Bild](./a.png)\n\n![Bild](./b.png)\n</Abbildung>',
-		'<Abbildung>\n![](./a.png)\n</Abbildung>',
-		'<Bildraster>\n![](./a.png)\n</Bildraster>',
 		'Text<Fussnote />',
 		'Text<Fussnote>Eins<Fussnote>Zwei</Fussnote></Fussnote>',
 		'[Text<Fussnote>Eins</Fussnote>](/ziel)',
@@ -102,6 +105,25 @@ describe('validateTeilMarkup', () => {
 		"Ein{' '}Leerzeichen {/* <Luecke /> */}\n",
 	])('passes what the page can serve: %j', (body) => {
 		expect(() => validateTeilMarkup(FILE, body)).not.toThrow()
+	})
+})
+
+describe('validateAtelierText', () => {
+	it.each([
+		'# Noch ein Titel',
+		'### Ohne Kapitel',
+		'## Kapitel\n\n#### Zu tief',
+		'## Kapitel\n\n<h4>Zu tief</h4>',
+		'![](./a.png)',
+		'<Bildraster>\n![](./a.png)\n</Bildraster>',
+	])('fails for what a screen reader could not follow: %j', (body) => {
+		expect(() => validateAtelierText(FILE, body)).toThrow(/write it as/)
+	})
+
+	it('passes headings that go down one level at a time, and up by any number', () => {
+		const body = '## Eins\n\n### Zwei\n\n#### Drei\n\n## Vier\n\n![Bild](./a.png)'
+
+		expect(() => validateAtelierText(FILE, body)).not.toThrow()
 	})
 })
 
