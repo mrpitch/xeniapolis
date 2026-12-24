@@ -43,6 +43,13 @@ describe('SearchResultItem', () => {
 		expect(render({ place: undefined })).not.toContain('Märkte')
 	})
 
+	it('says that a chapter of a Werk has only a number', () => {
+		const subResults = [{ title: '1.2', url: '/ziel#1-2', excerpt: '' }]
+
+		expect(render({ werk: 'Das Haus am Hang', subResults })).toContain('1.2 Ohne Titel')
+		expect(render({ subResults })).not.toContain('Ohne Titel')
+	})
+
 	it('names the Strang before the place', () => {
 		expect(render()).toContain('>Städte des Wissens · Märkte<')
 	})

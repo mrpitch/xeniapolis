@@ -1,4 +1,5 @@
 import { teilBezeichnung } from '@/components/teil/teil-bezeichnung'
+import { ueberschriftTitel } from '@/components/teil/ueberschrift-titel'
 import type { ContentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 
@@ -17,7 +18,7 @@ function buildVerweisZeilen(graph: ContentGraph, viertelId: string): VerweisZeil
 		if (!werk) throw new Error(`buildVerweisZeilen: unknown Werk ID: ${teil.werkId}`)
 		const isOnlyTeil = graph.getTeileByWerk(teil.werkId).length === 1
 		return {
-			title: ueberschrift.title,
+			title: ueberschriftTitel(ueberschrift.title),
 			meta: isOnlyTeil
 				? werk.title
 				: t('teil.eyebrow.teil', { werk: werk.title, teil: teilBezeichnung(teil) }),

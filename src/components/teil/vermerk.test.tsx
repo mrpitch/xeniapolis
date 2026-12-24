@@ -10,4 +10,14 @@ describe('Vermerk', () => {
 		expect(html).toMatch(/>Lücke<\/span>/)
 		expect(html).toMatch(/>Hier fehlt Text\.<\/span>/)
 	})
+
+	it('puts a link after the sentence', () => {
+		const html = renderToStaticMarkup(
+			<Vermerk kennzeichnung="Lücke" action={<a href="#ziel">Zum Ziel</a>}>
+				Hier fehlt Text.
+			</Vermerk>,
+		)
+
+		expect(html).toContain('Hier fehlt Text.</span><a href="#ziel">Zum Ziel</a>')
+	})
 })
