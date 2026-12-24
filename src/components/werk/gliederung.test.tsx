@@ -42,7 +42,7 @@ describe('Gliederung', () => {
 	it('hides the subchapters behind the switch, and marks their gap at the chapter', () => {
 		const html = render(outline)
 
-		expect(html).toContain('<ul hidden="">')
+		expect(html).toContain('<ul class="hidden noscript:block">')
 		expect(html).toContain('aria-expanded="false"')
 		expect(html).toContain('Unterpunkte zeigen')
 		expect(entryTexts(html)).toEqual(['Anfang Lücke', 'Schritt Lücke', 'Ende'])
@@ -51,7 +51,7 @@ describe('Gliederung', () => {
 	it('shows the subchapters when open, with the gap marked where it is', () => {
 		const html = render(outline, true)
 
-		expect(html).not.toContain('hidden=""')
+		expect(html).not.toContain('<ul class="hidden')
 		expect(html).toContain('aria-expanded="true"')
 		expect(html).toContain('Unterpunkte ausblenden')
 		expect(entryTexts(html)).toEqual(['Anfang', 'Schritt Lücke', 'Ende'])
@@ -71,6 +71,6 @@ describe('Gliederung', () => {
 		const html = render([outline[1], outline[0]])
 
 		expect(entryTexts(html)).toEqual(['Schritt Lücke', 'Anfang'])
-		expect(html).not.toContain('hidden=""')
+		expect(html).not.toContain('<ul class="hidden')
 	})
 })

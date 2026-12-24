@@ -20,10 +20,13 @@ export function rememberPlace() {
 }
 
 // The browser does nothing for the address it is already at, so this adds the history
-// entry and scrolls.
+// entry and scrolls. A closed <details> hides the place; the browser opens it for a new
+// address, so this does the same.
 function jumpToSameAddress(hash: string, state: unknown) {
 	window.history.pushState(state, '')
 	const target = document.getElementById(decodeURIComponent(hash.slice(1)))
+	const details = target?.closest('details')
+	if (details) details.open = true
 	if (target) target.scrollIntoView()
 	else window.scrollTo(0, 0)
 }

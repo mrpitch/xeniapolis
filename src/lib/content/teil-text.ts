@@ -127,17 +127,52 @@ function markupProblem(
 			'has an <Abbildung> with more in it than its one picture: write it as ![alt](path) alone, and several pictures as <Bildraster>',
 		]
 	}
-	if (type === 'image' && !node.alt?.trim()) {
-		return [
-			BODY_IMAGE_FIELD,
-			'has a picture without a description, which a screen reader needs: write it as ![alt](path)',
-		]
-	}
 	const isUnchecked = type === 'image' && isRelativeImagePath(url) && !checkedImages.has(url)
 	if (name === 'img' || type === 'imageReference' || isUnchecked) {
 		return [BODY_IMAGE_FIELD, 'has an image the build would not copy: write it as ![alt](path)']
 	}
 	return undefined
+}
+
+// The level of a heading, in Markdown or as a literal tag.
+function headingLevelOf({ type, name, depth }: BodyNode): number | undefined {
+	if (type === 'heading') return depth
+	const level = /^h([1-6])$/.exec(name ?? '')?.[1]
+	return level === undefined ? undefined : Number(level)
+}
+
+// What a screen reader needs in the text of any page of the Atelier (issue #329): a
+// description of every picture, and headings that skip no level, since it lists them by
+// level and a skipped one looks like a missing chapter. The title of the page is the H1.
+export function validateAtelierText(file: string, body: string): void {
+	let previous = 1
+	for (const node of listNodes(parseBody(file, body))) {
+		if (node.type === 'image' && !node.alt?.trim()) {
+			throw new ContentValidationError(
+				file,
+				BODY_IMAGE_FIELD,
+				'has a picture without a description, which a screen reader needs: write it as ![alt](path)',
+			)
+		}
+		const level = headingLevelOf(node)
+		if (level === undefined) continue
+		const title = textOf(node).trim()
+		if (level === 1) {
+			throw new ContentValidationError(
+				file,
+				BODY_FIELD,
+				`has the H1 "${title}", but the title of the page is its only H1: write it as "## …"`,
+			)
+		}
+		if (level > previous + 1) {
+			throw new ContentValidationError(
+				file,
+				BODY_FIELD,
+				`has the H${level} "${title}" right below an H${previous}, which skips a level: write it as "${'#'.repeat(previous + 1)} …"`,
+			)
+		}
+		previous = level
+	}
 }
 
 export function validateTeilMarkup(file: string, body: string): void {

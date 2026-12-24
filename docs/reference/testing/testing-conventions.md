@@ -57,4 +57,6 @@ Specs in `e2e/fixture-build/` run against an export of the fixture content direc
 pnpm build:fixture && pnpm test:e2e:fixture
 ```
 
+`accessibility.spec.ts` scans the Landingpage, the Sitemap and every page of the Atelier with axe (`e2e/run-axe.ts`). It takes the pages from `sitemap.xml`, so a new fixture page is scanned without an entry. A dialog, sheet or popover needs a scan of its own in the spec that opens it. `no-javascript.spec.ts` reads the same pages with scripts switched off.
+
 `playwright.fixture.config.ts` runs only this folder, and `playwright.config.ts` skips it, because both builds write to `out/` and each set of specs fails against the other's export. CI runs the specs for the real content first, then builds the fixtures and runs these.

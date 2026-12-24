@@ -117,6 +117,16 @@ for (const { place, viewport, fieldHeight } of PLACES) {
 			if (place === 'sheet') await expect(tree).toBeHidden()
 		})
 
+		test('empties the field with Escape from the link to the Werk', async ({ page }) => {
+			const tree = await openTree(page, place)
+			const field = tree.getByRole('searchbox')
+			await field.fill('Vogel')
+			await expect(tree.getByRole('link', { name: /Der First/ })).toBeVisible()
+			await tree.getByRole('link', { name: 'Zur Werkseite' }).press('Escape')
+			await expect(field).toHaveValue('')
+			await expect(field).toBeFocused()
+		})
+
 		test('opens a hit in another Teil, and Back returns to the place', async ({ page }) => {
 			const tree = await openTree(page, place, DACH)
 			await page.evaluate(() => window.scrollTo(0, 700))
@@ -138,6 +148,29 @@ for (const { place, viewport, fieldHeight } of PLACES) {
 			await tree.getByRole('button', { name: 'Mehr anzeigen' }).press('Enter')
 			await expect(hits).toHaveCount(6)
 			await expect(hits.nth(5).getByRole('link').first()).toBeFocused()
+		})
+
+		test('leaves the focus with a reader who moves on while more hits load', async ({ page }) => {
+			const tree = await openTree(page, place)
+			const field = tree.getByRole('searchbox')
+			await field.fill('Haus')
+			const hits = tree.locator('[data-slot="werk-treffer-eintrag"]')
+			await expect(hits).toHaveCount(5)
+
+			let release = () => {}
+			const released = new Promise<void>((resolve) => {
+				release = resolve
+			})
+			await page.route('**/pagefind/fragment/**', async (route) => {
+				await released
+				await route.continue()
+			})
+			await tree.getByRole('button', { name: 'Mehr anzeigen' }).press('Enter')
+			await field.focus()
+			await expect(hits).toHaveCount(5)
+			release()
+			await expect(hits).toHaveCount(6)
+			await expect(field).toBeFocused()
 		})
 
 		test('loads a page of hits once on a double click', async ({ page }) => {

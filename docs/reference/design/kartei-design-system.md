@@ -278,6 +278,15 @@ Figma `37121:10533` (number), `37121:10534` (popover) and `37121:10692` (list en
 - The entry or the number just jumped to has a Petrolschleier background. On the number it is only as large as the digit (Figma: 24 × 24px), because in running text the square would cover the letters next to it. The square of 24px takes the click and the focus ring.
 - The popover fades in only with `motion-safe:`.
 
+### Atelier pages without JavaScript
+
+Text, table of contents, footnotes and pictures work without a script (issue #329). The variant `noscript:` (`@media (scripting: none)`) makes the difference, so nothing moves when the page loads.
+
+- A control that needs a script is gone: the switches of the outlines and the tree, the Werk selector and "Vergrößern". The search field stays, with a note.
+- What a switch hides shows instead: the subchapters on the Werk page and the outline of an earlier Fassung.
+- Below `lg` "Inhalt" in the sticky bar is a link to the Werk page, which has the whole table of contents.
+- A Matrix takes the keyboard focus, so it can be scrolled.
+
 ### Viertel-Kachel
 
 - The Zentrum tile is the same shape, inverted to Petrol with white type.

@@ -143,7 +143,7 @@ test('breaks no word of a fraction beside a long text at 390px', async ({ page }
 test('names the scrolling area of a Matrix without a title', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 })
 	await page.goto(ADDRESS)
-	await expect(page.getByRole('region', { name: 'Tabelle', exact: true })).toBeVisible()
+	await expect(page.getByRole('region', { name: 'Tabelle ohne Titel 1' })).toBeVisible()
 })
 
 test('draws a line below an inner box when the outer one goes on', async ({ page }) => {
