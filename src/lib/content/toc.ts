@@ -45,6 +45,11 @@ function levelIn(levels: Levels, node: BodyNode) {
 	return levels.find((item) => node.type === 'heading' && node.depth === item)
 }
 
+// Whether a node is a heading that a Teil's outline lists.
+export function isOutlineHeading(node: BodyNode): boolean {
+	return levelIn(OUTLINE_LEVELS, node) !== undefined
+}
+
 // Whether a gap is marked in `nodes` before their first heading of these levels.
 function gapBeforeHeading(nodes: readonly BodyNode[], levels: Levels): boolean {
 	const end = nodes.findIndex((node) => levelIn(levels, node) !== undefined)

@@ -3545,6 +3545,20 @@ describe('buildContentGraph', () => {
 			expect(flattenNavigation(development.sitemap).map(({ id }) => id)).not.toContain(atelier)
 		})
 
+		it('leads from a Viertel back to the headings that link to it, except in a Draft (issue #323)', () => {
+			const directory = path.join(fixturesDir, 'atelier-viertel-verweis')
+			const viertelId = 'wissensstadt/stadt/ein-viertel'
+			function verweise(development: boolean) {
+				return buildContentGraph(directory, { development })
+					.getVerweiseByViertel(viertelId)
+					.map(({ teil, ueberschrift }) => [teil.id, ueberschrift.id])
+			}
+
+			expect(verweise(false)).toEqual([[`${atelier}/ein-werk/ein-teil`, 'rundgang-2']])
+			expect(verweise(true)).toHaveLength(2)
+			expect(graph.getVerweiseByViertel(viertelId)).toEqual([])
+		})
+
 		const werk = `${atelier}/ein-werk`
 		it.each([
 			['atelier-missing-teil', `${werk}/meta.json`, `${werk}/fehlt`, /no matching Teil/],
@@ -3552,6 +3566,12 @@ describe('buildContentGraph', () => {
 			['atelier-missing-image', `${werk}/ein-teil/index.mdx`, '(body-image)', /fehlt\.png/],
 			['atelier-missing-anchor', `${werk}/ein-teil/index.mdx`, '(body-link)', /#der-schluss/],
 			['atelier-missing-anchor-in-teil', 'impressum/index.mdx', '(body-link)', /#der-schluss/],
+			[
+				'atelier-viertel-verweis-missing',
+				`${werk}/ein-teil/index.mdx`,
+				'ViertelVerweis.id',
+				/unknown ID: wissensstadt\/stadt\/fehlt/,
+			],
 			['atelier-teil-order-missing-file', `${werk}/meta.json`, '(teil-order)', /not found/],
 			['atelier-werk-order-missing-file', `${atelier}/meta.json`, '(werk-order)', /not found/],
 			['atelier-teil-order-against-rolle', `${werk}/meta.json`, `${werk}/prolog`, /role/],
