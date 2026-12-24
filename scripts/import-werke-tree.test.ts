@@ -114,7 +114,10 @@ describe('importWerke', () => {
 			'Der Anfang',
 			'Das Ende',
 		])
-		expect(graph.getAufsaetzeByWerk(werk!.id).map(({ title }) => title)).toEqual(['Eine Rede'])
+		expect(graph.getAufsaetzeByWerk(werk!.id).map(({ title }) => title)).toEqual([
+			'Mit Noten',
+			'Eine Rede',
+		])
 	})
 
 	it('takes a picture only from the web column, and never one to be checked', () => {
@@ -132,8 +135,23 @@ describe('importWerke', () => {
 		expect(fs.existsSync(path.join(allowed, file))).toBe(true)
 	})
 
+	it('writes an Aufsatz with its footnotes (issue #352)', () => {
+		const file = path.join(out, 'wissensstadt/bibliothek/aufsaetze/noten/index.mdx')
+		expect(fs.readFileSync(file, 'utf8')).toContain('Ein Wort<Fussnote>Note.</Fussnote>.')
+		expect(result.skipped).toEqual([])
+		const text = checkWording(source, out).find(({ text }) => text === 'begleittexte/noten')
+		expect(text).toMatchObject({ written: true, deviations: [], footnoteDeviations: [] })
+	})
+
 	it('says why a text is not written', () => {
-		expect(result.skipped).toEqual([{ text: 'begleittexte/noten', reason: 'footnotes' }])
+		const held = path.join(root, 'held')
+		const omit = [{ text: 'muster/anfang', from: 9, to: 9, rows: ['muster:1'] }]
+		const config = { omit, held: ['begleittexte/noten'] }
+		expect(importWerke(source, held, { base: BASE, config }).skipped).toEqual([
+			{ text: 'begleittexte/noten', reason: 'held' },
+		])
+		const text = checkWording(source, held).find(({ text }) => text === 'begleittexte/noten')
+		expect(text?.written).toBe(false)
 	})
 
 	it('lists the omitted passage as missing, and nothing else in that text', () => {
@@ -142,11 +160,6 @@ describe('importWerke', () => {
 			{ kind: 'missing', source: 'Geheime Zeile über eine erfundene Person.' },
 		])
 		expect(text?.footnoteDeviations).toEqual([])
-	})
-
-	it('lists a text that was not written as missing as a whole', () => {
-		const text = checkWording(source, out).find(({ text }) => text === 'begleittexte/noten')
-		expect(text?.written).toBe(false)
 	})
 
 	it('refuses a privacy row that nothing deals with', () => {

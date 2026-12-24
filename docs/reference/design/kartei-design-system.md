@@ -269,7 +269,7 @@ Figma `37123:12787`, the screens in section `37143:32318` (issue #317, `src/comp
 - Zooming has no animation. The screen fades in only with `motion-safe:`.
 - Escape or the close button leads back to the "Vergrößern" button that opened it.
 
-### Footnotes of a Teil
+### Footnotes of a Teil and of an Aufsatz
 
 Figma `37121:10533` (number), `37121:10534` (popover) and `37121:10692` (list entry); the open popover on a page is `37145:29438` (issue #316, `fussnote-ziffer.tsx` and `fussnoten-liste.tsx` in `src/components/teil/`).
 
