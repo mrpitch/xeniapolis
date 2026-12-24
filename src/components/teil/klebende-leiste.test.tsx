@@ -19,7 +19,7 @@ function render(nextTeilId?: string) {
 	return renderToStaticMarkup(
 		<KlebendeLeiste
 			werke={[]}
-			werk={{ id: 'werk', title: 'Ein Werk', url: '/werk' }}
+			werk={{ id: 'werk', title: 'Ein Werk', url: '/werk', indexTitle: 'Ein Werk' }}
 			teile={[teil('a'), teil('b')]}
 			currentTeilId="a"
 			nextTeilId={nextTeilId}

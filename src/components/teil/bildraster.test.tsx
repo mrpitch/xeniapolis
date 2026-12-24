@@ -9,7 +9,7 @@ describe('Bildraster', () => {
 		)
 
 		expect(html.match(/data-slot="abbildung"/g)).toHaveLength(3)
-		expect(visibleText(html)).toBe('Die Aggregate ChronoTopos')
+		expect(visibleText(html)).toBe('Die Aggregate ChronoTopos Vergrößern Vergrößern Vergrößern')
 	})
 
 	it('fails for text, which it would have to drop', () => {

@@ -18,15 +18,15 @@ interface AxeApi {
 	run: (context: unknown, options: unknown) => Promise<{ violations: AxeViolation[] }>
 }
 
-// Scans the open dialog, or the part of the page at `selector`, for WCAG 2.x A/AA and
-// best-practice violations. axe-core is injected as a script so it needs no Playwright wrapper
-// package. The page behind an open modal dialog is inert, so the scan always has one scope.
+// Scans the open dialog, or the part of the page that `selector` names, for WCAG 2.x A/AA and best-practice violations. axe-core is injected as a
+// script so it needs no Playwright wrapper package; the page behind the modal dialog is inert, so
+// the scan is scoped to the dialog.
 export async function runAxe(page: Page, selector = '[role="dialog"]'): Promise<AxeViolation[]> {
 	await page.evaluate(axeSource)
-	return page.evaluate(async (include) => {
+	return page.evaluate(async (scope) => {
 		const axe = (window as unknown as { axe: AxeApi }).axe
 		const result = await axe.run(
-			{ include: [[include]] },
+			{ include: [[scope]] },
 			{
 				runOnly: {
 					type: 'tag',
