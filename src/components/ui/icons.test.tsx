@@ -5,6 +5,7 @@ import { Icon, type IconType } from './icons'
 
 const iconNames: IconType[] = [
 	'arrowDown',
+	'arrowExpand',
 	'arrowLeft',
 	'arrowRight',
 	'check',
@@ -12,7 +13,9 @@ const iconNames: IconType[] = [
 	'computer',
 	'github',
 	'menu',
+	'minusSign',
 	'moon',
+	'plusSign',
 	'search',
 	'sun',
 	'x',

@@ -40,6 +40,7 @@ Pagefind is a pinned dev dependency (exact version in `package.json`). `search:i
 | Previous/next links (`PreviousNext`, the Ortsleiste neighbours and actions, the Gangart-Karte row, "Weiter im Stadtplan") | `data-pagefind-ignore` on the block.                                                                  |
 | Related lists ("Mehr aus dem Viertel", "Weiterführend", "Begleittexte")                                                   | `data-pagefind-ignore` on the block.                                                                  |
 | The table of contents of a Werk (`WerkDetail`)                                                                            | `data-pagefind-ignore` on the block.                                                                  |
+| The "Vergrößern" button of an Abbildung (`Vollbild`)                                                                      | `data-pagefind-ignore` on the button.                                                                 |
 | `404.html` and `_not-found.html`                                                                                          | `data-pagefind-ignore` on `<main>` in `src/app/not-found.tsx`. Pagefind then drops the page entirely. |
 | `/sitemap`                                                                                                                | `data-pagefind-ignore` on the root of `SitemapHub`.                                                   |
 
