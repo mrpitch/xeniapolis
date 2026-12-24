@@ -69,6 +69,10 @@ describe('validateTeilMarkup', () => {
 		'<Kasten titel={<Luecke />}>\nText\n</Kasten>',
 		'<Bildraster>\n![Bild](./b.png) und Text\n</Bildraster>',
 		'<Abbildung>\nText\n</Abbildung>',
+		'<Abbildung>\n![Bild](./a.png)\n\nText\n</Abbildung>',
+		'<Abbildung>\n![Bild](./a.png)\n\n![Bild](./b.png)\n</Abbildung>',
+		'<Abbildung>\n![](./a.png)\n</Abbildung>',
+		'<Bildraster>\n![](./a.png)\n</Bildraster>',
 	])('fails for what the page could not serve: %j', (body) => {
 		expect(() => validateTeilMarkup(FILE, body)).toThrow(/write it as/)
 	})

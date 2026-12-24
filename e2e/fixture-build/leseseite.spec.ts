@@ -237,6 +237,8 @@ test('works with the keyboard alone', async ({ page }) => {
 	await expect(select).toBeFocused()
 
 	await page.keyboard.press('Tab')
+	await expect(page.getByRole('searchbox')).toBeFocused()
+	await page.keyboard.press('Tab')
 	await expect(page.getByRole('link', { name: 'Zur Werkseite' })).toBeFocused()
 	await page.keyboard.press('Tab')
 	await expect(nav.getByRole('link', { name: 'Vor dem Bau' })).toBeFocused()
