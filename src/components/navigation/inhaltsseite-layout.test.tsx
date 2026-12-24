@@ -27,6 +27,11 @@ function rightRailClassName(html: string) {
 }
 
 describe('InhaltsseiteLayout', () => {
+	it('sets the title in the size the page asks for, 60px without one', () => {
+		expect(render()).toContain('<h1 class="heading-xl ')
+		expect(render({ titleSize: 'lg' })).toContain('<h1 class="heading-lg ')
+	})
+
 	it('shows the eyebrow, title and the main column (epic #180, template B)', () => {
 		const html = render()
 

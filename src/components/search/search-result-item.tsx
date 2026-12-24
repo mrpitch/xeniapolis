@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { searchDialogHandle } from '@/components/search/search-dialog-handle'
 import { SearchExcerpt } from '@/components/search/search-excerpt'
+import { ueberschriftTitel } from '@/components/teil/ueberschrift-titel'
 import { Badge } from '@/components/ui/badge'
 import { t } from '@/lib/dictionary'
 import type { SearchHit } from '@/lib/search'
@@ -84,7 +85,9 @@ function SearchResultItem({
 								className={cn(ROW_CLASS_NAME, 'px-3 py-2')}
 							>
 								<span className="font-sans text-sm font-medium text-foreground">
-									{t('search.headingHit', { title: subResult.title })}
+									{t('search.headingHit', {
+										title: hit.werk ? ueberschriftTitel(subResult.title) : subResult.title,
+									})}
 								</span>
 								<SearchExcerpt html={subResult.excerpt} />
 							</Link>

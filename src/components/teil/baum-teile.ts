@@ -1,3 +1,4 @@
+import { ueberschriftTitel } from '@/components/teil/ueberschrift-titel'
 import type { OutlineEintrag, Teil, TocEintrag } from '@/lib/content'
 
 interface BaumUeberschrift extends TocEintrag {
@@ -22,14 +23,14 @@ function groupOutline(outline: readonly OutlineEintrag[]): BaumUeberschrift[] {
 	for (const entry of outline) {
 		const parent = groups.at(-1)
 		if (entry.level === 3 && parent?.entry.level === 2) {
-			parent.unterueberschriften.push({ id: entry.id, title: entry.title })
+			parent.unterueberschriften.push({ id: entry.id, title: ueberschriftTitel(entry.title) })
 		} else {
 			groups.push({ entry, unterueberschriften: [] })
 		}
 	}
 	return groups.map(({ entry, unterueberschriften }) => ({
 		id: entry.id,
-		title: entry.title,
+		title: ueberschriftTitel(entry.title),
 		unterueberschriften,
 	}))
 }

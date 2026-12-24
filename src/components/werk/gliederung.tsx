@@ -4,6 +4,7 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import * as React from 'react'
 
+import { ueberschriftTitel } from '@/components/teil/ueberschrift-titel'
 import { GliederungSchalter } from '@/components/werk/gliederung-schalter'
 import type { OutlineEintrag } from '@/lib/content'
 import { t } from '@/lib/dictionary'
@@ -53,7 +54,7 @@ function Gliederungspunkt({
 				entry.level === 2 ? 'text-foreground' : 'ml-4 pl-6 text-muted-foreground',
 			)}
 		>
-			<span className="min-w-0 flex-1">{entry.title}</span>
+			<span className="min-w-0 flex-1">{ueberschriftTitel(entry.title)}</span>
 			{hasGap && (
 				<span className="shrink-0 font-mono text-xs leading-5 text-muted-foreground">
 					{t('werk.luecke')}

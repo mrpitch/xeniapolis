@@ -1,35 +1,54 @@
 import { cn } from 'cn'
-import type * as React from 'react'
+import * as React from 'react'
 
-import { RailCard } from '@/components/navigation/rail-card'
-import { RailHeading } from '@/components/navigation/rail-heading'
+import { ReadingPlaceLink } from '@/components/navigation/reading-place-link'
 import { teilKurztitel } from '@/components/teil/teil-kurztitel'
+import { Item, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'
 import type { Teil } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 
-interface WeiterlesenProps extends React.ComponentProps<'div'> {
+interface WeiterlesenProps extends React.ComponentProps<'nav'> {
 	teile: readonly Teil[]
 }
 
-// The previous and the next Teil at the end of the text (Figma Leseseite 37129:8267).
+// The previous and the next Teil at the end of the text (Figma Leseseite
+// 37129:10125), with their titles in full.
 function Weiterlesen({ teile, className, ...props }: WeiterlesenProps) {
+	const labelId = React.useId()
+
 	return (
-		<div data-slot="weiterlesen" data-pagefind-ignore="" className={cn(className)} {...props}>
-			<RailHeading>{t('teil.weiterlesen')}</RailHeading>
+		<nav
+			data-slot="weiterlesen"
+			data-pagefind-ignore=""
+			aria-labelledby={labelId}
+			className={cn('flex flex-col gap-3', className)}
+			{...props}
+		>
+			<h2 id={labelId} className="text-sm font-medium text-muted-foreground">
+				{t('teil.weiterlesen')}
+			</h2>
 			<ul className="grid gap-3 sm:grid-cols-2">
 				{teile.map((teil) => {
 					const kurztitel = teilKurztitel(teil)
 					return (
-						<RailCard
-							key={teil.id}
-							href={teil.url}
-							title={kurztitel}
-							description={kurztitel === teil.title ? undefined : teil.title}
-						/>
+						<li key={teil.id} className="flex">
+							<Item
+								render={<ReadingPlaceLink href={teil.url} />}
+								variant="outline"
+								className="items-start bg-card"
+							>
+								<ItemContent>
+									<ItemTitle className="line-clamp-none leading-4">{kurztitel}</ItemTitle>
+									{kurztitel !== teil.title && (
+										<ItemDescription className="line-clamp-none">{teil.title}</ItemDescription>
+									)}
+								</ItemContent>
+							</Item>
+						</li>
 					)
 				})}
 			</ul>
-		</div>
+		</nav>
 	)
 }
 
