@@ -10,7 +10,11 @@
 	"allowCompoundWords": true,
 	// The texts of the Werke are a manuscript in the author's own words and spelling (issue #324).
 	// The Einstieg and the Werkgeschichte beside them are the editors' and stay checked.
-	"ignorePaths": ["src/content/atelier-fuer-innovationen/!(werkgeschichte)/**/*.mdx"],
+	// The same holds for the related texts of the Werke, which are Aufsätze (issue #339).
+	"ignorePaths": [
+		"src/content/atelier-fuer-innovationen/!(werkgeschichte)/**/*.mdx",
+		"src/content/wissensstadt/bibliothek/aufsaetze/{die-schwebende-infothek,gestalt-analyse-kapitel-1,kunst-der-natur,maerchen-und-mythen-zur-informationsgesellschaft,marianne-der-unternehmer-und-gantenbein,sisyphos-erzaehlt,von-bedenkentraegern-und-innovatoren,wege-zur-wissens-und-zivilgesellschaft}/index.mdx"
+	],
 	"overrides": [
 		{
 			"filename": "src/content/wissensstadt/bibliothek/aufsaetze/cities-of-knowledge/index.mdx",
