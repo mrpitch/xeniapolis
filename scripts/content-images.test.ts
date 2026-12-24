@@ -67,11 +67,17 @@ describe('content:images', () => {
 		}
 	})
 
-	it('exits zero against the real content directory and copies the start image', () => {
-		const publicDir = makeTempDir()
-		expect(() => runContentImages(path.join(repoRoot, 'src/content'), publicDir)).not.toThrow()
-		expect(fs.existsSync(path.join(publicDir, 'content', 'wissensstadt', 'startbild.svg'))).toBe(
-			true,
-		)
-	})
+	// The script builds the graph of the whole real content, which grows with it and can pass
+	// Vitest's 5 s on a busy machine.
+	it(
+		'exits zero against the real content directory and copies the start image',
+		{ timeout: 30_000 },
+		() => {
+			const publicDir = makeTempDir()
+			expect(() => runContentImages(path.join(repoRoot, 'src/content'), publicDir)).not.toThrow()
+			expect(fs.existsSync(path.join(publicDir, 'content', 'wissensstadt', 'startbild.svg'))).toBe(
+				true,
+			)
+		},
+	)
 })

@@ -20,7 +20,9 @@ const fixturesDir = path.join(
 // would (issue #35), rather than rendering ViertelTeaser directly from React —
 // this is what proves a body actually resolves components through the map, not
 // just that the component itself works in isolation.
-describe('useMDXComponents', () => {
+// The first render of the real ViertelTeaser builds the graph of the whole real content,
+// which grows with it and can pass Vitest's 5 s on a busy machine.
+describe('useMDXComponents', { timeout: 30_000 }, () => {
 	it('is the map a compiled MDX body resolves ViertelTeaser through, with data from the content graph', () => {
 		const body = 'Text.\n\n<ViertelTeaser id="wissensstadt/stadt/annaeherung" />\n'
 
