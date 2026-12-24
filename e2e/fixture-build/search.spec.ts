@@ -4,7 +4,7 @@ import { expect, test } from 'playwright/test'
 import { runAxe } from '../run-axe'
 
 // The Suche over both Stränge (issue #324): every hit names where it belongs and opens at the
-// matching chapter. No Werk is released yet, so only the fixture build has hits in the Atelier.
+// matching chapter.
 const DAS_DACH = '/atelier-fuer-innovationen/haus-am-hang/das-dach'
 
 async function searchFor(page: Page, startUrl: string, query: string) {

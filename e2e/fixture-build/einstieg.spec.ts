@@ -1,6 +1,6 @@
 import { expect, test } from 'playwright/test'
 
-// The Einstieg of the Atelier. No Werk is released yet, so only the fixture build has one.
+// The Einstieg of the Atelier.
 const ATELIER = '/atelier-fuer-innovationen'
 
 test('lists every Werk in order, with its gaps in the meta line', async ({ page }) => {

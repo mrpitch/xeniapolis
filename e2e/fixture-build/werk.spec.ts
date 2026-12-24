@@ -1,6 +1,6 @@
 import { expect, test } from 'playwright/test'
 
-// The page of a Werk. No Werk is released yet, so only the fixture build has one.
+// The page of a Werk.
 const ATELIER = '/atelier-fuer-innovationen'
 const HAUS = `${ATELIER}/haus-am-hang`
 
