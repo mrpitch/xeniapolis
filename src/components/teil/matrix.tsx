@@ -2,7 +2,9 @@ import { cn } from 'cn'
 import * as React from 'react'
 
 import { Bildraster } from '@/components/teil/bildraster'
+import { dropSpacers } from '@/components/teil/drop-spacers'
 import { MatrixRahmen } from '@/components/teil/matrix-rahmen'
+import { openPictures } from '@/components/teil/open-pictures'
 import { picturesOf } from '@/components/teil/pictures-of'
 import { t } from '@/lib/dictionary'
 
@@ -51,7 +53,7 @@ function Matrix({ titel, nummer, className, children, ...props }: MatrixProps) {
 			{titel && <figcaption className="font-medium">{titel}</figcaption>}
 			<MatrixRahmen label={titel ?? ohneTitel}>
 				<table className="w-full border-collapse border-hidden text-left wrap-normal [&_:is(td,th)]:border [&_:is(td,th)]:px-3 [&_:is(td,th)]:py-2 [&_:is(td,th)]:align-top [&_img]:min-w-40 [&_p+p]:mt-2 [&_th]:bg-muted [&_th]:font-medium">
-					<tbody>{separateHeaderCells(children)}</tbody>
+					<tbody>{separateHeaderCells(openPictures(dropSpacers(children)))}</tbody>
 				</table>
 			</MatrixRahmen>
 		</figure>

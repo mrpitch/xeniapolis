@@ -93,4 +93,22 @@ describe('WerkTreffer', () => {
 	it('shows no old hits after an error', () => {
 		expect(hrefs(render({ phase: 'error', hits: [hit] }))).toEqual([])
 	})
+
+	it('folds away all but the first three other chapters', () => {
+		const subResults = ['Eins', 'Zwei', 'Drei', 'Vier', 'Fünf'].map((title) => ({
+			title,
+			url: `/werk/dach#${title}`,
+			excerpt: '',
+		}))
+		const html = render({
+			phase: 'results',
+			hits: [{ ...hit, url: '/werk/dach', subResults }],
+			total: 1,
+		})
+		const [shown, folded] = html.split('<details')
+
+		expect(hrefs(shown)).toHaveLength(4)
+		expect(folded).toContain('2 weitere Überschriften')
+		expect(hrefs(folded)).toEqual(['/werk/dach#Vier', '/werk/dach#Fünf'])
+	})
 })

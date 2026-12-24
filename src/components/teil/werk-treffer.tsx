@@ -43,8 +43,33 @@ function TrefferLink({ href, onHitOpen, className, ...props }: TrefferLinkProps)
 	)
 }
 
+// The other chapters that match, by title alone.
+function Ueberschriften({
+	items,
+	onHitOpen: handleHitOpen,
+}: {
+	readonly items: SearchHit['subResults']
+	readonly onHitOpen: (url: string) => void
+}) {
+	return (
+		<ul className="ml-2 border-l border-border pl-1">
+			{items.map((item) => (
+				<li key={item.url}>
+					<TrefferLink href={item.url} onHitOpen={handleHitOpen} className="block">
+						{ueberschriftTitel(item.title)}
+					</TrefferLink>
+				</li>
+			))}
+		</ul>
+	)
+}
+
 // The page with its best chapter and the text found there, then the other chapters
-// that match, by title alone: the column is only 240px wide.
+// that match, by title alone: the column is only 240px wide. A long Teil matches
+// dozens, so all but the first few are folded away.
+// The other chapters of a hit that show before the reader unfolds the rest.
+const SHOWN = 3
+
 function Treffer({
 	hit: { url, title, teil, type, excerpt, subResults },
 	onHitOpen: handleHitOpen,
@@ -65,15 +90,15 @@ function Treffer({
 				<SearchExcerpt html={excerpt} />
 			</TrefferLink>
 			{others.length > 0 && (
-				<ul className="ml-2 border-l border-border pl-1">
-					{others.map((item) => (
-						<li key={item.url}>
-							<TrefferLink href={item.url} onHitOpen={handleHitOpen} className="block">
-								{ueberschriftTitel(item.title)}
-							</TrefferLink>
-						</li>
-					))}
-				</ul>
+				<Ueberschriften items={others.slice(0, SHOWN)} onHitOpen={handleHitOpen} />
+			)}
+			{others.length > SHOWN && (
+				<details>
+					<summary className={cn(baumZiel, 'ml-2 cursor-pointer px-3 py-3 text-xs lg:py-1.5')}>
+						{t('teil.suche.weitereUeberschriften', { anzahl: others.length - SHOWN })}
+					</summary>
+					<Ueberschriften items={others.slice(SHOWN)} onHitOpen={handleHitOpen} />
+				</details>
 			)}
 		</li>
 	)

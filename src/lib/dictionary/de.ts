@@ -450,6 +450,7 @@ export const de = {
 	'teil.uebersicht': 'Übersicht des Autors',
 	'teil.matrix.ohneTitel': 'Tabelle',
 	'teil.matrix.ohneTitelNummer': 'Tabelle ohne Titel {nummer}',
+	'teil.suche.weitereUeberschriften': '{anzahl} weitere Überschriften',
 	'teil.matrix.verschieben': 'Tabelle seitlich verschieben',
 	'teil.fussnote.titel': 'Fußnote {nummer}',
 	'teil.fussnote.liste': 'Fußnoten',
