@@ -770,10 +770,14 @@ export function buildContentGraph(
 			.filter(({ id }) => strangOfId(id) === ATELIER_ID)
 			.map(({ id, file, body, draft }) => [id, { id, draft, anchors: anchorsOf(id, file, body) }]),
 	)
+	// A text about a Werk is read like one of its own (issue #339).
+	const werkTextIds = new Set(loaded.aufsatz.filter(({ werkId }) => werkId).map(({ id }) => id))
 	function checkBody(id: string, file: string, body: string, draft: boolean) {
-		if (kindById.get(id) === 'teil') validateTeilMarkup(file, body)
+		// The pages that list footnotes at their end take the same markup.
+		const kind = kindById.get(id)
+		if (kind === 'teil' || kind === 'aufsatz') validateTeilMarkup(file, body)
 		else validateNoFussnote(file, body)
-		if (strangOfId(id) === ATELIER_ID) validateAtelierText(file, body)
+		if (strangOfId(id) === ATELIER_ID || werkTextIds.has(id)) validateAtelierText(file, body)
 		validateAtelierLinks(
 			{ id, file, draft, body, anchors: anchorsOf(id, file, body) },
 			atelierLinkTargets,

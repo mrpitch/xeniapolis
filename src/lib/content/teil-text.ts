@@ -183,13 +183,14 @@ export function validateTeilMarkup(file: string, body: string): void {
 	}
 }
 
-// Only a Teil has a list of footnotes at its end (TeilDetail).
+// Only a Teil and an Aufsatz have a list of footnotes at their end (TeilDetail,
+// AufsatzDetail).
 export function validateNoFussnote(file: string, body: string): void {
 	if (!body.includes('<Fussnote')) return
 	if (!listNodes(parseBody(file, body)).some(isFussnote)) return
 	throw new ContentValidationError(
 		file,
 		BODY_FIELD,
-		'has a <Fussnote> outside a Teil, where no page lists it',
+		'has a <Fussnote> outside a Teil or an Aufsatz, where no page lists it',
 	)
 }
