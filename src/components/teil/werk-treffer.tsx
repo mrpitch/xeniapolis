@@ -43,6 +43,30 @@ function TrefferLink({ href, onHitOpen, className, ...props }: TrefferLinkProps)
 	)
 }
 
+// A long Teil can match under dozens of headings, so a hit lists this many and
+// folds the rest away (issue #337). A rest of one would save nothing.
+const LISTED = 5
+
+function ChapterLinks({
+	items,
+	onHitOpen: handleHitOpen,
+}: {
+	readonly items: SearchHit['subResults']
+	readonly onHitOpen: (url: string) => void
+}) {
+	return (
+		<ul className="ml-2 border-l border-border pl-1">
+			{items.map((item) => (
+				<li key={item.url}>
+					<TrefferLink href={item.url} onHitOpen={handleHitOpen} className="block">
+						{ueberschriftTitel(item.title)}
+					</TrefferLink>
+				</li>
+			))}
+		</ul>
+	)
+}
+
 // The page with its best chapter and the text found there, then the other chapters
 // that match, by title alone: the column is only 240px wide.
 function Treffer({
@@ -55,6 +79,8 @@ function Treffer({
 	const chapters = subResults.filter((item) => item.url.includes('#'))
 	const best = chapters.find((item) => item.url === url)
 	const others = chapters.filter((item) => item !== best)
+	const listed = others.length > LISTED + 1 ? LISTED : others.length
+	const folded = others.slice(listed)
 
 	return (
 		<li data-slot="werk-treffer-eintrag" className="flex flex-col">
@@ -64,16 +90,16 @@ function Treffer({
 				{best && <span>{ueberschriftTitel(best.title)}</span>}
 				<SearchExcerpt html={excerpt} />
 			</TrefferLink>
-			{others.length > 0 && (
-				<ul className="ml-2 border-l border-border pl-1">
-					{others.map((item) => (
-						<li key={item.url}>
-							<TrefferLink href={item.url} onHitOpen={handleHitOpen} className="block">
-								{ueberschriftTitel(item.title)}
-							</TrefferLink>
-						</li>
-					))}
-				</ul>
+			{listed > 0 && <ChapterLinks items={others.slice(0, listed)} onHitOpen={handleHitOpen} />}
+			{folded.length > 0 && (
+				<details>
+					<summary
+						className={cn(baumZiel, 'block cursor-pointer px-2 py-3 text-sm font-medium lg:py-1.5')}
+					>
+						{t('werk.weitereUeberschriften', { count: folded.length })}
+					</summary>
+					<ChapterLinks items={folded} onHitOpen={handleHitOpen} />
+				</details>
 			)}
 		</li>
 	)

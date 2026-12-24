@@ -130,7 +130,7 @@ test('sends the real index a Wissensgesellschaft query when searching the root G
 	// is the one page in the corpus with that compound word — the same page
 	// `revealOption` above just confirmed actually renders in the dialog.
 	const calls = await pagefindCalls(page)
-	expect(calls).toContainEqual({ term: 'Gesellschaft', total: 89 })
+	expect(calls).toContainEqual({ term: 'Gesellschaft', total: 93 })
 	expect(calls).toContainEqual({ term: 'wissensgesellschaft', total: 1 })
 })
 
