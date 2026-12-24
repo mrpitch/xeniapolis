@@ -45,6 +45,7 @@ Pagefind is a pinned dev dependency (exact version in `package.json`). `search:i
 | The "Zurück zum Text" links of the footnotes (`FussnoteZurueck`)                                                          | `data-pagefind-ignore` on the link.                                                                   |
 | The number of a footnote in the text (`FussnoteZiffer`)                                                                   | `data-pagefind-ignore`, and CSS writes the digit: Pagefind would add it to the title of a heading.    |
 | `404.html` and `_not-found.html`                                                                                          | `data-pagefind-ignore` on `<main>` in `src/app/not-found.tsx`. Pagefind then drops the page entirely. |
+| The Stand line of a Werk and a Teil (date and length), and the label of an author's overview                              | `data-pagefind-ignore`: an excerpt would start with them (issue #337).                                |
 | `/sitemap`                                                                                                                | `data-pagefind-ignore` on the root of `SitemapHub`.                                                   |
 
 Hub list pages, Kapitel pages and the legal pages carry no marker and stay in. Pagefind's `glob` option cannot exclude files, which is why the exclusions are markers in the markup.
