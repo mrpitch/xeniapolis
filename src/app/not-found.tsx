@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { PageSection } from '@/components/layout/page-section'
 import { SiteShell } from '@/components/layout/site-shell'
 import { buttonVariants } from '@/components/ui/button'
-import { contentGraph, ROOT_STRANG } from '@/lib/content'
+import { contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 
 // The 404 page. RootLayout renders neither Header nor Footer (a Station page
@@ -18,7 +18,7 @@ export default function NotFound() {
 				<PageSection className="flex flex-col items-start gap-6">
 					<h1 className="heading-lg text-foreground">{t('notFound.heading')}</h1>
 					<p className="text-muted-foreground">{t('notFound.text')}</p>
-					<Link href={contentGraph().getFrontPage(ROOT_STRANG).url} className={buttonVariants()}>
+					<Link href={contentGraph().getHeader(undefined).homeUrl} className={buttonVariants()}>
 						{t('notFound.home')}
 					</Link>
 				</PageSection>
