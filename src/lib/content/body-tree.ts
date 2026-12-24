@@ -15,6 +15,8 @@ export interface BodyNode {
 	readonly value?: string
 	readonly depth?: number
 	readonly url?: string
+	// The description of an image.
+	readonly alt?: string | null
 	readonly name?: string | null
 	readonly attributes?: readonly {
 		readonly name?: string
