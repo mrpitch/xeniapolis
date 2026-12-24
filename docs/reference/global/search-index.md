@@ -10,7 +10,7 @@ authoritative: true
 
 # Search index
 
-`pnpm build` ends with a German [Pagefind](https://pagefind.app) index in `out/pagefind/`. The decision is [ADR-0006](../../adr/adr-0006-search-with-pagefind-and-own-ui.md). The search UI that queries the index is a separate piece of work; the query-rewrite layer it uses to work around Pagefind's literal matching is documented in [Search query-rewrite vocabulary](search-vocabulary.md).
+`pnpm build` ends with a German [Pagefind](https://pagefind.app) index in `out/pagefind/`. The decision is [ADR-0006](../../adr/adr-0006-search-with-pagefind-and-own-ui.md). The Suche dialog and the search field of the Leseseite query it; the query-rewrite layer they use to work around Pagefind's literal matching is documented in [Search query-rewrite vocabulary](search-vocabulary.md).
 
 ## Build steps
 
@@ -61,7 +61,7 @@ A new block that repeats links or titles from other pages (a related list, a nei
 
 Pagefind cuts an inline value such as `werk:Titel` at a comma when another key follows, so each value has its own attribute, and `data-pagefind-filter` names it: `werk[data-search-werk]`.
 
-`search()` sets no filter, so it covers both Stränge. A hit's `url` is the chapter with the highest sum of Pagefind's match scores, or the page when the title or the text before the first heading scores highest. Its excerpt comes from the same place.
+`search(query)` sets no filter, so it covers both Stränge; the Suche dialog calls it this way. `search(query, { werk })` finds only pages of one Werk, by its German title. The field in the tree of the Leseseite uses it (issue #325). A hit's `url` is the chapter with the highest sum of Pagefind's match scores, or the page when the title or the text before the first heading scores highest. Its excerpt comes from the same place.
 
 Pagefind separates the cells of a table row at `<td>` but not at `<th>`. `Matrix` ends its header cells with a space, or the index would hold the header row as one word.
 

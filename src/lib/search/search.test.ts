@@ -136,6 +136,19 @@ describe('search', () => {
 		expect(searchFn.mock.calls).toEqual([['Wind']])
 	})
 
+	it('searches one Werk only, with every variant of the query', async () => {
+		const searchFn = vi.fn().mockResolvedValue({ results: [] })
+		stubPagefind({ search: searchFn })
+
+		await search('Tür', { werk: 'Das Haus am Hang' })
+
+		const options = { filters: { werk: 'Das Haus am Hang' } }
+		expect(searchFn.mock.calls).toEqual([
+			['Tür', options],
+			['thür', options],
+		])
+	})
+
 	it.each([
 		{ best: 'the chapter with the strongest matches', scores: [1, 2, 5], url: '/teil#zwei' },
 		{ best: 'the first of two equal chapters', scores: [1, 4, 4], url: '/teil#eins' },

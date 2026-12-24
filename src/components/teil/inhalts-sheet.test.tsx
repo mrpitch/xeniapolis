@@ -13,7 +13,7 @@ describe('InhaltsSheet', () => {
 		const html = renderToStaticMarkup(
 			<InhaltsSheet
 				werke={[]}
-				werk={{ id: 'werk', title: 'Ein Werk', url: '/werk' }}
+				werk={{ id: 'werk', title: 'Ein Werk', url: '/werk', indexTitle: 'Ein Werk' }}
 				teile={[]}
 				currentTeilId="a"
 				onUeberschriftOpen={handleUeberschriftOpen}

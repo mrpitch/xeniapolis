@@ -448,6 +448,8 @@ export const de = {
 	'teil.matrix.ohneTitel': 'Tabelle',
 	'teil.matrix.verschieben': 'Tabelle seitlich verschieben',
 	'leseseite.werkWechseln': 'Werk wechseln',
+	'leseseite.suchen': 'Suchen',
+	'leseseite.imWerkSuchen': 'Suchen in „{werk}“',
 	'leseseite.zurWerkseite': 'Zur Werkseite',
 	'leseseite.inhaltVon': 'Inhalt von {werk}',
 	'leseseite.ueberschriftenVon': 'Überschriften von {title}',
