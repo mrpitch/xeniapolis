@@ -28,6 +28,7 @@ test('opens a footnote in place on a wide screen', async ({ page }) => {
 		'Eine zweite erfundene Anmerkung.',
 	)
 	await expect(eintrag(page, 2)).toContainText('Eine zweite erfundene Anmerkung.')
+	expect(await runAxe(page)).toEqual([])
 })
 
 test('leads to the list and back at 390px, without sticking out', async ({ page }) => {
