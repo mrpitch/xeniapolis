@@ -1,6 +1,14 @@
 import { extractRelativeImages, isRelativeImagePath } from './body'
 import type { BodyNode } from './body-tree'
-import { hidesMarkup, isGap, listNodes, parseBody, stringProp, textOf } from './body-tree'
+import {
+	hidesMarkup,
+	isFussnote,
+	isGap,
+	listNodes,
+	parseBody,
+	stringProp,
+	textOf,
+} from './body-tree'
 import { BODY_FIELD, BODY_IMAGE_FIELD, ContentValidationError } from './errors'
 import { readingTimeOf } from './reading-time'
 import { extractOutline, hasOpeningGap } from './toc'
@@ -14,10 +22,16 @@ function propText(node: BodyNode): string {
 	return TEXT_PROPS.map((name) => stringProp(node, name) ?? '').join(' ')
 }
 
-// The words a reader sees in a body, the ones in the props of its text components included.
+function fussnoteText(node: BodyNode): string {
+	return isFussnote(node) ? (node.children ?? []).map(textOf).join('') : ''
+}
+
+// The words a reader sees in a body, the ones in the props of its text components
+// and in its footnotes included.
 export function countWords(file: string, body: string): number {
 	const tree = parseBody(file, body)
-	return [textOf(tree), ...listNodes(tree).map(propText)]
+	const nodes = listNodes(tree)
+	return [textOf(tree), ...nodes.map(propText), ...nodes.map(fussnoteText)]
 		.join(' ')
 		.split(/\s+/)
 		.filter((word) => /[\p{L}\p{N}]/u.test(word)).length
@@ -34,6 +48,30 @@ export function measureTeilText(file: string, body: string): TeilText {
 		hasOpeningGap: hasOpeningGap(file, body),
 		gapCount: listNodes(parseBody(file, body)).filter(isGap).length,
 	}
+}
+
+// Where the number of a footnote, a link or a button, can't stand: in a link, in
+// another footnote, and with a picture, which its full screen shows a second time.
+const HOLDS_NO_FUSSNOTE = new Set(['a', 'Abbildung', 'Bildraster', 'Fussnote'])
+
+function fussnoteProblem(node: BodyNode): string | undefined {
+	const { type, name, children = [] } = node
+	const isContainer =
+		type === 'link' || type === 'linkReference' || HOLDS_NO_FUSSNOTE.has(name ?? '')
+	if (isContainer && children.flatMap(listNodes).some(isFussnote)) {
+		return 'has a <Fussnote> inside a link, a picture or another <Fussnote>: write it as part of the text next to it'
+	}
+	const isAlone =
+		type === 'paragraph' &&
+		children.some(isFussnote) &&
+		children.every((child) => isFussnote(child) || (child.type === 'text' && !child.value?.trim()))
+	if (isAlone || (isFussnote(node) && type === 'mdxJsxFlowElement')) {
+		return 'has a <Fussnote> on a line of its own: write it as part of the line it belongs to, right after the word'
+	}
+	if (isFussnote(node) && !children.some((child) => textOf(child).trim() || isGap(child))) {
+		return 'has a <Fussnote> without a text: write it as <Fussnote>…</Fussnote>'
+	}
+	return undefined
 }
 
 // What the page or the build would get wrong about a node: the field it belongs
@@ -80,6 +118,8 @@ function markupProblem(
 			'has an <Abbildung> without a picture in it: write it as ![alt](path), or as <Abbildung /> if the picture is missing',
 		]
 	}
+	const fussnote = fussnoteProblem(node)
+	if (fussnote) return [BODY_FIELD, fussnote]
 	const pictures = listNodes(node).filter((child) => child.type === 'image')
 	if (name === 'Abbildung' && (pictures.length > 1 || textOf(node).trim() !== '')) {
 		return [
@@ -106,4 +146,15 @@ export function validateTeilMarkup(file: string, body: string): void {
 		const problem = markupProblem(node, checkedImages)
 		if (problem) throw new ContentValidationError(file, ...problem)
 	}
+}
+
+// Only a Teil has a list of footnotes at its end (TeilDetail).
+export function validateNoFussnote(file: string, body: string): void {
+	if (!body.includes('<Fussnote')) return
+	if (!listNodes(parseBody(file, body)).some(isFussnote)) return
+	throw new ContentValidationError(
+		file,
+		BODY_FIELD,
+		'has a <Fussnote> outside a Teil, where no page lists it',
+	)
 }

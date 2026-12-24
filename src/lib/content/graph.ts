@@ -70,7 +70,7 @@ import type { SitemapGroup } from './sitemap'
 import { groupByStrang, listSitemap, SITEMAP_SEITE_ID } from './sitemap'
 import { orderStationen } from './station'
 import { findUnpublishedStraenge, holdBackSeiten } from './strang'
-import { validateTeilMarkup } from './teil-text'
+import { validateNoFussnote, validateTeilMarkup } from './teil-text'
 import { resolveThemen } from './thema'
 import { extractOutline } from './toc'
 import { buildTrail } from './trail'
@@ -772,6 +772,7 @@ export function buildContentGraph(
 	)
 	function checkBody(id: string, file: string, body: string, draft: boolean) {
 		if (kindById.get(id) === 'teil') validateTeilMarkup(file, body)
+		else validateNoFussnote(file, body)
 		validateAtelierLinks(
 			{ id, file, draft, body, anchors: anchorsOf(id, file, body) },
 			atelierLinkTargets,

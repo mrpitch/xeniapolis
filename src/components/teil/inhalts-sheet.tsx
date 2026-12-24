@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { t } from '@/lib/dictionary'
+import { WIDE_SCREEN } from '@/lib/hooks/use-is-wide'
 
 interface InhaltsSheetProps extends React.ComponentProps<typeof SheetTrigger>, WerkInhalt {
 	readonly currentUeberschriftId?: string
@@ -28,8 +29,8 @@ function InhaltsSheet({
 	const [isOpen, setIsOpen] = React.useState(false)
 
 	React.useEffect(() => {
-		// Tailwind's `lg`, where the column replaces the bar and its sheet.
-		const isWide = window.matchMedia('(width >= 64rem)')
+		// Where the column replaces the bar and its sheet.
+		const isWide = window.matchMedia(WIDE_SCREEN)
 		function handleChange() {
 			setIsOpen(false)
 		}
