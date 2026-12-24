@@ -57,6 +57,12 @@ describe('Gliederung', () => {
 		expect(entryTexts(html)).toEqual(['Anfang', 'Schritt Lücke', 'Ende'])
 	})
 
+	it('says which chapter has only a number', () => {
+		const html = render([{ ...outline[0], title: '4.1' }])
+
+		expect(entryTexts(html)).toEqual(['4.1 Ohne Titel'])
+	})
+
 	it('has no switch without a subchapter', () => {
 		expect(render([outline[0], outline[2]])).not.toContain('<button')
 	})

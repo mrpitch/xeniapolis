@@ -41,6 +41,21 @@ describe('toBaumTeile', () => {
 		])
 	})
 
+	it('says which heading has only a number', () => {
+		const untitled: OutlineEintrag[] = [
+			{ id: '4', title: '4.', level: 2, hasGap: false },
+			{ id: '4-1', title: '4.1', level: 3, hasGap: false },
+		]
+
+		expect(toBaumTeile([teil('a', untitled)], 'a')[0]?.ueberschriften).toEqual([
+			{
+				id: '4',
+				title: '4. Ohne Titel',
+				unterueberschriften: [{ id: '4-1', title: '4.1 Ohne Titel' }],
+			},
+		])
+	})
+
 	it('leaves the H3 of every other Teil out', () => {
 		const [, other] = toBaumTeile([teil('a', []), teil('b', outline, 'anhang')], 'a')
 

@@ -461,8 +461,7 @@ export type StationFrontmatter = z.infer<typeof stationFrontmatterSchema>
 // `stand` stand in the head of its page (issue #314): `entstehung` is a line on
 // its years ("Entstanden 2019 bis 2025"), `stand` the date of the text, which can
 // carry a note ("1998, unvollendet"). `jahre` is the years alone ("2019 bis
-// 2025"), for its entry on the Einstieg (issue #313). `vorstufen` says that
-// earlier versions of it are told in the Werkgeschichte.
+// 2025"), for its entry on the Einstieg (issue #313).
 export const werkFrontmatterSchema = z.object({
 	...baseShape,
 	zaehlung: z.enum(['arabisch', 'roemisch']),
@@ -471,7 +470,6 @@ export const werkFrontmatterSchema = z.object({
 	entstehung: z.string().min(1),
 	jahre: z.string().min(1),
 	stand: z.string().min(1),
-	vorstufen: z.boolean().optional(),
 })
 
 export type WerkZaehlung = z.infer<typeof werkFrontmatterSchema>['zaehlung']
