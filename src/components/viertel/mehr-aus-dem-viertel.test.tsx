@@ -19,6 +19,7 @@ describe('MehrAusDemViertel', () => {
 				aufsaetze={graph.getAufsaetzeByViertel('wissensstadt/stadt/ein-viertel')}
 				dossiers={graph.getDossiersByViertel('wissensstadt/stadt/ein-viertel')}
 				mosaikBausteine={graph.getMosaikBausteineByViertel('wissensstadt/stadt/ein-viertel')}
+				verweise={[]}
 			/>,
 		)
 
@@ -52,6 +53,7 @@ describe('MehrAusDemViertel', () => {
 				aufsaetze={[]}
 				dossiers={graph.getDossiersByViertel('wissensstadt/stadt/ein-viertel')}
 				mosaikBausteine={[]}
+				verweise={[]}
 			/>,
 		)
 
@@ -67,6 +69,7 @@ describe('MehrAusDemViertel', () => {
 				aufsaetze={[]}
 				dossiers={[]}
 				mosaikBausteine={graph.getMosaikBausteineByViertel('wissensstadt/stadt/ein-viertel')}
+				verweise={[]}
 			/>,
 		)
 
@@ -74,7 +77,22 @@ describe('MehrAusDemViertel', () => {
 		expect(html).toContain('Ein Baustein')
 	})
 
-	it('renders nothing for a Viertel with no Aufsätze, Dossiers or Mosaik-Bausteine', () => {
+	it('lists a Viertel with only a district in a Werk, linked to its heading', () => {
+		const html = renderToStaticMarkup(
+			<MehrAusDemViertel
+				aufsaetze={[]}
+				dossiers={[]}
+				mosaikBausteine={[]}
+				verweise={[{ title: 'A. Ein Bezirk', meta: 'Ein Werk · Teil II', href: '/werk/teil#a' }]}
+			/>,
+		)
+
+		expect(html).toContain('href="/werk/teil#a"')
+		expect(html).toContain('A. Ein Bezirk')
+		expect(html).toContain('Ein Werk · Teil II')
+	})
+
+	it('renders nothing for a Viertel with none of them', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'mehr-aus-dem-viertel-valid'))
 
 		const html = renderToStaticMarkup(
@@ -82,6 +100,7 @@ describe('MehrAusDemViertel', () => {
 				aufsaetze={graph.getAufsaetzeByViertel('wissensstadt/stadt/leeres-viertel')}
 				dossiers={graph.getDossiersByViertel('wissensstadt/stadt/leeres-viertel')}
 				mosaikBausteine={graph.getMosaikBausteineByViertel('wissensstadt/stadt/leeres-viertel')}
+				verweise={[]}
 			/>,
 		)
 
