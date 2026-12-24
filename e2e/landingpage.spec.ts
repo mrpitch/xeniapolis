@@ -14,7 +14,8 @@ test('answers at "/" without a redirect and leads to both Stränge', async ({ pa
 		'Atelier für Innovationen',
 	])
 	await expect(main.getByRole('img')).toHaveCount(2)
+	await expect(main.locator('a[href="/atelier-fuer-innovationen"]')).toHaveCount(1)
 
-	await main.getByRole('link', { name: 'Zum Atelier für Innovationen' }).click()
-	await expect(page).toHaveURL('/atelier-fuer-innovationen')
+	await main.locator('a[href="/wissensstadt"]').click()
+	await expect(page).toHaveURL('/wissensstadt')
 })
