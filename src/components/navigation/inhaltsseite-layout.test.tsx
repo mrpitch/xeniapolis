@@ -27,6 +27,11 @@ function rightRailClassName(html: string) {
 }
 
 describe('InhaltsseiteLayout', () => {
+	// A title of one long word is wider than a phone.
+	it('lets the title hyphenate', () => {
+		expect(render({ title: 'Informationsgesellschaft' })).toMatch(/<h1 class="[^"]*hyphens-auto/)
+	})
+
 	it('sets the title in the size the page asks for, 60px without one', () => {
 		expect(render()).toContain('<h1 class="heading-xl ')
 		expect(render({ titleSize: 'lg' })).toContain('<h1 class="heading-lg ')
