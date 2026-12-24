@@ -49,6 +49,16 @@ describe('formatUmfang', () => {
 		)
 	})
 
+	it('counts a Teil in the state "luecke" without a mark as one gap', () => {
+		const ohneMarke = { ...ersterTeil, wordCount: 8002, zustand: 'luecke', gapCount: 0 } as const
+		const mitMarken = { ...zweiterTeil, zustand: 'luecke', gapCount: 2 } as const
+
+		expect(formatUmfang({ stand: '1998', gapCount: 0 }, [ohneMarke])).toMatch(/ · 1\u00a0Lücke$/)
+		expect(formatUmfang({ stand: '1998', gapCount: 2 }, [ohneMarke, mitMarken])).toMatch(
+			/ · 3\u00a0Lücken$/,
+		)
+	})
+
 	it('says nothing about gaps when there are none', () => {
 		expect(formatUmfang({ stand: '1998', gapCount: 0 }, [{ ...ersterTeil, wordCount: 8002 }])).toBe(
 			'Stand:\u00a01998 · 1\u00a0Teil · 8.002\u00a0Wörter',
