@@ -40,6 +40,8 @@ const ILLUSTRATION_NODES: Record<string, string> = {
 	'36515:10960': 'wissensstadt/rundgaenge/erste-annaeherung',
 	'36515:10973': 'wissensstadt/rundgaenge/besuch-im-zentrum',
 	'36515:10986': 'wissensstadt/rundgaenge/besuch-in-der-umgebung',
+	// The Landingpage's drawing of the Atelier (issue #328), which belongs to no document.
+	'37181:55965': 'atelier-fuer-innovationen/vier-werke',
 }
 
 const scriptsDir = path.dirname(fileURLToPath(import.meta.url))

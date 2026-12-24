@@ -50,20 +50,17 @@ From the Next.js static export guide (`node_modules/next/dist/docs/01-app/02-gui
 
 One export holds both Stränge ([ADR-0007](../../adr/adr-0007-two-straenge-under-one-brand.md)). The files are flat: an address becomes `<address>.html`, never `<address>/index.html`.
 
-| Address                                  | File in `out/`                                                    |
-| ---------------------------------------- | ----------------------------------------------------------------- |
-| `/wissensstadt`                          | `wissensstadt.html`                                               |
-| `/wissensstadt/stadt/zentrum`            | `wissensstadt/stadt/zentrum.html`                                 |
-| `/atelier-fuer-innovationen`             | `atelier-fuer-innovationen.html`, once a Werk is published        |
-| `/impressum`, `/datenschutz`, `/sitemap` | `impressum.html`, `datenschutz.html`, `sitemap.html`              |
-| `/`                                      | none until the Landingpage exists (issue #297), then `index.html` |
+| Address                                  | File in `out/`                                             |
+| ---------------------------------------- | ---------------------------------------------------------- |
+| `/wissensstadt`                          | `wissensstadt.html`                                        |
+| `/wissensstadt/stadt/zentrum`            | `wissensstadt/stadt/zentrum.html`                          |
+| `/atelier-fuer-innovationen`             | `atelier-fuer-innovationen.html`, once a Werk is published |
+| `/impressum`, `/datenschutz`, `/sitemap` | `impressum.html`, `datenschutz.html`, `sitemap.html`       |
+| `/`                                      | `index.html`                                               |
 
-The export can't redirect. The CloudFront Function in `cdk/lib/url-function.ts` does it:
+The export can't redirect. The CloudFront Function in `cdk/lib/url-function.ts` does it. An address from before the move, such as `/stadt/zentrum`, answers 301 to the same path below `/wissensstadt`. The misspelled `/wissenstadt` and everything below it answer 301 to the correct spelling.
 
-- `/` answers 302 to `/wissensstadt` until the Landingpage exists.
-- An address from before the move, such as `/stadt/zentrum`, answers 301 to the same path below `/wissensstadt`. The misspelled `/wissenstadt` and everything below it answer 301 to the correct spelling.
-
-`pnpm serve:out` copies only the redirect on `/`, so an old address is a 404 locally. `pnpm pages:check`, part of `pnpm build`, fails when a built page, link, canonical link or `sitemap.xml` entry uses an old address.
+`pnpm serve:out` has no redirects, so an old address is a 404 locally. `pnpm pages:check`, part of `pnpm build`, fails when a built page, link, canonical link or `sitemap.xml` entry uses an old address.
 
 ## Static files
 

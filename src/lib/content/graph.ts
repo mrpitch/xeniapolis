@@ -31,6 +31,7 @@ import {
 } from './errors'
 import { validateFrontPages } from './front-page'
 import { resolveKapitel } from './kapitel'
+import { validateLandingpage } from './landingpage'
 import {
 	listLoaded,
 	loadDocuments,
@@ -51,8 +52,8 @@ import {
 	BIBLIOTHEK_MOSAIK_DIR,
 	canBeRoot,
 	documentFile,
+	LANDINGPAGE_ID,
 	parentId,
-	ROOT_STRANG,
 	STRAENGE,
 	strangOfId,
 	WERKGESCHICHTE_ID,
@@ -151,13 +152,15 @@ export interface StrangMenu {
 
 // What a page's header shows (issue #301): the page's Strang and its tagline,
 // both undefined outside the two Stränge, the page the logo links to, the
-// header Menu, and the Stränge the switcher offers.
+// header Menu, and the Stränge the switcher offers, with the address of the
+// Landingpage as its overview, undefined without a document at `/`.
 export interface StrangHeader {
 	readonly strang: Strang | undefined
 	readonly tagline: string | undefined
 	readonly homeUrl: string
 	readonly menu: readonly MenuLink[]
 	readonly straenge: readonly StrangLink[]
+	readonly overviewUrl: string | undefined
 }
 
 export interface ContentGraph {
@@ -221,8 +224,8 @@ export interface ContentGraph {
 	getFrontPage(strang: StrangOrShared): NavigationLink
 	// The header of the page of a document of any type, from its Strang. A shared
 	// document, an unknown ID and `undefined` (the 404 page) have no Strang:
-	// their header Menu lists the Stränge, and the logo links to the front page
-	// of the Wissensstadt.
+	// their header Menu lists the Stränge, and the logo links to the root
+	// Seite.
 	getHeader(documentId: string | undefined): StrangHeader
 	// For a document of any type: its trail from the front page of its Strang (a
 	// shared document's from the root Seite), Seite ancestors and type ancestors
@@ -823,6 +826,9 @@ export function buildContentGraph(
 		label: site.straenge[strang].tagline,
 	}))
 
+	const landingpage = find('seite', LANDINGPAGE_ID)
+	validateLandingpage(landingpage, straenge)
+
 	const sitemap = listSitemap({
 		tree: publishedNavigation.tree,
 		zentrum: zentrum?.draft ? undefined : zentrum,
@@ -876,9 +882,10 @@ export function buildContentGraph(
 			return {
 				strang,
 				tagline: strang && site.straenge[strang].tagline,
-				homeUrl: navigation.getFrontPage(strang ?? ROOT_STRANG).url,
+				homeUrl: navigation.getFrontPage(strang ?? 'shared').url,
 				menu: strang ? getMenu(headerMenuName(strang)) : straenge,
 				straenge,
+				overviewUrl: landingpage?.url,
 			}
 		},
 		getBreadcrumbs: trail.getBreadcrumbs,

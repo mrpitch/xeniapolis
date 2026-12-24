@@ -48,7 +48,7 @@ Prerequisites: AWS credentials for account `890179951921` with CDK bootstrap in 
 for p in / /<a-nested-page> /no-such-page; do curl -sI "https://atelier-fuer-innovationen.mrpitch.rocks$p" | head -n 20; done
 ```
 
-- `/` answers 302 to `/wissensstadt`; the nested page answers 200 with HTML.
+- `/` and the nested page answer 200 with HTML.
 - The unknown path answers 404 with the 404 page body.
 - Headers carry `strict-transport-security`, `content-security-policy`, `x-content-type-options`, `x-frame-options`, `referrer-policy` and `permissions-policy`.
 - The deploy role exists (`aws iam get-role --role-name xeniapolis-github-deploy`) and a manual run of the Deploy workflow (mode `next`) from `main` assumes it through the OIDC provider.

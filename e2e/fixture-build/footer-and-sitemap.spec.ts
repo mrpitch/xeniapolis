@@ -96,7 +96,7 @@ test('the Sitemap lists every page once, under its Strang', async ({ page, reque
 	expect(groups[1].paths.toSorted()).toEqual(
 		published.filter(isIn('atelier-fuer-innovationen')).toSorted(),
 	)
-	expect(groups[2].paths.toSorted()).toEqual(['/datenschutz', '/impressum', '/sitemap'])
+	expect(groups[2].paths.toSorted()).toEqual(['/', '/datenschutz', '/impressum', '/sitemap'])
 	expect(groups.flatMap(({ paths }) => paths)).toHaveLength(published.length)
 })
 

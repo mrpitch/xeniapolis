@@ -28,7 +28,7 @@ interface HeaderProps extends React.ComponentProps<'header'> {
 // need the browser. From 1024px up (`lg`); below it the mobile header takes over.
 function Header({
 	siteName,
-	strangHeader: { strang, tagline, homeUrl, menu, straenge },
+	strangHeader: { strang, tagline, homeUrl, menu, straenge, overviewUrl },
 	repositoryUrl,
 	wege,
 	wegeMobile,
@@ -36,6 +36,7 @@ function Header({
 	...props
 }: HeaderProps) {
 	const wortmarke = { name: siteName, tagline, homeUrl }
+	const strangSwitch = { siteName, strang, straenge, overviewUrl }
 
 	return (
 		<>
@@ -49,7 +50,7 @@ function Header({
 				<Container className="flex items-center justify-between gap-4 xl:gap-12">
 					<div className="flex shrink-0 items-center gap-2">
 						<Wortmarke {...wortmarke} />
-						<StrangSwitch strang={strang} straenge={straenge} align="start" />
+						<StrangSwitch {...strangSwitch} align="start" />
 					</div>
 					<div className="flex items-center gap-2 xl:gap-4">
 						<HeaderNav menu={menu} hasAreas={strang !== undefined} />
@@ -69,7 +70,7 @@ function Header({
 				brand={
 					<>
 						<Wortmarke {...wortmarke} size="kompakt" className="min-w-0" />
-						<StrangSwitch strang={strang} straenge={straenge} align="end" />
+						<StrangSwitch {...strangSwitch} align="end" />
 					</>
 				}
 				menu={menu}

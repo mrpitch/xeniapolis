@@ -20,7 +20,7 @@ web
 - **Städte des Wissens** (`/wissensstadt`) is a redesign of the existing site xeniapolis.de. It republishes **Xenia**, the Siemens AG research concept of the 1990s, "Städte des Wissens als Stätten der Begegnung", led by Dr. Helmut Volkmann, and makes the original material readable and findable again.
 - **Atelier für Innovationen** (`/atelier-fuer-innovationen`) publishes the Werke of the Atelier. It has no pages yet; issue #297 adds them.
 
-The Landingpage at `/` will introduce both Stränge. Until issue #297 adds it, `/` redirects to `/wissensstadt`. Impressum, Datenschutz and the Sitemap belong to neither Strang and keep their addresses at the root.
+The Landingpage at `/` introduces Xeniapolis and leads to each Strang that has published content, with equal weight. Impressum, Datenschutz and the Sitemap belong to neither Strang and keep their addresses at the root.
 
 For the Städte des Wissens, success means a visitor can orient themselves in the concept, follow a guided path or go straight to a topic, and read the original texts.
 
@@ -42,7 +42,7 @@ The Städte des Wissens are laid out as a **Wissensstadt** the visitor walks thr
 
 ## Brand Commitments
 
-- Xeniapolis is the visible name. The wordmark is "Xeniapolis" with the tagline of the Strang, "Xeniapolis · Städte des Wissens" in the Wissensstadt, with the Grundriss mark before it.
+- Xeniapolis is the visible name. The wordmark is "Xeniapolis" with the tagline of the Strang, "Xeniapolis · Städte des Wissens" in the Wissensstadt, with the Grundriss mark before it. Pages outside both Stränge, such as the Landingpage, show it without a tagline.
 - Städte des Wissens and Atelier für Innovationen are the two Stränge under that name. Each Strang has its own front page, tagline and header Menu; the Atelier's front page and Menu come with issue #297. Search, design system, footer and legal pages are shared.
 - Readers are addressed formally, with "Sie".
 

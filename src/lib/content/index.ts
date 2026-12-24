@@ -28,10 +28,19 @@ export type {
 	LesenGangart,
 	SchauenGangart,
 	StrangHeader,
+	StrangLink,
 } from './graph'
 export { buildContentGraph, contentGraph } from './graph'
 export { FRONTMATTER_SCHEMAS } from './loader'
-export { ATELIER_ID, deriveId, kindOfPath, STRAENGE, WERKGESCHICHTE_ID } from './locations'
+export {
+	ATELIER_ID,
+	deriveId,
+	kindOfPath,
+	LANDINGPAGE_ID,
+	ROOT_STRANG,
+	STRAENGE,
+	WERKGESCHICHTE_ID,
+} from './locations'
 export type { MenuLink, MenuName } from './menu'
 export { sortPersonen } from './mitwirkende'
 export { placeOf } from './place'
@@ -66,6 +75,7 @@ export type {
 	Seite,
 	Site,
 	Station,
+	StrangText,
 	Teil,
 	TeilZustand,
 	Thema,
