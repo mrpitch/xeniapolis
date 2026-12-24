@@ -1,5 +1,3 @@
-import { cn } from 'cn'
-import Link from 'next/link'
 import type * as React from 'react'
 
 import { InhaltsseiteLayout } from '@/components/navigation/inhaltsseite-layout'
@@ -7,15 +5,14 @@ import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { toBaumTeile } from '@/components/teil/baum-teile'
 import { InhaltsLeiste } from '@/components/teil/inhalts-leiste'
 import { KlebendeLeiste } from '@/components/teil/klebende-leiste'
+import { StandVermerk } from '@/components/teil/stand-vermerk'
 import { teilBezeichnung } from '@/components/teil/teil-bezeichnung'
 import { teilKurztitel } from '@/components/teil/teil-kurztitel'
-import { teilUmfang } from '@/components/teil/teil-umfang'
 import { Weiterlesen } from '@/components/teil/weiterlesen'
-import { buttonVariants } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icons'
+import { ZustandVermerk } from '@/components/teil/zustand-vermerk'
 import { RichText } from '@/components/ui/rich-text'
 import type { NavigationLink, Teil, Werk } from '@/lib/content'
-import { contentGraph, WERKGESCHICHTE_ID } from '@/lib/content'
+import { contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { bodyImageComponents, headingAnchorComponents } from '@/mdx-components'
 
@@ -27,13 +24,6 @@ interface TeilDetailProps extends React.ComponentProps<'div'> {
 function eyebrow(teil: Teil, werk: Werk, isOnlyTeil: boolean): string {
 	if (isOnlyTeil) return t('teil.eyebrow.einzigerTeil')
 	return t('teil.eyebrow.teil', { werk: werk.title, teil: teilBezeichnung(teil) })
-}
-
-// The state of the manuscript, for every state but "vollständig" (ADR-0008).
-function zustandNotice(teil: Teil): string | undefined {
-	if (teil.zustand === 'luecke') return t('teil.zustand.luecke')
-	if (teil.zustand === 'nicht-eingearbeitet') return t('teil.zustand.nichtEingearbeitet')
-	return undefined
 }
 
 // The Leseseite of a Teil (Figma page 8, section 37129:8266): the whole text on one
@@ -52,8 +42,11 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 
 	const teile = getTeileOf(werk.id)
 	const isOnlyTeil = teile.length === 1
-	const zustand = zustandNotice(teil)
-	const werkgeschichte = werk.vorstufen ? graph.getSeite(WERKGESCHICHTE_ID, locale) : undefined
+	// A single Fassung is the text on this page, so there is nothing more to tell.
+	const werkgeschichteUrl =
+		graph.getFassungenByWerk(werk.id).length > 1
+			? graph.getWerkgeschichteUrl(werk.id, locale)
+			: undefined
 
 	// The Ortsleiste names a Teil by its number or its role, a single one "Lesen".
 	const kurztitelById = new Map(
@@ -108,27 +101,26 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 				<InhaltsseiteLayout
 					eyebrow={eyebrow(teil, werk, isOnlyTeil)}
 					title={teil.title}
+					titleSize="lg"
 					meta={
-						<>
-							<p className="w-full font-mono text-xs text-muted-foreground">{teilUmfang(teil)}</p>
-							{werkgeschichte && (
-								<Link
-									href={werkgeschichte.url}
-									className={cn(buttonVariants({ variant: 'link', size: 'sm' }), 'px-0')}
-								>
-									{t('teil.zurWerkgeschichte')}
-									<Icon iconName="arrowRight" data-icon="inline-end" />
-								</Link>
-							)}
-							{zustand && <p className="w-full">{zustand}</p>}
-						</>
+						<div className="flex w-full flex-col gap-6">
+							<ZustandVermerk teil={teil} werkUrl={werk.url} />
+							<StandVermerk
+								stand={teil.stand ?? werk.stand}
+								wordCount={teil.wordCount}
+								readingTimeMinutes={teil.readingTimeMinutes}
+								werkgeschichteUrl={werkgeschichteUrl}
+							/>
+						</div>
 					}
-					className="p-0 *:data-[slot=inhaltsseite-content]:*:data-[slot=inhaltsseite-head]:max-w-152 md:px-0 lg:p-0"
+					className="p-0 *:data-[slot=inhaltsseite-content]:*:data-[slot=inhaltsseite-head]:max-w-152 *:data-[slot=inhaltsseite-content]:*:data-[slot=inhaltsseite-head]:gap-6 md:px-0 lg:p-0"
 				>
 					{/* Text is at most 608px wide (the Source Text Rule), a Matrix and a large
 					    picture 896px. A jump to a heading stops 24px below the top edge, below
-					    1024px 27px below the sticky bar. */}
-					<RichText className="wrap-break-word *:max-w-152 *:data-[breite=weit]:max-w-4xl [&_:is(h2,h3)]:scroll-mt-24 lg:[&_:is(h2,h3)]:scroll-mt-6">
+					    1024px 27px below the sticky bar. A heading that opens the text has no space
+					    of its own, so it stands 40px below the head; an H2 after an Übersicht
+					    stands 40px below it too. */}
+					<RichText className="gap-4 wrap-break-word *:max-w-152 *:first:mt-0 *:data-[breite=weit]:max-w-4xl [&_:is(h2,h3)]:scroll-mt-24 lg:[&_:is(h2,h3)]:scroll-mt-6 [&_h2]:mt-8 [&_h3]:mt-4 [&_h4]:mt-2 [&_h4]:font-sans [&_h4]:text-base [&_h4]:font-medium [&>[data-slot=uebersicht]+h2]:mt-6">
 						<Body
 							components={{
 								...bodyImageComponents(teil.id),

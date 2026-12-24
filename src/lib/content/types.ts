@@ -368,8 +368,7 @@ export interface Station extends BaseDocument {
 }
 
 // A Werk (ADR-0008): a book of the Atelier. `gapCount` is the sum of its
-// published Teile's. Where its texts stand is written at the schema (schemas.ts);
-// `vorstufen` says that the Werkgeschichte tells its earlier versions.
+// published Teile's. Where its texts stand is written at the schema (schemas.ts).
 export interface Werk extends BaseDocument {
 	readonly zaehlung: WerkZaehlung
 	readonly untertitel: string
@@ -377,7 +376,6 @@ export interface Werk extends BaseDocument {
 	readonly entstehung: string
 	readonly jahre: string
 	readonly stand: string
-	readonly vorstufen?: boolean
 	readonly gapCount: number
 }
 

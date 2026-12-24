@@ -22,4 +22,13 @@ describe('buildVerweisZeilen', () => {
 
 		expect(first).toEqual({ title: 'Rundgang', meta: 'Ein Werk · Teil 1', href: TEIL_URL })
 	})
+
+	it('says that a heading with only a number has no title', () => {
+		const [, second] = buildVerweisZeilen(
+			buildContentGraph(directory, { development: true }),
+			VIERTEL,
+		)
+
+		expect(second.title).toBe('4.1 Ohne Titel')
+	})
 })
