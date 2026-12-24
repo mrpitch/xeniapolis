@@ -6,6 +6,7 @@ import { InhaltsseiteLayout } from '@/components/navigation/inhaltsseite-layout'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { toBaumTeile } from '@/components/teil/baum-teile'
 import { InhaltsLeiste } from '@/components/teil/inhalts-leiste'
+import { KlebendeLeiste } from '@/components/teil/klebende-leiste'
 import { teilBezeichnung } from '@/components/teil/teil-bezeichnung'
 import { teilKurztitel } from '@/components/teil/teil-kurztitel'
 import { teilUmfang } from '@/components/teil/teil-umfang'
@@ -37,7 +38,8 @@ function zustandNotice(teil: Teil): string | undefined {
 
 // The Leseseite of a Teil (Figma page 8, section 37129:8266): the whole text on one
 // page, with an anchor on every H2 and H3. From 1024px the Inhalts-Leiste stands to
-// the left of the text (issue #318).
+// the left of the text (issue #318), below that a sticky bar opens it on a sheet
+// (issue #319).
 async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 	const graph = contentGraph()
 	const werk = graph.getWerk(teil.werkId, locale)
@@ -67,6 +69,17 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 	const next = graph.getNext(teil.id)
 	const neighbours = teile.filter(({ id }) => id === previous?.id || id === next?.id)
 
+	const inhalt = {
+		werke: graph.werke.map((item) => ({
+			id: item.id,
+			title: (graph.getWerk(item.id, locale) ?? item).title,
+			lesenUrl: getTeileOf(item.id)[0]?.url ?? item.url,
+		})),
+		werk: { id: werk.id, title: werk.title, url: werk.url },
+		teile: toBaumTeile(teile, teil.id),
+		currentTeilId: teil.id,
+	}
+
 	return (
 		<div data-slot="teil-detail" {...props}>
 			<Ortsleiste
@@ -75,21 +88,17 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 				previous={previous && withKurztitel(previous)}
 				next={next && withKurztitel(next)}
 			/>
+			<KlebendeLeiste
+				key={teil.id}
+				{...inhalt}
+				previousTeilId={previous?.id}
+				nextTeilId={next?.id}
+				className="lg:hidden"
+			/>
 			{/* Figma draws the column 240px wide at 1024 and 268px at 1440. At xl the page
 			    pads its sides like the Ortsleiste, so a Matrix gets its 896px. */}
 			<div className="px-5 py-10 md:px-6 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-x-12 lg:px-12 lg:py-12 xl:grid-cols-[268px_minmax(0,1fr)] xl:gap-x-14 xl:px-6">
-				<InhaltsLeiste
-					key={teil.id}
-					werke={graph.werke.map((item) => ({
-						id: item.id,
-						title: (graph.getWerk(item.id, locale) ?? item).title,
-						lesenUrl: getTeileOf(item.id)[0]?.url ?? item.url,
-					}))}
-					werk={{ id: werk.id, title: werk.title, url: werk.url }}
-					teile={toBaumTeile(teile, teil.id)}
-					currentTeilId={teil.id}
-					className="hidden lg:flex"
-				/>
+				<InhaltsLeiste key={teil.id} {...inhalt} className="hidden lg:flex" />
 				<InhaltsseiteLayout
 					eyebrow={eyebrow(teil, werk, isOnlyTeil)}
 					title={teil.title}
@@ -111,8 +120,9 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 					className="p-0 *:data-[slot=inhaltsseite-content]:*:data-[slot=inhaltsseite-head]:max-w-152 md:px-0 lg:p-0"
 				>
 					{/* Text is at most 608px wide (the Source Text Rule), a Matrix and a large
-					    picture 896px. */}
-					<RichText className="wrap-break-word *:max-w-152 *:data-[breite=weit]:max-w-4xl [&_:is(h2,h3)]:scroll-mt-6">
+					    picture 896px. A jump to a heading stops 24px below the top edge, below
+					    1024px 27px below the sticky bar. */}
+					<RichText className="wrap-break-word *:max-w-152 *:data-[breite=weit]:max-w-4xl [&_:is(h2,h3)]:scroll-mt-24 lg:[&_:is(h2,h3)]:scroll-mt-6">
 						<Body
 							components={{
 								...bodyImageComponents(teil.id),

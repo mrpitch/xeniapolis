@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 
 import { findCurrentHeading } from './find-current-heading'
 
-const middle = { viewportHeight: 800, scrolled: 1000, remaining: 5000 }
-const end = { viewportHeight: 800, scrolled: 6000, remaining: 0 }
+const middle = { landingOffset: 24, viewportHeight: 800, scrolled: 1000, remaining: 5000 }
+const end = { landingOffset: 24, viewportHeight: 800, scrolled: 6000, remaining: 0 }
 
 describe('findCurrentHeading', () => {
 	it('takes the first heading before any has passed the upper quarter', () => {
@@ -59,7 +59,7 @@ describe('findCurrentHeading', () => {
 					{ id: 'b', top: remaining + 300 },
 					{ id: 'c', top: remaining + 500 },
 				],
-				{ viewportHeight: 800, scrolled: 6000 - remaining, remaining },
+				{ ...end, scrolled: 6000 - remaining, remaining },
 			)
 		})
 		expect([...new Set(passed)]).toEqual(['a', 'b', 'c'])
@@ -71,9 +71,7 @@ describe('findCurrentHeading', () => {
 			{ id: 'b', top: 500 },
 		]
 		for (const remaining of [0, 40]) {
-			expect(findCurrentHeading(headings, { viewportHeight: 800, scrolled: 0, remaining })).toBe(
-				'a',
-			)
+			expect(findCurrentHeading(headings, { ...middle, scrolled: 0, remaining })).toBe('a')
 		}
 	})
 

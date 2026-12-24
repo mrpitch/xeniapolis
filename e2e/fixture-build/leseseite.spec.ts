@@ -22,7 +22,7 @@ function tree(page: Page, werk = 'Das Haus am Hang') {
 }
 
 function currentUeberschrift(page: Page) {
-	return page.locator('[data-slot="inhalts-baum"] [aria-current="location"]')
+	return page.locator('[data-slot="inhalts-leiste"] [aria-current="location"]')
 }
 
 async function scrollToHeading(page: Page, id: string) {

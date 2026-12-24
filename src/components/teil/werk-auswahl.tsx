@@ -12,6 +12,7 @@ import {
 	SelectValue,
 } from '@/components/ui/select'
 import { t } from '@/lib/dictionary'
+import { rememberPlace } from '@/lib/reading-place'
 
 interface AuswahlWerk {
 	readonly id: string
@@ -29,6 +30,8 @@ interface WerkAuswahlProps extends React.ComponentProps<typeof SelectTrigger> {
 // Xenia / Werk / Werk-Auswahl (Figma 37162:13547): switches to another Werk. The
 // value stays the Werk of the page, which changes with the address.
 //
+// Below 1024px, in the sheet, selector and options are 44px high for a finger.
+//
 // Only a choice from the open list counts. The primitive also takes a letter typed on
 // the closed selector, and that would leave the page without a warning.
 function WerkAuswahl({ werke, currentWerkId, className, ...props }: WerkAuswahlProps) {
@@ -37,7 +40,9 @@ function WerkAuswahl({ werke, currentWerkId, className, ...props }: WerkAuswahlP
 	function handleWerkChange(id: string | null, { reason }: { reason: string }) {
 		if (reason !== 'item-press') return
 		const werk = werke.find((item) => item.id === id)
-		if (werk && werk.id !== currentWerkId) router.push(werk.lesenUrl)
+		if (!werk || werk.id === currentWerkId) return
+		rememberPlace()
+		router.push(werk.lesenUrl)
 	}
 
 	return (
@@ -49,14 +54,14 @@ function WerkAuswahl({ werke, currentWerkId, className, ...props }: WerkAuswahlP
 			<SelectTrigger
 				data-slot="werk-auswahl"
 				aria-label={t('leseseite.werkWechseln')}
-				className={cn('w-full', className)}
+				className={cn('min-h-11 w-full lg:min-h-8', className)}
 				{...props}
 			>
 				<SelectValue />
 			</SelectTrigger>
 			<SelectContent>
 				{werke.map(({ id, title }) => (
-					<SelectItem key={id} value={id}>
+					<SelectItem key={id} value={id} className="min-h-11 lg:min-h-0">
 						{title}
 					</SelectItem>
 				))}
