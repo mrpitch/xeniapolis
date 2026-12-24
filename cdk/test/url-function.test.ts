@@ -31,8 +31,8 @@ describe('CloudFront Function (ADR-0007)', () => {
 		['/wissenstadt', '301 /wissensstadt'],
 		['/wissenstadt/stadt/zentrum', '301 /wissensstadt/stadt/zentrum'],
 
-		// The Startseite, until the Landingpage is released
-		['/', '302 /wissensstadt'],
+		// The Landingpage is served, never redirected
+		['/', 'serve /index.html'],
 
 		// A trailing slash goes in the same hop
 		['/stadt/', '301 /wissensstadt/stadt'],
@@ -47,7 +47,7 @@ describe('CloudFront Function (ADR-0007)', () => {
 			'301 /wissensstadt/themen?q=B%C3%BCrger%26Stadt+x&leer',
 		],
 		['/wissenstadt?v=1.2', '301 /wissensstadt?v=1.2'],
-		['/?ref=a%20b', '302 /wissensstadt?ref=a%20b'],
+		['/?ref=a%20b', 'serve /index.html'],
 		['/stadt/b%C3%BCrger', '301 /wissensstadt/stadt/b%C3%BCrger'],
 
 		// Files are served, never redirected

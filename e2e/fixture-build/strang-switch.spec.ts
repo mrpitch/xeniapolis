@@ -5,6 +5,7 @@ import { expect, test } from 'playwright/test'
 // the real content has no published Werk yet.
 const WISSENSSTADT = 'Stadt aus Testtexten'
 const ATELIER = 'Atelier aus Testtexten'
+const OVERVIEW = 'Musterpolis-Übersicht'
 
 const button = (page: Page) => page.getByRole('button', { name: 'Strang wechseln' })
 const entry = (page: Page, name: string) => page.getByRole('menuitem', { name })
@@ -83,18 +84,35 @@ test('lists the Werke in their order and the Werkgeschichte in the Atelier Menu'
 	await expect(links.first()).toHaveAttribute('aria-current', 'page')
 })
 
-for (const address of ['/impressum', '/datenschutz', '/sitemap', '/wissensstadt/gibt-es-nicht']) {
+test('leads to the Landingpage with its last entry', async ({ page }) => {
+	await page.goto('/atelier-fuer-innovationen/haus-am-hang')
+	await button(page).click()
+	await expect(page.getByRole('menuitem')).toHaveText([WISSENSSTADT, ATELIER, OVERVIEW])
+
+	await entry(page, OVERVIEW).click()
+	await expect(page).toHaveURL('/')
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Musterpolis')
+})
+
+for (const address of [
+	'/',
+	'/impressum',
+	'/datenschutz',
+	'/sitemap',
+	'/wissensstadt/gibt-es-nicht',
+]) {
 	test(`marks no Strang at ${address} and lists both in the Menu`, async ({ page }) => {
 		await page.goto(address)
 		const header = page.locator('[data-slot="header"]')
 
 		await expect(header.locator('[data-slot="wortmarke"]')).toHaveText('Musterpolis')
+		await expect(header.locator('[data-slot="wortmarke"]')).toHaveAttribute('href', '/')
 		await expect(
 			header.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('link'),
 		).toHaveText([WISSENSSTADT, ATELIER])
 
 		await button(page).click()
-		await expect(page.getByRole('menuitem')).toHaveText([WISSENSSTADT, ATELIER])
+		await expect(page.getByRole('menuitem')).toHaveText([WISSENSSTADT, ATELIER, OVERVIEW])
 		await expect(header.locator('[aria-current]')).toHaveCount(0)
 		await expect(page.getByRole('menu').locator('[aria-current]')).toHaveCount(0)
 	})

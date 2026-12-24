@@ -56,6 +56,9 @@ const WISSENSSTADT = 'wissensstadt'
 // The folder of the Atelier, which is also the ID of its Einstieg.
 export const ATELIER_ID = 'atelier-fuer-innovationen'
 
+// The ID of the document at `/`, the Landingpage (issue #328).
+export const LANDINGPAGE_ID = ''
+
 // The top folder of each Strang (ADR-0007), which is also its name in code.
 export const STRAENGE = [WISSENSSTADT, ATELIER_ID] as const
 
@@ -63,7 +66,7 @@ export type Strang = (typeof STRAENGE)[number]
 export type StrangOrShared = Strang | 'shared'
 
 // The Strang whose top folder holds the root Seite in a tree without a document
-// at `/`, and whose front page the logo links to on shared pages and the 404 page.
+// at `/`, and whose front page the 404 page links to.
 export const ROOT_STRANG: Strang = WISSENSSTADT
 
 // The Strang a document belongs to, by the top folder of its ID; a document in
@@ -76,7 +79,7 @@ export function strangOfId(id: string): StrangOrShared {
 
 // Whether a Seite can be the root of Navigation (navigation.ts).
 export function canBeRoot(id: string): boolean {
-	return id === '' || id === ROOT_STRANG
+	return id === LANDINGPAGE_ID || id === ROOT_STRANG
 }
 
 // Where each area of the Wissensstadt lives: the one place that knows its

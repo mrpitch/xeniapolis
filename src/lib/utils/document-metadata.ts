@@ -14,7 +14,8 @@ export function documentMetadata(
 	locale?: string,
 ): Metadata {
 	return {
-		title: document.title,
+		// The Landingpage is named like the site, which the title template would repeat.
+		title: document.title === siteName ? { absolute: siteName } : document.title,
 		description: document.description,
 		alternates: { canonical: document.url },
 		openGraph: {

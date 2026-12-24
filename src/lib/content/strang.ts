@@ -4,8 +4,8 @@ import { ATELIER_ID, strangOfId } from './locations'
 
 // The Stränge without published content (issue #312). The Atelier has some
 // once one Werk is published; its Einstieg or its Werkgeschichte alone doesn't
-// count. The Wissensstadt always counts as published: shared pages show its
-// header, and the root Seite can be its Startseite.
+// count. The Wissensstadt always counts as published: the 404 page links to
+// its front page, and the root Seite can be its Startseite.
 export function findUnpublishedStraenge(loaded: LoadedContent): ReadonlySet<StrangOrShared> {
 	return new Set(loaded.werk.some((werk) => !werk.draft) ? [] : [ATELIER_ID])
 }

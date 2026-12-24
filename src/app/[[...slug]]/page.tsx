@@ -10,6 +10,7 @@ import { DossierEintragDetail } from '@/components/dossier-eintrag/dossier-eintr
 import { EinstiegDetail } from '@/components/einstieg/einstieg-detail'
 import { EreignisDetail } from '@/components/ereignis/ereignis-detail'
 import { KapitelDetail } from '@/components/kapitel/kapitel-detail'
+import { LandingpageDetail } from '@/components/landingpage/landingpage-detail'
 import { SiteShell } from '@/components/layout/site-shell'
 import { LegalDetail } from '@/components/legal/legal-detail'
 import { MitwirkendeDetail } from '@/components/mitwirkende/mitwirkende-detail'
@@ -34,6 +35,7 @@ import type { Seite } from '@/lib/content'
 import {
 	ATELIER_ID,
 	contentGraph,
+	LANDINGPAGE_ID,
 	placeOf,
 	SITEMAP_SEITE_ID,
 	urlFromSegments,
@@ -93,6 +95,17 @@ export async function generateMetadata({ params }: PageProps<'/[[...slug]]'>): P
 // set change (issue #36).
 async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 	const graph = contentGraph()
+
+	// The Landingpage (issue #328) leads to both Stränge; its MDX body is never rendered.
+	if (seite.id === LANDINGPAGE_ID) {
+		return (
+			<SiteShell documentId={seite.id}>
+				<main data-pagefind-meta={`type:${t('search.resultType.seite')}`}>
+					<LandingpageDetail seite={seite} />
+				</main>
+			</SiteShell>
+		)
+	}
 
 	// The Startseite (issue #129) is its own full-page layout — the StartHub —
 	// not the generic Seite shape every other landing Seite below still gets;
