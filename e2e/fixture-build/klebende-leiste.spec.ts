@@ -18,6 +18,18 @@ function arrow(page: Page, direction: 'Vorige' | 'Nächste') {
 	return bar(page).getByRole('link', { name: `${direction} Überschrift` })
 }
 
+// Until the script has reached it, an arrow is a plain link: the browser follows it and
+// drops the focus itself. React marks an element once it has taken it over.
+async function waitForScript(page: Page, direction: 'Vorige' | 'Nächste') {
+	await expect
+		.poll(() =>
+			arrow(page, direction).evaluate((link) =>
+				Object.keys(link).some((key) => key.startsWith('__reactProps')),
+			),
+		)
+		.toBe(true)
+}
+
 function currentTitle(page: Page) {
 	return bar(page).getByRole('paragraph')
 }
@@ -88,6 +100,7 @@ test('keeps the keyboard in the bar when an arrow goes at the end of the Werk', 
 	page,
 }) => {
 	await page.goto('/atelier-fuer-innovationen/kleines-heft/das-heft')
+	await waitForScript(page, 'Nächste')
 	await arrow(page, 'Nächste').press('Enter')
 	await expect(currentTitle(page)).toHaveText('Die letzte Seite')
 	await expect(arrow(page, 'Nächste')).toHaveCount(0)
@@ -96,6 +109,26 @@ test('keeps the keyboard in the bar when an arrow goes at the end of the Werk', 
 	await arrow(page, 'Vorige').press('Enter')
 	await expect(arrow(page, 'Vorige')).toHaveCount(0)
 	await expect(arrow(page, 'Nächste')).toBeFocused()
+})
+
+test('keeps the keyboard in the bar when an arrow had the focus before the script ran', async ({
+	page,
+}) => {
+	let release = () => {}
+	const released = new Promise<void>((resolve) => {
+		release = resolve
+	})
+	await page.route('**/*.js', async (route) => {
+		await released
+		await route.continue()
+	})
+	await page.goto('/atelier-fuer-innovationen/kleines-heft/das-heft', { waitUntil: 'commit' })
+	await arrow(page, 'Nächste').focus()
+	release()
+	await waitForScript(page, 'Nächste')
+	await page.keyboard.press('Enter')
+	await expect(arrow(page, 'Nächste')).toHaveCount(0)
+	await expect(arrow(page, 'Vorige')).toBeFocused()
 })
 
 test('steps across the Teile, and has no arrow at either end of the Werk', async ({ page }) => {
