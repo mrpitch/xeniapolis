@@ -5,7 +5,7 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ push: () => {} }) }))
 
 const { InhaltsBaum } = await import('./inhalts-baum')
 
-const werk = { id: 'werk', title: 'Ein Werk', url: '/werk' }
+const werk = { id: 'werk', title: 'Ein Werk', url: '/werk', indexTitle: 'Ein Werk' }
 const werke = [{ id: 'werk', title: 'Ein Werk', lesenUrl: '/werk/a' }]
 
 function teil(id: string, isAnhang = false) {

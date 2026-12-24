@@ -24,8 +24,12 @@ export interface PagefindSearchResponse {
 	results: readonly PagefindResultRef[]
 }
 
+export interface PagefindSearchOptions {
+	filters: Readonly<Record<string, string>>
+}
+
 export interface PagefindApi {
-	search: (term: string) => Promise<PagefindSearchResponse>
+	search: (term: string, options?: PagefindSearchOptions) => Promise<PagefindSearchResponse>
 	preload: (term: string) => Promise<void>
 }
 
