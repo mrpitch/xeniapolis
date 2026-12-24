@@ -9,6 +9,7 @@ import { BaumUeberschriftenListe } from '@/components/teil/baum-ueberschriften-l
 import { baumZiel } from '@/components/teil/baum-ziel'
 import { Icon } from '@/components/ui/icons'
 import { t } from '@/lib/dictionary'
+import { jumpFromPlace } from '@/lib/reading-place'
 
 interface BaumTeilZeileProps extends React.ComponentProps<'li'> {
 	readonly teil: BaumTeil
@@ -16,16 +17,19 @@ interface BaumTeilZeileProps extends React.ComponentProps<'li'> {
 	// The ID of the H2 or H3 the reader is at, in the current Teil.
 	readonly currentUeberschriftId?: string
 	readonly onUeberschriftOpen?: (id: string) => void
+	readonly onTeilOpen?: () => void
 }
 
 // A Teil in the tree (Xenia / Werk / Baum-Teil, Figma 37162:12969): the title is
 // the link to the Teil, the switch beside it only opens and closes its chapters.
-// The current Teil starts open. A Teil without chapters has no switch.
+// The current Teil starts open. A Teil without chapters has no switch. Below 1024px the
+// tree is in a sheet, and both targets are 44px high for a finger.
 function BaumTeilZeile({
 	teil,
 	isCurrent,
 	currentUeberschriftId,
 	onUeberschriftOpen,
+	onTeilOpen,
 	className,
 	...props
 }: BaumTeilZeileProps) {
@@ -34,6 +38,11 @@ function BaumTeilZeile({
 
 	function handleToggle() {
 		setIsOpen(!isOpen)
+	}
+
+	function handleTeilOpen(event: { preventDefault: () => void }) {
+		jumpFromPlace(teil.url, event)
+		onTeilOpen?.()
 	}
 
 	// The chapters of another Teil are on another page, which marks its own.
@@ -50,10 +59,11 @@ function BaumTeilZeile({
 			<div className="flex items-start">
 				<Link
 					href={teil.url}
+					onNavigate={handleTeilOpen}
 					aria-current={isCurrent ? 'page' : undefined}
 					className={cn(
 						baumZiel,
-						'flex min-w-0 flex-1 gap-2 px-2 py-1.5',
+						'flex min-w-0 flex-1 gap-2 px-2 py-3 lg:py-1.5',
 						isCurrent && 'font-medium text-secondary-foreground',
 					)}
 				>
@@ -71,7 +81,7 @@ function BaumTeilZeile({
 						onClick={handleToggle}
 						className={cn(
 							baumZiel,
-							'flex size-8 shrink-0 cursor-pointer items-center justify-center',
+							'flex size-11 shrink-0 cursor-pointer items-center justify-center lg:size-8',
 							isCurrent ? 'text-secondary-foreground' : 'text-muted-foreground',
 						)}
 					>

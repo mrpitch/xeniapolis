@@ -4,6 +4,7 @@ import type * as React from 'react'
 
 import type { BaumUeberschrift } from '@/components/teil/baum-teile'
 import { baumZiel } from '@/components/teil/baum-ziel'
+import { jumpFromPlace } from '@/lib/reading-place'
 
 interface BaumUeberschriftenListeProps extends React.ComponentProps<'ul'> {
 	readonly ueberschriften: readonly BaumUeberschrift[]
@@ -32,7 +33,10 @@ function Eintrag({
 	isCurrent,
 	onOpen,
 }: EintragProps) {
-	function handleNavigate() {
+	const url = `${teilUrl}#${id}`
+
+	function handleNavigate(event: { preventDefault: () => void }) {
+		jumpFromPlace(url, event)
 		onOpen?.(id)
 	}
 
@@ -44,12 +48,12 @@ function Eintrag({
 			)}
 		>
 			<Link
-				href={`${teilUrl}#${id}`}
+				href={url}
 				onNavigate={handleNavigate}
 				aria-current={isCurrent ? 'location' : undefined}
 				className={cn(
 					baumZiel,
-					'block min-w-0 py-1.5 pr-2 text-sm wrap-break-word hover:text-foreground',
+					'block min-w-0 py-3 pr-2 text-sm wrap-break-word hover:text-foreground lg:py-1.5',
 					isUnterueberschrift ? 'pl-6 text-muted-foreground' : 'pl-2 text-foreground',
 					isCurrent &&
 						'bg-secondary font-medium text-secondary-foreground hover:bg-secondary hover:text-secondary-foreground',
