@@ -23,7 +23,7 @@ src/
 ├── content/             MDX content (ADR-0002), one top folder per Strang (ADR-0007)
 │   ├── index.mdx                   the Landingpage at /
 │   ├── wissensstadt/               Städte des Wissens
-│   ├── atelier-fuer-innovationen/  Atelier für Innovationen, not built until its first Werk is published
+│   ├── atelier-fuer-innovationen/  Atelier für Innovationen: the Einstieg and one folder per released Werk
 │   ├── <seite>/                    shared Seiten: impressum/, datenschutz/, sitemap/
 │   └── menus/, site.json           Menus and site data
 └── lib/
