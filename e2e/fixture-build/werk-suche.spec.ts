@@ -202,6 +202,8 @@ for (const { place, viewport, fieldHeight } of PLACES) {
 		})
 
 		test('has the measures of the Leseseite', async ({ page }) => {
+			// While the sheet slides in, a box can measure a fraction of a pixel less.
+			await page.emulateMedia({ reducedMotion: 'reduce' })
 			const tree = await openTree(page, place)
 			const boxes = await tree.evaluate((element) =>
 				['[data-slot="werk-auswahl"]', '[data-slot="werk-suchfeld-eingabe"]', 'a'].map(
