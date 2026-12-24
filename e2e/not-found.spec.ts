@@ -17,9 +17,6 @@ for (const address of [
 		await expect(
 			page.getByRole('heading', { level: 1, name: 'Seite nicht gefunden' }),
 		).toBeVisible()
-		await expect(page.getByRole('link', { name: 'Zur Startseite' })).toHaveAttribute(
-			'href',
-			'/wissensstadt',
-		)
+		await expect(page.getByRole('link', { name: 'Zur Startseite' })).toHaveAttribute('href', '/')
 	})
 }
