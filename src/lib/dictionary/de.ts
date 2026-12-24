@@ -318,7 +318,7 @@ export const de = {
 	'bibliothek.liste.einheit.mosaikBaustein.one': 'MOSAIK-BAUSTEIN',
 	'bibliothek.liste.einheit.mosaikBaustein.other': 'MOSAIK-BAUSTEINE',
 	'bibliothek.liste.intro.aufsatz':
-		'Die Aufsätze der Redaktion ordnen ein Viertel, ein Thema oder einen Fund der Ausstellung ein – eigenständige Texte, keine Auszüge.',
+		'Die Aufsätze der Redaktion ordnen ein Viertel, ein Thema oder einen Fund der Ausstellung ein. Dazu kommen Vorträge und Aufsätze von Helmut Volkmann zu seinen Werken.',
 	'bibliothek.liste.intro.dossier':
 		'Originaltexte zu einem Thema, gebündelt und kurz eingeordnet. Jedes Dossier beginnt mit einer Einleitung der Redaktion – alles Weitere sind die Texte von damals, mit Quelle.',
 	'bibliothek.liste.intro.mosaikBaustein':
