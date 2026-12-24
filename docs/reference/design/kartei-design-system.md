@@ -262,7 +262,7 @@ Differences to the code:
 Figma `37123:12787`, the screens in section `37143:32318` (issue #317, `src/components/teil/vollbild.tsx`). The Desktop variant starts at `lg`.
 
 - It opens with the whole picture ("Eingepasst"), never larger than the picture is. The percentages are of the picture's own size and end at 400 %.
-- The buttons, `+` and `-` go through fixed steps (25, 50, 75, 100, 150, 200, 300, 400 %) and leave out one that would hardly change the size. A pinch stops anywhere. On a touchpad it works in browsers that report it as a wheel with Ctrl, which Safari doesn't.
+- The buttons, `+` and `-` go through fixed steps and leave out one that would hardly change the size. A pinch stops anywhere. On a touchpad it works in browsers that report it as a wheel with Ctrl, which Safari doesn't.
 - A drag or an arrow key moves an enlarged picture, up to its edge. An arrow key moves the view: → shows more of the right side.
 - A zoom button at the end of its range is dimmed, which Figma doesn't draw, and keeps the focus.
 - Below a window height of about 320px the screen scrolls, so the picture keeps its room.
