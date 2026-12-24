@@ -424,6 +424,7 @@ describe('buildContentGraph', () => {
 				homeUrl: '/wissensstadt',
 				menu: [{ url: '/wissensstadt/eine-seite', label: 'Eine Seite' }],
 				straenge,
+				overviewUrl: '/',
 			})
 			expect(graph.getHeader('atelier-fuer-innovationen/ein-werk')).toEqual({
 				strang: 'atelier-fuer-innovationen',
@@ -431,6 +432,7 @@ describe('buildContentGraph', () => {
 				homeUrl: '/atelier-fuer-innovationen',
 				menu: [{ url: '/atelier-fuer-innovationen/ein-werk', label: 'Ein Werk' }],
 				straenge,
+				overviewUrl: '/',
 			})
 		})
 
@@ -438,13 +440,28 @@ describe('buildContentGraph', () => {
 			const shared = {
 				strang: undefined,
 				tagline: undefined,
-				homeUrl: '/wissensstadt',
+				homeUrl: '/',
 				menu: straenge,
 				straenge,
+				overviewUrl: '/',
 			}
 
+			expect(graph.getHeader('')).toEqual(shared)
 			expect(graph.getHeader('impressum')).toEqual(shared)
 			expect(graph.getHeader(undefined)).toEqual(shared)
+		})
+
+		it('has no overview, and the Wissensstadt as home of shared pages, without a document at "/"', () => {
+			const header = buildContentGraph(path.join(fixturesDir, 'valid')).getHeader(undefined)
+
+			expect(header.overviewUrl).toBeUndefined()
+			expect(header.homeUrl).toBe('/wissensstadt')
+		})
+
+		it('fails when the Landingpage has no text for a Strang it shows', () => {
+			expect(() =>
+				buildContentGraph(path.join(fixturesDir, 'landingpage-missing-strang-text')),
+			).toThrow(/index\.mdx.*strangTexte\.wissensstadt/)
 		})
 
 		it('leaves out a Strang without published content', () => {

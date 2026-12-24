@@ -9,8 +9,10 @@ describe('StrangSwitch', () => {
 	it('names its button and announces a closed menu', () => {
 		const html = renderToStaticMarkup(
 			<StrangSwitch
+				siteName="Testname"
 				strang="wissensstadt"
 				straenge={[{ strang: 'wissensstadt', url: '/wissensstadt', label: 'Testname' }]}
+				overviewUrl="/"
 				align="start"
 			/>,
 		)

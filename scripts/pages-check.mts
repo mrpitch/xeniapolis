@@ -53,8 +53,8 @@ type UrlFunction = (event: {
 // The host's own redirect rules, run as they are instead of copied here.
 const urlFunction = new Function(`${URL_FUNCTION}; return handler;`)() as UrlFunction
 
-// An address is old when the host moves its first segment for good (301; the
-// redirect on `/` is a temporary 302). Only that segment is asked about, because
+// An address is old when the host moves its first segment for good (301).
+// Only that segment is asked about, because
 // the host never redirects a path with a dot, yet a file at an old address is
 // just as gone.
 function isOldAddress(pathname: string): boolean {

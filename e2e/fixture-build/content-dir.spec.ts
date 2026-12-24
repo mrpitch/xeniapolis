@@ -33,6 +33,7 @@ test('serves no page and no body image of the real content', async ({ request })
 
 // One address per dedicated route, plus the Seiten of the catch-all route.
 for (const [address, title] of [
+	['/', 'Musterpolis'],
 	['/wissensstadt', 'Eine Stadt aus Testtexten.'],
 	['/wissensstadt/stadt/zentrum', 'Zentrum'],
 	['/wissensstadt/stadt/annaeherung/kapitel-1', 'Ankunft am Hafen'],

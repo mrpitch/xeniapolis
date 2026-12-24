@@ -29,4 +29,10 @@ describe('documentMetadata', () => {
 			locale: 'xx',
 		})
 	})
+
+	it('names the site once in the title of a page called like the site', () => {
+		const landingpage = { title: 'Xenia', description: 'Worum es geht', url: '/' }
+
+		expect(documentMetadata(landingpage, 'Xenia').title).toEqual({ absolute: 'Xenia' })
+	})
 })

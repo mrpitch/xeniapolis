@@ -47,7 +47,7 @@ describe('SiteShell', () => {
 			page: 'a shared page',
 			documentId: 'impressum',
 			tagline: undefined,
-			homeUrl: '/wissensstadt',
+			homeUrl: '/',
 			menuUrls: ['/wissensstadt', '/atelier-fuer-innovationen'],
 		},
 	])(

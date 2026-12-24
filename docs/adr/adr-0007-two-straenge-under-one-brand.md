@@ -55,9 +55,8 @@ The new addresses break published links, so all of them change in one release (i
 | --------------------------------------------------------------------------------------- | ------------------------------------------- |
 | first segment `stadt`, `rundgaenge`, `themen`, `bibliothek`, `chronik` or `mitwirkende` | 301 to the same path behind `/wissensstadt` |
 | `/wissenstadt` (one s) and everything below                                             | 301 to the same path under `/wissensstadt`  |
-| `/`, until the Landingpage is released                                                  | 302 to `/wissensstadt`                      |
 
-The redirect on `/` is temporary because browsers and search engines keep a 301 and would skip the Landingpage later.
+`/` answered 302 to `/wissensstadt` until the Landingpage was built (issue #328). It was a 302 because browsers and search engines keep a 301 and would have skipped the Landingpage.
 
 ## Consequences
 
