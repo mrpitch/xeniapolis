@@ -14,6 +14,15 @@ describe('MatrixRahmen', () => {
 
 		expect(html).toContain('Inhalt')
 		expect(html).not.toContain('Tabelle seitlich verschieben')
-		expect(html).not.toContain('tabindex')
+	})
+
+	it('is a named region that the keyboard can scroll before any script runs', () => {
+		const html = renderToStaticMarkup(
+			<MatrixRahmen label="Tabelle 1">
+				<p>Inhalt</p>
+			</MatrixRahmen>,
+		)
+
+		expect(html).toContain('role="region" aria-label="Tabelle 1" tabindex="0"')
 	})
 })

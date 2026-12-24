@@ -121,6 +121,32 @@ test('lets the tree lead to the same chapter again after a jump to a footnote', 
 	await expect(heading).toBeInViewport({ ratio: 1 })
 })
 
+test('opens the overview around a number again when jumping back to it twice', async ({ page }) => {
+	await page.setViewportSize(NARROW)
+	await page.goto('/atelier-fuer-innovationen/der-zaun/der-text')
+	const back = liste(page).getByRole('link', { name: 'Zurück zum Text, Fußnote 2' })
+	await back.click()
+	await expect(link(page, 2)).toBeInViewport()
+	await page.getByText('Übersicht des Autors').click()
+	await expect(link(page, 2)).toBeHidden()
+
+	await back.click()
+	await expect(link(page, 2)).toBeInViewport()
+})
+
+test('keeps a line of a formula in a row with its footnote', async ({ page }) => {
+	await page.setViewportSize(NARROW)
+	await page.goto('/atelier-fuer-innovationen/der-zaun/der-text')
+	const line = page.locator('[data-slot="formel"] > p', { has: page.locator('#fussnote_3_ziffer') })
+	await expect(line).toHaveCSS('display', 'flex')
+
+	const formula = await page.locator('[data-slot="formel"]').boundingBox()
+	const number = await link(page, 3).boundingBox()
+	expect(number?.height).toBeGreaterThanOrEqual(24)
+	expect(number?.width).toBeGreaterThanOrEqual(24)
+	expect(number?.y).toBeGreaterThanOrEqual(formula?.y ?? Number.NaN)
+})
+
 test('leaves the footnote of a heading out of the tree', async ({ page }) => {
 	await page.setViewportSize(WIDE)
 	await page.goto('/atelier-fuer-innovationen/der-zaun/der-text')

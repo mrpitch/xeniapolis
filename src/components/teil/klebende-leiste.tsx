@@ -2,7 +2,7 @@
 
 import { cn } from 'cn'
 import Link from 'next/link'
-import type * as React from 'react'
+import * as React from 'react'
 
 import type { WerkInhalt } from '@/components/teil/inhalts-baum'
 import { InhaltsSheet } from '@/components/teil/inhalts-sheet'
@@ -28,10 +28,13 @@ interface PfeilProps {
 	readonly ziel?: UeberschriftZiel
 	readonly direction: 'previous' | 'next'
 	readonly onUeberschriftOpen: (id: string) => void
+	readonly onFocusChange: (isFocused: boolean) => void
 }
 
+const ARROW = '[data-slot="klebende-leiste-pfeil"]'
+
 // At either end of the Werk the place of the arrow stays empty.
-function Pfeil({ ziel, direction, onUeberschriftOpen: handleOpen }: PfeilProps) {
+function Pfeil({ ziel, direction, onUeberschriftOpen: handleOpen, onFocusChange }: PfeilProps) {
 	if (!ziel) return <span className="size-11" />
 	const { url, title, ueberschriftId } = ziel
 
@@ -40,10 +43,21 @@ function Pfeil({ ziel, direction, onUeberschriftOpen: handleOpen }: PfeilProps) 
 		if (ueberschriftId !== undefined) handleOpen(ueberschriftId)
 	}
 
+	function handleFocus() {
+		onFocusChange(true)
+	}
+
+	function handleBlur() {
+		onFocusChange(false)
+	}
+
 	return (
 		<Link
+			data-slot="klebende-leiste-pfeil"
 			href={url}
 			onNavigate={handleNavigate}
+			onFocus={handleFocus}
+			onBlur={handleBlur}
 			aria-label={
 				direction === 'previous'
 					? t('leseseite.vorigeUeberschrift', { title })
@@ -60,7 +74,8 @@ function Pfeil({ ziel, direction, onUeberschriftOpen: handleOpen }: PfeilProps) 
 // 1024px, where the column has no room, the Leseseite keeps this bar at the top edge.
 // It names the chapter the reader is at, leads to the one before and after it, also in
 // another Teil, and opens the tree on a sheet. The bar is 69px high; the headings of
-// the text keep clear of it with their scroll margin (TeilDetail).
+// the text keep clear of it with their scroll margin (TeilDetail). Without JavaScript
+// the sheet can't open: a link to the page of the Werk, with its contents, takes its place.
 function KlebendeLeiste({
 	werke,
 	werk,
@@ -82,8 +97,24 @@ function KlebendeLeiste({
 		currentUeberschriftId: currentId,
 	})
 
+	const navRef = React.useRef<HTMLElement>(null)
+	const isOnArrowRef = React.useRef(false)
+
+	// React reports no blur for an element it removes, so this still knows afterwards.
+	function handleArrowFocusChange(isFocused: boolean) {
+		isOnArrowRef.current = isFocused
+	}
+
+	// At the end of the Werk an arrow goes. If it had the focus, the other one takes it, or
+	// the next Tab would start at the top of the page.
+	React.useEffect(() => {
+		if (!isOnArrowRef.current || document.activeElement !== document.body) return
+		navRef.current?.querySelector<HTMLElement>(ARROW)?.focus({ preventScroll: true })
+	}, [previous?.url, next?.url])
+
 	return (
 		<nav
+			ref={navRef}
 			data-slot="klebende-leiste"
 			data-pagefind-ignore=""
 			aria-label={t('leseseite.imTextBlaettern')}
@@ -101,10 +132,30 @@ function KlebendeLeiste({
 				currentUeberschriftId={currentId}
 				onUeberschriftOpen={handleJump}
 			/>
+			<Link
+				href={werk.url}
+				className={cn(
+					buttonVariants({ variant: 'outline', size: 'sm' }),
+					'hidden h-11 text-sm noscript:inline-flex',
+				)}
+			>
+				<Icon iconName="menuLeft" data-icon="inline-start" />
+				{t('leseseite.inhalt')}
+			</Link>
 			<p className="min-w-0 flex-1 truncate text-sm text-muted-foreground">{currentTitle}</p>
 			<div className="flex shrink-0">
-				<Pfeil ziel={previous} direction="previous" onUeberschriftOpen={handleJump} />
-				<Pfeil ziel={next} direction="next" onUeberschriftOpen={handleJump} />
+				<Pfeil
+					ziel={previous}
+					direction="previous"
+					onUeberschriftOpen={handleJump}
+					onFocusChange={handleArrowFocusChange}
+				/>
+				<Pfeil
+					ziel={next}
+					direction="next"
+					onUeberschriftOpen={handleJump}
+					onFocusChange={handleArrowFocusChange}
+				/>
 			</div>
 		</nav>
 	)

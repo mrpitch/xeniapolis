@@ -18,9 +18,9 @@ interface AxeApi {
 	run: (context: unknown, options: unknown) => Promise<{ violations: AxeViolation[] }>
 }
 
-// Scans the open dialog, or the part of the page that `selector` names, for WCAG 2.x A/AA and best-practice violations. axe-core is injected as a
-// script so it needs no Playwright wrapper package; the page behind the modal dialog is inert, so
-// the scan is scoped to the dialog.
+// Scans the open dialog, or the part of the page that `selector` names ('html' for all of it), for
+// WCAG 2.x A/AA and best-practice violations. axe-core is injected as a script so it needs no
+// Playwright wrapper package. The page behind a modal dialog is inert, so the dialog is the default.
 export async function runAxe(page: Page, selector = '[role="dialog"]'): Promise<AxeViolation[]> {
 	await page.evaluate(axeSource)
 	return page.evaluate(async (scope) => {

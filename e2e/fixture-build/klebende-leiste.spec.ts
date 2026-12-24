@@ -84,6 +84,20 @@ test('steps from H2 to H2 with the arrows', async ({ page }) => {
 	await expectLanded(page, 'die-ziegel')
 })
 
+test('keeps the keyboard in the bar when an arrow goes at the end of the Werk', async ({
+	page,
+}) => {
+	await page.goto('/atelier-fuer-innovationen/kleines-heft/das-heft')
+	await arrow(page, 'Nächste').press('Enter')
+	await expect(currentTitle(page)).toHaveText('Die letzte Seite')
+	await expect(arrow(page, 'Nächste')).toHaveCount(0)
+	await expect(arrow(page, 'Vorige')).toBeFocused()
+
+	await arrow(page, 'Vorige').press('Enter')
+	await expect(arrow(page, 'Vorige')).toHaveCount(0)
+	await expect(arrow(page, 'Nächste')).toBeFocused()
+})
+
 test('steps across the Teile, and has no arrow at either end of the Werk', async ({ page }) => {
 	await page.goto(DACH)
 	await arrow(page, 'Vorige').click()

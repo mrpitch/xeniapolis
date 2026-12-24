@@ -124,7 +124,8 @@ function VollbildFlaeche({
 }
 
 // Xenia / Werk / Vollbild (Figma 37123:12787) with the button that opens it: a picture
-// of the manuscript at full screen, to zoom and move by buttons, keys, pinch and drag.
+// of the manuscript at full screen, to zoom and move by buttons, keys, pinch and drag. Without
+// JavaScript there is no button; the picture stands in the text.
 function Vollbild({ unterschrift, className, children, ...props }: VollbildProps) {
 	return (
 		<Dialog>
@@ -135,7 +136,7 @@ function Vollbild({ unterschrift, className, children, ...props }: VollbildProps
 					unterschrift ? t('teil.vollbild.abbildungVergroessern', { unterschrift }) : undefined
 				}
 				render={<Button variant="outline" size="sm" />}
-				className={cn('h-11 font-sans text-sm lg:h-7', className)}
+				className={cn('h-11 font-sans text-sm lg:h-7 noscript:hidden', className)}
 				{...props}
 			>
 				<Icon iconName="arrowExpand" data-icon="inline-start" />

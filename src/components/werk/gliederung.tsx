@@ -66,6 +66,7 @@ function Gliederungspunkt({
 
 // The chapters of a Teil on the page of its Werk (Figma "Teil-Zeile" 37123:12712,
 // issue #314), each linking to its anchor. The switch shows the subchapters.
+// Without JavaScript, where no switch works, they always show.
 // While they are hidden, a chapter also carries the gap mark of its subchapters,
 // so that no gap goes unseen.
 function Gliederung({
@@ -96,7 +97,7 @@ function Gliederung({
 							hasGap={entry.hasGap || (!open && subchapters.some(({ hasGap }) => hasGap))}
 						/>
 						{subchapters.length > 0 && (
-							<ul hidden={!open}>
+							<ul className={cn(!open && 'hidden noscript:block')}>
 								{subchapters.map((subchapter) => (
 									<li key={subchapter.id}>
 										<Gliederungspunkt

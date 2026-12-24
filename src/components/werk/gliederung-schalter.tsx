@@ -14,6 +14,7 @@ interface GliederungSchalterProps extends React.ComponentProps<typeof Button> {
 
 // The switch under an outline: the chapters of a Teil (gliederung.tsx) or of an
 // earlier Fassung (vorstufen-steckbrief.tsx). The caller words it.
+// Without JavaScript it is gone, and the caller shows the outline.
 function GliederungSchalter({
 	open,
 	controls,
@@ -29,7 +30,7 @@ function GliederungSchalter({
 			aria-expanded={open}
 			aria-controls={controls}
 			className={cn(
-				'-ml-2.5 h-11 self-start text-sm aria-expanded:not-hover:bg-transparent md:h-7',
+				'-ml-2.5 h-11 self-start text-sm aria-expanded:not-hover:bg-transparent md:h-7 noscript:hidden',
 				className,
 			)}
 			{...props}
