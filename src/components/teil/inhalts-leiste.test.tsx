@@ -11,7 +11,7 @@ describe('InhaltsLeiste', () => {
 		const html = renderToStaticMarkup(
 			<InhaltsLeiste
 				werke={[{ id: 'werk', title: 'Ein Werk', lesenUrl: '/werk/a' }]}
-				werk={{ id: 'werk', title: 'Ein Werk', url: '/werk' }}
+				werk={{ id: 'werk', title: 'Ein Werk', url: '/werk', indexTitle: 'Ein Werk' }}
 				teile={[
 					{
 						id: 'a',

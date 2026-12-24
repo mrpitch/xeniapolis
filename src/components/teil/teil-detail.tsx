@@ -75,7 +75,13 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 			title: (graph.getWerk(item.id, locale) ?? item).title,
 			lesenUrl: getTeileOf(item.id)[0]?.url ?? item.url,
 		})),
-		werk: { id: werk.id, title: werk.title, url: werk.url },
+		werk: {
+			id: werk.id,
+			title: werk.title,
+			url: werk.url,
+			// The index has the German title in every locale (pagefindOrigin).
+			indexTitle: graph.getWerk(werk.id)?.title ?? werk.title,
+		},
 		teile: toBaumTeile(teile, teil.id),
 		currentTeilId: teil.id,
 	}

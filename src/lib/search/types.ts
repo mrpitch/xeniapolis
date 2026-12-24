@@ -31,6 +31,12 @@ export interface SearchPage {
 	hasMore: boolean
 }
 
+export interface SearchOptions {
+	// Only pages of this Werk, by its German title: the value of the index's `werk`
+	// filter (search-index.md). Without it a search covers both Stränge.
+	werk?: string
+}
+
 export interface SearchResponse extends SearchPage {
 	query: string
 	total: number

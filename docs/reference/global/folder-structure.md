@@ -103,6 +103,8 @@ A concern gets a domain folder once it needs at least two of these:
 | `utils/`          | Pure functions                                                                       |
 | `hooks/`          | React hooks (`aliases.hooks` in `components.json` points here)                       |
 
+A hook built on modules of one feature stays in that feature's folder, because `src/lib/` doesn't import from `src/components/`: `components/search/use-search.ts`.
+
 | Domain folder    | What it owns                                                                                   |
 | ---------------- | ---------------------------------------------------------------------------------------------- |
 | `content/`       | The content layer of epic #23: loader, frontmatter schemas per content type, the content graph |

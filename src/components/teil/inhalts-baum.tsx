@@ -4,18 +4,28 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import * as React from 'react'
 
+import { useSearch } from '@/components/search/use-search'
+import { baumFenster } from '@/components/teil/baum-fenster'
 import { BaumTeilZeile } from '@/components/teil/baum-teil-zeile'
 import type { BaumTeil } from '@/components/teil/baum-teile'
 import { BaumUeberschriftenListe } from '@/components/teil/baum-ueberschriften-liste'
 import { baumZiel } from '@/components/teil/baum-ziel'
 import { type AuswahlWerk, WerkAuswahl } from '@/components/teil/werk-auswahl'
+import { WerkSuchfeld } from '@/components/teil/werk-suchfeld'
+import { WerkTreffer } from '@/components/teil/werk-treffer'
 import { t } from '@/lib/dictionary'
 import { rememberPlace } from '@/lib/reading-place'
 
 // What the Leseseite knows of the Werk around its Teil.
 interface WerkInhalt {
 	readonly werke: readonly AuswahlWerk[]
-	readonly werk: { readonly id: string; readonly title: string; readonly url: string }
+	readonly werk: {
+		readonly id: string
+		readonly title: string
+		readonly url: string
+		// The title the search index has for it.
+		readonly indexTitle: string
+	}
 	readonly teile: readonly BaumTeil[]
 	readonly currentTeilId: string
 }
@@ -40,10 +50,11 @@ function showCurrent(tree: HTMLElement) {
 	tree.scrollTop += item.top - frame.top - (frame.height - item.height) / 2
 }
 
-// The Werk selector, the link to the page of the Werk and the tree of its Teile, in
-// the column of the Leseseite (InhaltsLeiste) and in the sheet below 1024px
-// (InhaltsSheet). A Werk with one Teil shows the chapters alone. The tree scrolls in
-// itself, in the height its parent leaves it.
+// The Werk selector, the search field, the link to the page of the Werk and the tree
+// of its Teile, in the column of the Leseseite (InhaltsLeiste) and in the sheet below
+// 1024px (InhaltsSheet). A Werk with one Teil shows the chapters alone. The tree
+// scrolls in itself, in the height its parent leaves it. During a search the hits take
+// its place; it stays mounted, so that the opened Teile stay open.
 function InhaltsBaum({
 	werke,
 	werk,
@@ -56,14 +67,23 @@ function InhaltsBaum({
 	...props
 }: InhaltsBaumProps) {
 	const treeRef = React.useRef<HTMLElement>(null)
+	const {
+		query,
+		results,
+		setQuery: handleQueryChange,
+		loadMore: handleLoadMore,
+		preload: handleSearchStart,
+	} = useSearch({ werk: werk.indexTitle })
+	const inputRef = React.useRef<HTMLInputElement>(null)
+	const isSearching = results.phase !== 'hint'
 	const [onlyTeil] = teile.length === 1 ? teile : []
 
 	React.useEffect(() => {
 		if (treeRef.current) showCurrent(treeRef.current)
 	}, [currentUeberschriftId])
 
-	// The column is hidden below 1024px, where nothing can scroll it: it catches up
-	// once the window gets wide enough.
+	// The tree is hidden during a search, and in the column below 1024px. Nothing can
+	// scroll it then: it catches up once it shows again.
 	React.useEffect(() => {
 		const tree = treeRef.current
 		if (!tree) return
@@ -81,6 +101,28 @@ function InhaltsBaum({
 		rememberPlace()
 	}
 
+	function handleQueryClear() {
+		handleQueryChange('')
+		inputRef.current?.focus()
+	}
+
+	// Escape first empties the field, also from a hit. Only the next one reaches the
+	// sheet and closes it.
+	function handleSearchKeyDown(event: React.KeyboardEvent) {
+		if (event.key !== 'Escape' || query === '') return
+		event.preventDefault()
+		event.stopPropagation()
+		handleQueryClear()
+	}
+
+	// A hit on another page takes the whole tree with it; one on this page is a jump.
+	function handleHitOpen(url: string) {
+		const [path, ueberschriftId] = url.split('#')
+		if (path !== teile.find(({ id }) => id === currentTeilId)?.url) return
+		if (ueberschriftId) handleUeberschriftOpen?.(ueberschriftId)
+		else handleTeilOpen?.()
+	}
+
 	return (
 		<div
 			data-slot="inhalts-baum"
@@ -89,6 +131,16 @@ function InhaltsBaum({
 		>
 			<div className="flex flex-col gap-2">
 				<WerkAuswahl werke={werke} currentWerkId={werk.id} />
+				<WerkSuchfeld
+					werkTitle={werk.title}
+					query={query}
+					results={results}
+					inputRef={inputRef}
+					onKeyDown={handleSearchKeyDown}
+					onQueryClear={handleQueryClear}
+					onQueryChange={handleQueryChange}
+					onSearchStart={handleSearchStart}
+				/>
 				<Link
 					href={werk.url}
 					onNavigate={handleWerkOpen}
@@ -97,13 +149,19 @@ function InhaltsBaum({
 					{t('leseseite.zurWerkseite')}
 				</Link>
 			</div>
-			{/* The lower edge fades out; the padding lets the last title scroll clear of it. */}
+			{isSearching && (
+				<WerkTreffer
+					onKeyDown={handleSearchKeyDown}
+					results={results}
+					onLoadMore={handleLoadMore}
+					onHitOpen={handleHitOpen}
+				/>
+			)}
 			<nav
 				ref={treeRef}
 				aria-label={t('leseseite.inhaltVon', { werk: werk.title })}
-				// The scrollbar takes the border token; no utility covers its colour.
-				// eslint-disable-next-line restrictions/arbitrary-color-classes
-				className="min-h-0 scroll-pb-24 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] overflow-y-auto overscroll-contain mask-b-from-[calc(100%-min(6rem,25%))] pr-1 pb-24"
+				hidden={isSearching}
+				className={baumFenster}
 			>
 				{onlyTeil ? (
 					<BaumUeberschriftenListe
