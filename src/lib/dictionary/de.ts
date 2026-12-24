@@ -403,6 +403,7 @@ export const de = {
 	'werk.begleittexte': 'Begleittexte',
 	'werk.begleittexte.meta': '{woerter} · {lesezeit}',
 	'werk.begleittexte.metaMitStand': '{stand} · {woerter} · {lesezeit}',
+	'werk.noResults.hint': 'Versuchen Sie einen kürzeren Wortanfang oder eine andere Schreibweise.',
 	'werk.zumWerk': 'Zum Werk {werk}',
 	'werk.werkgeschichte': 'Werkgeschichte',
 	'werk.werkgeschichte.zeitraum': 'Fassungen und Vorstufen von {von} bis {bis}.',
