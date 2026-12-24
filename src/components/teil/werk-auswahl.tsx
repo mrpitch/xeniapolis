@@ -32,6 +32,8 @@ interface WerkAuswahlProps extends React.ComponentProps<typeof SelectTrigger> {
 //
 // Below 1024px, in the sheet, selector and options are 44px high for a finger.
 //
+// Without JavaScript it can't open, so it is gone.
+//
 // Only a choice from the open list counts. The primitive also takes a letter typed on
 // the closed selector, and that would leave the page without a warning.
 function WerkAuswahl({ werke, currentWerkId, className, ...props }: WerkAuswahlProps) {
@@ -54,7 +56,7 @@ function WerkAuswahl({ werke, currentWerkId, className, ...props }: WerkAuswahlP
 			<SelectTrigger
 				data-slot="werk-auswahl"
 				aria-label={t('leseseite.werkWechseln')}
-				className={cn('min-h-11 w-full lg:min-h-8', className)}
+				className={cn('min-h-11 w-full lg:min-h-8 noscript:hidden', className)}
 				{...props}
 			>
 				<SelectValue />

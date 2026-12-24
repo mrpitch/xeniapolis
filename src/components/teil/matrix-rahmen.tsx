@@ -6,7 +6,7 @@ import * as React from 'react'
 import { t } from '@/lib/dictionary'
 
 interface MatrixRahmenProps {
-	// Names the scrolling area for a screen reader.
+	// Names the table's area for a screen reader.
 	label: string
 	children: React.ReactNode
 }
@@ -14,11 +14,15 @@ interface MatrixRahmenProps {
 // The frame of a Matrix. When the table is wider, it scrolls in here, so the page
 // never does, and the frame shows it: the cut edge fades out and a line below
 // says so. The slider stands in for the scrollbar, which many systems hide; without
-// JavaScript the scrollbar stays. It is for the pointer only: with the keyboard, the area itself takes the focus.
+// JavaScript the scrollbar stays. It is for the pointer only: with the keyboard, the area itself
+// takes the focus, until the script has found that the table fits. So it also does
+// without JavaScript.
 function MatrixRahmen({ label, children }: MatrixRahmenProps) {
 	const areaRef = React.useRef<HTMLDivElement>(null)
-	const [scroll, setScroll] = React.useState({ position: 0, end: 0 })
-	const isTooWide = scroll.end > 0
+	const [scroll, setScroll] = React.useState<{ position: number; end: number }>()
+	const { position, end } = scroll ?? { position: 0, end: 0 }
+	const isTooWide = end > 0
+	const mayScroll = !scroll || isTooWide
 
 	function handleMeasure() {
 		const area = areaRef.current
@@ -54,10 +58,12 @@ function MatrixRahmen({ label, children }: MatrixRahmenProps) {
 					className={cn(
 						'overflow-x-auto outline-none',
 						isTooWide && 'no-scrollbar',
-						scroll.position > 0 && 'mask-l-from-[calc(100%-48px)]',
-						scroll.position < scroll.end - 1 && 'mask-r-from-[calc(100%-48px)]',
+						position > 0 && 'mask-l-from-[calc(100%-48px)]',
+						position < end - 1 && 'mask-r-from-[calc(100%-48px)]',
 					)}
-					{...(isTooWide && { role: 'region', 'aria-label': label, tabIndex: 0 })}
+					role="region"
+					aria-label={label}
+					{...(mayScroll && { tabIndex: 0 })}
 				>
 					{children}
 				</div>
@@ -70,8 +76,8 @@ function MatrixRahmen({ label, children }: MatrixRahmenProps) {
 						aria-hidden
 						tabIndex={-1}
 						min={0}
-						max={scroll.end}
-						value={scroll.position}
+						max={end}
+						value={position}
 						onChange={handleSlide}
 						className="h-5 min-w-0 flex-1 cursor-pointer appearance-none bg-transparent [&::-moz-range-thumb]:h-1 [&::-moz-range-thumb]:w-16 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-muted-foreground [&::-moz-range-track]:h-1 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-border [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-border [&::-webkit-slider-thumb]:h-1 [&::-webkit-slider-thumb]:w-16 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-muted-foreground"
 					/>

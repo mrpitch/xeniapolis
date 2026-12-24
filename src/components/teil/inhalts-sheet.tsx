@@ -55,7 +55,7 @@ function InhaltsSheet({
 		<Sheet open={isOpen} onOpenChange={handleOpenChange}>
 			<SheetTrigger
 				data-slot="inhalts-sheet"
-				render={<Button variant="outline" size="sm" className="h-11 text-sm" />}
+				render={<Button variant="outline" size="sm" className="h-11 text-sm noscript:hidden" />}
 				{...props}
 			>
 				<Icon iconName="menuLeft" data-icon="inline-start" />

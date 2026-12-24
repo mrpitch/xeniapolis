@@ -105,6 +105,12 @@ function WerkTreffer({
 		firstNewRef.current = undefined
 	}, [hits, phase])
 
+	// A reader who moves on while the hits load keeps their place. When the button itself
+	// goes, the focus goes nowhere.
+	function handleLoadMoreBlur(event: React.FocusEvent) {
+		if (event.relatedTarget) firstNewRef.current = undefined
+	}
+
 	async function handleLoadMore() {
 		firstNewRef.current = hits.length
 		await onLoadMore()
@@ -135,6 +141,7 @@ function WerkTreffer({
 						variant="outline"
 						size="sm"
 						onClick={handleLoadMore}
+						onBlur={handleLoadMoreBlur}
 						className="h-11 lg:h-7"
 					>
 						{t('search.loadMore')}

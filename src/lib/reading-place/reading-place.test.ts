@@ -5,7 +5,13 @@ import { jumpFromPlace, jumpWithinPage, rememberPlace, returnToPlace } from './r
 // A page with one history entry per call of pushState, scrolled to 700.
 function stubPage(href: string) {
 	const entries: unknown[] = [{ router: 'tree' }]
-	const page = { entries, scrollTo: vi.fn(), scrollIntoView: vi.fn(), preventDefault: vi.fn() }
+	const page = {
+		entries,
+		details: { open: false },
+		scrollTo: vi.fn(),
+		scrollIntoView: vi.fn(),
+		preventDefault: vi.fn(),
+	}
 	vi.stubGlobal('window', {
 		location: {
 			href,
@@ -31,7 +37,7 @@ function stubPage(href: string) {
 	})
 	vi.stubGlobal('document', {
 		getElementById: (id: string) =>
-			id === 'eins' ? { scrollIntoView: page.scrollIntoView } : null,
+			id === 'eins' ? { scrollIntoView: page.scrollIntoView, closest: () => page.details } : null,
 	})
 	return page
 }
@@ -82,6 +88,7 @@ describe('reading place', () => {
 		const page = stubPage('https://example.org/teil#eins')
 		jumpWithinPage('#eins', page)
 
+		expect(page.details.open).toBe(true)
 		expect(page.entries).toEqual([{ router: 'tree', readingPlace: 700 }, { router: 'tree' }])
 		expect(page.scrollIntoView).toHaveBeenCalledOnce()
 	})
