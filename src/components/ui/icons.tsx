@@ -1,6 +1,7 @@
 import {
 	ArrowDown01Icon,
 	ArrowDown02Icon,
+	ArrowExpandIcon,
 	ArrowLeft01Icon,
 	ArrowLeft02Icon,
 	ArrowRight01Icon,
@@ -10,7 +11,9 @@ import {
 	GithubIcon,
 	Menu01Icon,
 	Menu02Icon,
+	MinusSignIcon,
 	Moon02Icon,
+	PlusSignIcon,
 	Search01Icon,
 	Sun02Icon,
 	Tick02Icon,
@@ -21,6 +24,7 @@ import { HugeiconsIcon, type HugeiconsIconProps, type IconSvgElement } from '@hu
 // buttons and links (Kartei design system, Buttons).
 const icons = {
 	arrowDown: ArrowDown02Icon,
+	arrowExpand: ArrowExpandIcon,
 	arrowLeft: ArrowLeft02Icon,
 	arrowRight: ArrowRight02Icon,
 	check: Tick02Icon,
@@ -31,7 +35,9 @@ const icons = {
 	github: GithubIcon,
 	menu: Menu01Icon,
 	menuLeft: Menu02Icon,
+	minusSign: MinusSignIcon,
 	moon: Moon02Icon,
+	plusSign: PlusSignIcon,
 	search: Search01Icon,
 	sun: Sun02Icon,
 	x: Cancel01Icon,

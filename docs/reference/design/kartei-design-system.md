@@ -237,11 +237,14 @@ Icons are Hugeicons in both Figma and code ([Icon registry](../components/icon-r
 | Registry key   | Hugeicons (code)   | Figma component                   |
 | -------------- | ------------------ | --------------------------------- |
 | `arrowRight`   | `ArrowRight02Icon` | `HugeIcon / arrow-right-02`       |
+| `arrowExpand`  | `ArrowExpandIcon`  | `HugeIcon / arrow-expand`         |
 | `chevronDown`  | `ArrowDown01Icon`  | `HugeIcon / arrow-down-01-round`  |
 | `chevronLeft`  | `ArrowLeft01Icon`  | `HugeIcon / arrow-left-01-round`  |
 | `chevronRight` | `ArrowRight01Icon` | `HugeIcon / arrow-right-01-round` |
 | `menu`         | `Menu01Icon`       | `HugeIcon / menu-01`              |
 | `menuLeft`     | `Menu02Icon`       | `HugeIcon / menu-02`              |
+| `minusSign`    | `MinusSignIcon`    | `HugeIcon / minus-sign`           |
+| `plusSign`     | `PlusSignIcon`     | `HugeIcon / plus-sign`            |
 | `x`            | `Cancel01Icon`     | `HugeIcon / cancel-01`            |
 
 Differences to the code:
@@ -252,6 +255,18 @@ Differences to the code:
 - `arrowDown`, `arrowLeft`, `moon` and `computer` are in the registry but not drawn in any screen yet. `sun` (`HugeIcon / sun-02`), `github` (`HugeIcon / github`) and `check` (`HugeIcon / tick-02`) are drawn in the Werkzeugleiste and the Darstellung-Dropdown on the Components page, not in a screen.
 - The Cover (brand-mode previews), Style Guide and Utility Components pages were left as they are and still hold Lucide.
 - The kit's `icon-library/*` variables in the `Style` collection still select Lucide in the Kartei mode. The app file overrides this per instance; a new `IconPlaceholder` from the kit shows Lucide until the variables are flipped and the library republished.
+
+### Vollbild of an Abbildung
+
+Figma `37123:12787`, the screens in section `37143:32318` (issue #317, `src/components/teil/vollbild.tsx`). The Desktop variant starts at `lg`.
+
+- It opens with the whole picture ("Eingepasst"), never larger than the picture is. The percentages are of the picture's own size and end at 400 %.
+- The buttons, `+` and `-` go through fixed steps (25, 50, 75, 100, 150, 200, 300, 400 %) and leave out one that would hardly change the size. A pinch stops anywhere. On a touchpad it works in browsers that report it as a wheel with Ctrl, which Safari doesn't.
+- A drag or an arrow key moves an enlarged picture, up to its edge. An arrow key moves the view: → shows more of the right side.
+- A zoom button at the end of its range is dimmed, which Figma doesn't draw, and keeps the focus.
+- Below a window height of about 320px the screen scrolls, so the picture keeps its room.
+- Zooming has no animation. The screen fades in only with `motion-safe:`.
+- Escape or the close button leads back to the "Vergrößern" button that opened it.
 
 ### Viertel-Kachel
 
@@ -303,7 +318,7 @@ Places where the screens break their own system. They are recorded here, not ado
 - The Bibliothek-Liste (`/wissensstadt/bibliothek`, epic #180 issue #182, T·A `36757:11679`) differs from Figma in two accepted ways, both out of scope for the epic (no Figma-complete design, search returns with a site-wide search): (1) it has no "In der Bibliothek suchen …" search field; (2) its tabs are "Alle | Aufsätze | Dossiers | Mosaik-Bausteine", without the "Literatur" tab Figma shows, since no Literatur content type or page exists.
 - The Bibliothek-Liste and the Aufsatz page name the Werk an Aufsatz belongs to (issue #322), which Figma doesn't draw. In the list it is a text link below the Umfang line. On the Aufsatz page it is a card in the right column below the Viertel, and it stands in the eyebrow when there is no Viertel. The reading time of a Begleittext rounds up like every other one, where Figma rounds down (1.495 Wörter, 7 Min.).
 - The Mitwirkende page (issue #221, Figma page 5 section D `37023:14694`) differs from Figma in two accepted ways. (1) The footer component in the Figma library still reads "Menschen"; only the four Mitwirkende frames override the link text to "Mitwirkende", so the other frames show the old label until the component is renamed. (2) Figma has no dark frames, so dark was checked for contrast and layout only.
-- The text components of a Werk (issue #315) differ from Figma in three ways. The "Vergrößern" button of an Abbildung is left out, because its Vollbild (Figma `37123:12787`) isn't built yet. A Matrix scrolls once its longest words no longer fit, where Figma fixes the column widths. The short form below a formula ("abgekürzt …") is Graphit like the rest, not Bleigrau.
+- The text components of a Werk (issue #315) differ from Figma in two ways. A Matrix scrolls once its longest words no longer fit, where Figma fixes the column widths. The short form below a formula ("abgekürzt …") is Graphit like the rest, not Bleigrau.
 - The Leseseite (issue #318, Figma `37129:8266`) differs from Figma in four ways. Figma draws the search field (#325) only empty, so the hits below it, their number and the clear button are our own; text typed below `lg` is 16px (Figma 14px), because iOS zooms the page into a smaller field. The sticky bar (#319) pads its sides 24px at 768, by the Content width rule (Figma 40px). The sheet is 90% of the screen high, 87.5% from `md`: the heights Figma draws (760 of 844px, 900 of 1024px), but they also fit a phone held sideways. Figma greys a Teil without a title in the tree; every Teil has a title ([ADR-0008](../../adr/adr-0008-werk-teil-and-werkgeschichte.md)), so none is grey.
 - The headers (issue #326) differ from Figma in four ways. (1) Icon buttons are 32px with a 16px icon, as everywhere in the code (Figma 36px and 20px). (2) From `lg` to `xl` the header row has smaller gaps and 6px beside each link (Figma 8px): Figma draws five areas for the Wissensstadt, and with Mitwirkende and "Ihre Wege" the row would not fit at 1024. (3) From 428px the mobile header keeps the GitHub button, which Figma hides at 768 too. (4) Below about 360px the tagline wraps, so that nothing leaves the window.
 - The Werk page (issue #321) links to the Werkgeschichte at its end for every Werk with an entry there. Figma draws that section only for VitaFutur, the one Werk with several versions. The link in the head and the line with the years do follow Figma and need several versions.

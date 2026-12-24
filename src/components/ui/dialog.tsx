@@ -45,6 +45,10 @@ function DialogPopup({ className, ...props }: DialogPrimitive.Popup.Props) {
 	)
 }
 
+function DialogTitle({ ...props }: DialogPrimitive.Title.Props) {
+	return <DialogPrimitive.Title data-slot="dialog-title" {...props} />
+}
+
 const createDialogHandle = DialogPrimitive.createHandle
 
 export {
@@ -54,5 +58,6 @@ export {
 	DialogClose,
 	DialogPopup,
 	DialogPortal,
+	DialogTitle,
 	DialogTrigger,
 }

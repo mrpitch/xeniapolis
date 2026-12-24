@@ -80,6 +80,19 @@ function markupProblem(
 			'has an <Abbildung> without a picture in it: write it as ![alt](path), or as <Abbildung /> if the picture is missing',
 		]
 	}
+	const pictures = listNodes(node).filter((child) => child.type === 'image')
+	if (name === 'Abbildung' && (pictures.length > 1 || textOf(node).trim() !== '')) {
+		return [
+			BODY_IMAGE_FIELD,
+			'has an <Abbildung> with more in it than its one picture: write it as ![alt](path) alone, and several pictures as <Bildraster>',
+		]
+	}
+	if (type === 'image' && !node.alt?.trim()) {
+		return [
+			BODY_IMAGE_FIELD,
+			'has a picture without a description, which a screen reader needs: write it as ![alt](path)',
+		]
+	}
 	const isUnchecked = type === 'image' && isRelativeImagePath(url) && !checkedImages.has(url)
 	if (name === 'img' || type === 'imageReference' || isUnchecked) {
 		return [BODY_IMAGE_FIELD, 'has an image the build would not copy: write it as ![alt](path)']
