@@ -144,7 +144,7 @@ A document's top folder decides its Strang (glossary, [ADR-0007](../../adr/adr-0
 | `atelier-fuer-innovationen/`    | Atelier für Innovationen | `/atelier-fuer-innovationen` and everything below |
 | any other, such as `impressum/` | shared                   | its folder path, `/impressum`                     |
 
-`graph.getStrang(id)` answers for a document of every type with the folder name or `'shared'`, and with `undefined` for an unknown or hidden ID. No frontmatter field names the Strang, and no component reads it off an ID or a URL. In `src/content` the `atelier-fuer-innovationen` folder holds only the Einstieg so far; the fixtures have Werke too.
+`graph.getStrang(id)` answers for a document of every type with the folder name or `'shared'`, and with `undefined` for an unknown or hidden ID. No frontmatter field names the Strang, and no component reads it off an ID or a URL. In `src/content` the `atelier-fuer-innovationen` folder holds the Einstieg and the released Werke; the fixtures have their own, invented ones.
 
 **A Strang without published content appears nowhere** (`strang.ts`, issue #312). The Atelier has published content once one Werk is published; its Einstieg or the Werkgeschichte alone doesn't count. Until then its Seiten are treated as Drafts: no page, nothing in the Sitemap, but visible in `next dev`. A Menu entry naming one of its documents is left out instead of failing, so the Menus can be written before the first Werk is published. Because the static export fails for a dynamic route without a page, Werke and Teile have no dedicated route. `src/app/[[...slug]]/page.tsx` serves them.
 
