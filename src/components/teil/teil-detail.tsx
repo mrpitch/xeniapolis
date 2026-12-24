@@ -7,7 +7,7 @@ import { FussnotenListe } from '@/components/teil/fussnoten-liste'
 import { fussnotenOf } from '@/components/teil/fussnoten-of'
 import { InhaltsLeiste } from '@/components/teil/inhalts-leiste'
 import { KlebendeLeiste } from '@/components/teil/klebende-leiste'
-import { numberMatrizen } from '@/components/teil/number-matrizen'
+import { numberMatrizen, numberUebersichten } from '@/components/teil/number-by-position'
 import { StandVermerk } from '@/components/teil/stand-vermerk'
 import { teilBezeichnung } from '@/components/teil/teil-bezeichnung'
 import { teilKurztitel } from '@/components/teil/teil-kurztitel'
@@ -40,16 +40,18 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 	const renderBody = await graph.getBody(teil.id, locale)
 	// Called, not rendered as an element, so that both can read what it returns.
 	const { body, fussnoten } = fussnotenOf(
-		numberMatrizen(
-			renderBody({
-				components: {
-					...bodyImageComponents(teil.id),
-					...headingAnchorComponents({
-						h2: teil.outline.filter(({ level }) => level === 2),
-						h3: teil.outline.filter(({ level }) => level === 3),
-					}),
-				},
-			}),
+		numberUebersichten(
+			numberMatrizen(
+				renderBody({
+					components: {
+						...bodyImageComponents(teil.id),
+						...headingAnchorComponents({
+							h2: teil.outline.filter(({ level }) => level === 2),
+							h3: teil.outline.filter(({ level }) => level === 3),
+						}),
+					},
+				}),
+			),
 		),
 	)
 

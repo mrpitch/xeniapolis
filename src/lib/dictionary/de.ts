@@ -374,6 +374,7 @@ export const de = {
 	'mitwirkende.team': 'Das Team',
 	'mitwirkende.partner': 'Mit Partnern',
 	'werk.type': 'Werk',
+	'werk.weitereUeberschriften': '{count} weitere Überschriften',
 	'werk.eyebrow': 'Werk · {teile}',
 	'werk.eyebrow.mitProlog': 'Werk · Prolog und {teile}',
 	// \u00a0: a number stays on the line of its unit, as in Figma (issue #313).
@@ -448,6 +449,7 @@ export const de = {
 	'teil.vermerk.textFehlt': 'Hier fehlt Text in der Vorlage.',
 	'teil.vermerk.abbildungFehlt': 'Die Abbildung fehlt in der Vorlage.',
 	'teil.uebersicht': 'Übersicht des Autors',
+	'teil.uebersichtNummer': 'Übersicht des Autors {nummer}',
 	'teil.matrix.ohneTitel': 'Tabelle',
 	'teil.matrix.ohneTitelNummer': 'Tabelle ohne Titel {nummer}',
 	'teil.matrix.verschieben': 'Tabelle seitlich verschieben',

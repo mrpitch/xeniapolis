@@ -52,7 +52,10 @@ function WerkKopf({ werk, teile, werkgeschichteUrl }: WerkKopfProps) {
 				<p className="text-muted-foreground">{werk.entstehung}</p>
 			</div>
 			<div className="flex flex-col gap-1">
-				<p className="font-mono text-xs text-muted-foreground">{formatStand(werk.stand, teile)}</p>
+				{/* Kept out of the index: an excerpt would give the date and length. */}
+				<p data-pagefind-ignore="" className="font-mono text-xs text-muted-foreground">
+					{formatStand(werk.stand, teile)}
+				</p>
 				{werkgeschichteUrl && (
 					<WerkLink href={werkgeschichteUrl} data-pagefind-ignore="">
 						{t('werk.werkgeschichte.link')}

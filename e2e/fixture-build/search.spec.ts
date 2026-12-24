@@ -108,3 +108,20 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		})
 	}
 }
+
+test('puts no date, length or overview label into an excerpt of the search within a Werk', async ({
+	page,
+}) => {
+	await page.goto(DAS_DACH)
+	const field = page.locator('[data-slot="inhalts-leiste"]').getByRole('searchbox')
+	const excerpts = page.locator('[data-slot="werk-treffer-eintrag"] > a:first-child > :last-child')
+
+	// The title of the Teil and of the Werk, and words of the Stand line and the overview label.
+	for (const query of ['Dach', 'Haus', 'Stand', 'Übersicht']) {
+		await field.fill(query)
+		await expect(page.getByText(new RegExp(`Treffer für „${query}“`)).first()).toBeAttached()
+		for (const excerpt of await excerpts.allInnerTexts()) {
+			expect(excerpt).not.toMatch(/Stand:|Wörter|Übersicht des Autors/)
+		}
+	}
+})
