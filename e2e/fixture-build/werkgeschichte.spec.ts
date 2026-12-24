@@ -1,6 +1,7 @@
 import { expect, test } from 'playwright/test'
 
-// The Werkgeschichte. No Werk is released yet, so only the fixture build has one.
+// The Werkgeschichte. It runs on the fixture
+// entries, whose invented text stays the same.
 const ATELIER = '/atelier-fuer-innovationen'
 const WERKGESCHICHTE = `${ATELIER}/werkgeschichte`
 
