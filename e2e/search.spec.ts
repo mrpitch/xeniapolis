@@ -51,8 +51,13 @@ test('matches on a prefix while typing, ranks results and shows their type, titl
 	const dialog = page.getByRole('dialog', { name: 'Suche' })
 
 	// "Sator" is a prefix of "Satori", every one of whose own hits it matches.
+	const status = dialog.getByRole('status')
+	await dialog.getByRole('combobox').fill('Satori')
+	await expect(status).toHaveText(/^[1-9]\d* Treffer für „Satori“$/)
+	const count = await status.innerText()
+
 	await dialog.getByRole('combobox').fill('Sator')
-	await expect(dialog.getByRole('status')).toHaveText(/^\d+ Treffer für „Sator“$/)
+	await expect(status).toHaveText(count.replace('Satori', 'Sator'))
 
 	const firstOption = dialog.getByRole('option').first()
 	await expect(firstOption).toContainText('Abschnitt')
