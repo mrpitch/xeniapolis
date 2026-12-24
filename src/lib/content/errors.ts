@@ -105,7 +105,7 @@ export const TEIL_ORDER_FIELD = '(teil-order)'
 export const WERK_SLUG_FIELD = '(werk-slug)'
 
 // The field name when a link in a body leads to an address of the Atelier that
-// no document has, or to an anchor its Teil doesn't have (issue #312).
+// no document has, or to an anchor its page doesn't have (issue #312).
 export const BODY_LINK_FIELD = '(body-link)'
 
 // The field name when a body isn't valid MDX, or holds a literal `<h2>` or `<h3>`
