@@ -24,4 +24,17 @@ describe('Abbildung', () => {
 
 		expect(visibleText(html)).toBe('Lücke Die Abbildung fehlt in der Vorlage. Abbildung 3-1')
 	})
+
+	it('opens at full screen by a button named after the caption', () => {
+		const html = renderBody(
+			'<Abbildung unterschrift="Abbildung 1">\n![Ein Netz](./netz.png)\n</Abbildung>\n',
+		)
+
+		expect(html).toMatch(/<button[^>]*aria-label="Vergrößern: Abbildung 1"/)
+		expect(html).toMatch(/<button[^>]*data-pagefind-ignore/)
+	})
+
+	it('has nothing to open when the picture is missing', () => {
+		expect(renderBody('<Abbildung unterschrift="Abbildung 3-1" />\n')).not.toContain('<button')
+	})
 })

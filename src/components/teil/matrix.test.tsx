@@ -38,7 +38,7 @@ describe('Matrix', () => {
 		expect(html).not.toContain('<table')
 		expect(html.match(/alt="[^"]+"/g)).toEqual(['alt="Eins"', 'alt="Zwei"', 'alt="Drei"'])
 		expect(html.match(/<figure\b[^>]*data-slot="abbildung"/g)).toHaveLength(3)
-		expect(visibleText(html)).toBe('Die Aggregate Dritte')
+		expect(visibleText(html)).toBe('Die Aggregate Vergrößern Vergrößern Dritte Vergrößern')
 	})
 
 	it.each([
