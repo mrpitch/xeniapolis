@@ -99,7 +99,7 @@ A mode of `cdk` runs no `build`, so `stack-outputs` and `publish` are skipped. D
 
 1. Watch the run: `gh run watch`. Every job is green or skipped.
 2. The `publish` log lists the paths it invalidated. An asset-only change still invalidates `/pagefind/*`.
-3. Open `https://atelier-fuer-innovationen.mrpitch.rocks/` and one inner page without a trailing slash. `/` leads to `/wissensstadt`, and both pages load.
+3. Open `https://atelier-fuer-innovationen.mrpitch.rocks/` and one inner page without a trailing slash. `/` answers with the Landingpage itself, without a redirect, and both pages load.
 
 ## Troubleshooting
 

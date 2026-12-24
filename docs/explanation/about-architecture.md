@@ -19,7 +19,7 @@ Xeniapolis is the umbrella over two Stränge ([ADR-0007](../adr/adr-0007-two-str
 
 The top folder is the only thing that says which Strang a document belongs to, so the answer can't contradict the address. Pages ask the content graph for it and get the tagline, the logo's link and the header Menu that go with it. Everything else exists once: one repository, one export, one design system and one search index over both Stränge.
 
-The address `/` belongs to neither Strang. It is kept for the Landingpage, also part of issue #297, and until then the host redirects it to `/wissensstadt`. The host also redirects the addresses from before the move, such as `/stadt/zentrum`, to the same path below `/wissensstadt`. That happens in a CloudFront Function, because a static export can't redirect by itself.
+The address `/` belongs to neither Strang. It is the Landingpage, the document `src/content/index.mdx`, which leads to each Strang with published content. The host redirects the addresses from before the move, such as `/stadt/zentrum`, to the same path below `/wissensstadt`. That happens in a CloudFront Function, because a static export can't redirect by itself.
 
 ## From MDX to static HTML
 

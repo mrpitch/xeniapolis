@@ -11,7 +11,7 @@ export default defineConfig({
 	forbidOnly: Boolean(process.env.CI),
 	webServer: {
 		command: 'pnpm serve:out',
-		url: 'http://127.0.0.1:3000/wissensstadt',
+		url: 'http://127.0.0.1:3000/',
 		reuseExistingServer: !process.env.CI,
 	},
 	use: {

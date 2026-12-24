@@ -16,11 +16,12 @@ src/
 ├── app/                 routes: layouts, pages, metadata, generateStaticParams
 ├── components/
 │   ├── ui/              shadcn primitives and the registries keyed by name or ID (icons.tsx, illustration.tsx)
-│   │   └── illustrations/  one generated drawing module per illustration ID, plus IllustrationFrame
+│   │   └── illustrations/  one generated module per drawing, plus IllustrationFrame
 │   ├── pro-blocks/      shadcndesign Pro Blocks, one folder per block category
 │   ├── utils/           providers without markup of their own (theme-provider.tsx)
 │   └── <feature>/       project components by feature: layout/, viertel/, rundgang/ …
 ├── content/             MDX content (ADR-0002), one top folder per Strang (ADR-0007)
+│   ├── index.mdx                   the Landingpage at /
 │   ├── wissensstadt/               Städte des Wissens
 │   ├── atelier-fuer-innovationen/  Atelier für Innovationen, not built until its first Werk is published
 │   ├── <seite>/                    shared Seiten: impressum/, datenschutz/, sitemap/
@@ -40,6 +41,7 @@ A document's top folder under `src/content/` decides its Strang and the start of
 | ---------------------------- | ------------------------ | ---------------------------- | ----------------------------------------------------------------------------------------------- |
 | `wissensstadt/`              | Städte des Wissens       | `/wissensstadt`              | `(site)/wissensstadt/`, the Station pages in `wissensstadt/`, and `[[...slug]]/` for the Seiten |
 | `atelier-fuer-innovationen/` | Atelier für Innovationen | `/atelier-fuer-innovationen` | `[[...slug]]/` for every type: the export fails for a dedicated route without a page            |
+| none, `index.mdx` itself     | shared                   | `/`                          | `[[...slug]]/`                                                                                  |
 | any other folder             | shared                   | `/<folder>`                  | `[[...slug]]/`                                                                                  |
 
 - `src/app/(site)/layout.tsx` gives every route in the group the header of the Wissensstadt, so only routes of that Strang go there. A Station page has the Rundgang-Leiste instead of the header and sits outside the group.
@@ -74,13 +76,13 @@ A build reads them through `CONTENT_DIR`: [Content layer](../content/content-lay
 
 ## src/components
 
-| Folder              | Contents                                                                                                                                | Written by                                                                       |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `ui/`               | shadcn primitives, `icons.tsx`, `illustration.tsx`, and the project's own presentational primitives (`GangartKarte`, `ViertelKachel`)   | `shadcn add`, then adapted; the project's own primitives by hand                 |
-| `ui/illustrations/` | One generated module per illustration ID plus its test, `illustration-frame.tsx`, the shared test helper `expect-token-coloured-svg.ts` | `pnpm illustration:export`; by hand only `illustration-frame.tsx` and the helper |
-| `pro-blocks/`       | Pro Blocks (`shadcn.proBlocksDir` in `agents.yaml`)                                                                                     | `shadcn add @shadcndesign/<block>`, then adapted the same way                    |
-| `utils/`            | Client providers and wrappers                                                                                                           | the project                                                                      |
-| `<feature>/`        | Project components, named after the glossary term they show                                                                             | the project                                                                      |
+| Folder              | Contents                                                                                                                              | Written by                                                                       |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `ui/`               | shadcn primitives, `icons.tsx`, `illustration.tsx`, and the project's own presentational primitives (`GangartKarte`, `ViertelKachel`) | `shadcn add`, then adapted; the project's own primitives by hand                 |
+| `ui/illustrations/` | One generated module per drawing plus its test, `illustration-frame.tsx`, the shared test helper `expect-token-coloured-svg.ts`       | `pnpm illustration:export`; by hand only `illustration-frame.tsx` and the helper |
+| `pro-blocks/`       | Pro Blocks (`shadcn.proBlocksDir` in `agents.yaml`)                                                                                   | `shadcn add @shadcndesign/<block>`, then adapted the same way                    |
+| `utils/`            | Client providers and wrappers                                                                                                         | the project                                                                      |
+| `<feature>/`        | Project components, named after the glossary term they show                                                                           | the project                                                                      |
 
 Feature folders use the domain language of [the glossary](../glossary.md): `viertel/`, `rundgang/`, `thema/`, `layout/` for header, footer and Menus, plus the page-level layout components (`PageSection`, `SectionTitle`) every other feature composes its own sections from — not `ui/`, since `SectionTitle` builds on a Pro Block (`Tagline`), and `ui-layer-imports` keeps a shadcn primitive from depending on one.
 

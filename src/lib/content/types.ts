@@ -1,3 +1,4 @@
+import type { Strang } from './locations'
 import type {
 	FassungFrontmatter,
 	TeilRolle,
@@ -74,6 +75,12 @@ export interface ChronikEintrag {
 	readonly dossierId?: string
 }
 
+// What the Landingpage says about a Strang: a sentence and the label of its link.
+export interface StrangText {
+	readonly text: string
+	readonly link: string
+}
+
 export interface Seite extends BaseDocument {
 	readonly tagline?: string
 	readonly heading?: string
@@ -92,6 +99,9 @@ export interface Seite extends BaseDocument {
 	// The Einstieg's own note on the author of the Werke (issue #313), its
 	// reference checked while the graph is built (person.ts).
 	readonly zurPerson?: { readonly personId: string; readonly text: string }
+	// The Landingpage's own sentence and link label per Strang (issue #328),
+	// complete for the Stränge it shows (landingpage.ts).
+	readonly strangTexte?: Readonly<Partial<Record<Strang, StrangText>>>
 }
 
 // A Hinweis (issue #93): a Viertel's optional link to a document of any

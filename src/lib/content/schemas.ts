@@ -109,7 +109,8 @@ export type FassungFrontmatter = z.infer<typeof fassungSchema>
 // and left empty to leave the section out entirely. Only the Startseite sets
 // it. `fassungen` (issue #321) is the Werkgeschichte's own; on any other Seite it
 // fails (werkgeschichte.ts). `zurPerson` (issue #313) is the Einstieg's own short
-// note on the author of the Werke, with a reference to that Person.
+// note on the author of the Werke, with a reference to that Person. `strangTexte`
+// (issue #328) is the Landingpage's sentence and link label per Strang (landingpage.ts).
 export const seiteFrontmatterSchema = z.object({
 	...baseShape,
 	tagline: z.string().min(1).optional(),
@@ -120,6 +121,12 @@ export const seiteFrontmatterSchema = z.object({
 	bibliothekIds: z.array(z.string().min(1)).max(3).optional(),
 	fassungen: z.array(fassungSchema).optional(),
 	zurPerson: z.object({ personId: z.string().min(1), text: z.string().min(1) }).optional(),
+	strangTexte: z
+		.partialRecord(
+			z.enum(STRAENGE),
+			z.strictObject({ text: z.string().min(1), link: z.string().min(1) }),
+		)
+		.optional(),
 })
 
 export type SeiteFrontmatter = z.infer<typeof seiteFrontmatterSchema>
