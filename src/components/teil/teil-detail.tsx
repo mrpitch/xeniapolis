@@ -111,8 +111,10 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 				>
 					{/* Text is at most 608px wide (the Source Text Rule), a Matrix and a large
 					    picture 896px. A jump to a heading stops 24px below the top edge, below
-					    1024px 27px below the sticky bar. */}
-					<RichText className="gap-4 wrap-break-word *:max-w-152 *:data-[breite=weit]:max-w-4xl [&_:is(h2,h3)]:scroll-mt-24 lg:[&_:is(h2,h3)]:scroll-mt-6 [&_h2]:mt-8 [&_h3]:mt-4 [&_h4]:mt-2 [&_h4]:font-sans [&_h4]:text-base [&_h4]:font-medium">
+					    1024px 27px below the sticky bar. A heading that opens the text has no space
+					    of its own, so it stands 40px below the head; an H2 after an Übersicht
+					    stands 40px below it too. */}
+					<RichText className="gap-4 wrap-break-word *:max-w-152 *:first:mt-0 *:data-[breite=weit]:max-w-4xl [&_:is(h2,h3)]:scroll-mt-24 lg:[&_:is(h2,h3)]:scroll-mt-6 [&_h2]:mt-8 [&_h3]:mt-4 [&_h4]:mt-2 [&_h4]:font-sans [&_h4]:text-base [&_h4]:font-medium [&>[data-slot=uebersicht]+h2]:mt-6">
 						<Body
 							components={{
 								...bodyImageComponents(teil.id),
