@@ -41,6 +41,8 @@ Pagefind is a pinned dev dependency (exact version in `package.json`). `search:i
 | Related lists ("Mehr aus dem Viertel", "Weiterführend", "Begleittexte")                                                   | `data-pagefind-ignore` on the block.                                                                  |
 | The table of contents of a Werk (`WerkDetail`)                                                                            | `data-pagefind-ignore` on the block.                                                                  |
 | The "Vergrößern" button of an Abbildung (`Vollbild`)                                                                      | `data-pagefind-ignore` on the button.                                                                 |
+| The "Zurück zum Text" links of the footnotes (`FussnoteZurueck`)                                                          | `data-pagefind-ignore` on the link.                                                                   |
+| The number of a footnote in the text (`FussnoteZiffer`)                                                                   | `data-pagefind-ignore`, and CSS writes the digit: Pagefind would add it to the title of a heading.    |
 | `404.html` and `_not-found.html`                                                                                          | `data-pagefind-ignore` on `<main>` in `src/app/not-found.tsx`. Pagefind then drops the page entirely. |
 | `/sitemap`                                                                                                                | `data-pagefind-ignore` on the root of `SitemapHub`.                                                   |
 

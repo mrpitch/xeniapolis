@@ -60,8 +60,14 @@ export function isGap(node: BodyNode): boolean {
 
 const BLOCK_CONTAINERS = new Set(['root', 'blockquote', 'list', 'listItem', 'mdxJsxFlowElement'])
 
-// The words a reader sees in a node, without images and component tags.
+export function isFussnote(node: BodyNode): boolean {
+	return node.name === 'Fussnote'
+}
+
+// The words a reader sees in a node, without images and component tags. Those of a
+// footnote stand at the end of the page, so they aren't part of the text around it.
 export function textOf(node: BodyNode): string {
+	if (isFussnote(node)) return ''
 	if (node.type === 'text' || node.type === 'inlineCode' || node.type === 'code') {
 		return node.value ?? ''
 	}

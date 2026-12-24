@@ -42,4 +42,12 @@ function PopoverContent({
 	)
 }
 
-export { Popover, PopoverContent, PopoverTrigger }
+function PopoverTitle({ ...props }: PopoverPrimitive.Title.Props) {
+	return <PopoverPrimitive.Title data-slot="popover-title" {...props} />
+}
+
+function PopoverDescription({ ...props }: PopoverPrimitive.Description.Props) {
+	return <PopoverPrimitive.Description data-slot="popover-description" {...props} />
+}
+
+export { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger }

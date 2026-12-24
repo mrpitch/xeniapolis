@@ -4,11 +4,16 @@ import { renderToStaticMarkup } from 'react-dom/server'
 
 import { bodyImageComponents, useMDXComponents } from '@/mdx-components'
 
-// A Teil's body as the page renders it: compiled MDX with the registered
+// A Teil's body as the elements the page gets: compiled MDX with the registered
 // components and the images of the document `werk/teil`.
-function renderBody(body: string): string {
+function evaluateBody(body: string) {
 	const { default: Content } = evaluateSync(body, { Fragment, jsx, jsxs, useMDXComponents })
-	return renderToStaticMarkup(<Content components={bodyImageComponents('werk/teil')} />)
+	return Content({ components: bodyImageComponents('werk/teil') })
+}
+
+// The same body as HTML.
+function renderBody(body: string): string {
+	return renderToStaticMarkup(evaluateBody(body))
 }
 
 // The text of rendered HTML, one space between elements.
@@ -19,4 +24,4 @@ function visibleText(html: string): string {
 		.trim()
 }
 
-export { renderBody, visibleText }
+export { evaluateBody, renderBody, visibleText }

@@ -73,11 +73,11 @@ Every drawing is built from seven colours, which the export maps to theme tokens
 
 **The Petrol Rule.** Petrol marks what moves the visitor forward and the centre of the city: primary buttons ("Rundgang starten", "Kapitel 3 lesen"), the Zentrum, the current place on the Mini-Stadtplan (a Petrol Plan-Feld with white text), completed progress, links and focus. It's never a section background.
 
-**The Mist Rule.** Petrolschleier marks the guided way: illustration discs, the Stadtrundgänge band, the "Gangart wechseln" box, the current station, the current chapter in the tree of the Leseseite, the open Strang switcher, secondary buttons and badges. It's never used as a decorative background outside those roles.
+**The Mist Rule.** Petrolschleier marks the guided way: illustration discs, the Stadtrundgänge band, the "Gangart wechseln" box, the current station, the current chapter in the tree of the Leseseite, the footnote just jumped to, the open Strang switcher, secondary buttons and badges. It's never used as a decorative background outside those roles.
 
 **The Signal Rule.** Koralle appears once per view at most, and only as a mark for the current place. Never text, never a fill behind text, never a button: at 3.4:1 on Archivstein it fails text contrast.
 
-**The Ink Rule.** Text and line art are Graphit. Grey text is Bleigrau, never lighter: it is the lightest grey that passes AA (5.6:1 on Archivstein, 6.2:1 on Karteikarte). On Petrolschleier, text is Tiefpetrol (8.6:1); on Petrol, text is white. One exception: the current Stopp on the Weg-Leiste sets its number in Petrol on its Petrolschleier fill.
+**The Ink Rule.** Text and line art are Graphit. Grey text is Bleigrau, never lighter: it is the lightest grey that passes AA (5.6:1 on Archivstein, 6.2:1 on Karteikarte). On Petrolschleier, text is Tiefpetrol (8.6:1); on Petrol, text is white. Two exceptions, as drawn in Figma: the current Stopp on the Weg-Leiste sets its number in Petrol on its Petrolschleier fill, and a footnote just jumped to keeps the colours of its text (Components page, `37121:10692`: "Fläche statt Farbe der Schrift").
 
 **The Token Rule.** Components use token utilities only (`bg-card`, `text-muted-foreground`), never palette or arbitrary colours; lint enforces it. A new token goes into `variables-kartei.css` for light and dark, gets a `--color-*` line in `theme.css`, and a row in the table above.
 
@@ -101,7 +101,7 @@ Sizes per screen are in Figma; the roles decide which face a text gets.
 
 ### Typography rules
 
-**The Source Text Rule.** Original Xenia texts are always set in Literata at 18px or larger, in a column no wider than 608px, and interface copy never is. A reader can tell at a glance what is source and what is site. Exceptions, as drawn in Figma for the Werke (Components page, section `37121:10446`): the cells of a Matrix, its title, picture captions and the author's overview are source text in Schibsted Grotesk at 14px (a Kasten's title and an H4 on a Leseseite at 16px), and a Matrix, a Bildraster and a large Abbildung may be 896px wide.
+**The Source Text Rule.** Original Xenia texts are always set in Literata at 18px or larger, in a column no wider than 608px, and interface copy never is. A reader can tell at a glance what is source and what is site. Exceptions, as drawn in Figma for the Werke (Components page, section `37121:10446`): the cells of a Matrix, its title, picture captions, the author's overview and the footnotes are source text in Schibsted Grotesk at 14px (a Kasten's title and an H4 on a Leseseite at 16px), and a Matrix, a Bildraster and a large Abbildung may be 896px wide.
 
 **The Label Rule.** A heading gets at most one label row above it. Page titles carry an uppercase DM Mono eyebrow that names the place and its position ("VIERTEL 03", "RUNDGANG 02 · STATION 0–8 · CA. 20 MIN.", "LEITTHEMA · 8 KAPITEL IN 8 VIERTELN"); a Schibsted Grotesk badge may sit next to it. Section headings carry a Schibsted Grotesk 500 section label ("Der Stadtplan", "Wege durch dieses Viertel"). Cards may carry a mono meta line above their title.
 
@@ -238,6 +238,7 @@ Icons are Hugeicons in both Figma and code ([Icon registry](../components/icon-r
 | -------------- | ------------------ | --------------------------------- |
 | `arrowRight`   | `ArrowRight02Icon` | `HugeIcon / arrow-right-02`       |
 | `arrowExpand`  | `ArrowExpandIcon`  | `HugeIcon / arrow-expand`         |
+| `arrowUp`      | `ArrowUp02Icon`    | `HugeIcon / arrow-up-02`          |
 | `chevronDown`  | `ArrowDown01Icon`  | `HugeIcon / arrow-down-01-round`  |
 | `chevronLeft`  | `ArrowLeft01Icon`  | `HugeIcon / arrow-left-01-round`  |
 | `chevronRight` | `ArrowRight01Icon` | `HugeIcon / arrow-right-01-round` |
@@ -267,6 +268,15 @@ Figma `37123:12787`, the screens in section `37143:32318` (issue #317, `src/comp
 - Below a window height of about 320px the screen scrolls, so the picture keeps its room.
 - Zooming has no animation. The screen fades in only with `motion-safe:`.
 - Escape or the close button leads back to the "Vergrößern" button that opened it.
+
+### Footnotes of a Teil
+
+Figma `37121:10533` (number), `37121:10534` (popover) and `37121:10692` (list entry); the open popover on a page is `37145:29438` (issue #316, `fussnote-ziffer.tsx` and `fussnoten-liste.tsx` in `src/components/teil/`).
+
+- From `lg` the number opens the footnote in a popover, 320px wide, that starts under it. Below `lg`, and without JavaScript at any width, the number is a link to the list.
+- The list "Fußnoten" stands between the text and "Weiterlesen" at every width, as Figma draws it at 1440 too. Each entry has a link "Zurück zum Text". The list is no chapter, so the tree and the sticky bar leave it out.
+- The entry or the number just jumped to has a Petrolschleier background. On the number it is only as large as the digit (Figma: 24 × 24px), because in running text the square would cover the letters next to it. The square of 24px takes the click and the focus ring.
+- The popover fades in only with `motion-safe:`.
 
 ### Viertel-Kachel
 
