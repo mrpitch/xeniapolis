@@ -310,7 +310,7 @@ Each restriction has its own rule name so an override for one can't switch off a
 
 ## Spell check
 
-`pnpm spellcheck` (part of `pnpm check`) runs cspell over `src/content/**/*.mdx` and `e2e/__fixtures__/content/**/*.mdx` with `@cspell/dict-de-de` and compound words allowed. `cspell.json` ignores frontmatter ID/slug values and JSX tags and props, and its word list holds the [glossary](../glossary.md) terms and the brand's proper nouns.
+`pnpm spellcheck` (part of `pnpm check`) runs cspell over `src/content/**/*.mdx` and `e2e/__fixtures__/content/**/*.mdx` with `@cspell/dict-de-de` and compound words allowed. `cspell.json` ignores frontmatter ID/slug values and JSX tags and props, and its word list holds the [glossary](../glossary.md) terms and the brand's proper nouns. Its `ignorePaths` leave out the Werke (`src/content/atelier-fuer-innovationen/<werk>/`), which are a manuscript in the author's own words and spelling. The Einstieg, the Werkgeschichte and the fixture Werke are checked.
 
 ## Pre-commit
 

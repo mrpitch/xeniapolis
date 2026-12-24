@@ -6,6 +6,7 @@ import { InhaltsseiteLayout } from '@/components/navigation/inhaltsseite-layout'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { toBaumTeile } from '@/components/teil/baum-teile'
 import { InhaltsLeiste } from '@/components/teil/inhalts-leiste'
+import { teilBezeichnung } from '@/components/teil/teil-bezeichnung'
 import { teilKurztitel } from '@/components/teil/teil-kurztitel'
 import { teilUmfang } from '@/components/teil/teil-umfang'
 import { Weiterlesen } from '@/components/teil/weiterlesen'
@@ -24,12 +25,7 @@ interface TeilDetailProps extends React.ComponentProps<'div'> {
 
 function eyebrow(teil: Teil, werk: Werk, isOnlyTeil: boolean): string {
 	if (isOnlyTeil) return t('teil.eyebrow.einzigerTeil')
-	if (teil.number !== undefined) {
-		return t('teil.eyebrow.teil', { werk: werk.title, number: teil.number })
-	}
-	return t(teil.rolle === 'prolog' ? 'teil.eyebrow.prolog' : 'teil.eyebrow.anhang', {
-		werk: werk.title,
-	})
+	return t('teil.eyebrow.teil', { werk: werk.title, teil: teilBezeichnung(teil) })
 }
 
 // The state of the manuscript, for every state but "vollständig" (ADR-0008).

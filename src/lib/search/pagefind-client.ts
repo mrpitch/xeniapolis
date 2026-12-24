@@ -6,10 +6,12 @@ export interface PagefindResultData {
 	url: string
 	excerpt: string
 	meta: Readonly<Record<string, string>>
+	filters: Readonly<Record<string, readonly string[]>>
 	sub_results: readonly {
 		title: string
 		url: string
 		excerpt: string
+		weighted_locations: readonly { balanced_score: number }[]
 	}[]
 }
 
