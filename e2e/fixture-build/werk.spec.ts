@@ -77,6 +77,42 @@ test('lists the chapters of a Werk with one Teil directly', async ({ page }) => 
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Der Zaun im Garten')
 })
 
+test('lists the related texts at the end of the page, two in a row from 768', async ({ page }) => {
+	await page.goto(HAUS)
+	const section = page.locator('[data-slot="begleittexte"]')
+	const cards = section.getByRole('link')
+	await expect(cards).toHaveCount(2)
+	await expect(cards.nth(1)).toContainText(/Rede vom 4\. Mai 1990 · 8\sWörter · /)
+
+	async function tops() {
+		return cards.evaluateAll((links) => links.map((link) => link.getBoundingClientRect().top))
+	}
+	for (const { width, inOneRow } of [
+		{ width: 390, inOneRow: false },
+		{ width: 768, inOneRow: true },
+		{ width: 1440, inOneRow: true },
+	]) {
+		await page.setViewportSize({ width, height: 900 })
+		const [first, second] = await tops()
+		expect(first === second).toBe(inOneRow)
+		expect(
+			await page.evaluate(
+				() => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+			),
+		).toBe(0)
+	}
+
+	await cards.nth(1).click()
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Rede vor dem Haus')
+})
+
+test('has no section for related texts without one', async ({ page }) => {
+	await page.goto(`${ATELIER}/kleines-heft`)
+
+	await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+	await expect(page.getByText('Begleittexte')).toHaveCount(0)
+})
+
 test('moves nothing when the reader asked for less motion', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' })
 	await page.goto(HAUS)

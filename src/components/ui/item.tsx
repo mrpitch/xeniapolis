@@ -7,7 +7,7 @@ import * as React from 'react'
 import { buttonVariants } from '@/components/ui/button'
 
 const itemVariants = cva(
-	'group/item flex w-full flex-wrap items-center rounded-lg border text-sm transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [a]:transition-colors [a]:hover:bg-muted',
+	'group/item flex w-full flex-wrap items-center rounded-lg border text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-safe:transition-colors motion-safe:duration-100 [a]:hover:bg-muted',
 	{
 		variants: {
 			variant: {

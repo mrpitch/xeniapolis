@@ -1,5 +1,7 @@
+import { cn } from 'cn'
 import type * as React from 'react'
 
+import { bibliothekTypHref } from '@/components/bibliothek/bibliothek-typ'
 import { PageSection } from '@/components/layout/page-section'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { Tagline } from '@/components/pro-blocks/landing-page/tagline'
@@ -23,22 +25,32 @@ function formatEyebrow(person: Person | undefined, count: number): string {
 	return person ? t('einstieg.eyebrow.mitPerson', { person: person.title, werke }) : werke
 }
 
-function ZurPerson({ person, text }: { person: Person; text: string }) {
+interface NotizProps extends React.ComponentProps<'section'> {
+	heading: string
+	text: string
+	link: { label: string; href: string }
+}
+
+// One of the two notes at the end: heading, sentence and link.
+function Notiz({ heading, text, link, className, ...props }: NotizProps) {
 	return (
-		<section data-slot="zur-person" className="flex flex-col gap-3 text-sm">
+		<section
+			data-slot="einstieg-notiz"
+			className={cn('flex flex-col gap-3 text-sm', className)}
+			{...props}
+		>
 			{/* eslint-disable-next-line jsx-a11y/heading-has-content */}
-			<Tagline render={<h2 />}>{t('einstieg.zurPerson')}</Tagline>
+			<Tagline render={<h2 />}>{heading}</Tagline>
 			<p className="text-foreground">{text}</p>
-			<WerkLink href={person.url}>
-				{t('einstieg.zurPerson.link', { person: person.title })}
-			</WerkLink>
+			<WerkLink href={link.href}>{link.label}</WerkLink>
 		</section>
 	)
 }
 
 // `/atelier-fuer-innovationen` (Figma page 8, section "1 · Einstieg"
 // 37140:19427, issue #313): every Werk in the order of its file, then a note on
-// the person who wrote them. The search leaves the list out, because the Werke
+// the person who wrote them and one on the Aufsätze related to the Werke, which
+// stand in the Bibliothek (issue #322). Without such an Aufsatz the second is left out. The search leaves the list out, because the Werke
 // are found by their own pages. The Seite's own body, if it has one, stands above.
 async function EinstiegDetail({ seite, locale, ...props }: EinstiegDetailProps) {
 	const graph = contentGraph()
@@ -48,6 +60,8 @@ async function EinstiegDetail({ seite, locale, ...props }: EinstiegDetailProps) 
 		teile: graph.getTeileByWerk(werk.id).map((teil) => graph.getTeil(teil.id, locale) ?? teil),
 	}))
 	const person = seite.zurPerson && graph.getPerson(seite.zurPerson.personId, locale)
+	const hasBegleittexte = graph.aufsaetze.some(({ werkId }) => werkId !== undefined)
+	const bibliothek = hasBegleittexte ? graph.getSeite(graph.areaIds.bibliothek, locale) : undefined
 
 	return (
 		<div data-slot="einstieg-detail" {...props}>
@@ -87,9 +101,31 @@ async function EinstiegDetail({ seite, locale, ...props }: EinstiegDetailProps) 
 						</ol>
 					</section>
 				)}
-				{person && seite.zurPerson && (
+				{(person || bibliothek) && (
 					<div className="grid gap-10 md:grid-cols-2 md:gap-14">
-						<ZurPerson person={person} text={seite.zurPerson.text} />
+						{person && seite.zurPerson && (
+							<Notiz
+								data-slot="zur-person"
+								heading={t('einstieg.zurPerson')}
+								text={seite.zurPerson.text}
+								link={{
+									label: t('einstieg.zurPerson.link', { person: person.title }),
+									href: person.url,
+								}}
+							/>
+						)}
+						{bibliothek && (
+							<Notiz
+								data-slot="weitere-texte"
+								data-pagefind-ignore=""
+								heading={t('einstieg.weitereTexte')}
+								text={t('einstieg.weitereTexte.text')}
+								link={{
+									label: t('einstieg.weitereTexte.link'),
+									href: bibliothekTypHref(bibliothek.url, 'aufsatz'),
+								}}
+							/>
+						)}
 					</div>
 				)}
 			</PageSection>

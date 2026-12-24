@@ -222,10 +222,10 @@ export const zentrumFrontmatterSchema = z.object({
 
 export type ZentrumFrontmatter = z.infer<typeof zentrumFrontmatterSchema>
 
-// An Aufsatz (glossary) belongs to one Viertel, named by reference (issue
-// #29): `viertelId` holds another document's ID, checked against the actual
-// Viertel by `references.ts`, not here — a schema can't see the rest of the
-// graph. The `...Id` suffix also keeps the value out of the spell check
+// An Aufsatz (glossary) belongs to a Viertel, a Werk or both, named by
+// reference (issue #29, ADR-0008): `viertelId` and `werkId` hold another
+// document's ID, checked against the actual document by `references.ts`, not
+// here — a schema can't see the rest of the graph. The `...Id` suffix also keeps the value out of the spell check
 // (cspell.json's frontmatter-identifier pattern).
 //
 // `autor`, `jahr` and `originalUrl` (issue #190) are its own optional,
@@ -233,15 +233,28 @@ export type ZentrumFrontmatter = z.infer<typeof zentrumFrontmatterSchema>
 // in the same spirit as an Abschnitt's own `jahr` (PRODUCT.md: original Xenia
 // texts stay verbatim). `englischeFassungId` optionally names this Aufsatz's
 // English version, another Aufsatz, checked against the actual Aufsatz the
-// same way `viertelId` is.
-export const aufsatzFrontmatterSchema = z.object({
-	...baseShape,
-	viertelId: z.string().min(1),
-	autor: z.string().min(1).optional(),
-	jahr: z.number().int().optional(),
-	originalUrl: z.url().optional(),
-	englischeFassungId: z.string().min(1).optional(),
-})
+// same way `viertelId` is. `stand` is the date of the text as display text
+// ("Rede vom 19. Oktober 1995"), for the list on the page of its Werk.
+export const aufsatzFrontmatterSchema = z
+	.object({
+		...baseShape,
+		viertelId: z.string().min(1).optional(),
+		werkId: z.string().min(1).optional(),
+		autor: z.string().min(1).optional(),
+		jahr: z.number().int().optional(),
+		stand: z.string().min(1).optional(),
+		originalUrl: z.url().optional(),
+		englischeFassungId: z.string().min(1).optional(),
+	})
+	.superRefine((aufsatz, ctx) => {
+		if (aufsatz.viertelId === undefined && aufsatz.werkId === undefined) {
+			ctx.addIssue({
+				code: 'custom',
+				path: ['viertelId'],
+				message: 'an Aufsatz names a Viertel (viertelId), a Werk (werkId) or both',
+			})
+		}
+	})
 
 export type AufsatzFrontmatter = z.infer<typeof aufsatzFrontmatterSchema>
 
