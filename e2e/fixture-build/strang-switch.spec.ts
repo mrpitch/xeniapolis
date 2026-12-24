@@ -1,8 +1,8 @@
 import type { Page } from 'playwright/test'
 import { expect, test } from 'playwright/test'
 
-// The header per Strang and its switcher. Only the fixture build has both Stränge:
-// the real content has no published Werk yet.
+// The header per Strang and its switcher. It runs on the fixture content,
+// whose invented text stays the same.
 const WISSENSSTADT = 'Stadt aus Testtexten'
 const ATELIER = 'Atelier aus Testtexten'
 const OVERVIEW = 'Musterpolis-Übersicht'

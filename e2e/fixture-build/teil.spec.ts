@@ -2,7 +2,8 @@ import { expect, test } from 'playwright/test'
 
 import { runAxe } from '../run-axe'
 
-// The Leseseite of a Teil. No Werk is released yet, so only the fixture build has one.
+// The Leseseite of a Teil. It runs on the fixture
+// Werke, whose invented text stays the same.
 const WERK = '/atelier-fuer-innovationen/haus-am-hang'
 
 test('shows a Teil with its number, its text, its gap and its image', async ({ page }) => {
