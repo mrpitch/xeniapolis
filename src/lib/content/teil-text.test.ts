@@ -130,7 +130,7 @@ describe('validateAtelierText', () => {
 describe('validateNoFussnote', () => {
 	it('fails for a footnote on a page that has no list for it', () => {
 		expect(() => validateNoFussnote(FILE, 'Text<Fussnote>Eins</Fussnote>')).toThrow(
-			/<Fussnote> outside a Teil/,
+			/<Fussnote> outside a Teil or an Aufsatz/,
 		)
 	})
 

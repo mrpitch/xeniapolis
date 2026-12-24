@@ -4,10 +4,9 @@ import { InhaltsseiteLayout } from '@/components/navigation/inhaltsseite-layout'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { toBaumTeile } from '@/components/teil/baum-teile'
 import { FussnotenListe } from '@/components/teil/fussnoten-liste'
-import { fussnotenOf } from '@/components/teil/fussnoten-of'
 import { InhaltsLeiste } from '@/components/teil/inhalts-leiste'
 import { KlebendeLeiste } from '@/components/teil/klebende-leiste'
-import { numberMatrizen, numberUebersichten } from '@/components/teil/number-by-position'
+import { numberedBody } from '@/components/teil/numbered-body'
 import { StandVermerk } from '@/components/teil/stand-vermerk'
 import { teilBezeichnung } from '@/components/teil/teil-bezeichnung'
 import { teilKurztitel } from '@/components/teil/teil-kurztitel'
@@ -38,21 +37,16 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 	const werk = graph.getWerk(teil.werkId, locale)
 	if (!werk) throw new Error(`TeilDetail: unknown Werk ID: ${teil.werkId}`)
 	const renderBody = await graph.getBody(teil.id, locale)
-	// Called, not rendered as an element, so that both can read what it returns.
-	const { body, fussnoten } = fussnotenOf(
-		numberUebersichten(
-			numberMatrizen(
-				renderBody({
-					components: {
-						...bodyImageComponents(teil.id),
-						...headingAnchorComponents({
-							h2: teil.outline.filter(({ level }) => level === 2),
-							h3: teil.outline.filter(({ level }) => level === 3),
-						}),
-					},
+	const { body, fussnoten } = numberedBody(
+		renderBody({
+			components: {
+				...bodyImageComponents(teil.id),
+				...headingAnchorComponents({
+					h2: teil.outline.filter(({ level }) => level === 2),
+					h3: teil.outline.filter(({ level }) => level === 3),
 				}),
-			),
-		),
+			},
+		}),
 	)
 
 	function getTeileOf(werkId: string): Teil[] {

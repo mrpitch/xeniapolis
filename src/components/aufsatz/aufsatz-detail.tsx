@@ -3,6 +3,8 @@ import type * as React from 'react'
 import { InhaltsseiteLayout } from '@/components/navigation/inhaltsseite-layout'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { RailCard } from '@/components/navigation/rail-card'
+import { FussnotenListe } from '@/components/teil/fussnoten-liste'
+import { numberedBody } from '@/components/teil/numbered-body'
 import { Illustration } from '@/components/ui/illustration'
 import { Item, ItemTitle } from '@/components/ui/item'
 import { Lead } from '@/components/ui/lead'
@@ -53,7 +55,17 @@ function InhaltRail({ toc }: { toc: readonly TocEintrag[] }) {
 // split the Dossier and Mosaik-Baustein pages make.
 async function AufsatzDetail({ aufsatz, locale, ...props }: AufsatzDetailProps) {
 	const graph = contentGraph()
-	const Body = await graph.getBody(aufsatz.id, locale)
+	const renderBody = await graph.getBody(aufsatz.id, locale)
+	// Called, not rendered as an element, as for a Teil, so that both can read
+	// what it returns.
+	const { body, fussnoten } = numberedBody(
+		renderBody({
+			components: {
+				...bodyImageComponents(aufsatz.id),
+				...headingAnchorComponents({ h2: aufsatz.toc }),
+			},
+		}),
+	)
 
 	const viertel = aufsatz.viertelId ? graph.getViertel(aufsatz.viertelId) : undefined
 	const werk = aufsatz.werkId ? graph.getWerk(aufsatz.werkId, locale) : undefined
@@ -140,14 +152,13 @@ async function AufsatzDetail({ aufsatz, locale, ...props }: AufsatzDetailProps) 
 					</ul>
 				}
 			>
-				<RichText>
-					<Body
-						components={{
-							...bodyImageComponents(aufsatz.id),
-							...headingAnchorComponents({ h2: aufsatz.toc }),
-						}}
-					/>
+				{/* A jump to a footnote stops 24px below the top edge. */}
+				<RichText className="wrap-break-word [&_h4]:font-sans [&_h4]:text-base [&_h4]:font-medium [&_sup]:scroll-mt-6">
+					{body}
 				</RichText>
+				{fussnoten.length > 0 && (
+					<FussnotenListe fussnoten={fussnoten} className="[&_li]:scroll-mt-6" />
+				)}
 			</InhaltsseiteLayout>
 		</div>
 	)

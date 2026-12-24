@@ -113,7 +113,12 @@ function InhaltsseiteLayout({
 			<div data-slot="inhaltsseite-content" className="flex min-w-0 flex-col gap-10">
 				<div data-slot="inhaltsseite-head" className="flex flex-col gap-4">
 					<MonoLabel>{eyebrow}</MonoLabel>
-					<h1 className={cn(titleSize === 'lg' ? 'heading-lg' : 'heading-xl', 'text-foreground')}>
+					<h1
+						className={cn(
+							titleSize === 'lg' ? 'heading-lg' : 'heading-xl',
+							'wrap-break-word hyphens-auto text-foreground',
+						)}
+					>
 						{title}
 					</h1>
 					{lead && <Lead>{lead}</Lead>}
