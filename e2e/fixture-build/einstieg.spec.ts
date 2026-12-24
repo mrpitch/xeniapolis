@@ -1,7 +1,6 @@
 import { expect, test } from 'playwright/test'
 
-// The Einstieg of the Atelier. It runs on the fixture
-// Werke, whose invented text stays the same.
+// The Einstieg of the Atelier.
 const ATELIER = '/atelier-fuer-innovationen'
 
 test('lists every Werk in order, with its gaps in the meta line', async ({ page }) => {

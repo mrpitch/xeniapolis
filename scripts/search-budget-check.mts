@@ -14,7 +14,7 @@ const outDir = path.resolve(process.argv[2] ?? path.join(repoRoot, 'out'))
 
 // Measured 2026-12-24 with all four Werke in: 3,509,535 bytes, 39 index chunks
 // (docs/reference/global/search-index.md). 7 MiB is about 2.1x that: room for
-// more content, and still a failed build when the index doubles.
+// more content, and a failed build once the index passes that.
 const DEFAULT_LIMIT_BYTES = 7 * 1024 * 1024
 
 // A second CLI arg overrides the limit, for tests that run against a fixture

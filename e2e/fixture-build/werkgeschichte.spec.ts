@@ -1,7 +1,6 @@
 import { expect, test } from 'playwright/test'
 
-// The Werkgeschichte. It runs on the fixture
-// entries, whose invented text stays the same.
+// The Werkgeschichte.
 const ATELIER = '/atelier-fuer-innovationen'
 const WERKGESCHICHTE = `${ATELIER}/werkgeschichte`
 

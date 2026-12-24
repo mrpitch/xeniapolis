@@ -1,8 +1,7 @@
 import type { Page } from 'playwright/test'
 import { expect, test } from 'playwright/test'
 
-// It runs on the fixture content,
-// whose invented text stays the same.
+// The footer and the Sitemap with both Stränge.
 const WISSENSSTADT = 'Stadt aus Testtexten'
 const ATELIER = 'Atelier aus Testtexten'
 

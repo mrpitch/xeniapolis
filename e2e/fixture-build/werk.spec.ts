@@ -1,7 +1,6 @@
 import { expect, test } from 'playwright/test'
 
-// The page of a Werk. It runs on the fixture Werke,
-// whose invented text stays the same.
+// The page of a Werk.
 const ATELIER = '/atelier-fuer-innovationen'
 const HAUS = `${ATELIER}/haus-am-hang`
 

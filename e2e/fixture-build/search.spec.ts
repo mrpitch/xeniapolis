@@ -4,8 +4,7 @@ import { expect, test } from 'playwright/test'
 import { runAxe } from '../run-axe'
 
 // The Suche over both Stränge (issue #324): every hit names where it belongs and opens at the
-// matching chapter. It runs on the fixture
-// Werke, whose invented text stays the same.
+// matching chapter.
 const DAS_DACH = '/atelier-fuer-innovationen/haus-am-hang/das-dach'
 
 async function searchFor(page: Page, startUrl: string, query: string) {

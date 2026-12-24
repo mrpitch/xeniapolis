@@ -1,7 +1,6 @@
 import { expect, test } from 'playwright/test'
 
-// Aufsätze that belong to a Werk (issue #322). These run on
-// the fixture Werke, whose invented text stays the same.
+// Aufsätze that belong to a Werk (issue #322).
 const BIBLIOTHEK = '/wissensstadt/bibliothek'
 const HAUS = '/atelier-fuer-innovationen/haus-am-hang'
 

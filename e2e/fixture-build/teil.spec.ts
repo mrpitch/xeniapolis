@@ -2,8 +2,7 @@ import { expect, test } from 'playwright/test'
 
 import { runAxe } from '../run-axe'
 
-// The Leseseite of a Teil. It runs on the fixture
-// Werke, whose invented text stays the same.
+// The Leseseite of a Teil.
 const WERK = '/atelier-fuer-innovationen/haus-am-hang'
 
 test('shows a Teil with its number, its text, its gap and its image', async ({ page }) => {

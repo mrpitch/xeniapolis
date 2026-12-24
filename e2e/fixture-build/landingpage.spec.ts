@@ -1,8 +1,7 @@
 import type { Page } from 'playwright/test'
 import { expect, test } from 'playwright/test'
 
-// The Landingpage with both Stränge. It runs on the fixture content,
-// whose invented text stays the same.
+// The Landingpage with both Stränge.
 const teasers = (page: Page) => page.locator('[data-slot="strang-teaser"]')
 
 function boxesOf(page: Page, selector: string) {
