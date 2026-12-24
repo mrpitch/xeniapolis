@@ -22,4 +22,10 @@ describe('StandVermerk', () => {
 
 		expect(html).toMatch(/<a [^>]*href="\/werkgeschichte#werk"[^>]*>Zur Werkgeschichte</)
 	})
+
+	it('keeps the date and the length out of the search index', () => {
+		const html = renderToStaticMarkup(<StandVermerk {...umfang} />)
+
+		expect(html).toMatch(/<p data-pagefind-ignore=""[^>]*>Stand:/)
+	})
 })
