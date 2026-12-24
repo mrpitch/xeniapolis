@@ -20,7 +20,10 @@ function Uebersicht({ nummer, className, children, ...props }: UebersichtProps) 
 			className={cn('group/uebersicht rounded-lg border font-sans text-sm', className)}
 			{...props}
 		>
-			<summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+			<summary
+				data-pagefind-ignore=""
+				className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
+			>
 				{nummer === undefined ? t('teil.uebersicht') : t('teil.uebersichtNummer', { nummer })}
 				<Icon
 					iconName="chevronDown"
