@@ -4,6 +4,7 @@ import type * as React from 'react'
 
 import { BreadcrumbTrail } from '@/components/navigation/breadcrumb-trail'
 import { PlaceBar } from '@/components/navigation/place-bar'
+import { ReadingPlaceLink } from '@/components/navigation/reading-place-link'
 import { buttonVariants } from '@/components/ui/button'
 import type { MenuLink, NavigationLink } from '@/lib/content'
 import { t } from '@/lib/dictionary'
@@ -40,9 +41,9 @@ function NeighbourLink({
 	direction: 'previous' | 'next'
 }) {
 	return (
-		<Link href={link.url} className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+		<ReadingPlaceLink href={link.url} className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
 			{t(`ortsleiste.${direction}`, { label: neighbourLabel(link) })}
-		</Link>
+		</ReadingPlaceLink>
 	)
 }
 

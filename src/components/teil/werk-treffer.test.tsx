@@ -58,6 +58,17 @@ describe('WerkTreffer', () => {
 		expect(hrefs(html)).toEqual(['/werk/dach#first', '/werk/dach#rinne'])
 	})
 
+	it('says that a chapter has only a number', () => {
+		const subResults = [
+			{ title: '1.2', url: '/werk/dach#first', excerpt: '' },
+			{ title: '1.3', url: '/werk/dach#rinne', excerpt: '' },
+		]
+		const html = render({ phase: 'results', hits: [{ ...hit, subResults }], total: 1 })
+
+		expect(html).toContain('>1.2 Ohne Titel<')
+		expect(html).toContain('>1.3 Ohne Titel<')
+	})
+
 	it('names the type of a page that is no numbered Teil', () => {
 		const html = render({
 			phase: 'results',
