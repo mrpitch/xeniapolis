@@ -10,7 +10,10 @@ function hit(url: string, subUrls: string[] = []): SearchHit {
 		url,
 		title: url,
 		type: undefined,
+		strang: undefined,
 		place: undefined,
+		werk: undefined,
+		teil: undefined,
 		excerpt: '',
 		subResults: subUrls.map((subUrl) => ({ title: subUrl, url: subUrl, excerpt: '' })),
 	}

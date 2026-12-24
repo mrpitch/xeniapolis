@@ -1,8 +1,7 @@
-import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
-
-import type { Locator, Page } from 'playwright/test'
+import type { Locator } from 'playwright/test'
 import { expect, test } from 'playwright/test'
+
+import { runAxe } from './run-axe'
 
 // Playwright check for the Suche dialog's accessibility pattern (issue #282, on top of #281's
 // open/query/results): the shortcut, Escape and focus return, the focus trap, arrow keys and
@@ -329,45 +328,6 @@ test('result option names carry type, place and title without leaking Pagefind m
 })
 
 // Automated axe scan of the open layer (dialog with results, plus the empty state) in both modes.
-// axe-core is injected as a script so it needs no Playwright wrapper package. The page behind the
-// modal dialog is inert, so the scan is scoped to the dialog; WCAG 2.x A/AA and best-practice tags.
-const axeSource = readFileSync(
-	createRequire(import.meta.url).resolve('axe-core/axe.min.js'),
-	'utf8',
-)
-
-type AxeViolation = {
-	id: string
-	impact: string | null
-	help: string
-	nodes: { target: unknown }[]
-}
-interface AxeApi {
-	run: (context: unknown, options: unknown) => Promise<{ violations: AxeViolation[] }>
-}
-
-async function runAxe(page: Page): Promise<AxeViolation[]> {
-	await page.evaluate(axeSource)
-	return page.evaluate(async () => {
-		const axe = (window as unknown as { axe: AxeApi }).axe
-		const result = await axe.run(
-			{ include: [['[role="dialog"]']] },
-			{
-				runOnly: {
-					type: 'tag',
-					values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
-				},
-			},
-		)
-		return result.violations.map(({ id, impact, help, nodes }) => ({
-			id,
-			impact,
-			help,
-			nodes: nodes.map(({ target }) => ({ target })),
-		}))
-	})
-}
-
 for (const colorScheme of ['light', 'dark'] as const) {
 	for (const state of ['hint', 'results', 'empty'] as const) {
 		test(`axe finds no violations in the open dialog, ${state}, ${colorScheme} mode`, async ({

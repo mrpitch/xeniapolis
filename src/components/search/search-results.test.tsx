@@ -17,7 +17,10 @@ function hit(id: string): SearchHit {
 		url: `/${id}`,
 		title: `Titel ${id}`,
 		type: 'Seite',
+		strang: undefined,
 		place: undefined,
+		werk: undefined,
+		teil: undefined,
 		excerpt: '',
 		subResults: [],
 	}

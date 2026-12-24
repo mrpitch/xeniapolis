@@ -4,7 +4,7 @@ title: Search index
 description: How pnpm build produces the German Pagefind index in out/, what it leaves out and why, the search:check and search:budget backstops, and how to try search on a served build because next dev has none.
 tags: [search, pagefind, static-export, build]
 status: stable
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-24
 authoritative: true
 ---
 
@@ -47,12 +47,31 @@ Hub list pages, Kapitel pages and the legal pages carry no marker and stay in. P
 
 A new block that repeats links or titles from other pages (a related list, a neighbour row) gets `data-pagefind-ignore=""` too, or it fills the results with duplicates.
 
+## What a result knows about its page
+
+| Key      | Kind     | Value                                                             | Set by                           |
+| -------- | -------- | ----------------------------------------------------------------- | -------------------------------- |
+| `strang` | filter   | the Strang's tagline; none on a shared page                       | `pagefindOrigin`                 |
+| `werk`   | filter   | the title of the Werk, on its own page and on its Teile           | `pagefindOrigin`                 |
+| `teil`   | metadata | "Teil II", "Prolog" or "Anhang"; none for the only Teil of a Werk | `pagefindOrigin`                 |
+| `type`   | metadata | the content type, shown as the Badge                              | `data-pagefind-meta` on `<main>` |
+| `place`  | metadata | the title of the Viertel                                          | `pagefindMeta` on `<main>`       |
+
+`pagefindOrigin` (`src/components/search/pagefind-origin.ts`) returns the attributes. `SiteShell` puts them around every page and `StationDetail` on its own root, because a Station page has no `SiteShell`. A new route needs nothing as long as it renders one of the two.
+
+Pagefind cuts an inline value such as `werk:Titel` at a comma when another key follows, so each value has its own attribute, and `data-pagefind-filter` names it: `werk[data-search-werk]`.
+
+`search()` sets no filter, so it covers both Stränge. A hit's `url` is the chapter with the highest sum of Pagefind's match scores, or the page when the title or the text before the first heading scores highest. Its excerpt comes from the same place.
+
+Pagefind separates the cells of a table row at `<td>` but not at `<th>`. `Matrix` ends its header cells with a space, or the index would hold the header row as one word.
+
 ## The build check
 
 `search:check` fails the build when:
 
 - `404`, the not-found page or the sitemap is in the index;
 - a built page is missing from the index;
+- a page of a Strang has no `strang` filter;
 - a page's header, footer or nav text (two words or more) appears in its indexed content more often than in the page's own text, which may repeat a title from the breadcrumb or a Menu;
 - the index holds a URL that is not a built page.
 
