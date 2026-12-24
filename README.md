@@ -10,7 +10,7 @@ Xeniapolis is the umbrella over two bodies of work, called Stränge. Both are bu
 | ---------------------------- | ---------------------------------------------------------------- | ---------------------------------------- |
 | `/`                          | The Landingpage, which leads to each published Strang            | `src/content/`                           |
 | `/wissensstadt`              | Städte des Wissens: the original Xenia texts, laid out as a city | `src/content/wissensstadt/`              |
-| `/atelier-fuer-innovationen` | Atelier für Innovationen: its Werke, from issue #297 on          | `src/content/atelier-fuer-innovationen/` |
+| `/atelier-fuer-innovationen` | Atelier für Innovationen: its Werke, read Teil by Teil           | `src/content/atelier-fuer-innovationen/` |
 
 Impressum, Datenschutz and the Sitemap are shared and sit at the root. [ADR-0007](docs/adr/adr-0007-two-straenge-under-one-brand.md) has every URL rule and the redirects from the old addresses, [PRODUCT.md](PRODUCT.md) says what the site is for, and [About the architecture](docs/explanation/about-architecture.md) how it is built.
 

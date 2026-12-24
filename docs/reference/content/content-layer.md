@@ -44,7 +44,7 @@ CONTENT_DIR=content-local/content pnpm build    # unreleased texts, ignored by g
 CONTENT_DIR=content-local/content pnpm dev
 ```
 
-- **Fixtures.** `e2e/__fixtures__/content/` is a small complete Wissensstadt, four Werke, three of them with a single Teil, and a Werkgeschichte that leaves some of them out, with invented text. Pages whose real texts are unreleased are built and tested against it ([Testing conventions](../testing/testing-conventions.md#specs-for-the-fixture-build)).
+- **Fixtures.** `e2e/__fixtures__/content/` is a small complete Wissensstadt, four Werke, three of them with a single Teil, and a Werkgeschichte that leaves some of them out, with invented text. Specs that need text which stays the same run against it ([Testing conventions](../testing/testing-conventions.md#specs-for-the-fixture-build)).
 - **Unreleased texts.** `content-local/` at the repo root is ignored by git, ESLint, Prettier and the Docker build. Any other ignored directory inside the repo builds too, but ESLint may lint it. A build writes only to ignored places: `.next/`, `out/` and `public/content/`.
 - **Set it on the command, not in `.env`.** Next.js reads `.env` files, but the step before it, `content:images`, doesn't, so the images would come from `src/content`. `content:images` fails when an `.env` file sets it.
 - **The path** is absolute or relative to the repo root. It has to be a directory inside the repo, because Turbopack resolves nothing outside it, and can't overlap `public/content/`, `out/` or `.next/`, which a build overwrites. `resolveContentDir` (`src/lib/content/content-dir.ts`) checks this; the graph, the `@/content` alias in `next.config.ts` and `content:images` all call it.

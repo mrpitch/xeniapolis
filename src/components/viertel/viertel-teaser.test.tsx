@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest'
 
 import { ViertelTeaser } from './viertel-teaser'
 
-describe('ViertelTeaser', () => {
+// The first render builds the graph of the whole real content, which grows with it and can
+// pass Vitest's 5 s on a busy machine.
+describe('ViertelTeaser', { timeout: 30_000 }, () => {
 	it('is the component mdx-components.tsx registers, resolving its own ID against the content graph', () => {
 		// wissensstadt/stadt/annaeherung is a real Viertel (src/content), not a fixture:
 		// unlike ViertelTeaserCard, ViertelTeaser is the component content

@@ -88,8 +88,8 @@ Pagefind separates the cells of a table row at `<td>` but not at `<th>`. `Matrix
 
 The limit, `DEFAULT_LIMIT_BYTES` in `scripts/search-budget-check.mts`, is fixed from a real measurement, not recomputed per build:
 
-- Measured 2026-12-20 on the full site build (276 pages): 1,706,318 bytes total, 16 index chunks.
-- The limit is 7 MiB (7,340,032 bytes), about 4.3x that measurement. ADR-0006 already uses 4x corpus growth to size other engines in its "Considered Options", so the budget reuses that headroom here.
+- Measured 2026-12-24 with all four Werke and the related texts in (312 pages, issue #330): 3,509,535 bytes total, 39 index chunks. Before the Werke it was 1,706,318 bytes (2026-12-20).
+- The limit stays at 7 MiB (7,340,032 bytes), about 2.1x that measurement. The 4x headroom it was first set with was for the corpus to grow, and the Werke were that growth. What is left fails the build once the index passes 2.1x, more than a second body of text as large as all of today's would add.
 
 Raising the limit is a deliberate change: measure the new built index (`du -sh out/pagefind` or sum `out/pagefind/**` with `find -printf '%s\n'`), update this section with the new measurement and date, and move `DEFAULT_LIMIT_BYTES` with the same reasoning.
 
