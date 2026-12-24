@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { measureTeilText, validateTeilMarkup } from './teil-text'
+import { measureTeilText, validateNoFussnote, validateTeilMarkup } from './teil-text'
 
 const FILE = 'atelier-fuer-innovationen/ein-werk/ein-teil/index.mdx'
 
@@ -44,6 +44,16 @@ describe('measureTeilText', () => {
 		expect(measureTeilText(FILE, body).wordCount).toBe(10)
 	})
 
+	it('counts the words of a footnote, but leaves them out of the heading it stands at', () => {
+		const text = measureTeilText(
+			FILE,
+			'## Zwei Wörter<Fussnote>Drei [mehr](/ziel) hier</Fussnote>\n',
+		)
+
+		expect(text.wordCount).toBe(5)
+		expect(text.outline).toMatchObject([{ id: 'zwei-worter', title: 'Zwei Wörter' }])
+	})
+
 	it('counts a picture that is missing as a gap', () => {
 		const body =
 			'<Abbildung unterschrift="Fehlt" />\n\n<Abbildung>\n![Alt](./b.png)\n</Abbildung>\n'
@@ -73,6 +83,13 @@ describe('validateTeilMarkup', () => {
 		'<Abbildung>\n![Bild](./a.png)\n\n![Bild](./b.png)\n</Abbildung>',
 		'<Abbildung>\n![](./a.png)\n</Abbildung>',
 		'<Bildraster>\n![](./a.png)\n</Bildraster>',
+		'Text<Fussnote />',
+		'Text<Fussnote>Eins<Fussnote>Zwei</Fussnote></Fussnote>',
+		'[Text<Fussnote>Eins</Fussnote>](/ziel)',
+		'<Abbildung>\n![Bild](./a.png)<Fussnote>Eins</Fussnote>\n</Abbildung>',
+		'<Bildraster>\n![Bild](./a.png)<Fussnote>Eins</Fussnote>\n</Bildraster>',
+		'Text\n\n<Fussnote>Eins</Fussnote>',
+		'Text\n\n<Fussnote>\nEins\n</Fussnote>',
 	])('fails for what the page could not serve: %j', (body) => {
 		expect(() => validateTeilMarkup(FILE, body)).toThrow(/write it as/)
 	})
@@ -80,8 +97,22 @@ describe('validateTeilMarkup', () => {
 	it.each([
 		'## Kapitel\n\n![Bild](./bild.png "Titel")\n',
 		'<Matrix>\n<tr><th>Kopf</th></tr>\n</Matrix>\n',
+		'Text<Fussnote>Eins [zwei](/ziel)</Fussnote> weiter.\n',
+		'<Matrix>\n<tr><td>*<Fussnote>Eins</Fussnote></td></tr>\n</Matrix>\n',
 		"Ein{' '}Leerzeichen {/* <Luecke /> */}\n",
 	])('passes what the page can serve: %j', (body) => {
 		expect(() => validateTeilMarkup(FILE, body)).not.toThrow()
+	})
+})
+
+describe('validateNoFussnote', () => {
+	it('fails for a footnote on a page that has no list for it', () => {
+		expect(() => validateNoFussnote(FILE, 'Text<Fussnote>Eins</Fussnote>')).toThrow(
+			/<Fussnote> outside a Teil/,
+		)
+	})
+
+	it('passes a body that only names one in a comment', () => {
+		expect(() => validateNoFussnote(FILE, 'Text {/* <Fussnote> */}')).not.toThrow()
 	})
 })

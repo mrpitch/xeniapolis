@@ -3,6 +3,8 @@ import type * as React from 'react'
 import { InhaltsseiteLayout } from '@/components/navigation/inhaltsseite-layout'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { toBaumTeile } from '@/components/teil/baum-teile'
+import { FussnotenListe } from '@/components/teil/fussnoten-liste'
+import { fussnotenOf } from '@/components/teil/fussnoten-of'
 import { InhaltsLeiste } from '@/components/teil/inhalts-leiste'
 import { KlebendeLeiste } from '@/components/teil/klebende-leiste'
 import { StandVermerk } from '@/components/teil/stand-vermerk'
@@ -34,7 +36,19 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 	const graph = contentGraph()
 	const werk = graph.getWerk(teil.werkId, locale)
 	if (!werk) throw new Error(`TeilDetail: unknown Werk ID: ${teil.werkId}`)
-	const Body = await graph.getBody(teil.id, locale)
+	const renderBody = await graph.getBody(teil.id, locale)
+	// Called, not rendered as an element, so that fussnotenOf can read what it returns.
+	const { body, fussnoten } = fussnotenOf(
+		renderBody({
+			components: {
+				...bodyImageComponents(teil.id),
+				...headingAnchorComponents({
+					h2: teil.outline.filter(({ level }) => level === 2),
+					h3: teil.outline.filter(({ level }) => level === 3),
+				}),
+			},
+		}),
+	)
 
 	function getTeileOf(werkId: string): Teil[] {
 		return graph.getTeileByWerk(werkId).map((item) => graph.getTeil(item.id, locale) ?? item)
@@ -116,21 +130,19 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 					className="p-0 *:data-[slot=inhaltsseite-content]:*:data-[slot=inhaltsseite-head]:max-w-152 *:data-[slot=inhaltsseite-content]:*:data-[slot=inhaltsseite-head]:gap-6 md:px-0 lg:p-0"
 				>
 					{/* Text is at most 608px wide (the Source Text Rule), a Matrix and a large
-					    picture 896px. A jump to a heading stops 24px below the top edge, below
+					    picture 896px. A jump to a heading or a footnote stops 24px below the top edge, below
 					    1024px 27px below the sticky bar. A heading that opens the text has no space
 					    of its own, so it stands 40px below the head; an H2 after an Übersicht
 					    stands 40px below it too. */}
-					<RichText className="gap-4 wrap-break-word *:max-w-152 *:first:mt-0 *:data-[breite=weit]:max-w-4xl [&_:is(h2,h3)]:scroll-mt-24 lg:[&_:is(h2,h3)]:scroll-mt-6 [&_h2]:mt-8 [&_h3]:mt-4 [&_h4]:mt-2 [&_h4]:font-sans [&_h4]:text-base [&_h4]:font-medium [&>[data-slot=uebersicht]+h2]:mt-6">
-						<Body
-							components={{
-								...bodyImageComponents(teil.id),
-								...headingAnchorComponents({
-									h2: teil.outline.filter(({ level }) => level === 2),
-									h3: teil.outline.filter(({ level }) => level === 3),
-								}),
-							}}
-						/>
+					<RichText className="gap-4 wrap-break-word *:max-w-152 *:first:mt-0 *:data-[breite=weit]:max-w-4xl [&_:is(h2,h3,sup)]:scroll-mt-24 lg:[&_:is(h2,h3,sup)]:scroll-mt-6 [&_h2]:mt-8 [&_h3]:mt-4 [&_h4]:mt-2 [&_h4]:font-sans [&_h4]:text-base [&_h4]:font-medium [&>[data-slot=uebersicht]+h2]:mt-6">
+						{body}
 					</RichText>
+					{fussnoten.length > 0 && (
+						<FussnotenListe
+							fussnoten={fussnoten}
+							className="max-w-152 [&_li]:scroll-mt-24 lg:[&_li]:scroll-mt-6"
+						/>
+					)}
 					{neighbours.length > 0 && <Weiterlesen teile={neighbours} className="max-w-152" />}
 				</InhaltsseiteLayout>
 			</div>

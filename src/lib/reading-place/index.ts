@@ -1,1 +1,1 @@
-export { jumpFromPlace, rememberPlace, returnToPlace } from './reading-place'
+export { jumpFromPlace, jumpWithinPage, rememberPlace, returnToPlace } from './reading-place'

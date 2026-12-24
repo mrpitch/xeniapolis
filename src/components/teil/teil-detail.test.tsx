@@ -1,15 +1,18 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import type * as React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 
+import { evaluateBody } from '@/components/teil/__fixtures__/render-body'
 import { buildContentGraph } from '@/lib/content'
 
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
 const fixtureGraph = buildContentGraph(path.join(fixturesDir, 'teil-detail-valid'))
 // The real getBody imports MDX from src/content, which a fixture directory isn't part of.
-const graph = { ...fixtureGraph, getBody: async () => () => null } as typeof fixtureGraph
+const getBody = vi.fn(async (): Promise<() => React.ReactNode> => () => null)
+const graph = { ...fixtureGraph, getBody } as unknown as typeof fixtureGraph
 
 vi.mock('@/lib/content', async (importOriginal) => ({
 	...(await importOriginal<typeof import('@/lib/content')>()),
@@ -52,6 +55,19 @@ describe('TeilDetail', () => {
 		expect(html.slice(html.indexOf('data-slot="weiterlesen"'))).toContain(
 			'href="/atelier-fuer-innovationen/ein-werk/prolog"',
 		)
+	})
+
+	it('lists the footnotes between the text and the neighbours, if there are any', async () => {
+		expect(await render('erster-teil')).not.toContain('Fußnoten')
+
+		getBody.mockResolvedValueOnce(() => evaluateBody('Text<Fussnote>Eine Notiz.</Fussnote>\n'))
+		const html = await render('erster-teil')
+		const places = ['data-nummer="1"', 'Eine Notiz.', 'data-slot="weiterlesen"'].map((part) =>
+			html.indexOf(part),
+		)
+
+		expect(places).not.toContain(-1)
+		expect(places).toEqual(places.toSorted((a, b) => a - b))
 	})
 
 	it('puts the state between the title and the date', async () => {
