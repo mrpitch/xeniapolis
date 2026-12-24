@@ -19,6 +19,15 @@ export function rememberPlace() {
 	history.replaceState({ ...history.state, [PLACE]: scrollY }, '')
 }
 
+// The browser does nothing for the address it is already at, so this adds the history
+// entry and scrolls.
+function jumpToSameAddress(hash: string, state: unknown) {
+	window.history.pushState(state, '')
+	const target = document.getElementById(decodeURIComponent(hash.slice(1)))
+	if (target) target.scrollIntoView()
+	else window.scrollTo(0, 0)
+}
+
 // For `onNavigate` of a link to a chapter or a Teil. The router does nothing for a link
 // to the address the page already has, such as the last chapter jumped to: scrolling
 // away from it doesn't change the address. This makes that jump itself, with a history
@@ -30,10 +39,27 @@ export function jumpFromPlace(url: string, event: NavigateEvent) {
 	const target = new URL(url, location.href)
 	if (target.href !== location.href) return
 	event.preventDefault()
-	history.pushState(state, '')
-	const heading = document.getElementById(decodeURIComponent(target.hash.slice(1)))
-	if (heading) heading.scrollIntoView()
-	else window.scrollTo(0, 0)
+	jumpToSameAddress(target.hash, state)
+}
+
+// For `onNavigate` of a link to a place on the same page that shall look jumped to
+// (`:target`), such as a footnote. The router changes the address without the browser
+// noticing, so this lets the browser jump. Its new history entry gets the state of the
+// router, without which Back from another page would stay there.
+export function jumpWithinPage(hash: string, event: NavigateEvent) {
+	const { history, location } = window
+	const { state } = history
+	event.preventDefault()
+	rememberPlace()
+	if (location.hash === hash) {
+		jumpToSameAddress(hash, state)
+		return
+	}
+	location.hash = hash
+	history.replaceState(state, '')
+	// Given an address, the router takes it over. Otherwise it would think that the page
+	// is still at the last chapter it led to, and not lead there again.
+	history.replaceState(null, '', location.href)
 }
 
 // Scrolls to the place kept in the current history entry, once: a later reload shall

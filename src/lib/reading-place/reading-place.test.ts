@@ -1,13 +1,23 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { jumpFromPlace, rememberPlace, returnToPlace } from './reading-place'
+import { jumpFromPlace, jumpWithinPage, rememberPlace, returnToPlace } from './reading-place'
 
 // A page with one history entry per call of pushState, scrolled to 700.
 function stubPage(href: string) {
 	const entries: unknown[] = [{ router: 'tree' }]
 	const page = { entries, scrollTo: vi.fn(), scrollIntoView: vi.fn(), preventDefault: vi.fn() }
 	vi.stubGlobal('window', {
-		location: { href },
+		location: {
+			href,
+			get hash() {
+				return new URL(this.href).hash
+			},
+			// The browser adds an entry without a state.
+			set hash(hash: string) {
+				this.href = new URL(hash, this.href).href
+				entries.push(null)
+			},
+		},
 		scrollY: 700,
 		scrollTo: page.scrollTo,
 		history: {
@@ -15,7 +25,8 @@ function stubPage(href: string) {
 				return entries.at(-1)
 			},
 			pushState: (state: unknown) => entries.push(state),
-			replaceState: (state: unknown) => entries.splice(-1, 1, state),
+			// The router keeps its state in the entry when it is given none.
+			replaceState: (state: unknown) => entries.splice(-1, 1, state ?? entries.at(-1)),
 		},
 	})
 	vi.stubGlobal('document', {
@@ -54,6 +65,23 @@ describe('reading place', () => {
 		jumpFromPlace('/teil#eins', page)
 
 		expect(page.preventDefault).toHaveBeenCalledOnce()
+		expect(page.entries).toEqual([{ router: 'tree', readingPlace: 700 }, { router: 'tree' }])
+		expect(page.scrollIntoView).toHaveBeenCalledOnce()
+	})
+
+	it('lets the browser jump within the page and gives the entry the state of the router', () => {
+		const page = stubPage('https://example.org/teil')
+		jumpWithinPage('#zwei', page)
+
+		expect(page.preventDefault).toHaveBeenCalledOnce()
+		expect(window.location.href).toBe('https://example.org/teil#zwei')
+		expect(page.entries).toEqual([{ router: 'tree', readingPlace: 700 }, { router: 'tree' }])
+	})
+
+	it('jumps within the page again when the address already names the place', () => {
+		const page = stubPage('https://example.org/teil#eins')
+		jumpWithinPage('#eins', page)
+
 		expect(page.entries).toEqual([{ router: 'tree', readingPlace: 700 }, { router: 'tree' }])
 		expect(page.scrollIntoView).toHaveBeenCalledOnce()
 	})
