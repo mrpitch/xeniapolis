@@ -11,7 +11,7 @@ last_reviewed: 2026-12-23
 
 Run this once for `atelier-fuer-innovationen.mrpitch.rocks`, with a human at the keyboard. Every command below touches live AWS. The CDK stack has two phases ([cdk/README.md](../../cdk/README.md)): `import` reproduces the live configuration, `converged` (the default) is the target. Converge and publish run back to back (why: [cdk/README.md](../../cdk/README.md)).
 
-Prerequisites: AWS credentials for account `123456789012` with CDK bootstrap in `eu-central-1` and `us-east-1`; `cdk/.env.cdk` filled from `cdk/.env.cdk.example`; this branch merged to `main` first, because the deploy role trusts only `main`.
+Prerequisites: AWS credentials for the production account with CDK bootstrap in `eu-central-1` and `us-east-1`; `cdk/.env.cdk` filled from `cdk/.env.cdk.example`; this branch merged to `main` first, because the deploy role trusts only `main`.
 
 ## Steps
 

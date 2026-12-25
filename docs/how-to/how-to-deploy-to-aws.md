@@ -25,7 +25,7 @@ The site is an S3 bucket behind CloudFront. `.github/workflows/deploy.yml` publi
    cp cdk/.env.cdk.example cdk/.env.cdk
    ```
 
-   The example holds the live values. Edit them only when the domain or zone changes.
+   The example holds placeholders. Replace each one with the live value; the real `cdk/.env.cdk` is gitignored and stays local.
 
 2. Bootstrap CDK in both regions. The certificate stack lives in `us-east-1`, the rest in `eu-central-1`:
 
