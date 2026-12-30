@@ -11,9 +11,9 @@ function words(size: number) {
 }
 
 // A sheet of 1600px, so four of its pixels are one of the still picture.
-function still(nodes: object[]) {
+function still(nodes: object[], width?: number) {
 	const scene = sceneSchema.parse({ width: 1600, height: 900, background: '#ffffff', nodes })
-	return stillScene(scene).nodes
+	return stillScene(scene, width).nodes
 }
 
 describe('stillScene', () => {
@@ -40,6 +40,13 @@ describe('stillScene', () => {
 			['small', false],
 			['embedded', false],
 		])
+	})
+
+	it('leaves out more from a smaller picture', () => {
+		const dot = { ...BOX, id: 'dot', width: 10, height: 10 }
+
+		expect(still([dot])).toHaveLength(1)
+		expect(still([dot], 200)).toHaveLength(0)
 	})
 
 	it('counts the smaller type of the Kartei drawing', () => {

@@ -5,6 +5,7 @@ import {
 	ContentValidationError,
 	PARENT_FIELD,
 	SCHAUBILD_ABBILDUNG_FIELD,
+	SCHAUBILD_HASH_FIELD,
 	SCHAUBILD_SLUG_FIELD,
 } from './errors'
 import type { Loaded, LoadedGroup, LoadedScene } from './loader'
@@ -13,8 +14,8 @@ import { assertNotDraft } from './references'
 import type { Schaubild, SchaubildStelle, Teil, Visibility } from './types'
 import { ownSlug, pathUrl, schaubildUrl } from './urls'
 
-// The Abbildung a scene gets its place in the Werk from: its own, or that of the
-// Schaubild it lies in, whose `group` then holds its texts.
+// What a scene gets its texts from: its own Abbildung, or the `group` of the Schaubild it lies in.
+// The Abbildung is then that Schaubild's, which gives it its position in the order.
 interface Origin {
 	readonly abbildung: Abbildung
 	readonly group?: { readonly id: string; readonly title: string; readonly description: string }
@@ -29,7 +30,7 @@ export function stelleOf(
 	return { title: heading.title, anchor: heading.id, url: `${teilUrl}#${heading.id}` }
 }
 
-// The texts and the place of every scene of one Teil, by the scene's ID.
+// The texts and the Abbildung of every scene of one Teil, by the scene's ID.
 function originsOf(
 	teil: Loaded<'teil'>,
 	scenes: readonly LoadedScene[],
@@ -52,6 +53,8 @@ function originsOf(
 			)
 		}
 		for (const { slug, title, description } of entries) {
+			// Only named: it has its texts elsewhere.
+			if (title === undefined || description === undefined) continue
 			const entryId = `${parentId(id)}/${slug}`
 			const known = origins.get(entryId)
 			if (known) {
@@ -60,7 +63,7 @@ function originsOf(
 					slug,
 					known.group
 						? 'is already listed in a group'
-						: 'has an Abbildung in the Teil, so it belongs to no group',
+						: 'has an Abbildung in the Teil, which gives it its texts: name it by its slug alone',
 				)
 			}
 			if (!scenes.some((scene) => scene.id === entryId)) {
@@ -72,19 +75,63 @@ function originsOf(
 	return origins
 }
 
-function assertUniqueUrls(schaubilder: readonly { file: string; url: string }[]): void {
-	const fileByUrl = new Map<string, string>()
-	for (const { file, url } of schaubilder) {
-		const other = fileByUrl.get(url)
-		if (other !== undefined) {
-			throw new ContentValidationError(
-				file,
-				SCHAUBILD_SLUG_FIELD,
-				`has the same address as ${other}: ${url}`,
-			)
-		}
-		fileByUrl.set(url, file)
+// Fails for the second file with the same value.
+function assertUnique(
+	entries: readonly { file: string; value: string | undefined }[],
+	field: string,
+	reasonFor: (other: string, value: string) => string,
+): void {
+	const fileByValue = new Map<string, string>()
+	for (const { file, value } of entries) {
+		if (value === undefined) continue
+		const other = fileByValue.get(value)
+		if (other !== undefined) throw new ContentValidationError(file, field, reasonFor(other, value))
+		fileByValue.set(value, file)
 	}
+}
+
+// Fails for an entry of a group that names no Schaubild lying in its deck.
+function assertLiesIn(
+	entry: LoadedScene | undefined,
+	hashes: readonly string[],
+	{ file, slug }: { file: string; slug: string },
+): asserts entry is LoadedScene {
+	if (!entry) throw new ContentValidationError(file, slug, 'has no scene in this Werk')
+	if (entry.scene.hash === undefined || !hashes.includes(entry.scene.hash)) {
+		throw new ContentValidationError(
+			file,
+			slug,
+			`does not lie in this Schaubild: no frame has the hash of ${entry.file}`,
+		)
+	}
+}
+
+// The Schaubilder that lie in this one: first those its group names, in that order, then every
+// other embedded slide that is a Schaubild of the Werk, found by the hash of its frame.
+function contentsOf(
+	{ id, scene }: LoadedScene,
+	ofWerk: readonly LoadedScene[],
+	group: LoadedGroup | undefined,
+): string[] {
+	const hashes = scene.nodes.flatMap((node) =>
+		node.kind === 'frame' && node.hash !== undefined ? [node.hash] : [],
+	)
+	const contents = new Set<string>()
+	if (group) {
+		for (const { slug } of group.entries) {
+			const entry = ofWerk.find((item) => ownSlug(item.id) === slug)
+			assertLiesIn(entry, hashes, { file: group.file, slug })
+			if (contents.has(entry.id)) {
+				throw new ContentValidationError(group.file, slug, 'is already listed in this group')
+			}
+			contents.add(entry.id)
+		}
+	}
+	for (const hash of hashes) {
+		const embedded = ofWerk.find((item) => item.id !== id && item.scene.hash === hash)
+		if (embedded) contents.add(embedded.id)
+	}
+	return [...contents]
 }
 
 // Every loaded Schaubild, Drafts included, as the target of a link in a text.
@@ -125,9 +172,26 @@ export function resolveSchaubilder(
 		const werkId = parentId(teilIdOfSchaubild(id) ?? '') ?? ''
 		return { id, file, draft, werkId, url: schaubildUrl(pathUrl(werkId), id) }
 	})
-	assertUniqueUrls(addresses)
+	assertUnique(
+		addresses.map(({ file, url }) => ({ file, value: url })),
+		SCHAUBILD_SLUG_FIELD,
+		(other, url) => `has the same address as ${other}: ${url}`,
+	)
 	const urlById = new Map(addresses.map(({ id, url }) => [id, url]))
 	const sceneById = new Map(scenes.map((scene) => [scene.id, scene]))
+	const groupById = new Map(groups.map((group) => [group.id, group]))
+	const scenesByWerk = new Map<string, LoadedScene[]>()
+	addresses.forEach(({ werkId }, index) => {
+		scenesByWerk.set(werkId, [...(scenesByWerk.get(werkId) ?? []), scenes[index]])
+	})
+	// One slide is one Schaubild, in however many decks it is embedded.
+	for (const ofWerk of scenesByWerk.values()) {
+		assertUnique(
+			ofWerk.map(({ file, scene }) => ({ file, value: scene.hash })),
+			SCHAUBILD_HASH_FIELD,
+			(other) => `is the same slide as ${other}, which is one Schaubild`,
+		)
+	}
 
 	const schaubilderByTeil = new Map(
 		teile.map((teil) => {
@@ -139,6 +203,8 @@ export function resolveSchaubilder(
 				groups.filter(({ id }) => teilIdOfSchaubild(id) === teil.id),
 			)
 			const teilUrl = pathUrl(teil.id)
+			const werkId = parentId(teil.id) ?? ''
+			const ofWerk = scenesByWerk.get(werkId) ?? []
 
 			const schaubilder = ofTeil.map((loaded): Schaubild => {
 				const { id, file, draft, scene } = loaded
@@ -153,15 +219,14 @@ export function resolveSchaubilder(
 				const { abbildung, group } = origin
 				const parent = group && sceneById.get(group.id)
 				assertNotDraft(loaded, PARENT_FIELD, parent ?? teil, isVisible)
-				const { ueberschrift } = abbildung
 				return {
 					id,
 					url: urlById.get(id) ?? '',
 					title: group?.title ?? abbildung.unterschrift,
 					description: group?.description ?? abbildung.beschreibung,
 					draft,
-					werkId: parentId(teil.id) ?? '',
-					teilId: teil.id,
+					werkId,
+					teilId: group ? undefined : teil.id,
 					abbildung: group
 						? undefined
 						: {
@@ -172,7 +237,11 @@ export function resolveSchaubilder(
 									: abbildung.bild,
 							},
 					gruppeId: group?.id,
-					stelle: stelleOf(teilUrl, ueberschrift),
+					enthaelt: contentsOf(loaded, ofWerk, groupById.get(id)).filter((entryId) => {
+						const entry = sceneById.get(entryId)
+						return entry && isVisible(entry)
+					}),
+					stelle: group ? undefined : stelleOf(teilUrl, abbildung.ueberschrift),
 					scene,
 				}
 			})

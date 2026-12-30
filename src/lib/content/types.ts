@@ -443,19 +443,32 @@ export interface SchaubildStelle {
 // A diagram of a Werk on a page of its own (issue #359, schaubild.ts). `title` and
 // `description` are the caption of its Abbildung and what its picture shows; a
 // Schaubild without an Abbildung has them from the group of the one it lies in,
-// `gruppeId`. `abbildung.position` counts every `<Abbildung>` of the Teil from 0, and
+// `gruppeId`, and has neither Teil nor place. `enthaelt` are the Schaubilder that lie in it,
+// in the order of its group. `abbildung.position` counts every `<Abbildung>` of the Teil from 0, and
 // `abbildung.bildUrl` is the address of its picture.
 export interface Schaubild extends PageDocument {
 	readonly werkId: string
-	readonly teilId: string
+	readonly teilId?: string
 	readonly abbildung?: {
 		readonly anchor: string
 		readonly position: number
 		readonly bildUrl: string
 	}
 	readonly gruppeId?: string
-	readonly stelle: SchaubildStelle
+	readonly enthaelt: readonly string[]
+	readonly stelle?: SchaubildStelle
 	readonly scene: Scene
+}
+
+// How a Schaubild of a group relates to the one in view: it is that one, lies in it, contains it,
+// or lies in the same one.
+export type SchaubildLage = 'aktuell' | 'liegtDarin' | 'enthaelt' | 'daneben'
+
+// One Schaubild of a group (issue #366, gruppe.ts), numbered from 1.
+export interface GruppenEintrag {
+	readonly nummer: number
+	readonly lage: SchaubildLage
+	readonly schaubild: Schaubild
 }
 
 // The page that lists the Schaubilder of a Werk (issue #373, schaubild-uebersicht.ts).

@@ -201,7 +201,7 @@ How a Werk counts its Teile, following the manuscript: Arabic (1, 2, 3) or Roman
 _Avoid_: number format
 
 **Schaubild**
-A diagram of a Werk on a page of its own, drawn from its shapes so that a reader can zoom in and every label stays sharp ([ADR-0009](../adr/adr-0009-schaubild-redrawn-in-kartei-look.md)). Most belong to an Abbildung, the image with its caption in a Teil; one that has none belongs to the Schaubild it lies in. "Folie" is the source slide a Schaubild was taken from, not a term of the site. A Werk with Schaubilder has an overview of them, a page that lists each with a still picture.
+A diagram of a Werk on a page of its own, drawn from its shapes so that a reader can zoom in and every label stays sharp ([ADR-0009](../adr/adr-0009-schaubild-redrawn-in-kartei-look.md)). Most belong to an Abbildung, the image with its caption in a Teil; one that has none belongs to the Schaubild it lies in. A Schaubild and those that lie in it form a group. "Folie" is the source slide a Schaubild was taken from, not a term of the site. A Werk with Schaubilder has an overview of them, a page that lists each with a still picture.
 _Avoid_: Folie, Abbildung (for the page), Diagramm, Grafik
 
 **Lesegang**

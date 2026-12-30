@@ -31,6 +31,7 @@ import {
 	WERK_ORDER_FIELD,
 } from './errors'
 import { validateFrontPages } from './front-page'
+import { gruppeOf } from './gruppe'
 import { resolveKapitel } from './kapitel'
 import { validateLandingpage } from './landingpage'
 import {
@@ -91,6 +92,7 @@ import type {
 	DossierEintrag,
 	Ereignis,
 	Fassung,
+	GruppenEintrag,
 	Kapitel,
 	KindMap,
 	MdxKind,
@@ -400,11 +402,14 @@ export interface ContentGraph {
 	getTeileByWerk(werkId: string): readonly Teil[]
 	getTeil(id: string, locale?: string): Teil | undefined
 	// Every Schaubild (issue #359), Teil by Teil in the order of the text, one without an
-	// Abbildung after the one it lies in, and one Teil's or one Werk's own.
+	// Abbildung after the one it lies in, and one Teil's or one Werk's own. One without an
+	// Abbildung belongs to no Teil.
 	readonly schaubilder: readonly Schaubild[]
 	getSchaubilderByTeil(teilId: string): readonly Schaubild[]
 	getSchaubilderByWerk(werkId: string): readonly Schaubild[]
 	getSchaubild(id: string, locale?: string): Schaubild | undefined
+	// The Schaubilder of its group (issue #366), itself included; empty without a group.
+	getSchaubildGruppe(id: string, locale?: string): readonly GruppenEintrag[]
 	// The page that lists a Werk's Schaubilder (issue #373), one per Werk that has any:
 	// derived from them, never written as a file.
 	readonly schaubildUebersichten: readonly SchaubildUebersicht[]
@@ -1036,6 +1041,11 @@ export function buildContentGraph(
 		getSchaubilderByTeil: (teilId) => schaubilder.filter((item) => item.teilId === teilId),
 		getSchaubilderByWerk: (werkId) => schaubilder.filter((item) => item.werkId === werkId),
 		getSchaubild: (id, locale) => find('schaubild', id, locale),
+		getSchaubildGruppe: (id, locale) =>
+			gruppeOf(id, schaubilder).flatMap((eintrag) => {
+				const schaubild = find('schaubild', eintrag.schaubild.id, locale)
+				return schaubild ? [{ ...eintrag, schaubild }] : []
+			}),
 		schaubildUebersichten,
 		getSchaubildUebersicht: (id, locale) => find('schaubildUebersicht', id, locale),
 		getSchaubildUebersichtByWerk: (werkId, locale) => {

@@ -23,10 +23,12 @@ function pagefindOrigin(graph: OriginGraph, documentId: string | undefined): Pag
 	const strang = graph.getHeader(documentId).tagline
 	if (documentId === undefined || strang === undefined) return {}
 
-	// A Schaubild belongs to the Teil it stands in (issue #359).
-	const teil = graph.getTeil(graph.getSchaubild(documentId)?.teilId ?? documentId)
+	// A Schaubild belongs to the Teil it stands in (issue #359), one without an Abbildung only to
+	// the Werk (issue #366).
+	const schaubild = graph.getSchaubild(documentId)
+	const teil = graph.getTeil(schaubild?.teilId ?? documentId)
 	const uebersicht = graph.getSchaubildUebersicht(documentId)
-	const werk = graph.getWerk((teil ?? uebersicht)?.werkId ?? documentId)
+	const werk = graph.getWerk((teil ?? schaubild ?? uebersicht)?.werkId ?? documentId)
 	if (!werk) {
 		return { 'data-pagefind-filter': 'strang[data-search-strang]', 'data-search-strang': strang }
 	}

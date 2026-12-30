@@ -17,7 +17,8 @@ export interface Trail {
 // The document a breadcrumb trail continues with above this one: where the
 // reader reaches it from (ADR-0003). A Kapitel is read inside its Viertel, an
 // Abschnitt inside its Kapitel, a Station inside its Rundgang, a
-// Dossier-Eintrag inside its Dossier (issue #230); every other type
+// Dossier-Eintrag inside its Dossier (issue #230), a Schaubild inside its Teil or, without
+// an Abbildung, inside the Schaubild it lies in (issue #366); every other type
 // continues with its folder, whose own Seite (Stadt, Themen, Rundgänge, …)
 // joins the trail if there is a published one.
 function logicalParent(entry: ContentDocument): string | undefined {
@@ -30,6 +31,8 @@ function logicalParent(entry: ContentDocument): string | undefined {
 			return entry.document.rundgangId
 		case 'dossierEintrag':
 			return entry.document.dossierId
+		case 'schaubild':
+			return entry.document.gruppeId ?? entry.document.teilId
 		default:
 			return parentId(entry.document.id)
 	}

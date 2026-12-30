@@ -429,7 +429,7 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 						data-pagefind-meta={`type:${t('search.resultType.schaubild')}`}
 						className="flex flex-1 flex-col"
 					>
-						<SchaubildDetail schaubild={resolved.document} />
+						<SchaubildDetail schaubild={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
 			)

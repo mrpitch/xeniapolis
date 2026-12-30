@@ -91,8 +91,9 @@ function node(document: Parameters<typeof toLink>[0], children: MutableNode[] = 
 //     Chronik     → Ereignisse (issue #190)
 //     Mitwirkende → Personen
 //     Atelier     → Werke, each followed by its Teile (order files, issue #312),
-//                   each Teil by its Schaubilder (issue #359), then the
-//                   overview of the Schaubilder (issue #373)
+//                   each Teil by its Schaubilder (issue #359), one without an
+//                   Abbildung under the one it lies in (issue #366), then
+//                   the overview of the Schaubilder (issue #373)
 //
 // An area is the folder its type's documents sit in (AREA_IDS, locations.ts).
 // With no published Seite at that folder — real content has none for the
@@ -185,7 +186,15 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 							teil,
 							input.schaubilder
 								.filter((schaubild) => schaubild.teilId === teil.id)
-								.map((schaubild) => node(schaubild)),
+								.map((schaubild) =>
+									node(
+										schaubild,
+										// Those without an Abbildung, and so without a Teil.
+										input.schaubilder
+											.filter((item) => item.gruppeId === schaubild.id)
+											.map((item) => node(item)),
+									),
+								),
 						),
 					),
 				...input.schaubildUebersichten
