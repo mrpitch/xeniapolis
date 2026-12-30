@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { parse as parseYaml } from 'yaml'
 
+import { PROCESS_TIMEOUT_MS } from './process-timeout'
+
 const scriptsDir = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(scriptsDir, '..')
 
@@ -32,7 +34,7 @@ function runCheck() {
 	})
 }
 
-describe('export:content-check', () => {
+describe('export:content-check', { timeout: PROCESS_TIMEOUT_MS }, () => {
 	it('passes an export of the real content', () => {
 		writePage('wissensstadt.html', '<title>Start</title>')
 

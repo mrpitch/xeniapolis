@@ -4,7 +4,9 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterAll, afterEach, describe, expect, it } from 'vitest'
+
+import { PROCESS_TIMEOUT_MS } from './process-timeout'
 
 // The importer as a black box (issue #172): a small copy of the old repo goes
 // in, a mapping table and a report come out. Nothing here reaches into the
@@ -62,8 +64,7 @@ afterEach(() => {
 	for (const dir of tmpDirs.splice(0)) fs.rmSync(dir, { recursive: true, force: true })
 })
 
-function runFixture() {
-	const outDir = freshOutDir()
+function runFixture(outDir = freshOutDir()) {
 	const result = runImporter(oldRepo, outDir)
 	expect(result.status, result.stderr).toBe(0)
 	const rows = readTable(outDir)
@@ -71,9 +72,24 @@ function runFixture() {
 	return { outDir, rows, byId }
 }
 
-describe('import:xeniapolis dry run', () => {
+// One run for every test that only reads what the importer wrote for the old-repo
+// fixture. A test about repeated runs, unchanged files or exit codes starts its own.
+// Its folder is not in tmpDirs, so afterEach leaves it for the tests that follow.
+const sharedOutDir = fs.mkdtempSync(path.join(os.tmpdir(), 'import-xeniapolis-shared-'))
+let fixtureOutput: ReturnType<typeof runFixture> | undefined
+
+function sharedFixtureOutput() {
+	fixtureOutput ??= runFixture(sharedOutDir)
+	return fixtureOutput
+}
+
+afterAll(() => {
+	fs.rmSync(sharedOutDir, { recursive: true, force: true })
+})
+
+describe('import:xeniapolis dry run', { timeout: PROCESS_TIMEOUT_MS }, () => {
 	it('gives every inventory page exactly one row and leaves none unmapped', () => {
-		const { rows } = runFixture()
+		const { rows } = sharedFixtureOutput()
 		const inventory = JSON.parse(
 			fs.readFileSync(
 				path.join(oldRepo, 'docs/reference/xeniapolis-source/xeniapolis-source-map.json'),
@@ -87,7 +103,7 @@ describe('import:xeniapolis dry run', () => {
 	})
 
 	it('keeps the inventory status for chrome and errors, and excludes the Baustelle page', () => {
-		const { byId } = runFixture()
+		const { byId } = sharedFixtureOutput()
 
 		expect(byId.get('/index.html')?.status).toBe('chrome')
 		expect(byId.get('/kon/ann/annstart.html')?.status).toBe('http-error')
@@ -98,7 +114,7 @@ describe('import:xeniapolis dry run', () => {
 	})
 
 	it('maps Zentrum and the Viertel start pages, including the Märkte page with its old file name', () => {
-		const { byId } = runFixture()
+		const { byId } = sharedFixtureOutput()
 
 		expect(byId.get('/zen/zenstart.html')?.target).toEqual({
 			kind: 'zentrum',
@@ -123,7 +139,7 @@ describe('import:xeniapolis dry run', () => {
 	})
 
 	it('maps Leitthema chapters under wissensstadt/leitthema/ and sets chapter n in Viertel n', () => {
-		const { byId } = runFixture()
+		const { byId } = sharedFixtureOutput()
 
 		expect(byId.get('/kon/ewelt1.html')).toMatchObject({
 			status: 'migrated',
@@ -147,7 +163,7 @@ describe('import:xeniapolis dry run', () => {
 	})
 
 	it('maps the tours to Rundgänge with Stationen', () => {
-		const { byId } = runFixture()
+		const { byId } = sharedFixtureOutput()
 
 		expect(byId.get('/ann/besuch9.html')?.target).toEqual({
 			kind: 'rundgang',
@@ -168,7 +184,7 @@ describe('import:xeniapolis dry run', () => {
 	})
 
 	it('maps Wertschöpfung essays to Aufsätze and bios to Personen, named after the person', () => {
-		const { byId } = runFixture()
+		const { byId } = sharedFixtureOutput()
 
 		expect(byId.get('/wer/palfred.html')).toMatchObject({
 			status: 'migrated',
@@ -187,7 +203,7 @@ describe('import:xeniapolis dry run', () => {
 	})
 
 	it('defers an Aufsatz no rule has written yet with a target proposal and excludes the Idee page with a reason', () => {
-		const { byId } = runFixture()
+		const { byId } = sharedFixtureOutput()
 
 		const row = byId.get('/ins/aufstz99.html')
 		expect(row?.status).toBe('deferred')
@@ -200,7 +216,7 @@ describe('import:xeniapolis dry run', () => {
 	})
 
 	it('writes Telepolis pages into the Dossier, linking the ones already covered elsewhere instead of a second copy (issue #234)', () => {
-		const { byId } = runFixture()
+		const { byId } = sharedFixtureOutput()
 
 		expect(byId.get('/telepol/zuk.htm')).toMatchObject({
 			status: 'migrated',
@@ -219,7 +235,7 @@ describe('import:xeniapolis dry run', () => {
 	})
 
 	it('maps a MOSAIK-Baustein page as migrated, with its own source title (issue #236)', () => {
-		const { byId } = runFixture()
+		const { byId } = sharedFixtureOutput()
 
 		expect(byId.get('/pot/msk01.html')).toMatchObject({
 			status: 'migrated',
@@ -231,7 +247,7 @@ describe('import:xeniapolis dry run', () => {
 	})
 
 	it('names the Zentrum Steckbrief source the same way it names a Viertel Steckbrief source, now that zentrumFrontmatterSchema carries one (issue #237)', () => {
-		const { byId, outDir } = runFixture()
+		const { byId, outDir } = sharedFixtureOutput()
 
 		const row = byId.get('/ann/viertel0.html')
 		expect(row).toMatchObject({
@@ -267,7 +283,7 @@ describe('import:xeniapolis dry run', () => {
 	})
 
 	it('lists pages whose mapping is unclear in the report', () => {
-		const { outDir } = runFixture()
+		const { outDir } = sharedFixtureOutput()
 		const report = readReport(outDir)
 
 		// One MDX file holds the aggregated chapter 2, the tours and the Viertel Steckbriefe.

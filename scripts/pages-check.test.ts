@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url'
 
 import { describe, expect, it } from 'vitest'
 
+import { PROCESS_TIMEOUT_MS } from './process-timeout'
+
 const scriptsDir = path.dirname(fileURLToPath(import.meta.url))
 const scriptPath = path.join(scriptsDir, 'pages-check.mts')
 const fixturesDir = path.join(scriptsDir, '__fixtures__/pages-check')
@@ -23,7 +25,7 @@ function stderrOfFailingRun(outDir: string): string {
 	throw new Error(`pages:check passed on ${outDir}`)
 }
 
-describe('pages:check', () => {
+describe('pages:check', { timeout: PROCESS_TIMEOUT_MS }, () => {
 	it('exits zero when every built page is in sitemap.xml with its canonical and Open Graph tags', () => {
 		expect(() => runPagesCheck(path.join(fixturesDir, 'valid'))).not.toThrow()
 	})

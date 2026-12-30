@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url'
 
 import { afterAll, describe, expect, it } from 'vitest'
 
+import { PROCESS_TIMEOUT_MS } from './process-timeout'
+
 const scriptsDir = path.dirname(fileURLToPath(import.meta.url))
 const scriptPath = path.join(scriptsDir, 'search-budget-check.mts')
 
@@ -48,7 +50,7 @@ afterAll(() => {
 	for (const dir of tempDirs) fs.rmSync(dir, { recursive: true, force: true })
 })
 
-describe('search:budget', () => {
+describe('search:budget', { timeout: PROCESS_TIMEOUT_MS }, () => {
 	it('exits zero and reports size and chunk count when under the limit', () => {
 		const outDir = fixture(100, 3)
 

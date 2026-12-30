@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url'
 
 import { describe, expect, it } from 'vitest'
 
+import { PROCESS_TIMEOUT_MS } from './process-timeout'
+
 const scriptsDir = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(scriptsDir, '..')
 const scriptPath = path.join(scriptsDir, 'content-check.mts')
@@ -13,7 +15,7 @@ function runContentCheck(contentDir: string) {
 	execFileSync('node', [scriptPath, contentDir], { encoding: 'utf8', stdio: 'pipe' })
 }
 
-describe('content:check', () => {
+describe('content:check', { timeout: PROCESS_TIMEOUT_MS }, () => {
 	it('exits non-zero on the invalid fixture, naming the file, field and reason', () => {
 		expect.assertions(4)
 
@@ -46,9 +48,7 @@ describe('content:check', () => {
 		expect(() => runContentCheck(path.join(fixturesDir, 'valid'))).not.toThrow()
 	})
 
-	// The script builds the graph of the whole real content, which grows with it and can pass
-	// Vitest's 5 s on a busy machine.
-	it('exits zero on the real content directory', { timeout: 30_000 }, () => {
+	it('exits zero on the real content directory', () => {
 		expect(() => runContentCheck(path.join(repoRoot, 'src/content'))).not.toThrow()
 	})
 })

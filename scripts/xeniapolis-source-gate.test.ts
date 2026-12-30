@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url'
 
 import { afterEach, describe, expect, it } from 'vitest'
 
+import { PROCESS_TIMEOUT_MS } from './process-timeout'
+
 // The source-text gate as a black box (issue #229, epic #228): a source root, the approved mapping table and the finished content tree go in,
 // a sentence-coverage report comes out. Carried by the same script and exit
 // code as the completion gate (xeniapolis-gate.test.ts) — this file only
@@ -46,7 +48,7 @@ function runGate(scenario: string, sourceRoot: string) {
 	}
 }
 
-describe('xeniapolis:check source-text gate', () => {
+describe('xeniapolis:check source-text gate', { timeout: PROCESS_TIMEOUT_MS }, () => {
 	it('fails when a row’s sourceFile is missing from the source root', () => {
 		const { result, sourceReport } = runGate('hit', path.join(fixtures, 'hit'))
 
