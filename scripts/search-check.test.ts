@@ -7,6 +7,8 @@ import zlib from 'node:zlib'
 
 import { afterAll, describe, expect, it } from 'vitest'
 
+import { PROCESS_TIMEOUT_MS } from './process-timeout'
+
 const scriptsDir = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(scriptsDir, '..')
 const scriptPath = path.join(scriptsDir, 'search-check.mts')
@@ -57,7 +59,7 @@ afterAll(() => {
 	for (const dir of tempDirs) fs.rmSync(dir, { recursive: true, force: true })
 })
 
-describe('search:check', () => {
+describe('search:check', { timeout: PROCESS_TIMEOUT_MS }, () => {
 	it('exits zero when content pages are indexed, the excluded pages are not and no chrome text is', () => {
 		const site = indexedFixture('valid')
 

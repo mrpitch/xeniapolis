@@ -4,7 +4,7 @@ title: Icon registry
 description: Icons render through the typed <Icon iconName="..." /> wrapper in src/components/ui/icons.tsx; @hugeicons/react and @hugeicons/core-free-icons are imported nowhere else, and ESLint enforces it.
 tags: [icons, components, hugeicons, eslint]
 status: stable
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-30
 authoritative: true
 ---
 
@@ -22,15 +22,13 @@ import { Icon } from '@/components/ui/icons'
 
 ## Registering an icon
 
-Two lines in `icons.tsx`: the `@hugeicons/core-free-icons` import and an entry in `icons`.
+Two lines in `icons.tsx`: the import from the icon's own subpath, `@hugeicons/core-free-icons/<HugeiconsName>`, and an entry in `icons`. Don't import from `@hugeicons/core-free-icons` itself, because its entry point loads thousands of icons, and every test file that renders an `Icon` would load them too.
 
 ```tsx
-import {
-	ArrowDown02Icon,
-	ArrowLeft02Icon,
-	ArrowRight02Icon,
-	Tick02Icon,
-} from '@hugeicons/core-free-icons'
+import ArrowDown02Icon from '@hugeicons/core-free-icons/ArrowDown02Icon'
+import ArrowLeft02Icon from '@hugeicons/core-free-icons/ArrowLeft02Icon'
+import ArrowRight02Icon from '@hugeicons/core-free-icons/ArrowRight02Icon'
+import Tick02Icon from '@hugeicons/core-free-icons/Tick02Icon'
 import type { IconSvgElement } from '@hugeicons/react'
 
 const icons = {
@@ -51,7 +49,7 @@ Hugeicons ships several stroke variants per concept (`ArrowRight01Icon` is a bar
 
 ## Enforcement
 
-`restrictions/icon-registry-imports` in `eslint.config.mjs` rejects `@hugeicons/react` and `@hugeicons/core-free-icons` everywhere except `src/components/ui/icons.tsx`. `pnpm lint` and the pre-commit hook fail on a direct import.
+`restrictions/icon-registry-imports` in `eslint.config.mjs` rejects `@hugeicons/react`, `@hugeicons/core-free-icons` and their subpaths everywhere except `src/components/ui/icons.tsx`. `pnpm lint` and the pre-commit hook fail on a direct import.
 
 The shadcn CLI and the Pro Blocks registry always write `import { HugeiconsIcon } from '@hugeicons/react'` and `import { ICON } from '@hugeicons/core-free-icons'` into the files they install; that is the CLI's template, not a setting. Swapping those imports for `<Icon>` is part of every install: [How to add a shadcn component or Pro Block](../../how-to/how-to-add-a-shadcn-component.md).
 

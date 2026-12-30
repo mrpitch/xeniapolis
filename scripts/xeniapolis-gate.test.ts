@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url'
 
 import { afterEach, describe, expect, it } from 'vitest'
 
+import { PROCESS_TIMEOUT_MS } from './process-timeout'
+
 // The gate as a black box (issue #179): an approved mapping table and the
 // finished content tree go in, a pass/fail and a completion report come out.
 // Nothing here reaches into the gate's own rule module.
@@ -45,7 +47,24 @@ function runGate(
 	)
 }
 
-describe('xeniapolis:check', () => {
+// One run for every test that only reads the completion report of the report fixture.
+let sharedReport: string | undefined
+
+function completionReport(): string {
+	if (sharedReport === undefined) {
+		const reportFile = freshReportFile()
+		const result = runGate(
+			path.join(fixtures, 'report/content'),
+			path.join(fixtures, 'report/xeniapolis-import-mapping.json'),
+			reportFile,
+		)
+		expect(result.status, result.stderr).toBe(0)
+		sharedReport = fs.readFileSync(reportFile, 'utf8')
+	}
+	return sharedReport
+}
+
+describe('xeniapolis:check', { timeout: PROCESS_TIMEOUT_MS }, () => {
 	it('exits non-zero and names the row when one stays unmapped', () => {
 		const result = runGate(
 			path.join(fixtures, 'report/content'),
@@ -178,16 +197,7 @@ describe('xeniapolis:check', () => {
 	})
 
 	it('writes a report naming each page’s missing fields and missing alt texts, leaving a finished page out', () => {
-		const reportFile = freshReportFile()
-
-		const result = runGate(
-			path.join(fixtures, 'report/content'),
-			path.join(fixtures, 'report/xeniapolis-import-mapping.json'),
-			reportFile,
-		)
-
-		expect(result.status, result.stderr).toBe(0)
-		const report = fs.readFileSync(reportFile, 'utf8')
+		const report = completionReport()
 		expect(report).toContain('wissensstadt/entwurf-seite')
 		expect(report).toContain('steckbrief.prozessansatz')
 		expect(report).toContain('description')
@@ -196,16 +206,7 @@ describe('xeniapolis:check', () => {
 	})
 
 	it('lists a page that leaves a required field empty, apart from a Platzhalter field', () => {
-		const reportFile = freshReportFile()
-
-		const result = runGate(
-			path.join(fixtures, 'report/content'),
-			path.join(fixtures, 'report/xeniapolis-import-mapping.json'),
-			reportFile,
-		)
-
-		expect(result.status, result.stderr).toBe(0)
-		const report = fs.readFileSync(reportFile, 'utf8')
+		const report = completionReport()
 		expect(report).toMatch(
 			/^- `wissensstadt\/leere-felder` \(seite\)\n {2}- missing field: `description`/m,
 		)
@@ -213,16 +214,7 @@ describe('xeniapolis:check', () => {
 	})
 
 	it('reports a Platzhalter alt text as Platzhalter and an empty alt text as missing', () => {
-		const reportFile = freshReportFile()
-
-		const result = runGate(
-			path.join(fixtures, 'report/content'),
-			path.join(fixtures, 'report/xeniapolis-import-mapping.json'),
-			reportFile,
-		)
-
-		expect(result.status, result.stderr).toBe(0)
-		const report = fs.readFileSync(reportFile, 'utf8')
+		const report = completionReport()
 		expect(report).toContain('Platzhalter alt text: `./bild.gif`')
 		expect(report).not.toContain('missing alt text: `./bild.gif`')
 		expect(report).toContain('missing alt text: `./leer.gif`')
