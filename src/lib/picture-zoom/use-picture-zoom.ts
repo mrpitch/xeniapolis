@@ -87,7 +87,9 @@ export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 		const at = pointIn(area, event)
 		const isInLines = event.deltaMode === WheelEvent.DOM_DELTA_LINE
 		const turn = isInLines ? event.deltaY * LINE_HEIGHT : event.deltaY
-		const factor = Math.exp(-turn / (event.ctrlKey ? PINCH_TRAVEL : WHEEL_TRAVEL))
+		// A pinch never comes in lines: that is a mouse wheel turned with Ctrl held.
+		const isPinch = event.ctrlKey && !isInLines
+		const factor = Math.exp(-turn / (isPinch ? PINCH_TRAVEL : WHEEL_TRAVEL))
 		change(({ scale }) => ({ scale: scale * factor, at }))
 	})
 
