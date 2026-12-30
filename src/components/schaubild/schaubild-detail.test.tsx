@@ -1,13 +1,15 @@
 import path from 'node:path'
 
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { buildContentGraph } from '@/lib/content'
 
 import { SchaubildDetail } from './schaubild-detail'
 
-const graph = buildContentGraph(path.resolve('src/lib/content/__fixtures__/schaubild-valid'))
+const graph = buildContentGraph(path.resolve('src/lib/content/__fixtures__/schaubild-valid'), {
+	development: true,
+})
 const TEIL = 'atelier-fuer-innovationen/ein-werk/ein-teil'
 
 function renderPage(slug: string) {
@@ -15,6 +17,10 @@ function renderPage(slug: string) {
 	if (!schaubild) throw new Error(`no Schaubild ${slug}`)
 	return renderToStaticMarkup(<SchaubildDetail schaubild={schaubild} />)
 }
+
+afterEach(() => {
+	vi.unstubAllEnvs()
+})
 
 describe('SchaubildDetail', () => {
 	it('leads back to the section of the Werk and shows the drawing with its description', () => {
@@ -32,5 +38,16 @@ describe('SchaubildDetail', () => {
 		expect(renderPage('abbildung-1-vor-dem-anfang')).toMatch(
 			new RegExp(`<a [^>]*href="/${TEIL}">Zurück zum Teil</a>`),
 		)
+	})
+
+	it('offers the image of the Abbildung beside a Draft, in the dev build only', () => {
+		const label = 'Abbildung daneben zeigen'
+
+		vi.stubEnv('NODE_ENV', 'development')
+		expect(renderPage('abbildung-4-der-entwurf')).toContain(label)
+		expect(renderPage('der-plan-2')).not.toContain(label)
+
+		vi.stubEnv('NODE_ENV', 'production')
+		expect(renderPage('abbildung-4-der-entwurf')).not.toContain(label)
 	})
 })

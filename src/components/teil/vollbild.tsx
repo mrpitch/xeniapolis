@@ -4,6 +4,7 @@ import { cn } from 'cn'
 import * as React from 'react'
 
 import { ABBILDUNG_BUTTON_CLASS } from '@/components/teil/abbildung-button-class'
+import { BildFlaeche } from '@/components/ui/bild-flaeche'
 import { Button } from '@/components/ui/button'
 import {
 	Dialog,
@@ -32,7 +33,7 @@ function VollbildFlaeche({
 	const zoomInRef = React.useRef<HTMLButtonElement>(null)
 	const pictureId = React.useId()
 	const pictureZoom = usePictureZoom()
-	const { areaRef, areaProps, handleKeyDown, isFitted, pictureStyle } = pictureZoom
+	const { handleKeyDown } = pictureZoom
 
 	return (
 		<DialogPopup
@@ -52,26 +53,13 @@ function VollbildFlaeche({
 				</DialogClose>
 			</div>
 			{/* In a window too low for it, the screen scrolls instead of losing the picture. */}
-			<div
-				ref={areaRef}
-				data-slot="vollbild-bildflaeche"
-				className={cn(
-					'relative min-h-48 flex-1 touch-none overflow-hidden px-5 py-6 select-none lg:px-6',
-					!isFitted && 'cursor-grab active:cursor-grabbing',
-				)}
-				{...areaProps}
+			<BildFlaeche
+				pictureZoom={pictureZoom}
+				pictureId={pictureId}
+				className="min-h-48 flex-1 px-5 py-6 lg:px-6"
 			>
-				<div
-					id={pictureId}
-					style={pictureStyle}
-					className={cn(
-						'pointer-events-none absolute top-1/2 left-1/2 bg-card ring-1 ring-border [&_img]:size-full [&_img]:max-w-none [&_p]:contents',
-						!pictureStyle && 'invisible',
-					)}
-				>
-					{children}
-				</div>
-			</div>
+				{children}
+			</BildFlaeche>
 			{unterschrift ? (
 				<div className="shrink-0 border-t px-5 py-4 lg:px-6">
 					<DialogTitle render={<p />} className="mx-auto max-w-152 leading-relaxed lg:text-center">

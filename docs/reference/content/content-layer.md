@@ -143,7 +143,7 @@ A Schaubild (glossary, [ADR-0009](../../adr/adr-0009-schaubild-redrawn-in-kartei
 - **`"draft": true` in the scene** makes it a [Draft](#drafts).
 - **These fail**, naming the file: a scene that breaks the contract or names a missing picture, a scene with neither an Abbildung nor an entry in a group (`(abbildung)`), an entry without a scene, a group beside a Schaubild without an Abbildung, two Schaubilder of a Werk with one address, and a published Schaubild in a Draft.
 - **A Werk with a Schaubild has an overview of them** (issue #373, `schaubild-uebersicht.ts`), a document of its own type, `schaubildUebersicht`, without a file: its texts come from the dictionary. A release graph has it only for a Werk with a released Schaubild. In `next dev` it is a Draft while all of them are.
-- `graph.schaubilder`, `graph.getSchaubilderByWerk(werkId)`, `graph.getSchaubilderByTeil(teilId)` and `graph.getSchaubild(id)` return them, `graph.getSchaubildUebersichtByWerk(werkId)` the overview. `abbildung.position` counts the `<Abbildung>` of the text from 0, which is how the page of the Teil finds the one to put the link on (`link-schaubilder.ts`).
+- `graph.schaubilder`, `graph.getSchaubilderByWerk(werkId)`, `graph.getSchaubilderByTeil(teilId)` and `graph.getSchaubild(id)` return them, `graph.getSchaubildUebersichtByWerk(werkId)` the overview. `abbildung.position` counts the `<Abbildung>` of the text from 0, which is how the page of the Teil finds the one to put the link on (`link-schaubilder.ts`), and `abbildung.bildUrl` is the address of its picture.
 
 ### The scene
 
@@ -169,7 +169,7 @@ A `text` has an `anchor` (`top`, `middle`, `bottom`), `paragraphs` of `{ align, 
 
 The `adjust` values are a list in PowerPoint's order, each one divided by 100000. A form the author drew by hand is a `custom` shape. It needs a `path`, and no other shape has one: the outline as the `d` of an SVG path with absolute commands, in the node's box before `scale` and flip (`width / scale` by `height / scale`).
 
-One module draws a node, `src/components/schaubild/scene-node.tsx`. It knows the outlines in `shape-path.ts` and shows any other form as a faint dashed box, so the owner sees in the Draft what is missing. An `href` in a text is underlined but not yet a link.
+One module draws a node in both drawings, `src/components/schaubild/scene-node.tsx`; the looks of the Kartei drawing are in the [Kartei design system](../design/kartei-design-system.md#page-of-a-schaubild). It knows the outlines in `shape-path.ts` and shows any other form as a faint dashed box, so the owner sees in the Draft what is missing. An `href` in a text is underlined but not yet a link.
 
 ## Document IDs
 

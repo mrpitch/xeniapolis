@@ -189,6 +189,33 @@ const SHADES: Record<string, (box: Box) => string> = {
 	},
 }
 
+// How far the words keep from the edges of a form that doesn't fill its box: left, top, right,
+// bottom. PowerPoint's own values, but half of them for an ellipse, whose short labels need
+// the room.
+type Insets = readonly [number, number, number, number]
+const WORD_INSETS: Record<string, (box: Box) => Insets> = {
+	ellipse: ({ w, h }) => [w * 0.073, h * 0.073, w * 0.073, h * 0.073],
+	cloud: ({ w, h }) => [w * 0.138, h * 0.151, w * 0.209, h * 0.197],
+	verticalScroll(box) {
+		const curl = 2 * scrollCurl(box)
+		return [curl, curl, curl, 0]
+	},
+}
+
+function boxOf(width: number, height: number, adjusts: readonly number[]): Box {
+	return { w: width, h: height, m: Math.min(width, height), adjust: adjusts[0], adjusts }
+}
+
+function wordInsets(
+	shape: string,
+	width: number,
+	height: number,
+	adjusts: readonly number[] = [],
+): Insets {
+	const insets = Object.hasOwn(WORD_INSETS, shape) ? WORD_INSETS[shape] : undefined
+	return insets?.(boxOf(width, height, adjusts)) ?? [0, 0, 0, 0]
+}
+
 function pathFrom(
 	paths: Record<string, (box: Box) => string>,
 	shape: string,
@@ -197,7 +224,7 @@ function pathFrom(
 	adjusts: readonly number[],
 ): string | undefined {
 	const path = Object.hasOwn(paths, shape) ? paths[shape] : undefined
-	return path?.({ w: width, h: height, m: Math.min(width, height), adjust: adjusts[0], adjusts })
+	return path?.(boxOf(width, height, adjusts))
 }
 
 function shapePath(
@@ -227,4 +254,4 @@ function shapeShade(
 	return pathFrom(SHADES, shape, width, height, adjusts)
 }
 
-export { shapeDetail, shapePath, shapeShade }
+export { shapeDetail, shapePath, shapeShade, wordInsets }

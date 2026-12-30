@@ -61,14 +61,15 @@ for (const [width, height] of [
 	})
 }
 
-test("draws the scene in the author's colours, with its words and picture", async ({ page }) => {
+test('draws the scene with its words and picture, in the Kartei look first', async ({ page }) => {
 	const failed: string[] = []
 	page.on('response', (response) => {
 		if (!response.ok()) failed.push(response.url())
 	})
 	await page.goto(SCHAUBILD, { waitUntil: 'networkidle' })
 
-	await expect(drawing(page).locator('[data-node="haus"] path')).toHaveAttribute('fill', '#aa3322')
+	await expect(drawing(page).locator('[data-node="haus"] path')).toHaveClass(/fill-/)
+	await expect(drawing(page).locator('[fill="#aa3322"]')).toHaveCount(0)
 	await expect(drawing(page).getByText('Das Haus')).toBeVisible()
 	await expect(drawing(page).locator('[data-node="stift"] image')).toBeVisible()
 	expect(failed.filter((url) => url.includes('/schaubilder/'))).toEqual([])
@@ -153,6 +154,8 @@ test('keeps the sheet on the stage, however far it is dragged', async ({ page })
 test('zooms, moves and fits by the keyboard alone', async ({ page }) => {
 	await openStage(page)
 	await page.getByRole('link', { name: /^Zurück zum Abschnitt/ }).focus()
+	await page.keyboard.press('Tab')
+	await expect(button(page, 'Kartei')).toBeFocused()
 	await page.keyboard.press('Tab')
 	await expect(button(page, 'Verkleinern')).toBeFocused()
 	await expect(button(page, 'Verkleinern')).toBeDisabled()
@@ -265,7 +268,98 @@ test('leads back to the section that holds the Abbildung', async ({ page }) => {
 	await expect(page.locator(`[id="${target}"]`)).toBeInViewport()
 })
 
+test('the switch changes between the Kartei drawing and the original, and keeps the zoom', async ({
+	page,
+}) => {
+	await openStage(page)
+	const house = drawing(page).locator('[data-node="haus"] path')
+	const ids = () =>
+		drawing(page)
+			.locator('[data-node]')
+			.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-node')))
+	await expect(button(page, 'Kartei')).toHaveAttribute('aria-pressed', 'true')
+	const before = await ids()
+	await button(page, 'Vergrößern').click()
+
+	await button(page, 'Kartei').focus()
+	await page.keyboard.press('ArrowRight')
+	await page.keyboard.press('Enter')
+	await expect(button(page, 'Original')).toHaveAttribute('aria-pressed', 'true')
+	await expect(button(page, 'Kartei')).toHaveAttribute('aria-pressed', 'false')
+	await expect(house).toHaveAttribute('fill', '#aa3322')
+	await expect(drawing(page).getByText('Das Haus')).toHaveCSS('color', 'rgb(255, 255, 255)')
+	await expect(zoomstufe(page)).toHaveText('150\u00a0%')
+	expect(await ids()).toEqual(before)
+
+	// Pressed again, the current one stays.
+	await button(page, 'Original').click()
+	await expect(house).toHaveAttribute('fill', '#aa3322')
+
+	await button(page, 'Kartei').click()
+	await expect(house).not.toHaveAttribute('fill', '#aa3322')
+})
+
+test('sets words smaller that would not fit their form in the Kartei drawing', async ({ page }) => {
+	await openStage(page)
+	for (const id of ['haus', 'dach', 'keller']) {
+		const words = drawing(page).locator(`[data-node="${id}"] [data-fit]`)
+		await expect(words, id).toBeVisible()
+		const overflow = await words.evaluate((box) => {
+			const form = box.closest('[data-node]')?.querySelector('path')?.getBoundingClientRect()
+			if (!form) throw new Error('the node has no form')
+			return [...box.querySelectorAll('span')]
+				.filter((run) => run.textContent?.trim())
+				.flatMap((run) => [...run.getClientRects()])
+				.filter(
+					({ left, right, top, bottom }) =>
+						left < form.left - 1 ||
+						right > form.right + 1 ||
+						top < form.top - 1 ||
+						bottom > form.bottom + 1,
+				).length
+		})
+		expect(overflow, id).toBe(0)
+	}
+	const fitOf = (id: string) =>
+		drawing(page)
+			.locator(`[data-node="${id}"] [data-fit]`)
+			.evaluate((box) => Number((box as HTMLElement).style.getPropertyValue('--fit') || 1))
+	expect(await fitOf('haus')).toBe(1)
+	expect(await fitOf('dach')).toBeLessThan(1)
+	// Its box has room for the words, its outline doesn't.
+	expect(await fitOf('hang')).toBeLessThan(1)
+	const isInside = await drawing(page)
+		.locator('[data-node="hang"]')
+		.evaluate((node) => {
+			const outline = node.querySelector('path')
+			const toOutline = outline?.getScreenCTM()?.inverse()
+			const line = node.querySelector('span')?.getBoundingClientRect()
+			if (!outline || !toOutline || !line) throw new Error('the node has no form or no words')
+			const y = line.top + line.height * 0.75
+			return [line.left, line.right].every((x) =>
+				outline.isPointInFill(new DOMPoint(x, y).matrixTransform(toOutline)),
+			)
+		})
+	expect(isInside).toBe(true)
+	// Its blank lines go before its words get small.
+	expect(await fitOf('keller')).toBeGreaterThan(0.7)
+})
+
+test('the release build has no view beside the image of the Abbildung', async ({ page }) => {
+	await openStage(page)
+	await expect(page.locator('[data-slot="abbildung-vergleich"]')).toHaveCount(0)
+	await expect(button(page, 'Abbildung daneben zeigen')).toHaveCount(0)
+})
+
 for (const colorScheme of ['light', 'dark'] as const) {
+	test(`axe finds no violations on the original drawing, ${colorScheme}`, async ({ page }) => {
+		await page.emulateMedia({ colorScheme })
+		await openStage(page)
+		await button(page, 'Original').click()
+		await expect(button(page, 'Original')).toHaveAttribute('aria-pressed', 'true')
+		expect(await runAxe(page, 'html')).toEqual([])
+	})
+
 	test(`axe finds no violations on the page and its Teil, ${colorScheme}`, async ({ page }) => {
 		await page.emulateMedia({ colorScheme })
 		for (const path of [SCHAUBILD, TEIL]) {

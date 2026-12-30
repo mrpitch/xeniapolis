@@ -1,5 +1,6 @@
 import type { Abbildung } from './abbildung'
 import { extractAbbildungen } from './abbildung'
+import { contentAssetUrl, isRelativeImagePath, resolveBodyAssetPath } from './body'
 import {
 	ContentValidationError,
 	PARENT_FIELD,
@@ -161,7 +162,15 @@ export function resolveSchaubilder(
 					draft,
 					werkId: parentId(teil.id) ?? '',
 					teilId: teil.id,
-					abbildung: group ? undefined : { anchor: abbildung.anchor, position: abbildung.position },
+					abbildung: group
+						? undefined
+						: {
+								anchor: abbildung.anchor,
+								position: abbildung.position,
+								bildUrl: isRelativeImagePath(abbildung.bild)
+									? contentAssetUrl(resolveBodyAssetPath(teil.id, abbildung.bild))
+									: abbildung.bild,
+							},
 					gruppeId: group?.id,
 					stelle: stelleOf(teilUrl, ueberschrift),
 					scene,

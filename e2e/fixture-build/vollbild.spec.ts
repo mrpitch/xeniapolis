@@ -182,7 +182,7 @@ test('describes the picture and shows its caption below it', async ({ page }) =>
 	await openByKeyboard(page)
 	await expect(vollbild(page)).toHaveAccessibleDescription('Testbild des Plans')
 	const caption = await vollbild(page).getByText('Abbildung 1 Der große Plan').boundingBox()
-	const area = await page.locator('[data-slot="vollbild-bildflaeche"]').boundingBox()
+	const area = await page.locator('[data-slot="vollbild"] [data-slot="bild-flaeche"]').boundingBox()
 	expect(caption?.y).toBeGreaterThan((area?.y ?? 0) + (area?.height ?? 0))
 	expect(await runAxe(page)).toEqual([])
 })

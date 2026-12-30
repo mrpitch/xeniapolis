@@ -52,7 +52,11 @@ describe('Schaubild (issue #359)', () => {
 			draft: false,
 			werkId: WERK,
 			teilId: TEIL,
-			abbildung: { anchor: 'der-plan-2', position: 2 },
+			abbildung: {
+				anchor: 'der-plan-2',
+				position: 2,
+				bildUrl: `/content/${TEIL}/bild.svg`,
+			},
 			stelle: { title: 'Der Plan', url: `/${TEIL}#der-plan` },
 		})
 		expect(graph.getSchaubild(PLAN)?.scene.nodes.map(({ id }) => id)).toEqual(['rahmen', 'bild'])

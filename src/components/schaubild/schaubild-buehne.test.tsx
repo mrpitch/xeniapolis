@@ -37,6 +37,8 @@ describe('SchaubildBuehne', () => {
 		expect(html).toContain('<h1>Der Plan</h1>')
 		expect(html).toContain('role="img" aria-label="Ein Plan" viewBox="0 0 1280 720"')
 		expect(html).toContain('Kleingedrucktes')
+		expect(html).toMatch(/<button[^>]*aria-pressed="true"[^>]*>Kartei</)
+		expect(html).toMatch(/<button[^>]*aria-pressed="false"[^>]*>Original</)
 		expect(html).toMatch(/<output[^>]*>Eingepasst<\/output>/)
 		expect(html).not.toMatch(/data-slot="buehne"[^>]*tabindex/)
 	})
