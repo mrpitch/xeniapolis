@@ -31,7 +31,7 @@ function Abbildung({ unterschrift, gross, className, children, ...props }: Abbil
 			) : (
 				<Vermerk
 					kennzeichnung={t('teil.vermerk.luecke')}
-					className="max-w-152"
+					className="max-w-152 xl:max-w-190"
 					data-pagefind-ignore
 				>
 					{t('teil.vermerk.abbildungFehlt')}
@@ -40,7 +40,7 @@ function Abbildung({ unterschrift, gross, className, children, ...props }: Abbil
 			{(unterschrift || children) && (
 				<div className="flex flex-col items-start gap-3 @sm:flex-row @sm:justify-between @sm:gap-6">
 					{unterschrift && (
-						<figcaption className="max-w-152 min-w-0 font-sans text-sm text-muted-foreground">
+						<figcaption className="max-w-152 min-w-0 font-sans text-sm text-muted-foreground xl:max-w-190">
 							{unterschrift}
 						</figcaption>
 					)}

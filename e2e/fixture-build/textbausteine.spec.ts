@@ -58,19 +58,19 @@ test('scrolls a wide Matrix in its own frame and says so', async ({ page }) => {
 	await expect(matrix(page, 'Tabelle 1').getByText('Tabelle seitlich verschieben')).toHaveCount(0)
 })
 
-test('keeps text at 608px and lets matrices and large pictures reach 896px', async ({ page }) => {
+test('keeps text at 760px and lets matrices and large pictures reach 896px', async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 })
 	await page.goto(ADDRESS)
 
 	const text = page.locator('[data-slot="rich-text"]')
 	const widthOf = async (selector: string) =>
 		(await text.locator(selector).first().boundingBox())?.width
-	expect(await widthOf('> p')).toBe(608)
-	expect(await widthOf('> [data-slot="kasten"]')).toBe(608)
+	expect(await widthOf('> p')).toBe(760)
+	expect(await widthOf('> [data-slot="kasten"]')).toBe(760)
 	expect(await widthOf('> [data-slot="matrix"]')).toBe(896)
 	expect(await widthOf('> [data-slot="bildraster"]')).toBe(896)
 	expect(await widthOf('> [data-slot="abbildung"][data-breite="weit"]')).toBe(896)
-	expect(await widthOf('> [data-slot="abbildung"]:not([data-breite])')).toBe(608)
+	expect(await widthOf('> [data-slot="abbildung"]:not([data-breite])')).toBe(760)
 
 	// A small picture keeps its size.
 	const small = text.getByRole('img', { name: 'Testbild des Stifts' })

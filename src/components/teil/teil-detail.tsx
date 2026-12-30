@@ -126,23 +126,26 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 							/>
 						</div>
 					}
-					className="p-0 *:data-[slot=inhaltsseite-content]:*:data-[slot=inhaltsseite-head]:max-w-152 *:data-[slot=inhaltsseite-content]:*:data-[slot=inhaltsseite-head]:gap-6 md:px-0 lg:p-0"
+					className="p-0 *:data-[slot=inhaltsseite-content]:*:data-[slot=inhaltsseite-head]:max-w-152 *:data-[slot=inhaltsseite-content]:*:data-[slot=inhaltsseite-head]:gap-6 md:px-0 lg:p-0 xl:*:data-[slot=inhaltsseite-content]:*:data-[slot=inhaltsseite-head]:max-w-190"
 				>
-					{/* Text is at most 608px wide (the Source Text Rule), a Matrix and a large
-					    picture 896px. A jump to a heading or a footnote stops 24px below the top edge, below
+					{/* Text is at most 608px wide, from `xl` 760px (the Source Text Rule), a Matrix and a large
+					    picture 896px. Below `xl` it stays at 608px, so that the text does not wrap anew
+					    and lose the reader's place when the column appears at `lg`. A jump to a heading or a footnote stops 24px below the top edge, below
 					    1024px 27px below the sticky bar. A heading that opens the text has no space
 					    of its own, so it stands 40px below the head; an H2 after an Übersicht
 					    stands 40px below it too. */}
-					<RichText className="gap-4 wrap-break-word *:max-w-152 *:first:mt-0 *:data-[breite=weit]:max-w-4xl [&_:is(h2,h3,sup)]:scroll-mt-24 lg:[&_:is(h2,h3,sup)]:scroll-mt-6 [&_h2]:mt-8 [&_h3]:mt-4 [&_h4]:mt-2 [&_h4]:font-sans [&_h4]:text-base [&_h4]:font-medium [&>[data-slot=uebersicht]+h2]:mt-6">
+					<RichText className="gap-4 wrap-break-word *:max-w-152 *:first:mt-0 *:data-[breite=weit]:max-w-4xl xl:*:max-w-190 [&_:is(h2,h3,sup)]:scroll-mt-24 lg:[&_:is(h2,h3,sup)]:scroll-mt-6 [&_h2]:mt-8 [&_h3]:mt-4 [&_h4]:mt-2 [&_h4]:font-sans [&_h4]:text-base [&_h4]:font-medium [&>[data-slot=uebersicht]+h2]:mt-6">
 						{body}
 					</RichText>
 					{fussnoten.length > 0 && (
 						<FussnotenListe
 							fussnoten={fussnoten}
-							className="max-w-152 [&_li]:scroll-mt-24 lg:[&_li]:scroll-mt-6"
+							className="max-w-152 xl:max-w-190 [&_li]:scroll-mt-24 lg:[&_li]:scroll-mt-6"
 						/>
 					)}
-					{neighbours.length > 0 && <Weiterlesen teile={neighbours} className="max-w-152" />}
+					{neighbours.length > 0 && (
+						<Weiterlesen teile={neighbours} className="max-w-152 xl:max-w-190" />
+					)}
 				</InhaltsseiteLayout>
 			</div>
 		</div>
