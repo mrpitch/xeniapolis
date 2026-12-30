@@ -69,6 +69,7 @@ import { resolvePersonen, validateZurPerson } from './person'
 import { shortTitleOrTitle } from './presentation'
 import { orderRundgaenge, summarizeRundgang } from './rundgang'
 import { resolveSchaubilder } from './schaubild'
+import { resolveSchaubildUebersichten } from './schaubild-uebersicht'
 import { stationOrderSchema, teilOrderSchema } from './schemas'
 import type { SitemapGroup } from './sitemap'
 import { groupByStrang, listSitemap, SITEMAP_SEITE_ID } from './sitemap'
@@ -101,6 +102,7 @@ import type {
 	ResolvedDocument,
 	Rundgang,
 	Schaubild,
+	SchaubildUebersicht,
 	Seite,
 	Site,
 	Station,
@@ -112,7 +114,7 @@ import type {
 	Werk,
 	Zentrum,
 } from './types'
-import { bibliothekUrl, pathUrl } from './urls'
+import { bibliothekUrl, pathUrl, schaubildUebersichtUrl } from './urls'
 import { orderViertel, resolveHinweise, resolveZentrum } from './viertel'
 import { listViertelVerweise, validateViertelVerweise } from './viertel-verweis'
 import { resolveWerke } from './werk'
@@ -398,10 +400,16 @@ export interface ContentGraph {
 	getTeileByWerk(werkId: string): readonly Teil[]
 	getTeil(id: string, locale?: string): Teil | undefined
 	// Every Schaubild (issue #359), Teil by Teil in the order of the text, one without an
-	// Abbildung after the one it lies in, and one Teil's own.
+	// Abbildung after the one it lies in, and one Teil's or one Werk's own.
 	readonly schaubilder: readonly Schaubild[]
 	getSchaubilderByTeil(teilId: string): readonly Schaubild[]
+	getSchaubilderByWerk(werkId: string): readonly Schaubild[]
 	getSchaubild(id: string, locale?: string): Schaubild | undefined
+	// The page that lists a Werk's Schaubilder (issue #373), one per Werk that has any:
+	// derived from them, never written as a file.
+	readonly schaubildUebersichten: readonly SchaubildUebersicht[]
+	getSchaubildUebersicht(id: string, locale?: string): SchaubildUebersicht | undefined
+	getSchaubildUebersichtByWerk(werkId: string, locale?: string): SchaubildUebersicht | undefined
 	// The districts in the text of the Teile that link to a Viertel (issue #323),
 	// in the order of `teile` — derived from each `<ViertelVerweis id>` in their
 	// bodies, never listed by hand on the Viertel. Of the German text only.
@@ -553,6 +561,7 @@ export function buildContentGraph(
 		teile,
 		isVisible,
 	)
+	const schaubildUebersichten = resolveSchaubildUebersichten(werke, schaubilder)
 	const fassungen = resolveFassungen(loaded.seite, loaded.werk, werke, isVisible)
 
 	// Dossier and Dossier-Eintrag (issue #230): the same two-step split
@@ -707,6 +716,7 @@ export function buildContentGraph(
 		werk: werke,
 		teil: teile,
 		schaubild: schaubilder,
+		schaubildUebersicht: schaubildUebersichten,
 	}
 	const everyLoaded = listLoaded(loaded)
 	const kindById = new Map<string, MdxKind>(
@@ -790,9 +800,21 @@ export function buildContentGraph(
 			.filter(({ id }) => strangOfId(id) === ATELIER_ID)
 			.map(({ id, file, body, draft }) => [id, { id, draft, anchors: anchorsOf(id, file, body) }]),
 	)
-	// The one type of the Atelier whose address isn't its folder path.
+	// The types of the Atelier without an MDX file: a Schaubild, whose address isn't its
+	// folder path, and the overview of a Werk's Schaubilder.
 	for (const { id, file, draft, url } of schaubildAddresses) {
 		atelierLinkTargets.set(url.slice(1), { id, file, draft, anchors: [] })
+	}
+	for (const { id } of loaded.werk) {
+		const ofWerk = schaubildAddresses.filter(({ werkId }) => werkId === id)
+		if (ofWerk.length === 0) continue
+		const address = schaubildUebersichtUrl(pathUrl(id)).slice(1)
+		atelierLinkTargets.set(address, {
+			id: address,
+			file: ofWerk[0].file,
+			draft: ofWerk.every(({ draft }) => draft),
+			anchors: [],
+		})
 	}
 	// A text about a Werk is read like one of its own (issue #339).
 	const werkTextIds = new Set(loaded.aufsatz.filter(({ werkId }) => werkId).map(({ id }) => id))
@@ -896,6 +918,7 @@ export function buildContentGraph(
 		werke: published(werke),
 		teile: published(teile),
 		schaubilder: published(schaubilder),
+		schaubildUebersichten: published(schaubildUebersichten),
 	})
 	function getMenu(name: MenuName) {
 		return menus.get(name) ?? []
@@ -1011,7 +1034,14 @@ export function buildContentGraph(
 		getTeil: (id, locale) => find('teil', id, locale),
 		schaubilder,
 		getSchaubilderByTeil: (teilId) => schaubilder.filter((item) => item.teilId === teilId),
+		getSchaubilderByWerk: (werkId) => schaubilder.filter((item) => item.werkId === werkId),
 		getSchaubild: (id, locale) => find('schaubild', id, locale),
+		schaubildUebersichten,
+		getSchaubildUebersicht: (id, locale) => find('schaubildUebersicht', id, locale),
+		getSchaubildUebersichtByWerk: (werkId, locale) => {
+			const uebersicht = schaubildUebersichten.find((item) => item.werkId === werkId)
+			return uebersicht && find('schaubildUebersicht', uebersicht.id, locale)
+		},
 		getVerweiseByViertel: (viertelId) =>
 			viertelVerweise.filter((verweis) => verweis.viertelId === viertelId),
 		fassungen,

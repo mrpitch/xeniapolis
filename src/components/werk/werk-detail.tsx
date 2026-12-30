@@ -9,6 +9,7 @@ import { MonoLabel } from '@/components/ui/mono-label'
 import { RichText } from '@/components/ui/rich-text'
 import { Begleittexte } from '@/components/werk/begleittexte'
 import { Gliederung } from '@/components/werk/gliederung'
+import { SchaubilderHinweis } from '@/components/werk/schaubilder-hinweis'
 import { TeilVermerke } from '@/components/werk/teil-vermerke'
 import { TeilZeile } from '@/components/werk/teil-zeile'
 import { formatEyebrow, formatStand } from '@/components/werk/umfang'
@@ -146,7 +147,8 @@ function WerkgeschichteHinweis({ url, jahre }: { url: string; jahre: readonly nu
 // the head with the button that starts reading, and the table of contents over
 // all its Teile. The search leaves the table out, because it repeats titles and
 // headings the Teile are found by. The Werk's own body, if it has one, stands
-// between the two. The related Aufsätze follow the table. A Werk the Werkgeschichte names links to its place there, at
+// between the two. With a Schaubild, the way to their overview stands above the table, from
+// xl on in the margin beside it (issue #373). The related Aufsätze follow the table. A Werk the Werkgeschichte names links to its place there, at
 // the end and, with more than one Fassung, in the head too, as Figma draws it.
 async function WerkDetail({ werk, locale, ...props }: WerkDetailProps) {
 	const graph = contentGraph()
@@ -156,6 +158,7 @@ async function WerkDetail({ werk, locale, ...props }: WerkDetailProps) {
 		.getAufsaetzeByWerk(werk.id)
 		.map((aufsatz) => graph.getAufsatz(aufsatz.id, locale) ?? aufsatz)
 	const fassungen = graph.getFassungenByWerk(werk.id)
+	const uebersicht = graph.getSchaubildUebersichtByWerk(werk.id, locale)
 	const werkgeschichteUrl = graph.getWerkgeschichteUrl(werk.id, locale)
 
 	return (
@@ -172,7 +175,14 @@ async function WerkDetail({ werk, locale, ...props }: WerkDetailProps) {
 						<Body components={bodyImageComponents(werk.id)} />
 					</RichText>
 				)}
-				<div data-pagefind-ignore="" className="flex flex-col gap-14">
+				<div data-pagefind-ignore="" className="flex flex-col gap-14 xl:relative">
+					{uebersicht && (
+						<SchaubilderHinweis
+							url={uebersicht.url}
+							count={graph.getSchaubilderByWerk(werk.id).length}
+							className="xl:absolute xl:top-0 xl:left-full xl:ml-14 xl:w-64"
+						/>
+					)}
 					<Inhaltsverzeichnis teile={teile} />
 				</div>
 				<Begleittexte aufsaetze={begleittexte} />

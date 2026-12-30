@@ -14,7 +14,7 @@ interface PagefindOrigin {
 
 type OriginGraph = Pick<
 	ContentGraph,
-	'getHeader' | 'getSchaubild' | 'getTeil' | 'getTeileByWerk' | 'getWerk'
+	'getHeader' | 'getSchaubild' | 'getSchaubildUebersicht' | 'getTeil' | 'getTeileByWerk' | 'getWerk'
 >
 
 // Empty for a page outside the Stränge. The titles are always the German ones, so a
@@ -25,7 +25,8 @@ function pagefindOrigin(graph: OriginGraph, documentId: string | undefined): Pag
 
 	// A Schaubild belongs to the Teil it stands in (issue #359).
 	const teil = graph.getTeil(graph.getSchaubild(documentId)?.teilId ?? documentId)
-	const werk = graph.getWerk(teil?.werkId ?? documentId)
+	const uebersicht = graph.getSchaubildUebersicht(documentId)
+	const werk = graph.getWerk((teil ?? uebersicht)?.werkId ?? documentId)
 	if (!werk) {
 		return { 'data-pagefind-filter': 'strang[data-search-strang]', 'data-search-strang': strang }
 	}

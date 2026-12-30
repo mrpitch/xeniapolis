@@ -282,6 +282,14 @@ Not drawn in Figma (issues #359 and #360, `src/components/schaubild/`). An Abbil
 - In a window too low for a stage of 192px the page scrolls.
 - It shows the author's colours and typefaces in the light and the dark Darstellung alike.
 
+### Overview of the Schaubilder of a Werk
+
+Not drawn in Figma (issue #373, `src/components/schaubild/schaubild-uebersicht-detail.tsx`).
+
+- The Ortsleiste, a head in a 608px column with the title of the Werk as its eyebrow, then one card per Schaubild: a still picture above the title. One in a row, two from `sm`, three from `lg`.
+- The still picture is drawn by the same module as the page of the Schaubild, in a 16:9 box. It leaves out what would be smaller than 2px and words under 5px (`still-scene.ts`).
+- The page of the Werk leads there with "Alle N Schaubilder ansehen". The entry stands above the table of contents, and from `xl` in the margin beside it, so that the table keeps its 896px.
+
 ### Footnotes of a Teil and of an Aufsatz
 
 Figma `37121:10533` (number), `37121:10534` (popover) and `37121:10692` (list entry); the open popover on a page is `37145:29438` (issue #316, `fussnote-ziffer.tsx` and `fussnoten-liste.tsx` in `src/components/teil/`).

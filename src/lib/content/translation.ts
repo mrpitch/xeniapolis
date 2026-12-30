@@ -1,5 +1,6 @@
 import type { Translation } from './loader'
 import { stelleOf } from './schaubild'
+import { resolveSchaubildUebersichten } from './schaubild-uebersicht'
 import { measureTeilText } from './teil-text'
 import type {
 	Abschnitt,
@@ -318,5 +319,6 @@ export function localizeSet(
 		werk,
 		teil,
 		schaubild,
+		schaubildUebersicht: resolveSchaubildUebersichten(werk, set.schaubild),
 	}
 }

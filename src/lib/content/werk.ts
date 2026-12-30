@@ -1,13 +1,19 @@
-import { ContentValidationError, PARENT_FIELD, TEIL_ORDER_FIELD, WERK_SLUG_FIELD } from './errors'
+import {
+	ContentValidationError,
+	PARENT_FIELD,
+	TEIL_ORDER_FIELD,
+	TEIL_SLUG_FIELD,
+	WERK_SLUG_FIELD,
+} from './errors'
 import type { Loaded } from './loader'
-import { documentFile, parentId, WERKGESCHICHTE_ID } from './locations'
+import { documentFile, parentId, SCHAUBILDER_FOLDER, WERKGESCHICHTE_ID } from './locations'
 import type { Meta } from './order'
 import { reconcileOrder } from './order'
 import { assertNotDraft } from './references'
 import type { TeilRolle, WerkZaehlung } from './schemas'
 import { measureTeilText } from './teil-text'
 import type { Teil, Visibility, Werk } from './types'
-import { pathUrl, teilUrl } from './urls'
+import { ownSlug, pathUrl, teilUrl } from './urls'
 
 const ROLLEN_ORDER: readonly TeilRolle[] = ['prolog', 'teil', 'anhang']
 
@@ -66,6 +72,17 @@ function assertEveryTeilHasWerk(
 			`belongs to no Werk: expected ${documentFile(werkId)}`,
 		)
 	}
+}
+
+// The overview of a Werk's Schaubilder has this address, whether the Werk has one or not.
+function assertNoTeilIsUebersicht(teile: readonly Loaded<'teil'>[]): void {
+	const teil = teile.find(({ id }) => ownSlug(id) === SCHAUBILDER_FOLDER)
+	if (!teil) return
+	throw new ContentValidationError(
+		teil.file,
+		TEIL_SLUG_FIELD,
+		'this address belongs to the overview of the Schaubilder: a Teil needs another slug',
+	)
 }
 
 // The order file has to agree with the roles: a Prolog before every Teil in the
@@ -135,6 +152,7 @@ export function resolveWerke(
 	isVisible: Visibility,
 ): ResolvedWerke {
 	assertEveryTeilHasWerk(werke, teile)
+	assertNoTeilIsUebersicht(teile)
 	const ordered = werkOrder ? reconcileOrder(werkOrder, werke, 'Werk') : werke
 
 	const teileByWerk = new Map(

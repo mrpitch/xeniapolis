@@ -1,5 +1,7 @@
 import type { SceneNode } from '@/lib/content'
 
+import { toPixels } from './to-pixels'
+
 // How large the type of a label must be on the screen to be drawn, in pixels. Smaller, it is
 // a grey smear that hides the structure of the sheet.
 const MIN_LABEL_SIZE = 6.5
@@ -9,10 +11,6 @@ const COMFORTABLE_LABEL_SIZE = 12
 
 // The least a sheet can be enlarged, however large its labels are.
 const MIN_LARGEST_SCALE = 4
-
-function toPixels(points: number): number {
-	return (points * 96) / 72
-}
 
 // The size of the largest words of a label, in pixels of the sheet; undefined without any.
 // The largest decide, so that a heading never disappears with the small print below it.
@@ -38,4 +36,4 @@ function largestScale(nodes: readonly SceneNode[]): number {
 	return Math.max(MIN_LARGEST_SCALE, COMFORTABLE_LABEL_SIZE / Math.min(...sizes))
 }
 
-export { isLabelReadable, largestScale, toPixels }
+export { isLabelReadable, largestScale }

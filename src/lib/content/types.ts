@@ -43,21 +43,27 @@ export type ContentKind =
 	| 'werk'
 	| 'teil'
 	| 'schaubild'
+	| 'schaubildUebersicht'
 
-// The types whose documents are MDX files. A Schaubild is a scene (scene.ts).
-export type MdxKind = Exclude<ContentKind, 'schaubild'>
+// The types whose documents are MDX files. A Schaubild is a scene (scene.ts), and the
+// overview of a Werk's Schaubilder has no file (schaubild-uebersicht.ts).
+export type MdxKind = Exclude<ContentKind, 'schaubild' | 'schaubildUebersicht'>
 
 // What every resolved document carries, whatever its type. `url` follows the
 // type's URL rule (ADR-0003); `draft` is only ever true in a development
 // graph, since a production graph exposes no Draft.
-export interface BaseDocument {
+export interface PageDocument {
 	readonly id: string
 	readonly url: string
 	readonly title: string
 	readonly description: string
 	readonly shortTitle?: string
-	readonly body: string
 	readonly draft: boolean
+}
+
+// A document with a text of its own, from its MDX file.
+export interface BaseDocument extends PageDocument {
+	readonly body: string
 }
 
 // `tagline`, `heading`, `intro` and `zitat` (issue #129, epic #128) are the
@@ -437,15 +443,19 @@ export interface SchaubildStelle {
 // A diagram of a Werk on a page of its own (issue #359, schaubild.ts). `title` and
 // `description` are the caption of its Abbildung and what its picture shows; a
 // Schaubild without an Abbildung has them from the group of the one it lies in,
-// `gruppeId`. `abbildung.position` counts every `<Abbildung>` of the Teil from 0. Its
-// `body` is always empty: it has a `scene` instead.
-export interface Schaubild extends BaseDocument {
+// `gruppeId`. `abbildung.position` counts every `<Abbildung>` of the Teil from 0.
+export interface Schaubild extends PageDocument {
 	readonly werkId: string
 	readonly teilId: string
 	readonly abbildung?: { readonly anchor: string; readonly position: number }
 	readonly gruppeId?: string
 	readonly stelle: SchaubildStelle
 	readonly scene: Scene
+}
+
+// The page that lists the Schaubilder of a Werk (issue #373, schaubild-uebersicht.ts).
+export interface SchaubildUebersicht extends PageDocument {
+	readonly werkId: string
 }
 
 // One resolved document type per kind.
@@ -467,6 +477,7 @@ export interface KindMap {
 	readonly werk: Werk
 	readonly teil: Teil
 	readonly schaubild: Schaubild
+	readonly schaubildUebersicht: SchaubildUebersicht
 }
 
 // A set of resolved documents, one list per kind. The German graph, each

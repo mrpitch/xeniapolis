@@ -2,7 +2,7 @@ import type * as React from 'react'
 
 import type { SceneText as SceneTextData } from '@/lib/content'
 
-import { toPixels } from './type-size'
+import { toPixels } from './to-pixels'
 
 interface SceneTextProps {
 	text: SceneTextData

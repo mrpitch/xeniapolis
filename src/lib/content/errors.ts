@@ -104,6 +104,10 @@ export const TEIL_ORDER_FIELD = '(teil-order)'
 // (ADR-0008).
 export const WERK_SLUG_FIELD = '(werk-slug)'
 
+// The field name when a Teil has the slug reserved for the overview of the Schaubilder
+// of its Werk (issue #373).
+export const TEIL_SLUG_FIELD = '(teil-slug)'
+
 // The field name when a Schaubild's scene.json or group.json isn't tied to one of its
 // keys (issue #359): invalid JSON, or a schema issue with no path of its own.
 export const SCENE_FIELD = '(scene)'

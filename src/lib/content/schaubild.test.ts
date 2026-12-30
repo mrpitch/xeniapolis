@@ -107,6 +107,93 @@ describe('Schaubild (issue #359)', () => {
 		expect(flattenNavigation(development.sitemap).map((link) => link.url)).not.toContain(url)
 	})
 
+	it('has an overview per Werk, once in the Sitemap', () => {
+		const url = `/${WERK}/schaubilder`
+
+		expect(graph.getSchaubildUebersichtByWerk(WERK)).toMatchObject({
+			url,
+			title: 'Schaubilder zu „Ein Werk“',
+			shortTitle: 'Schaubilder',
+			draft: false,
+		})
+		expect(graph.resolveUrl(url)).toMatchObject({
+			kind: 'schaubildUebersicht',
+			document: { werkId: WERK },
+		})
+		expect(graph.getBreadcrumbs(`${WERK}/schaubilder`).map(({ title }) => title)).toEqual([
+			'Atelier',
+			'Ein Werk',
+			'Schaubilder',
+		])
+		expect(flattenNavigation(graph.sitemap).filter((link) => link.url === url)).toHaveLength(1)
+	})
+
+	it('lists the Schaubilder of a Werk in the order of its text, without its Drafts', () => {
+		const development = buildContentGraph(VALID, { development: true })
+
+		expect(graph.getSchaubilderByWerk(WERK).map(({ title }) => title)).toEqual([
+			'Abbildung 1 Vor dem Anfang',
+			'Der Plan',
+			'Das innere Schaubild',
+		])
+		expect(development.getSchaubilderByWerk(WERK)).toHaveLength(4)
+	})
+
+	it('follows the order of the Teile, not of their folders', () => {
+		const second = `${WERK}/zweiter-teil`
+		const directory = changed({
+			[`${WERK}/meta.json`]: JSON.stringify([second, TEIL]),
+			[`${second}/index.mdx`]:
+				'---\ntitle: Z\ndescription: D\nrolle: teil\nzustand: vollstaendig\n---\n\n<Abbildung unterschrift="Zuerst">\n![Ein Plan](./bild.svg)\n</Abbildung>\n',
+			[`${second}/bild.svg`]: '<svg />',
+			[`${second}/schaubilder/zuerst/scene.json`]: scene(),
+		})
+
+		const [first] = buildContentGraph(directory).getSchaubilderByWerk(WERK)
+		expect(first.title).toBe('Zuerst')
+	})
+
+	it('lists those that lie in another one in the order of its group', () => {
+		const entries = ['zuerst', 'innen'].map((slug) => ({ slug, title: slug, description: 'D' }))
+		const directory = changed({
+			[`${PLAN}/group.json`]: JSON.stringify(entries),
+			[`${TEIL}/schaubilder/zuerst/scene.json`]: scene(),
+		})
+
+		const titles = buildContentGraph(directory)
+			.getSchaubilderByWerk(WERK)
+			.map(({ title }) => title)
+		expect(titles).toEqual(['Abbildung 1 Vor dem Anfang', 'Der Plan', 'zuerst', 'innen'])
+	})
+
+	it('has no overview in a release graph while every Schaubild is a Draft', () => {
+		const url = `/${WERK}/schaubilder`
+		const drafts = Object.fromEntries(
+			['abbildung-1-vor-dem-anfang', 'der-plan-2', 'innen'].map((slug) => [
+				`${TEIL}/schaubilder/${slug}/scene.json`,
+				scene([], { draft: true }),
+			]),
+		)
+		const directory = changed(drafts)
+		const release = buildContentGraph(directory)
+		const development = buildContentGraph(directory, { development: true })
+
+		expect(release.getSchaubildUebersichtByWerk(WERK)).toBeUndefined()
+		expect(release.getSchaubilderByWerk(WERK)).toEqual([])
+		expect(release.resolveUrl(url)).toBeUndefined()
+		expect(flattenNavigation(release.sitemap).map((link) => link.url)).not.toContain(url)
+		expect(development.getSchaubildUebersichtByWerk(WERK)?.draft).toBe(true)
+		expect(flattenNavigation(development.sitemap).map((link) => link.url)).not.toContain(url)
+
+		const einstieg = {
+			'atelier-fuer-innovationen/index.mdx': `---\ntitle: A\ndescription: D\n---\n\n[Alle](${url})\n`,
+		}
+		expect(() => buildContentGraph(changed(einstieg))).not.toThrow()
+		expect(() => buildContentGraph(changed({ ...drafts, ...einstieg }))).toThrow(
+			/references a Draft/,
+		)
+	})
+
 	it("continues the Werk's translated address", () => {
 		const directory = changed({ [`${WERK}/index.xx.mdx`]: '---\nslug: a-work\n---\n\nText.\n' })
 		const translated = buildContentGraph(directory, { locales: ['xx'] })
@@ -115,6 +202,9 @@ describe('Schaubild (issue #359)', () => {
 			url: '/xx/atelier-fuer-innovationen/a-work/schaubilder/der-plan-2',
 			stelle: { url: '/xx/atelier-fuer-innovationen/a-work/ein-teil#der-plan' },
 		})
+		expect(translated.getSchaubildUebersichtByWerk(WERK, 'xx')?.url).toBe(
+			'/xx/atelier-fuer-innovationen/a-work/schaubilder',
+		)
 	})
 
 	it('leads to the translated section of a translated Teil', () => {
@@ -255,6 +345,17 @@ describe('Schaubild (issue #359)', () => {
 			`${TEIL}/schaubilder/innen/scene.json`,
 			'(parent)',
 			/Draft/,
+		],
+		[
+			'a Teil at the address of the overview',
+			{
+				[`${WERK}/schaubilder/index.mdx`]:
+					'---\ntitle: Z\ndescription: D\nrolle: teil\nzustand: vollstaendig\n---\n\nText.\n',
+				[`${WERK}/meta.json`]: JSON.stringify([TEIL, `${WERK}/schaubilder`]),
+			},
+			`${WERK}/schaubilder/index.mdx`,
+			'(teil-slug)',
+			/another slug/,
 		],
 		[
 			'an address used twice in a Werk',

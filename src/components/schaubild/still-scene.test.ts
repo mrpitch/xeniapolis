@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest'
+
+import { sceneSchema } from '@/lib/content'
+
+import { stillScene } from './still-scene'
+
+const BOX = { kind: 'shape', shape: 'rect', x: 0, y: 0, width: 200, height: 100, fill: '#ffffff' }
+
+function words(size: number) {
+	return { anchor: 'top', paragraphs: [{ align: 'left', runs: [{ text: 'Wort', size }] }] }
+}
+
+// A sheet of 1600px, so four of its pixels are one of the still picture.
+function still(nodes: object[]) {
+	const scene = sceneSchema.parse({ width: 1600, height: 900, background: '#ffffff', nodes })
+	return stillScene(scene).nodes
+}
+
+describe('stillScene', () => {
+	it('leaves out what is too small to see, but keeps a long thin line', () => {
+		const line = { kind: 'connector', x: 0, y: 0, width: 400, height: 0, line: '#000000' }
+		const nodes = still([
+			{ ...BOX, id: 'dot', width: 4, height: 4 },
+			{ ...line, id: 'line' },
+		])
+
+		expect(nodes.map(({ id }) => id)).toEqual(['line'])
+	})
+
+	it('leaves out words too small to read and keeps their form', () => {
+		const nodes = still([
+			{ ...BOX, id: 'large', text: words(18) },
+			{ ...BOX, id: 'small', text: words(12) },
+			{ ...BOX, id: 'embedded', scale: 0.5, text: words(18) },
+			{ ...BOX, id: 'label', fill: undefined, text: words(12) },
+		])
+
+		expect(nodes.map((node) => [node.id, node.kind === 'shape' && !!node.text])).toEqual([
+			['large', true],
+			['small', false],
+			['embedded', false],
+		])
+	})
+})

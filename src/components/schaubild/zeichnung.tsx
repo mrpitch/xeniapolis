@@ -15,8 +15,9 @@ interface BlattProps {
 }
 
 interface ZeichnungProps extends Omit<React.ComponentProps<'svg'>, 'scale'>, BlattProps {
-	// What the drawing shows, for a reader who can't see it.
-	label: string
+	// What the drawing shows, for a reader who can't see it. Without one the drawing is
+	// decoration: its title stands beside it.
+	label?: string
 }
 
 // The sheet with everything on it. Moving it changes nothing in here.
@@ -46,8 +47,7 @@ function Zeichnung({ scene, imageBase, label, scale, className, ...props }: Zeic
 	return (
 		<svg
 			data-slot="zeichnung"
-			role="img"
-			aria-label={label}
+			{...(label === undefined ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label })}
 			viewBox={`0 0 ${scene.width} ${scene.height}`}
 			className={cn('size-full', className)}
 			{...props}
