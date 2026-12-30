@@ -59,8 +59,13 @@ test('the entry stands beside the table of contents from 1280px, above it below'
 		{ width: 1440, isBeside: true },
 	]) {
 		await page.setViewportSize({ width, height: 900 })
-		const entry = await page.locator('[data-slot="schaubilder-hinweis"]').boundingBox()
-		const inhalt = await page.locator('[data-slot="werk-inhalt"]').first().boundingBox()
+		// Both boxes in one step: after a change of width the page still moves for a moment, and
+		// two reads one after the other can fall on either side of that.
+		const [entry, inhalt] = await page.evaluate(() =>
+			['schaubilder-hinweis', 'werk-inhalt'].map((slot) =>
+				document.querySelector(`[data-slot="${slot}"]`)?.getBoundingClientRect().toJSON(),
+			),
+		)
 		if (!entry || !inhalt) throw new Error('the entry or the table of contents has no box')
 		if (isBeside) {
 			expect(entry.x).toBeGreaterThan(inhalt.x + inhalt.width)
