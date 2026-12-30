@@ -50,6 +50,9 @@ sandbox:
   # dynamic routes without generateStaticParams), so the sandbox builds too. links:check
   # is CI's link check; the sandbox image installs lychee for it.
   checkCommand: pnpm check && pnpm build && pnpm links:check
+  # One run at a time: two runs' test suites and builds overload the Docker VM, and checks
+  # then outlast the runner's idle timeout.
+  concurrency: 1
 
 docs:
   layout: diataxis
