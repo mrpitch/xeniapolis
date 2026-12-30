@@ -3,11 +3,12 @@ import { describe, expect, it } from 'vitest'
 
 import { sceneSchema } from '@/lib/content'
 
+import type { Look } from './kartei-look'
 import { SceneNode } from './scene-node'
 
 const BOX = { id: 'form', x: 10, y: 20, width: 100, height: 50 }
 
-function draw(fields: Record<string, unknown>, hasLabel?: boolean) {
+function draw(fields: Record<string, unknown>, hasLabel?: boolean, look: Look = 'original') {
 	const { nodes } = sceneSchema.parse({
 		width: 1280,
 		height: 720,
@@ -17,6 +18,7 @@ function draw(fields: Record<string, unknown>, hasLabel?: boolean) {
 	return renderToStaticMarkup(
 		<svg>
 			<SceneNode
+				look={look}
 				node={nodes[0]}
 				imageBase="/content/ein-teil/schaubilder/plan"
 				hasLabel={hasLabel}
@@ -101,5 +103,72 @@ describe('SceneNode', () => {
 		expect(draw({ kind: 'image', src: 'netz.webp' })).toContain(
 			'href="/content/ein-teil/schaubilder/plan/netz.webp"',
 		)
+	})
+
+	it('gives a form the look of its kind in the Kartei drawing', () => {
+		const html = draw(
+			{
+				kind: 'shape',
+				shape: 'roundRect',
+				fill: '#92d050',
+				text: {
+					anchor: 'middle',
+					paragraphs: [{ align: 'center', runs: [{ text: 'Ro', size: 12, color: '#ff0000' }] }],
+				},
+			},
+			true,
+			'kartei',
+		)
+
+		expect(html).toContain('class="fill-foreground"')
+		expect(html).toContain('text-background')
+		expect(html).toContain('class="font-mono font-normal"')
+		// 12pt are 16px, and DM Mono is set at 0.8 of that.
+		expect(html).toContain('font-size:calc(12.8px * var(--fit, 1))')
+		expect(html).not.toContain('#92d050')
+		expect(html).not.toContain('#ff0000')
+	})
+
+	it('keeps the words of a flipped arrow off its tip, which is on the left', () => {
+		const text = { anchor: 'middle', insets: [0, 0, 0, 0] }
+		const paragraphs = [{ align: 'left', runs: [{ text: 'Zurück' }] }]
+		const arrow = { kind: 'shape', shape: 'rightArrow', text: { ...text, paragraphs } }
+
+		// The insets of the arrow, and 2 % of each side: top, right, bottom, left.
+		expect(draw(arrow, true, 'kartei')).toContain('padding:13.5px 14.5px 13.5px 2px')
+		expect(draw({ ...arrow, flipH: true }, true, 'kartei')).toContain(
+			'padding:13.5px 2px 13.5px 14.5px',
+		)
+		expect(draw(arrow, true, 'kartei')).toContain('data-fit="outline"')
+	})
+
+	it('draws connectors and pictures in the colours of the Kartei', () => {
+		const connector = { kind: 'connector', line: '#112233', arrowEnd: true }
+
+		expect(draw(connector, true, 'kartei')).toMatch(
+			/class="stroke-foreground".*class="fill-foreground"/,
+		)
+		expect(draw(connector, true, 'kartei')).not.toContain('#112233')
+		expect(draw({ kind: 'image', src: 'netz.webp' }, true, 'kartei')).toContain('grayscale')
+	})
+
+	it('shows a form without an outline as a dashed box in the Kartei drawing too', () => {
+		expect(draw({ kind: 'shape', shape: 'heart', fill: '#ffcc00' }, true, 'kartei')).toContain(
+			'stroke-dasharray',
+		)
+	})
+
+	it('keeps the outline of a blue form, which would be gone on a blue ground', () => {
+		const chevron = { kind: 'shape', shape: 'chevron', fill: '#5b9bd5' }
+
+		expect(draw({ ...chevron, line: '#000000' }, true, 'kartei')).toContain('stroke-card')
+		expect(draw(chevron, true, 'kartei')).not.toContain('stroke-')
+	})
+
+	it('lets what lies under a form without words shine through', () => {
+		const text = { anchor: 'top', paragraphs: [{ align: 'left', runs: [{ text: ' ' }] }] }
+		const form = { kind: 'shape', shape: 'rect', fill: '#dddddd', fillOpacity: 0.4, text }
+
+		expect(draw(form, true, 'kartei')).toContain('fill-opacity="0.4"')
 	})
 })

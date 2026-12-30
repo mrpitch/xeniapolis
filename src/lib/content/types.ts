@@ -443,11 +443,16 @@ export interface SchaubildStelle {
 // A diagram of a Werk on a page of its own (issue #359, schaubild.ts). `title` and
 // `description` are the caption of its Abbildung and what its picture shows; a
 // Schaubild without an Abbildung has them from the group of the one it lies in,
-// `gruppeId`. `abbildung.position` counts every `<Abbildung>` of the Teil from 0.
+// `gruppeId`. `abbildung.position` counts every `<Abbildung>` of the Teil from 0, and
+// `abbildung.bildUrl` is the address of its picture.
 export interface Schaubild extends PageDocument {
 	readonly werkId: string
 	readonly teilId: string
-	readonly abbildung?: { readonly anchor: string; readonly position: number }
+	readonly abbildung?: {
+		readonly anchor: string
+		readonly position: number
+		readonly bildUrl: string
+	}
 	readonly gruppeId?: string
 	readonly stelle: SchaubildStelle
 	readonly scene: Scene

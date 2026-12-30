@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { buildContentGraph, REAL_CONTENT_DIR } from '@/lib/content'
 
-import { shapeDetail, shapePath } from './shape-path'
+import { isBoundByOutline, shapeDetail, shapePath, wordInsets } from './shape-path'
 
 // Drafts too: whoever checks one against the original has to see all of its forms.
 const { schaubilder } = buildContentGraph(REAL_CONTENT_DIR, { development: true })
@@ -47,6 +47,23 @@ describe('shapePath', () => {
 
 		expect(schaubilder).not.toEqual([])
 		expect(missing.map(({ id }) => id)).toEqual([])
+	})
+
+	it('keeps the words off the curls of a scroll, but not off the edges of a rectangle', () => {
+		expect(wordInsets('verticalScroll', 40, 16)).toEqual([2, 2, 2, 0])
+		expect(wordInsets('rect', 40, 16)).toEqual([0, 0, 0, 0])
+	})
+
+	it('keeps the words of an arrow on its shaft and off its tip', () => {
+		expect(wordInsets('rightArrow', 40, 16)).toEqual([0, 4, 4, 4])
+		expect(wordInsets('leftArrow', 40, 16)).toEqual([4, 4, 0, 4])
+		expect(wordInsets('upArrow', 16, 40)).toEqual([4, 4, 4, 0])
+		expect(wordInsets('downArrow', 16, 40)).toEqual([4, 0, 4, 4])
+	})
+
+	it('checks words against the outline, but not in a rectangle or a hollow frame', () => {
+		expect(['rightArrow', 'ellipse', 'custom'].filter(isBoundByOutline)).toHaveLength(3)
+		expect(['rect', 'bevel', 'frame'].filter(isBoundByOutline)).toEqual([])
 	})
 
 	it('has none for a form it does not know', () => {

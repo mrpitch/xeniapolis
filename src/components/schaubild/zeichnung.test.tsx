@@ -1,6 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
+import { buildContentGraph, REAL_CONTENT_DIR, type Schaubild } from '@/lib/content'
+
+import type { Look } from './kartei-look'
 import { Zeichnung } from './zeichnung'
 
 describe('Zeichnung', () => {
@@ -10,12 +13,24 @@ describe('Zeichnung', () => {
 				scene={{ width: 1280, height: 720, background: '#000000', nodes: [] }}
 				imageBase="/content/plan"
 				label="Ein Plan"
+				look="original"
 			/>,
 		)
 
 		expect(html).toContain('viewBox="0 0 1280 720"')
 		expect(html).toContain('role="img" aria-label="Ein Plan"')
 		expect(html).toContain('<rect width="1280" height="720" fill="#000000">')
+	})
+
+	it('has the Kartei look without another one (ADR-0009)', () => {
+		const html = renderToStaticMarkup(
+			<Zeichnung
+				scene={{ width: 1280, height: 720, background: '#000000', nodes: [] }}
+				imageBase="/content/plan"
+			/>,
+		)
+
+		expect(html).toContain('<rect width="1280" height="720" class="fill-background">')
 	})
 
 	it('is hidden from a screen reader without a description', () => {
@@ -29,4 +44,29 @@ describe('Zeichnung', () => {
 		expect(html).toMatch(/^<svg data-slot="zeichnung" aria-hidden="true"/)
 		expect(html).not.toContain('role=')
 	})
+})
+
+const { schaubilder } = buildContentGraph(REAL_CONTENT_DIR, { development: true })
+
+function draw({ scene }: Schaubild, look: Look): string {
+	return renderToStaticMarkup(<Zeichnung scene={scene} imageBase="" look={look} />)
+}
+
+// The ID, place and size of every node, every outline, picture and word, in the order drawn.
+function contentsOf(html: string): string[] {
+	const attributes = / (?:data-node|transform|d|x2|y2|width|height|href)="[^"]*"/g
+	return html.match(new RegExp(`${attributes.source}|(?<=>)[^<]+`, 'g')) ?? []
+}
+
+describe('the Kartei drawing', () => {
+	it.each(schaubilder.map((schaubild) => [schaubild.title, schaubild] as const))(
+		'has every shape, text and position of the original: %s',
+		(_title, schaubild) => {
+			const original = contentsOf(draw(schaubild, 'original'))
+			const { nodes } = schaubild.scene
+
+			expect(original.filter((part) => part.startsWith(' data-node'))).toHaveLength(nodes.length)
+			expect(contentsOf(draw(schaubild, 'kartei'))).toEqual(original)
+		},
+	)
 })

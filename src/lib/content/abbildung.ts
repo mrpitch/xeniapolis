@@ -11,6 +11,8 @@ export interface Abbildung {
 	readonly unterschrift: string
 	// What the picture shows: its `alt`.
 	readonly beschreibung: string
+	// The path of the picture as the text has it, against the folder of its Teil.
+	readonly bild: string
 	// The nearest H2 or H3 above it.
 	readonly ueberschrift?: TocEintrag
 }
@@ -35,6 +37,7 @@ export function extractAbbildungen(file: string, body: string): Abbildung[] {
 			position,
 			unterschrift,
 			beschreibung: picture?.alt ?? '',
+			bild: picture?.url ?? '',
 			ueberschrift: outline[headingCount - 1],
 		})
 	}

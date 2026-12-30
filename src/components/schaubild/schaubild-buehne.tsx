@@ -3,6 +3,8 @@
 import { cn } from 'cn'
 import * as React from 'react'
 
+import type { Look } from '@/components/schaubild/kartei-look'
+import { LookSwitch } from '@/components/schaubild/look-switch'
 import { largestScale } from '@/components/schaubild/type-size'
 import { Zeichnung } from '@/components/schaubild/zeichnung'
 import { ZoomLeiste } from '@/components/ui/zoom-leiste'
@@ -18,12 +20,17 @@ interface SchaubildBuehneProps {
 	// The head of the page, which shares its row with the zoom buttons: laid over the stage,
 	// they would hide a corner of the sheet for good.
 	children: React.ReactNode
+	// What stands next to the stage.
+	beside?: React.ReactNode
 }
 
 // The stage of a Schaubild (issue #360): the reader zooms with the wheel, a pinch, the buttons
 // or `+` and `-`, and moves the sheet by dragging or with the arrow keys. Until the script
 // has measured the stage, and without JavaScript, the whole sheet stands there with every label.
-function SchaubildBuehne({ scene, imageBase, label, children }: SchaubildBuehneProps) {
+// A switch changes between the Kartei drawing and the original one (issue #361).
+function SchaubildBuehne({ scene, imageBase, label, children, beside }: SchaubildBuehneProps) {
+	// The Kartei drawing first (ADR-0009).
+	const [look, handleLookChange] = React.useState<Look>('kartei')
 	const pictureZoom = usePictureZoom({
 		drawing: { width: scene.width, height: scene.height, largest: largestScale(scene.nodes) },
 	})
@@ -36,40 +43,44 @@ function SchaubildBuehne({ scene, imageBase, label, children }: SchaubildBuehneP
 		<>
 			<div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-5 py-3 md:px-6">
 				{children}
-				<ZoomLeiste
-					pictureZoom={pictureZoom}
-					hasFit
+				<div
 					data-pagefind-ignore=""
-					onKeyDown={handleKeyDown}
-					className="text-sm noscript:hidden"
-				/>
+					className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm noscript:hidden"
+				>
+					<LookSwitch look={look} onLookChange={handleLookChange} />
+					<ZoomLeiste pictureZoom={pictureZoom} hasFit onKeyDown={handleKeyDown} />
+				</div>
 			</div>
-			<div
-				ref={areaRef}
-				data-slot="buehne"
-				role="group"
-				aria-label={t('schaubild.buehne')}
-				className={cn(
-					'relative min-h-48 flex-1 touch-none overflow-hidden outline-none select-none',
-					// The focus ring lies over the sheet, which would cover one of the stage itself.
-					'after:pointer-events-none after:absolute after:inset-0 after:ring-ring after:ring-inset focus-visible:after:ring-3',
-					!isFitted && 'cursor-grab active:cursor-grabbing',
-				)}
-				{...areaProps}
-				// Before the stage is measured, the keys would do nothing.
-				{...(scale !== undefined && { tabIndex: 0, onKeyDown: handleKeyDown })}
-			>
-				<Zeichnung
-					scene={scene}
-					imageBase={imageBase}
-					label={label}
-					scale={labelScale}
-					{...(visible && {
-						viewBox: `${visible.x} ${visible.y} ${visible.width} ${visible.height}`,
-					})}
-					data-pagefind-ignore=""
-					className="absolute inset-0"
-				/>
+			<div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+				<div
+					ref={areaRef}
+					data-slot="buehne"
+					role="group"
+					aria-label={t('schaubild.buehne')}
+					className={cn(
+						'relative min-h-48 flex-1 touch-none overflow-hidden outline-none select-none',
+						// The focus ring lies over the sheet, which would cover one of the stage itself.
+						'after:pointer-events-none after:absolute after:inset-0 after:ring-ring after:ring-inset focus-visible:after:ring-3',
+						!isFitted && 'cursor-grab active:cursor-grabbing',
+					)}
+					{...areaProps}
+					// Before the stage is measured, the keys would do nothing.
+					{...(scale !== undefined && { tabIndex: 0, onKeyDown: handleKeyDown })}
+				>
+					<Zeichnung
+						scene={scene}
+						imageBase={imageBase}
+						label={label}
+						look={look}
+						scale={labelScale}
+						{...(visible && {
+							viewBox: `${visible.x} ${visible.y} ${visible.width} ${visible.height}`,
+						})}
+						data-pagefind-ignore=""
+						className="absolute inset-0"
+					/>
+				</div>
+				{beside}
 			</div>
 		</>
 	)

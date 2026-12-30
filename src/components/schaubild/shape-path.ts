@@ -54,6 +54,11 @@ function scrollCurl({ m, adjust = 0.125 }: Box): number {
 	return (m * Math.min(adjust, 0.25)) / 2
 }
 
+// How long the head of an arrow is.
+function arrowHead(length: number, breadth: number): number {
+	return Math.min(length, breadth / 2)
+}
+
 function round(value: number): number {
 	return Math.round(value * 1000) / 1000
 }
@@ -83,19 +88,19 @@ const OUTLINES: Record<string, (box: Box) => string> = {
 		return `M0,${ry}A${rx},${ry} 0 1 0 ${w},${ry}A${rx},${ry} 0 1 0 0,${ry}Z`
 	},
 	rightArrow({ w, h }) {
-		const a = Math.min(w, h / 2)
+		const a = arrowHead(w, h)
 		return `M0,${h * 0.25}H${w - a}V0L${w},${h / 2}L${w - a},${h}V${h * 0.75}H0Z`
 	},
 	leftArrow({ w, h }) {
-		const a = Math.min(w, h / 2)
+		const a = arrowHead(w, h)
 		return `M${w},${h * 0.25}H${a}V0L0,${h / 2}L${a},${h}V${h * 0.75}H${w}Z`
 	},
 	upArrow({ w, h }) {
-		const a = Math.min(h, w / 2)
+		const a = arrowHead(h, w)
 		return `M${w * 0.25},${h}V${a}H0L${w / 2},0L${w},${a}H${w * 0.75}V${h}Z`
 	},
 	downArrow({ w, h }) {
-		const a = Math.min(h, w / 2)
+		const a = arrowHead(h, w)
 		return `M${w * 0.25},0V${h - a}H0L${w / 2},${h}L${w},${h - a}H${w * 0.75}V0Z`
 	},
 	// Comes up from the bottom left, turns right and ends in an arrow head.
@@ -189,6 +194,47 @@ const SHADES: Record<string, (box: Box) => string> = {
 	},
 }
 
+// How far the words keep from the edges of a form that doesn't fill its box: left, top, right,
+// bottom. PowerPoint's own values, but half of them for an ellipse, whose short labels need
+// the room.
+type Insets = readonly [number, number, number, number]
+const WORD_INSETS: Record<string, (box: Box) => Insets> = {
+	ellipse: ({ w, h }) => [w * 0.073, h * 0.073, w * 0.073, h * 0.073],
+	cloud: ({ w, h }) => [w * 0.138, h * 0.151, w * 0.209, h * 0.197],
+	verticalScroll(box) {
+		const curl = 2 * scrollCurl(box)
+		return [curl, curl, curl, 0]
+	},
+	// The shaft, and the head as far as it is as wide as the shaft.
+	rightArrow: ({ w, h }) => [0, h * 0.25, arrowHead(w, h) / 2, h * 0.25],
+	leftArrow: ({ w, h }) => [arrowHead(w, h) / 2, h * 0.25, 0, h * 0.25],
+	upArrow: ({ w, h }) => [w * 0.25, arrowHead(h, w) / 2, w * 0.25, 0],
+	downArrow: ({ w, h }) => [w * 0.25, 0, w * 0.25, arrowHead(h, w) / 2],
+}
+
+// The forms whose words need no more than their box: it is their outline, or the outline is a
+// band around the words.
+const BOX_FORMS = new Set(['rect', 'bevel', 'frame', 'blockArc'])
+
+// Whether the words of a form have to be checked against its outline, not only its box.
+function isBoundByOutline(shape: string): boolean {
+	return !BOX_FORMS.has(shape)
+}
+
+function boxOf(width: number, height: number, adjusts: readonly number[]): Box {
+	return { w: width, h: height, m: Math.min(width, height), adjust: adjusts[0], adjusts }
+}
+
+function wordInsets(
+	shape: string,
+	width: number,
+	height: number,
+	adjusts: readonly number[] = [],
+): Insets {
+	const insets = Object.hasOwn(WORD_INSETS, shape) ? WORD_INSETS[shape] : undefined
+	return insets?.(boxOf(width, height, adjusts)) ?? [0, 0, 0, 0]
+}
+
 function pathFrom(
 	paths: Record<string, (box: Box) => string>,
 	shape: string,
@@ -197,7 +243,7 @@ function pathFrom(
 	adjusts: readonly number[],
 ): string | undefined {
 	const path = Object.hasOwn(paths, shape) ? paths[shape] : undefined
-	return path?.({ w: width, h: height, m: Math.min(width, height), adjust: adjusts[0], adjusts })
+	return path?.(boxOf(width, height, adjusts))
 }
 
 function shapePath(
@@ -227,4 +273,4 @@ function shapeShade(
 	return pathFrom(SHADES, shape, width, height, adjusts)
 }
 
-export { shapeDetail, shapePath, shapeShade }
+export { isBoundByOutline, shapeDetail, shapePath, shapeShade, wordInsets }

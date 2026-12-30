@@ -42,13 +42,20 @@ describe('isLabelReadable', () => {
 		{ name: 'small words beside large ones', node: label([3, 18]), zoom: 1, expected: true },
 		{ name: 'a label of spaces', node: label([18], 1, '  '), zoom: 1, expected: false },
 	])('$name: $expected', ({ node, zoom, expected }) => {
-		expect(isLabelReadable(node, zoom)).toBe(expected)
+		expect(isLabelReadable(node, zoom, 'original')).toBe(expected)
+	})
+
+	it('counts the smaller type of the Kartei drawing', () => {
+		expect(isLabelReadable(label([5]), 1, 'original')).toBe(true)
+		expect(isLabelReadable(label([5]), 1, 'kartei')).toBe(false)
 	})
 })
 
 describe('largestScale', () => {
-	it('goes on until the smallest label is 12px large', () => {
-		expect(largestScale([label([18]), label([9], 0.01), label([18], 0.001, ' ')])).toBeCloseTo(100)
+	it('goes on until the smallest label is 12px large in the Kartei drawing', () => {
+		expect(largestScale([label([18]), label([9], 0.01), label([18], 0.001, ' ')])).toBeCloseTo(
+			100 / 0.86,
+		)
 	})
 
 	it('allows four times the size of a sheet with large labels or none', () => {

@@ -48,7 +48,7 @@ The Kartei names are the vocabulary of the rules below. Each names one token; it
 | Karteikarte    | `card`, `popover`      | cards and raised surfaces, a half-step lighter than the page                                                                                           |
 | Graphit        | `foreground`           | headings, body text, the wordmark, illustration line art                                                                                               |
 | Bleigrau       | `muted-foreground`     | secondary text, captions, meta lines, the wordmark subtitle                                                                                            |
-| Pappe          | `muted`                | the active nav item, the Rundgang illustration stage, the Weg-Leiste, open progress segments, disabled fills                                           |
+| Pappe          | `muted`                | the active nav item, the Rundgang illustration stage, the Weg-Leiste, open progress segments, the chosen drawing of a Schaubild, disabled fills        |
 | Haarlinie      | `border`               | every border, divider and grid line                                                                                                                    |
 | Feldlinie      | `input`                | input borders                                                                                                                                          |
 | Petrol         | `primary`, `ring`      | primary buttons, the Zentrum tile, completed progress, links, focus rings                                                                              |
@@ -58,7 +58,7 @@ The Kartei names are the vocabulary of the rules below. Each names one token; it
 | Korallenhauch  | `accent`               | menu and list highlights                                                                                                                               |
 | Koralle dunkel | `accent-foreground`    | text on Korallenhauch                                                                                                                                  |
 | Siegellack     | `destructive`          | errors and destructive actions only                                                                                                                    |
-| Schieferblau   | `chart-4`              | illustrations only, never UI                                                                                                                           |
+| Schieferblau   | `chart-4`              | illustrations and the Kartei drawing of a Schaubild, never UI                                                                                          |
 | Viertel-Reiter | `viertel-<slug>`       | one index-tab tint per Viertel. Reserved: no screen uses them yet                                                                                      |
 
 The eight `viertel-*` slugs: `annaeherung`, `maerkte`, `kontexte`, `inszenierung`, `zukunft`, `wertschoepfung`, `potenziale`, `fuehrung`.
@@ -200,7 +200,7 @@ The Landingpage (issue #297, variant "Panorama") stands the Stadtplatz and the f
 
 **The One Line Rule.** Contours are one weight of Graphit, 2px with round caps and joins (3–4px only for load-bearing parts). No gradients, no cast shadows, no hatching. A drawing that no longer reads as a silhouette at 64px has too much detail.
 
-**The Key Part Rule.** Surfaces are mostly Karteikarte. Petrol paints the one part that carries the statement (the signpost arrow, the globe, the tree trunk). Schieferblau is the second accent and exists only here. Koralle never appears in an illustration.
+**The Key Part Rule.** Surfaces are mostly Karteikarte. Petrol paints the one part that carries the statement (the signpost arrow, the globe, the tree trunk). Schieferblau is the second accent; outside the illustrations only the Kartei drawing of a Schaubild has it. Koralle never appears in an illustration.
 
 **The Dashed Way Rule.** Movement is a dashed line (4px dash, 6px gap): a path, a flight line, an orbit, a Rundgang route. A filled dot marks a start or a position.
 
@@ -280,14 +280,41 @@ Not drawn in Figma (issues #359 and #360, `src/components/schaubild/`). An Abbil
 - The percentages are of the slide's own size. The range ends where the smallest label is 12px large, at 400 % or more.
 - A label whose largest words would be under 6.5px on the screen is left out until the reader zooms in; its shape stays (`src/components/schaubild/type-size.ts`). Without JavaScript every label is drawn and there are no buttons.
 - In a window too low for a stage of 192px the page scrolls.
-- It shows the author's colours and typefaces in the light and the dark Darstellung alike.
+- A switch beside the zoom buttons, "Kartei" and "Original", changes between the two drawings of [ADR-0009](../../adr/adr-0009-schaubild-redrawn-in-kartei-look.md) (issue #361). Kartei comes first. Without JavaScript it is the only one.
+- The original shows the author's colours and typefaces in the light and the dark Darstellung alike. The Kartei drawing follows the Darstellung.
+
+The Kartei drawing is a picture, not interface, so the Petrol Rule, the Mist Rule and the Source Text Rule don't bind it: its colours tell the author's kinds of shapes apart, and its lettering keeps to the forms. Each node has a kind, taken from its own form, colour, size and words (`kartei-kind.ts`), and each kind has a look (`kartei-look.ts`):
+
+| Kind      | In the original                           | Look                                                     |
+| --------- | ----------------------------------------- | -------------------------------------------------------- |
+| `bahn`    | a yellow road along the grid              | Petrolschleier                                           |
+| `querung` | a yellow road slanted across the grid     | Petrol                                                   |
+| `halt`    | a stop on the way, by its name            | Karteikarte with a Graphit line, Instrument Serif        |
+| `feld`    | a large pale area                         | Karteikarte with a Haarlinie                             |
+| `etikett` | a small pale label                        | Karteikarte with a Bleigrau line                         |
+| `marke`   | a circle with a number or a letter        | Karteikarte with a Graphit line, DM Mono                 |
+| `akzent`  | a blue form                               | Schieferblau; white words, near-black in Dark            |
+| `kuerzel` | a green tag with a code of two characters | Graphit with light words, DM Mono                        |
+| `zaehler` | a white counter                           | Karteikarte with a thin Graphit line, DM Mono            |
+| `pfeil`   | an arrow without words                    | Bleigrau                                                 |
+| `begriff` | a box in a loud colour with a term        | Karteikarte with a strong Graphit line                   |
+| `rahmen`  | a hollow frame                            | Haarlinie                                                |
+| `linie`   | a connector, or words without a ground    | a Graphit line; the words have a halo of the page colour |
+| `dunkel`  | a black form                              | Graphit with light words                                 |
+| `form`    | any other form                            | Pappe with a Bleigrau line                               |
+| `folie`   | an embedded slide with a background       | Karteikarte with a Haarlinie                             |
+| `bild`    | a picture                                 | grey                                                     |
+
+- A kind without a line of its own gets a thin Karteikarte line where the original has one, or a blue form on a blue ground would be gone.
+- Schibsted Grotesk and DM Mono run wider than Calibri, so they are set smaller than the author's type (`kartei-look.ts`). The words of an arrow keep to its shaft (`shape-path.ts`). Words that still don't fit the outline of their form get smaller in steps, and blank lines the author typed go before the words get much smaller (`fit-words.ts`). This needs JavaScript.
+- In the dev build a Draft has "Abbildung daneben zeigen": the image of its Abbildung beside the stage, with zoom buttons of its own, for the check before the release. A Schaubild without an Abbildung has no such view.
 
 ### Overview of the Schaubilder of a Werk
 
 Not drawn in Figma (issue #373, `src/components/schaubild/schaubild-uebersicht-detail.tsx`).
 
 - The Ortsleiste, a head in a 608px column with the title of the Werk as its eyebrow, then one card per Schaubild: a still picture above the title. One in a row, two from `sm`, three from `lg`.
-- The still picture is drawn by the same module as the page of the Schaubild, in a 16:9 box. It leaves out what would be smaller than 2px and words under 5px (`still-scene.ts`).
+- The still picture is drawn by the same module as the page of the Schaubild, in a 16:9 box. It leaves out what would be smaller than 2px and words whose type would be under 5px in the Kartei faces, before they are fitted to their form (`still-scene.ts`).
 - The page of the Werk leads there with "Alle N Schaubilder ansehen". The entry stands above the table of contents, and from `xl` in the margin beside it, so that the table keeps its 896px.
 
 ### Footnotes of a Teil and of an Aufsatz
@@ -329,7 +356,7 @@ Text, table of contents, footnotes and pictures work without a script (issue #32
 - **Don't** use DM Mono for prose or button labels.
 - **Don't** add shadows to cards, tiles or anything that sits on the page.
 - **Don't** use Koralle for text, fills or buttons, or more than once per view.
-- **Don't** use Schieferblau outside the illustrations.
+- **Don't** use Schieferblau outside the illustrations and the Kartei drawing of a Schaubild.
 - **Don't** use a one-sided bar or border to highlight a quote or note. Use italics, a tint or a full border.
 - **Don't** number things that aren't a sequence, such as nav items.
 
