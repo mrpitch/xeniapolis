@@ -3,7 +3,9 @@
 import { cn } from 'cn'
 import * as React from 'react'
 
+import type { KarteiKind } from '@/components/schaubild/kartei-kind'
 import type { Look } from '@/components/schaubild/kartei-look'
+import { Legende } from '@/components/schaubild/legende'
 import { LookSwitch } from '@/components/schaubild/look-switch'
 import type { Miniatur } from '@/components/schaubild/miniatur-marken'
 import { MiniaturMarken } from '@/components/schaubild/miniatur-marken'
@@ -22,6 +24,9 @@ interface SchaubildBuehneProps {
 	// The head of the page, which shares its row with the zoom buttons: laid over the stage,
 	// they would hide a corner of the sheet for good.
 	children: React.ReactNode
+	// The kinds of nodes in the scene, for the legend. Found once by the page, not on every step
+	// of a drag.
+	kinds: readonly KarteiKind[]
 	// The embedded slides on the sheet that are Schaubilder of their own.
 	miniaturen?: readonly Miniatur[]
 	// What stands next to the stage.
@@ -32,17 +37,22 @@ interface SchaubildBuehneProps {
 // or `+` and `-`, and moves the sheet by dragging or with the arrow keys. Until the script
 // has measured the stage, and without JavaScript, the whole sheet stands there with every label.
 // A switch changes between the Kartei drawing and the original one (issue #361). A tag on each
-// miniature leads to its own page (issue #366).
+// miniature leads to its own page (issue #366). The legend brings one kind of shape forward
+// (issue #362).
 function SchaubildBuehne({
 	scene,
 	imageBase,
 	label,
 	children,
+	kinds,
 	miniaturen = [],
 	beside,
 }: SchaubildBuehneProps) {
 	// The Kartei drawing first (ADR-0009).
 	const [look, handleLookChange] = React.useState<Look>('kartei')
+	const [kind, handleKindChange] = React.useState<KarteiKind>()
+	// The signs are those of the Kartei drawing, so the original has no legend and shows all.
+	const hasLegende = look === 'kartei'
 	const pictureZoom = usePictureZoom({
 		drawing: { width: scene.width, height: scene.height, largest: largestScale(scene.nodes) },
 	})
@@ -64,36 +74,47 @@ function SchaubildBuehne({
 				</div>
 			</div>
 			<div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-				<div
-					ref={areaRef}
-					data-slot="buehne"
-					role="group"
-					aria-label={t('schaubild.buehne')}
-					className={cn(
-						'relative min-h-48 flex-1 touch-none overflow-hidden outline-none select-none',
-						// The focus ring lies over the sheet, which would cover one of the stage itself.
-						'after:pointer-events-none after:absolute after:inset-0 after:ring-ring after:ring-inset focus-visible:after:ring-3',
-						!isFitted && 'cursor-grab active:cursor-grabbing',
-					)}
-					{...areaProps}
-					// Before the stage is measured, the keys would do nothing.
-					{...(scale !== undefined && { tabIndex: 0, onKeyDown: handleKeyDown })}
-				>
-					<Zeichnung
-						scene={scene}
-						imageBase={imageBase}
-						label={label}
-						look={look}
-						scale={labelScale}
-						{...(visible && {
-							viewBox: `${visible.x} ${visible.y} ${visible.width} ${visible.height}`,
-						})}
-						data-pagefind-ignore=""
-						className="absolute inset-0"
+				<div className="relative isolate flex min-h-48 min-w-0 flex-1">
+					<div
+						ref={areaRef}
+						data-slot="buehne"
+						role="group"
+						aria-label={t('schaubild.buehne')}
+						className={cn(
+							'relative min-w-0 flex-1 touch-none overflow-hidden outline-none select-none',
+							// The focus ring lies over the sheet, which would cover one of the stage itself.
+							'after:pointer-events-none after:absolute after:inset-0 after:ring-ring after:ring-inset focus-visible:after:ring-3',
+							!isFitted && 'cursor-grab active:cursor-grabbing',
+						)}
+						{...areaProps}
+						// Before the stage is measured, the keys would do nothing.
+						{...(scale !== undefined && { tabIndex: 0, onKeyDown: handleKeyDown })}
+					>
+						<Zeichnung
+							scene={scene}
+							imageBase={imageBase}
+							label={label}
+							look={look}
+							scale={labelScale}
+							emphasis={hasLegende ? kind : undefined}
+							{...(visible && {
+								viewBox: `${visible.x} ${visible.y} ${visible.width} ${visible.height}`,
+							})}
+							data-pagefind-ignore=""
+							className="absolute inset-0"
+						/>
+						{visible && scale !== undefined && (
+							<MiniaturMarken miniaturen={miniaturen} visible={visible} scale={scale} />
+						)}
+					</div>
+					{/* Beside the zoom area, not in it: there the wheel, a drag and the arrow keys move the sheet. */}
+					<Legende
+						kinds={kinds}
+						kind={kind}
+						onKindChange={handleKindChange}
+						// Still mounted, so that it is as open as before when the Kartei drawing is back.
+						className={cn(!hasLegende && 'hidden')}
 					/>
-					{visible && scale !== undefined && (
-						<MiniaturMarken miniaturen={miniaturen} visible={visible} scale={scale} />
-					)}
 				</div>
 				{beside}
 			</div>

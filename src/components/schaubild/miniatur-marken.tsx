@@ -57,7 +57,12 @@ function MiniaturMarken({ miniaturen, visible, scale, className, ...props }: Min
 				const place = places[index]
 				if (!place) return null
 				return (
-					<li key={id} className="absolute" style={{ left: place.x, top: place.y }}>
+					<li
+						key={id}
+						// With the focus, a tag stands above the legend.
+						className="absolute has-focus-visible:z-10"
+						style={{ left: place.x, top: place.y }}
+					>
 						<Link
 							href={url}
 							draggable={false}

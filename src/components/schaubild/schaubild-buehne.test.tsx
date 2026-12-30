@@ -29,7 +29,7 @@ const scene = sceneSchema.parse({
 describe('SchaubildBuehne', () => {
 	it('shows the whole sheet with every label until the script has measured it', () => {
 		const html = renderToStaticMarkup(
-			<SchaubildBuehne scene={scene} imageBase="/content/plan" label="Ein Plan">
+			<SchaubildBuehne scene={scene} imageBase="/content/plan" label="Ein Plan" kinds={['linie']}>
 				<h1>Der Plan</h1>
 			</SchaubildBuehne>,
 		)

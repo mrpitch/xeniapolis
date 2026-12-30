@@ -309,6 +309,14 @@ The Kartei drawing is a picture, not interface, so the Petrol Rule, the Mist Rul
 - Schibsted Grotesk and DM Mono run wider than Calibri, so they are set smaller than the author's type (`kartei-look.ts`). The words of an arrow keep to its shaft (`shape-path.ts`). Words that still don't fit the outline of their form get smaller in steps, and blank lines the author typed go before the words get much smaller (`fit-words.ts`). This needs JavaScript.
 - In the dev build a Draft has "Abbildung daneben zeigen": the image of its Abbildung beside the stage, with zoom buttons of its own, for the check before the release. A Schaubild without an Abbildung has no such view.
 
+A legend (issue #362, `legende.tsx`) lies over the top left corner of the stage and explains the signs of the Kartei drawing:
+
+- It lists the kinds that occur in the scene, each with its sign (`kartei-zeichen.tsx`, drawn with the look of the kind, so the exemptions of the drawing hold for the signs too) and its name (`schaubild.zeichen.*` in the dictionary). A new kind needs a sign, a name and a place in the order (`kartei-kind.ts`).
+- Picking a sign fades every node of another kind to 15 %. Picking it again releases it. A miniature comes forward with everything that lies on it. The tags of the miniatures never fade, and one with the keyboard focus stands above the legend.
+- It starts folded, because open it hides a part of the sheet. Folded, its button names the picked sign: "Legende: Halt". It ends 8px before the middle of the stage, so the middle of the fitted sheet stays free at every width; a list longer than the stage scrolls.
+- It stands beside the zoom area in the DOM, not in it: in the area, the wheel and the arrow keys would move the sheet.
+- The original drawing has no legend, because the signs show the colours of the Kartei. It shows every node at full strength, and the pick is back with the Kartei drawing. Without JavaScript there is no legend.
+
 The line of a group (issue #366, `gruppen-leiste.tsx`) stands above the way back, on a page whose Schaubild belongs to one:
 
 - One tab per Schaubild with its number, its title and how it relates to the one in view: "liegt in diesem Schaubild", "enthält dieses Schaubild", "liegt im selben Schaubild". The current one is filled with Petrol and says "Sie sind hier". A line too long for the window scrolls sideways and starts at the current tab.

@@ -16,6 +16,8 @@ interface SceneNodeProps {
 	imageBase: string
 	// Without it, a shape stands without its words.
 	hasLabel?: boolean
+	// It steps back behind the kind the reader picked in the legend.
+	isFaded?: boolean
 }
 
 type NodeOf<Kind extends SceneNodeData['kind']> = Extract<SceneNodeData, { kind: Kind }>
@@ -135,6 +137,7 @@ const SceneNode = React.memo(function SceneNode({
 	look,
 	imageBase,
 	hasLabel = true,
+	isFaded = false,
 }: SceneNodeProps) {
 	const { x, y, rotation, flipH, flipV, scale } = node
 	const width = node.width / scale
@@ -153,7 +156,12 @@ const SceneNode = React.memo(function SceneNode({
 	]
 
 	return (
-		<g data-slot="scene-node" data-node={node.id} transform={place.filter(Boolean).join(' ')}>
+		<g
+			data-slot="scene-node"
+			data-node={node.id}
+			transform={place.filter(Boolean).join(' ')}
+			className={isFaded ? 'opacity-15' : undefined}
+		>
 			<g transform={flipH || flipV ? flip.join(' ') : undefined}>
 				{node.kind === 'shape' && (
 					<Shape node={node} width={width} height={height} kartei={kartei} />
