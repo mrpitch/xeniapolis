@@ -7,7 +7,11 @@ register('./ts-extension-loader.mjs', import.meta.url)
 
 const scriptsDir = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(scriptsDir, '..')
-const publicDir = path.resolve(process.argv[3] ?? path.join(repoRoot, 'public'))
+// `next dev` shows Drafts, so `pnpm dev` copies their images too (`--drafts`).
+const args = process.argv.slice(2)
+const development = args.includes('--drafts')
+const [contentDirArg, publicDirArg] = args.filter((arg) => arg !== '--drafts')
+const publicDir = path.resolve(publicDirArg ?? path.join(repoRoot, 'public'))
 // Body images live under public/content/ so they can't collide with hand-authored static
 // assets in public/ (issue #35); the body image's src is /content/<path> to match.
 const imagesDir = path.join(publicDir, 'content')
@@ -16,10 +20,10 @@ const { buildContentGraph, ContentValidationError, rejectContentDirInEnvFile, re
 	await import('../src/lib/content/index')
 
 rejectContentDirInEnvFile(repoRoot)
-const contentDir = path.resolve(process.argv[2] ?? path.join(repoRoot, resolveContentDir(repoRoot)))
+const contentDir = path.resolve(contentDirArg ?? path.join(repoRoot, resolveContentDir(repoRoot)))
 
 try {
-	const graph = buildContentGraph(contentDir)
+	const graph = buildContentGraph(contentDir, { development })
 
 	// The folder may hold the images of a build from another content directory, and `next build`
 	// would publish them with this one.

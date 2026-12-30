@@ -16,7 +16,7 @@ export interface OutlineEintrag extends TocEintrag {
 // A slug good enough for an in-page `#fragment` jump link, not a URL
 // (ADR-0003 doesn't govern this): strips diacritics via NFKD rather than a
 // German ae/oe/ue transliteration table.
-function slugify(text: string): string {
+export function slugify(text: string): string {
 	const slug = text
 		.normalize('NFKD')
 		.replace(/[\u0300-\u036f]/g, '')
@@ -29,7 +29,7 @@ function slugify(text: string): string {
 // The first heading with a text keeps the plain slug, the next ones count up
 // ("-2", "-3", …). A counted slug can be another heading's own ("Teil" twice,
 // then "Teil 2"), so it counts on until the ID is free.
-function uniqueId(base: string, used: Set<string>): string {
+export function uniqueId(base: string, used: Set<string>): string {
 	let id = base
 	for (let count = 2; used.has(id); count += 1) id = `${base}-${count}`
 	used.add(id)

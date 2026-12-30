@@ -77,6 +77,16 @@ describe('SiteShell', () => {
 		},
 	)
 
+	it('wraps a stage page in a slot of its own', () => {
+		const html = renderToStaticMarkup(
+			<SiteShell documentId="impressum" layout="buehne">
+				<main>content</main>
+			</SiteShell>,
+		)
+
+		expect(html).toMatch(/^<div data-slot="site-shell"/)
+	})
+
 	it('offers "Ihre Wege" in the Wissensstadt only', () => {
 		function render(documentId: string | undefined) {
 			return renderToStaticMarkup(

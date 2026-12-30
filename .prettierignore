@@ -33,3 +33,6 @@ cdk/cdk.out
 # Prettier's MDX parser predates MDX 3 and mangles JSX and multi-line
 # comments; content is MDX (ADR-0002), so every .mdx file is exempt.
 *.mdx
+
+# Scenes of Schaubilder hold one node per line, so a diff shows the node that changed
+**/schaubilder/*/scene.json

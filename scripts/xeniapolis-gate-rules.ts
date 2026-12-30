@@ -3,7 +3,7 @@
 // placeholder findings come out. No file system access — xeniapolis-gate.mts
 // does the reading and writing.
 
-import type { BodyImage, ContentKind } from '../src/lib/content/index'
+import type { BodyImage, MdxKind } from '../src/lib/content/index'
 import { extractBodyImages, FRONTMATTER_SCHEMAS } from '../src/lib/content/index'
 import type { MappingTable, Row as MappingRow, Status } from './import-xeniapolis-mapping'
 
@@ -95,7 +95,7 @@ function isEmpty(value: unknown): boolean {
 // that the page leaves empty or absent, as a dotted path. A Platzhalter value
 // is not empty — placeholderFields reports that. Other schema violations
 // (wrong type, a failed reference) belong to content:check, not this gate.
-export function emptyRequiredFields(kind: ContentKind, frontmatter: unknown): readonly string[] {
+export function emptyRequiredFields(kind: MdxKind, frontmatter: unknown): readonly string[] {
 	const result = FRONTMATTER_SCHEMAS[kind].safeParse(frontmatter)
 	if (result.success) return []
 	const paths = result.error.issues
@@ -141,7 +141,7 @@ function proseWithoutAltText(body: string, images: readonly BodyImage[]): string
 
 export interface PageFindings {
 	readonly id: string
-	readonly kind: ContentKind
+	readonly kind: MdxKind
 	readonly draft: boolean
 	// Required fields the page leaves empty or absent.
 	readonly missingFields: readonly string[]
@@ -159,7 +159,7 @@ export interface PageFindings {
 // #179).
 export function findPageFindings(
 	id: string,
-	kind: ContentKind,
+	kind: MdxKind,
 	frontmatter: unknown,
 	body: string,
 ): PageFindings | undefined {

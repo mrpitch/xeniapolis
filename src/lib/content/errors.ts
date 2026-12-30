@@ -104,6 +104,18 @@ export const TEIL_ORDER_FIELD = '(teil-order)'
 // (ADR-0008).
 export const WERK_SLUG_FIELD = '(werk-slug)'
 
+// The field name when a Schaubild's scene.json or group.json isn't tied to one of its
+// keys (issue #359): invalid JSON, or a schema issue with no path of its own.
+export const SCENE_FIELD = '(scene)'
+export const GROUP_FIELD = '(group)'
+
+// The field name when a scene has neither an Abbildung in its Teil nor an entry in a
+// group, so nothing gives it a title or a place in the Werk.
+export const SCHAUBILD_ABBILDUNG_FIELD = '(abbildung)'
+
+// The field name when two Schaubilder of a Werk have the same address.
+export const SCHAUBILD_SLUG_FIELD = '(schaubild-slug)'
+
 // The field name when a link in a body leads to an address of the Atelier that
 // no document has, or to an anchor its page doesn't have (issue #312).
 export const BODY_LINK_FIELD = '(body-link)'

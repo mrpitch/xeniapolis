@@ -3,6 +3,7 @@
 import { cn } from 'cn'
 import * as React from 'react'
 
+import { ABBILDUNG_BUTTON_CLASS } from '@/components/teil/abbildung-button-class'
 import { Button } from '@/components/ui/button'
 import {
 	Dialog,
@@ -136,7 +137,7 @@ function Vollbild({ unterschrift, className, children, ...props }: VollbildProps
 					unterschrift ? t('teil.vollbild.abbildungVergroessern', { unterschrift }) : undefined
 				}
 				render={<Button variant="outline" size="sm" />}
-				className={cn('h-11 font-sans text-sm lg:h-7 noscript:hidden', className)}
+				className={cn(ABBILDUNG_BUTTON_CLASS, 'noscript:hidden', className)}
 				{...props}
 			>
 				<Icon iconName="arrowExpand" data-icon="inline-start" />

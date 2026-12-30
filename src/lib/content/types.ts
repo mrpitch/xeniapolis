@@ -1,4 +1,5 @@
 import type { Strang } from './locations'
+import type { Scene } from './scene'
 import type {
 	FassungFrontmatter,
 	TeilRolle,
@@ -10,6 +11,7 @@ import type {
 } from './schemas'
 import type { OutlineEintrag, TocEintrag } from './toc'
 
+export type { Scene, SceneNode, SceneText } from './scene'
 export type {
 	Site,
 	TeilRolle,
@@ -40,6 +42,10 @@ export type ContentKind =
 	| 'person'
 	| 'werk'
 	| 'teil'
+	| 'schaubild'
+
+// The types whose documents are MDX files. A Schaubild is a scene (scene.ts).
+export type MdxKind = Exclude<ContentKind, 'schaubild'>
 
 // What every resolved document carries, whatever its type. `url` follows the
 // type's URL rule (ADR-0003); `draft` is only ever true in a development
@@ -419,6 +425,29 @@ export interface ViertelVerweis {
 	readonly ueberschrift: TocEintrag
 }
 
+// The place in the Werk a Schaubild belongs to: the nearest H2 or H3 above its
+// Abbildung, or the Teil itself when there is none.
+export interface SchaubildStelle {
+	readonly title?: string
+	// The ID of that heading.
+	readonly anchor?: string
+	readonly url: string
+}
+
+// A diagram of a Werk on a page of its own (issue #359, schaubild.ts). `title` and
+// `description` are the caption of its Abbildung and what its picture shows; a
+// Schaubild without an Abbildung has them from the group of the one it lies in,
+// `gruppeId`. `abbildung.position` counts every `<Abbildung>` of the Teil from 0. Its
+// `body` is always empty: it has a `scene` instead.
+export interface Schaubild extends BaseDocument {
+	readonly werkId: string
+	readonly teilId: string
+	readonly abbildung?: { readonly anchor: string; readonly position: number }
+	readonly gruppeId?: string
+	readonly stelle: SchaubildStelle
+	readonly scene: Scene
+}
+
 // One resolved document type per kind.
 export interface KindMap {
 	readonly seite: Seite
@@ -437,6 +466,7 @@ export interface KindMap {
 	readonly person: Person
 	readonly werk: Werk
 	readonly teil: Teil
+	readonly schaubild: Schaubild
 }
 
 // A set of resolved documents, one list per kind. The German graph, each

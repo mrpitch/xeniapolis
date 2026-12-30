@@ -12,7 +12,10 @@ interface PagefindOrigin {
 	'data-search-teil'?: string
 }
 
-type OriginGraph = Pick<ContentGraph, 'getHeader' | 'getTeil' | 'getTeileByWerk' | 'getWerk'>
+type OriginGraph = Pick<
+	ContentGraph,
+	'getHeader' | 'getSchaubild' | 'getTeil' | 'getTeileByWerk' | 'getWerk'
+>
 
 // Empty for a page outside the Stränge. The titles are always the German ones, so a
 // Werk is one filter value in every locale.
@@ -20,7 +23,8 @@ function pagefindOrigin(graph: OriginGraph, documentId: string | undefined): Pag
 	const strang = graph.getHeader(documentId).tagline
 	if (documentId === undefined || strang === undefined) return {}
 
-	const teil = graph.getTeil(documentId)
+	// A Schaubild belongs to the Teil it stands in (issue #359).
+	const teil = graph.getTeil(graph.getSchaubild(documentId)?.teilId ?? documentId)
 	const werk = graph.getWerk(teil?.werkId ?? documentId)
 	if (!werk) {
 		return { 'data-pagefind-filter': 'strang[data-search-strang]', 'data-search-strang': strang }

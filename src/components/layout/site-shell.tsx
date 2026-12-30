@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import type * as React from 'react'
 
 import { Header } from '@/components/layout/header'
@@ -14,6 +15,9 @@ import { contentGraph } from '@/lib/content'
 interface SiteShellProps {
 	// The page's document, whose Strang decides the header; undefined for a page without one, the 404 (graph.getHeader).
 	documentId: string | undefined
+	// `buehne` is a page that is one stage (issue #359): exactly as high as the window, up to
+	// 1440px wide, and without the Footer.
+	layout?: 'seite' | 'buehne'
 	children: React.ReactNode
 }
 
@@ -23,8 +27,9 @@ interface SiteShellProps {
 // (issue #120): its own Rundgang-Leiste takes the Header's place (it renders
 // SiteFooter itself), so RootLayout stopped rendering them for every route
 // alike.
-function SiteShell({ documentId, children }: SiteShellProps) {
+function SiteShell({ documentId, layout = 'seite', children }: SiteShellProps) {
 	const graph = contentGraph()
+	const isBuehne = layout === 'buehne'
 	const strangHeader = graph.getHeader(documentId)
 
 	// For "Ihre Wege", which leads through the Wissensstadt and shows only there:
@@ -38,7 +43,7 @@ function SiteShell({ documentId, children }: SiteShellProps) {
 		leitthema: graph.leitthema,
 	}
 
-	return (
+	const shell = (
 		<>
 			<Header
 				siteName={graph.site.name}
@@ -51,12 +56,12 @@ function SiteShell({ documentId, children }: SiteShellProps) {
 			/>
 			<div
 				data-slot="site-content"
-				className="mx-auto w-full max-w-7xl"
+				className={cn('mx-auto w-full', isBuehne ? 'flex max-w-360 flex-1 flex-col' : 'max-w-7xl')}
 				{...pagefindOrigin(graph, documentId)}
 			>
 				{children}
 			</div>
-			<SiteFooter documentId={documentId} />
+			{!isBuehne && <SiteFooter documentId={documentId} />}
 			{/* One dialog for both Werkzeugleiste triggers (desktop and mobile
 			    Header): issue #281, Dialog.createHandle() connects them without a
 			    shared ancestor closer than this. The empty-state links need the
@@ -69,6 +74,14 @@ function SiteShell({ documentId, children }: SiteShellProps) {
 				}}
 			/>
 		</>
+	)
+	// Any other page keeps no wrapper: Next scrolls to a page's first element when it opens.
+	return isBuehne ? (
+		<div data-slot="site-shell" className="flex min-h-dvh flex-col">
+			{shell}
+		</div>
+	) : (
+		shell
 	)
 }
 

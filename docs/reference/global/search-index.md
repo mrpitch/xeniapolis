@@ -47,6 +47,7 @@ Pagefind is a pinned dev dependency (exact version in `package.json`). `search:i
 | The "Vergrößern" button of an Abbildung (`Vollbild`)                                                                      | `data-pagefind-ignore` on the button.                                                                                                |
 | The "Zurück zum Text" links of the footnotes (`FussnoteZurueck`)                                                          | `data-pagefind-ignore` on the link.                                                                                                  |
 | The number of a footnote in the text (`Fussnote`)                                                                         | `data-pagefind-ignore` on its `<sup>`, and CSS writes the digit (`FussnoteZiffer`): Pagefind would add it to the title of a heading. |
+| "Schaubild öffnen" on an Abbildung, and the way back and the drawing on the page of a Schaubild (`SchaubildDetail`)       | `data-pagefind-ignore` on each: the page is found by its title.                                                                      |
 | `404.html` and `_not-found.html`                                                                                          | `data-pagefind-ignore` on `<main>` in `src/app/not-found.tsx`. Pagefind then drops the page entirely.                                |
 | The Stand line of a Werk and a Teil (date and length), and the label of an author's overview                              | `data-pagefind-ignore`: an excerpt would start with them (issue #337).                                                               |
 | `/sitemap`                                                                                                                | `data-pagefind-ignore` on the root of `SitemapHub`.                                                                                  |
@@ -57,13 +58,13 @@ A new block that repeats links or titles from other pages (a related list, a nei
 
 ## What a result knows about its page
 
-| Key      | Kind     | Value                                                             | Set by                           |
-| -------- | -------- | ----------------------------------------------------------------- | -------------------------------- |
-| `strang` | filter   | the Strang's tagline; none on a shared page                       | `pagefindOrigin`                 |
-| `werk`   | filter   | the title of the Werk, on its own page and on its Teile           | `pagefindOrigin`                 |
-| `teil`   | metadata | "Teil II", "Prolog" or "Anhang"; none for the only Teil of a Werk | `pagefindOrigin`                 |
-| `type`   | metadata | the content type, shown as the Badge                              | `data-pagefind-meta` on `<main>` |
-| `place`  | metadata | the title of the Viertel                                          | `pagefindMeta` on `<main>`       |
+| Key      | Kind     | Value                                                                                      | Set by                           |
+| -------- | -------- | ------------------------------------------------------------------------------------------ | -------------------------------- |
+| `strang` | filter   | the Strang's tagline; none on a shared page                                                | `pagefindOrigin`                 |
+| `werk`   | filter   | the title of the Werk, on its own page, its Teile and its Schaubilder                      | `pagefindOrigin`                 |
+| `teil`   | metadata | "Teil II", "Prolog" or "Anhang"; also on its Schaubilder; none for the only Teil of a Werk | `pagefindOrigin`                 |
+| `type`   | metadata | the content type, shown as the Badge                                                       | `data-pagefind-meta` on `<main>` |
+| `place`  | metadata | the title of the Viertel                                                                   | `pagefindMeta` on `<main>`       |
 
 `pagefindOrigin` (`src/components/search/pagefind-origin.ts`) returns the attributes. `SiteShell` puts them around every page and `StationDetail` on its own root, because a Station page has no `SiteShell`. A new route needs nothing as long as it renders one of the two.
 

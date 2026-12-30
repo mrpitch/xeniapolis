@@ -1,22 +1,35 @@
 import { cn } from 'cn'
+import Link from 'next/link'
 import type * as React from 'react'
 
+import { ABBILDUNG_BUTTON_CLASS } from '@/components/teil/abbildung-button-class'
 import { Vermerk } from '@/components/teil/vermerk'
 import { Vollbild } from '@/components/teil/vollbild'
+import { buttonVariants } from '@/components/ui/button'
 import { t } from '@/lib/dictionary'
 
 interface AbbildungProps extends React.ComponentProps<'figure'> {
 	unterschrift?: string
 	// A picture with too much detail for the text column: up to 896px wide.
 	gross?: boolean
+	// The page of its Schaubild, never written in a body: the page of the Teil adds it.
+	schaubildUrl?: string
 }
 
 // Xenia / Werk / Abbildung (Figma 37122:11899): a picture of the manuscript, written
 // in it as `![alt](path)`. It is never drawn larger than it is. With nothing in
 // it, the picture is missing in the source. Its
 // caption keeps to the width of text, and the button next to it opens the picture at
-// full screen.
-function Abbildung({ unterschrift, gross, className, children, ...props }: AbbildungProps) {
+// full screen. With a Schaubild, a link beside it opens that page (issue #359).
+function Abbildung({
+	unterschrift,
+	gross,
+	schaubildUrl,
+	className,
+	children,
+	...props
+}: AbbildungProps) {
+	const vollbild = children && <Vollbild unterschrift={unterschrift}>{children}</Vollbild>
 	return (
 		<figure
 			data-slot="abbildung"
@@ -44,7 +57,24 @@ function Abbildung({ unterschrift, gross, className, children, ...props }: Abbil
 							{unterschrift}
 						</figcaption>
 					)}
-					{children && <Vollbild unterschrift={unterschrift}>{children}</Vollbild>}
+					{schaubildUrl === undefined && vollbild}
+					{children && schaubildUrl !== undefined && (
+						<div className="flex shrink-0 flex-wrap gap-2">
+							{vollbild}
+							<Link
+								href={schaubildUrl}
+								data-slot="schaubild-oeffnen"
+								data-pagefind-ignore=""
+								aria-label={unterschrift && t('teil.schaubild.abbildungOeffnen', { unterschrift })}
+								className={cn(
+									buttonVariants({ variant: 'outline', size: 'sm' }),
+									ABBILDUNG_BUTTON_CLASS,
+								)}
+							>
+								{t('teil.schaubild.oeffnen')}
+							</Link>
+						</div>
+					)}
 				</div>
 			)}
 		</figure>

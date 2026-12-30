@@ -458,6 +458,8 @@ export const de = {
 	'teil.fussnote.liste': 'Fußnoten',
 	'teil.fussnote.zurueck': 'Zurück zum Text',
 	'teil.fussnote.zurueckVon': 'Zurück zum Text, Fußnote {nummer}',
+	'teil.schaubild.oeffnen': 'Schaubild öffnen',
+	'teil.schaubild.abbildungOeffnen': 'Schaubild öffnen: {unterschrift}',
 	'teil.vollbild.vergroessern': 'Vergrößern',
 	'teil.vollbild.abbildungVergroessern': 'Vergrößern: {unterschrift}',
 	'teil.vollbild.ohneUnterschrift': 'Abbildung im Vollbild',
@@ -465,6 +467,8 @@ export const de = {
 	'teil.vollbild.eingepasst': 'Eingepasst',
 	'teil.vollbild.zoomstufe': '{prozent}\u00a0%',
 	'teil.vollbild.schliessen': 'Vollbild schließen',
+	'schaubild.zumAbschnitt': 'Zurück zum Abschnitt „{titel}“',
+	'schaubild.zumTeil': 'Zurück zum Teil',
 	'leseseite.werkWechseln': 'Werk wechseln',
 	'leseseite.suchen': 'Suchen',
 	'leseseite.imWerkSuchen': 'Suchen in „{werk}“',
@@ -526,6 +530,7 @@ export const de = {
 	'search.resultType.seite': 'Seite',
 	'search.resultType.werk': 'Werk',
 	'search.resultType.teil': 'Teil',
+	'search.resultType.schaubild': 'Schaubild',
 } as const
 
 export type DictionaryKey = keyof typeof de

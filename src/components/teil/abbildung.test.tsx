@@ -34,6 +34,12 @@ describe('Abbildung', () => {
 		expect(html).toMatch(/<button[^>]*data-pagefind-ignore/)
 	})
 
+	it('has no link without a Schaubild', () => {
+		expect(
+			renderBody('<Abbildung unterschrift="A">\n![Ein Netz](./netz.png)\n</Abbildung>\n'),
+		).not.toContain('<a ')
+	})
+
 	it('has nothing to open when the picture is missing', () => {
 		expect(renderBody('<Abbildung unterschrift="Abbildung 3-1" />\n')).not.toContain('<button')
 	})
