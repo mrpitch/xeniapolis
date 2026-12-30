@@ -171,6 +171,27 @@ describe('Schaubild (issue #359)', () => {
 			'nodes.0',
 			/glow/,
 		],
+		[
+			'a custom form without a path',
+			{ [planScene]: scene([{ ...BOX, shape: 'custom' }]) },
+			planScene,
+			'nodes.0.path',
+			/needs a path/,
+		],
+		[
+			'a path on another form',
+			{ [planScene]: scene([{ ...BOX, path: 'M0,0H10' }]) },
+			planScene,
+			'nodes.0.path',
+			/no other shape/,
+		],
+		[
+			'a path that is no SVG path',
+			{ [planScene]: scene([{ ...BOX, shape: 'custom', path: 'rund' }]) },
+			planScene,
+			'nodes.0.path',
+			/SVG path/,
+		],
 		['an ID used twice', { [planScene]: scene([BOX, BOX]) }, planScene, 'nodes.1.id', /twice/],
 		[
 			'a parent that is no frame before it',

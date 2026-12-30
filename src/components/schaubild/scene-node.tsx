@@ -1,7 +1,7 @@
 import type { SceneNode as SceneNodeData } from '@/lib/content'
 
 import { SceneText } from './scene-text'
-import { shapePath } from './shape-path'
+import { shapeDetail, shapePath, shapeShade } from './shape-path'
 
 interface SceneNodeProps {
 	node: SceneNodeData
@@ -20,6 +20,9 @@ interface FormProps<Kind extends SceneNodeData['kind']> {
 // A thinner line would vanish on an embedded slide.
 const MIN_LINE_WIDTH = 0.5
 
+// How much PowerPoint darkens the shaded part of a form.
+const SHADE_OPACITY = 0.2
+
 function lineWidthOf({ lineWidth, scale }: NodeOf<'shape' | 'connector'>): number {
 	return Math.max(lineWidth / scale, MIN_LINE_WIDTH)
 }
@@ -28,7 +31,7 @@ function lineWidthOf({ lineWidth, scale }: NodeOf<'shape' | 'connector'>): numbe
 // checks a Draft against the original sees that something is missing here (ADR-0009).
 function Shape({ node, width, height }: FormProps<'shape'>) {
 	const { shape, adjust, fill, fillOpacity, line } = node
-	const path = shapePath(shape, width, height, adjust)
+	const path = node.path ?? shapePath(shape, width, height, adjust)
 	if (path === undefined) {
 		return (
 			<path
@@ -40,15 +43,21 @@ function Shape({ node, width, height }: FormProps<'shape'>) {
 			/>
 		)
 	}
+	const stroke = { stroke: line, strokeWidth: line && lineWidthOf(node) }
+	const shade = fill && shapeShade(shape, width, height, adjust)
+	const detail = line && shapeDetail(shape, width, height, adjust)
 	return (
-		<path
-			d={path}
-			fill={fill ?? 'none'}
-			fillOpacity={fillOpacity}
-			fillRule="evenodd"
-			stroke={line}
-			strokeWidth={line && lineWidthOf(node)}
-		/>
+		<>
+			<path
+				d={path}
+				fill={fill ?? 'none'}
+				fillOpacity={fillOpacity}
+				fillRule="evenodd"
+				{...stroke}
+			/>
+			{shade && <path d={shade} fill="#000000" fillOpacity={SHADE_OPACITY * fillOpacity} />}
+			{detail && <path d={detail} fill="none" {...stroke} />}
+		</>
 	)
 }
 

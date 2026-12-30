@@ -38,7 +38,12 @@ function SceneText({ text, width, height }: SceneTextProps) {
 	}
 
 	return (
-		<foreignObject width={width} height={height} className="overflow-visible">
+		<foreignObject
+			data-slot="scene-text"
+			width={width}
+			height={height}
+			className="overflow-visible"
+		>
 			<div className="box-border flex flex-col leading-[1.2]" style={box}>
 				{paragraphs.map(({ align, runs }, index) => (
 					<div

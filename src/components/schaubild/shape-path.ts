@@ -6,7 +6,63 @@ interface Box {
 	h: number
 	// The shorter side, which PowerPoint measures corners and frames by.
 	m: number
+	// The first adjust value, which is the only one most forms have, and all of them.
 	adjust: number | undefined
+	adjusts: readonly number[]
+}
+
+// The cloud on PowerPoint's own grid of 43200 units: `[rx, ry, x, y]` of each arc, and where
+// the lines of its billows start.
+const CLOUD_GRID = 43200
+const CLOUD_START = [3900, 14370]
+const CLOUD_ARCS = [
+	[6753, 9190, 14005, 5202],
+	[5333, 7267, 22456, 3432],
+	[4365, 5945, 29833, 2481],
+	[4857, 6595, 38318, 5576],
+	[5333, 7273, 41818, 15460],
+	[6775, 9220, 37404, 30203],
+	[5785, 7867, 28556, 36813],
+	[6752, 9215, 16480, 39264],
+	[7720, 10543, 5805, 35470],
+	[4360, 5918, 2114, 25548],
+	[4345, 5945, 3900, 14370],
+]
+const CLOUD_BILLOWS = [
+	{ start: [4693, 26177], arc: [4345, 5945, 2160, 25380] },
+	{ start: [6928, 34899], arc: [4360, 5918, 5820, 35280] },
+	{ start: [16478, 39090], arc: [6752, 9215, 15810, 37350] },
+	{ start: [28827, 34751], arc: [6752, 9215, 28560, 36660] },
+	{ start: [34129, 22954], arc: [5785, 7867, 37380, 30090] },
+	{ start: [41798, 15354], arc: [5333, 7273, 40350, 18030] },
+	{ start: [38324, 5426], arc: [4857, 6595, 38400, 6690] },
+	{ start: [29078, 3952], arc: [4857, 6595, 29820, 2340] },
+	{ start: [22141, 4720], arc: [4365, 5945, 22500, 3330] },
+	{ start: [14000, 5192], arc: [6753, 9190, 15300, 6540] },
+	{ start: [4127, 15789], arc: [6753, 9190, 3900, 14370] },
+]
+
+function cloudPath({ w, h }: Box, start: number[], arcs: number[][]): string {
+	const sx = w / CLOUD_GRID
+	const sy = h / CLOUD_GRID
+	const curves = arcs.map(([rx, ry, x, y]) => `A${rx * sx},${ry * sy} 0 0 1 ${x * sx},${y * sy}`)
+	return `M${start[0] * sx},${start[1] * sy}${curves.join('')}`
+}
+
+// How far from the edge a scroll turns: half its curl.
+function scrollCurl({ m, adjust = 0.125 }: Box): number {
+	return (m * Math.min(adjust, 0.25)) / 2
+}
+
+function round(value: number): number {
+	return Math.round(value * 1000) / 1000
+}
+
+// The point of an ellipse around the middle of the box that lies at an angle seen from there,
+// clockwise from the right.
+function ellipsePoint({ w, h }: Box, rx: number, ry: number, angle: number): string {
+	const t = Math.atan2(rx * Math.sin(angle), ry * Math.cos(angle))
+	return `${round(w / 2 + rx * Math.cos(t))},${round(h / 2 + ry * Math.sin(t))}`
 }
 
 function rect({ w, h }: Box): string {
@@ -84,20 +140,91 @@ const OUTLINES: Record<string, (box: Box) => string> = {
 		const t = m * adjust
 		return `M0,0H${w}V${h}H0ZM${t},${t}V${h - t}H${w - t}V${t}Z`
 	},
+	cloud(box) {
+		return `${cloudPath(box, CLOUD_START, CLOUD_ARCS)}Z`
+	},
+	// A piece of a ring, clockwise from its first angle to its second. PowerPoint counts an
+	// angle in 60000ths of a degree. Its third value is the thickness.
+	blockArc(box) {
+		const { w, h, m, adjusts } = box
+		const [from = 108, to = 0, thickness = 0.25] = adjusts
+		const [start, end] = [from, to].map((value) => (value * 100000 * Math.PI) / 180 / 60000)
+		const t = m * Math.min(thickness, 0.5)
+		const [rx, ry] = [w / 2, h / 2]
+		const large = (end - start + 4 * Math.PI) % (2 * Math.PI) > Math.PI + 1e-9 ? 1 : 0
+		return `M${ellipsePoint(box, rx, ry, start)}A${rx},${ry} 0 ${large} 1 ${ellipsePoint(box, rx, ry, end)}L${ellipsePoint(box, rx - t, ry - t, end)}A${rx - t},${ry - t} 0 ${large} 0 ${ellipsePoint(box, rx - t, ry - t, start)}Z`
+	},
+	// A sheet rolled up at its top right and its bottom left.
+	verticalScroll(box) {
+		const { w, h } = box
+		const r = scrollCurl(box)
+		return `M${2 * r},${h - 2 * r}V${r}A${r},${r} 0 0 1 ${3 * r},0H${w - r}A${r},${r} 0 0 1 ${w - r},${2 * r}H${w - 2 * r}V${h - r}A${r},${r} 0 0 1 ${w - 3 * r},${h}H${r}A${r},${r} 0 0 1 ${r},${h - 2 * r}Z`
+	},
 	can({ w, h, m }) {
 		const r = Math.min(h / 2, m * 0.125)
 		return `M0,${r}A${w / 2},${r} 0 0 1 ${w},${r}V${h - r}A${w / 2},${r} 0 0 1 0,${h - r}ZM0,${r}A${w / 2},${r} 0 0 0 ${w},${r}`
 	},
 }
 
+// The lines inside a form, which are drawn but never filled.
+const DETAILS: Record<string, (box: Box) => string> = {
+	cloud(box) {
+		return CLOUD_BILLOWS.map(({ start, arc }) => cloudPath(box, start, [arc])).join('')
+	},
+	verticalScroll(box) {
+		const { w, h } = box
+		const r = scrollCurl(box)
+		const s = r / 2
+		return `M${3 * r},0A${r},${r} 0 0 1 ${3 * r},${2 * r}A${s},${s} 0 0 1 ${3 * r},${r}H${4 * r}M${w - 2 * r},${2 * r}H${3 * r}M${r},${h - 2 * r}A${s},${s} 0 0 1 ${r},${h - r}H${2 * r}M${r},${h}A${r},${r} 0 0 0 ${2 * r},${h - r}V${h - 2 * r}`
+	},
+}
+
+// The parts of a form that PowerPoint draws in a darker shade of its fill.
+const SHADES: Record<string, (box: Box) => string> = {
+	verticalScroll(box) {
+		const { h } = box
+		const r = scrollCurl(box)
+		const s = r / 2
+		return `M${4 * r},${r}A${r},${r} 0 0 1 ${3 * r},${2 * r}A${s},${s} 0 0 1 ${3 * r},${r}ZM${2 * r},${h - r}A${r},${r} 0 1 1 ${r},${h - 2 * r}A${s},${s} 0 0 1 ${r},${h - r}Z`
+	},
+}
+
+function pathFrom(
+	paths: Record<string, (box: Box) => string>,
+	shape: string,
+	width: number,
+	height: number,
+	adjusts: readonly number[],
+): string | undefined {
+	const path = Object.hasOwn(paths, shape) ? paths[shape] : undefined
+	return path?.({ w: width, h: height, m: Math.min(width, height), adjust: adjusts[0], adjusts })
+}
+
 function shapePath(
 	shape: string,
 	width: number,
 	height: number,
-	adjust?: number,
+	adjusts: readonly number[] = [],
 ): string | undefined {
-	const outline = Object.hasOwn(OUTLINES, shape) ? OUTLINES[shape] : undefined
-	return outline?.({ w: width, h: height, m: Math.min(width, height), adjust })
+	return pathFrom(OUTLINES, shape, width, height, adjusts)
 }
 
-export { shapePath }
+function shapeDetail(
+	shape: string,
+	width: number,
+	height: number,
+	adjusts: readonly number[] = [],
+): string | undefined {
+	return pathFrom(DETAILS, shape, width, height, adjusts)
+}
+
+function shapeShade(
+	shape: string,
+	width: number,
+	height: number,
+	adjusts: readonly number[] = [],
+): string | undefined {
+	return pathFrom(SHADES, shape, width, height, adjusts)
+}
+
+export { shapeDetail, shapePath, shapeShade }

@@ -157,14 +157,16 @@ The schema is `sceneSchema` in `src/lib/content/scene.ts`. It is strict: an unkn
 
 Every node has an `id` that is unique in the scene, a `kind` and its box on the sheet: `x`, `y`, `width`, `height`. Optional are `rotation` (degrees, clockwise around the middle), `flipH`, `flipV`, `scale` (how much an embedded slide is made smaller; its texts and insets keep the size of their own slide) and `parent` (the ID of the frame it lies on, listed before it).
 
-| `kind`      | Further keys                                                                                                                                                         |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `shape`     | `shape` (PowerPoint's name of the form), `adjust` (its first adjust value), `fill`, `fillOpacity`, `line`, `lineWidth`, `href`, `text`; all but `shape` are optional |
-| `connector` | `line`, and optional `lineWidth`, `arrowStart`, `arrowEnd`                                                                                                           |
-| `image`     | `src`, the name of a file beside the scene                                                                                                                           |
-| `frame`     | an embedded slide: `slideWidth`, `slideHeight`, and optional `background`                                                                                            |
+| `kind`      | Further keys                                                                                                                                                            |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shape`     | `shape` (PowerPoint's name of the form), `adjust` (its adjust values), `path`, `fill`, `fillOpacity`, `line`, `lineWidth`, `href`, `text`; all but `shape` are optional |
+| `connector` | `line`, and optional `lineWidth`, `arrowStart`, `arrowEnd`                                                                                                              |
+| `image`     | `src`, the name of a file beside the scene                                                                                                                              |
+| `frame`     | an embedded slide: `slideWidth`, `slideHeight`, and optional `background`                                                                                               |
 
 A `text` has an `anchor` (`top`, `middle`, `bottom`), `paragraphs` of `{ align, runs }`, and optional `nowrap` and `insets` (left, top, right, bottom). A run is `{ text }` with optional `size` (18), `bold`, `italic`, `color` (black), `font` and `href`.
+
+The `adjust` values are a list in PowerPoint's order, each one divided by 100000. A form the author drew by hand is a `custom` shape. It needs a `path`, and no other shape has one: the outline as the `d` of an SVG path with absolute commands, in the node's box before `scale` and flip (`width / scale` by `height / scale`).
 
 One module draws a node, `src/components/schaubild/scene-node.tsx`. It knows the outlines in `shape-path.ts` and shows any other form as a faint dashed box, so the owner sees in the Draft what is missing. An `href` in a text is underlined but not yet a link.
 

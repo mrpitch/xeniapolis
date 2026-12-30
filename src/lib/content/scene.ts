@@ -63,8 +63,15 @@ const nodeSchema = z.discriminatedUnion('kind', [
 		kind: z.literal('shape'),
 		// The name of the form in PowerPoint ("rect", "roundRect", "bentArrow").
 		shape: z.string().min(1),
-		// The form's first adjust value: how round a corner is, how thick a frame.
-		adjust: z.number().optional(),
+		// The form's adjust values in their order, each PowerPoint's own divided by 100000: how
+		// round a corner is, how thick a frame, where an arc starts.
+		adjust: z.array(z.number()).min(1).optional(),
+		// The outline of a "custom" form, as the `d` of an SVG path with absolute commands. It is
+		// drawn in the node's box in the size of its own slide (`width / scale`), before a flip.
+		path: z
+			.string()
+			.regex(/^M[\d\s.,MLHVCSQTAZe-]+$/, 'expected an SVG path with absolute commands')
+			.optional(),
 		fill: colorSchema.optional(),
 		fillOpacity: z.number().min(0).max(1).default(1),
 		line: colorSchema.optional(),
@@ -109,7 +116,15 @@ export const sceneSchema = z
 	.superRefine(({ nodes }, ctx) => {
 		const ids = new Set<string>()
 		const frames = new Set<string>()
-		nodes.forEach(({ id, kind, parent }, index) => {
+		nodes.forEach((node, index) => {
+			const { id, kind, parent } = node
+			if (node.kind === 'shape' && (node.shape === 'custom') !== (node.path !== undefined)) {
+				ctx.addIssue({
+					code: 'custom',
+					path: ['nodes', index, 'path'],
+					message: 'a "custom" shape needs a path, and no other shape has one',
+				})
+			}
 			if (ids.has(id)) {
 				ctx.addIssue({
 					code: 'custom',

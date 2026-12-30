@@ -76,7 +76,13 @@ function SiteShell({ documentId, layout = 'seite', children }: SiteShellProps) {
 		</>
 	)
 	// Any other page keeps no wrapper: Next scrolls to a page's first element when it opens.
-	return isBuehne ? <div className="flex min-h-dvh flex-col">{shell}</div> : shell
+	return isBuehne ? (
+		<div data-slot="site-shell" className="flex min-h-dvh flex-col">
+			{shell}
+		</div>
+	) : (
+		shell
+	)
 }
 
 export { SiteShell }

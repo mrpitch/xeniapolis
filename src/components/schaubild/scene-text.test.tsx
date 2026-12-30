@@ -35,6 +35,10 @@ describe('SceneText', () => {
 		expect(html).toContain('>Suche</span>')
 	})
 
+	it('can be found by its slot', () => {
+		expect(draw({})).toContain('<foreignObject data-slot="scene-text"')
+	})
+
 	it('stands where its anchor and its insets put it', () => {
 		const html = draw({ anchor: 'bottom' })
 
