@@ -7,7 +7,7 @@ import { SceneNode } from './scene-node'
 
 const BOX = { id: 'form', x: 10, y: 20, width: 100, height: 50 }
 
-function draw(fields: Record<string, unknown>) {
+function draw(fields: Record<string, unknown>, hasLabel?: boolean) {
 	const { nodes } = sceneSchema.parse({
 		width: 1280,
 		height: 720,
@@ -16,7 +16,11 @@ function draw(fields: Record<string, unknown>) {
 	})
 	return renderToStaticMarkup(
 		<svg>
-			<SceneNode node={nodes[0]} imageBase="/content/ein-teil/schaubilder/plan" />
+			<SceneNode
+				node={nodes[0]}
+				imageBase="/content/ein-teil/schaubilder/plan"
+				hasLabel={hasLabel}
+			/>
 		</svg>,
 	)
 }
@@ -33,6 +37,15 @@ describe('SceneNode', () => {
 
 		expect(html).toContain('transform="translate(10 20)"')
 		expect(html).toMatch(/d="M0,0H100V50H0Z" fill="#ffcc00"[^>]*stroke="#112233" stroke-width="2"/)
+	})
+
+	it('draws a form without its label where that would be too small to read', () => {
+		const text = { anchor: 'top', paragraphs: [{ align: 'left', runs: [{ text: 'Haus' }] }] }
+		const fields = { kind: 'shape', shape: 'rect', fill: '#ffcc00', text }
+
+		expect(draw(fields)).toContain('Haus')
+		expect(draw(fields, false)).toContain('fill="#ffcc00"')
+		expect(draw(fields, false)).not.toContain('Haus')
 	})
 
 	it('shows a form it has no outline for as a dashed box', () => {

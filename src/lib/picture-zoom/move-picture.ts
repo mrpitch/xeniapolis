@@ -19,7 +19,10 @@ interface PictureFrame {
 	readonly area: Size
 	// The scale that shows the whole picture; it never gets smaller.
 	readonly fitted: number
+	readonly largest: number
 }
+
+type ScaleRange = Pick<PictureFrame, 'fitted' | 'largest'>
 
 interface PictureMove {
 	readonly scale?: number
@@ -28,8 +31,9 @@ interface PictureMove {
 	readonly by?: Point
 }
 
-const MAX_SCALE = 4
-const SCALES = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, MAX_SCALE]
+// 25 %, 50 %, 75 %, 100 %, 150 %, 200 %, 300 %, 400 %, and so on up to 4096 times the size.
+const DOUBLINGS = Array.from({ length: 12 }, (_, index) => 2 ** index)
+const SCALES = [0.25, 0.5, 0.75, ...DOUBLINGS.flatMap((scale) => [scale, scale * 1.5]), 4096]
 // The steps leave out a size this close to the one before or to the whole picture:
 // it would hardly look different.
 const MIN_STEP = 1.2
@@ -38,13 +42,19 @@ function clamp(value: number, min: number, max: number): number {
 	return Math.min(max, Math.max(min, value))
 }
 
-// The scale that shows a picture whole, but never larger than it is.
+// The scale that shows a picture whole and as large as the area allows.
 function fittedScale(picture: Size, area: Size): number {
-	return Math.min(1, area.width / picture.width, area.height / picture.height)
+	return Math.min(area.width / picture.width, area.height / picture.height)
 }
 
-function nextScale(scale: number, direction: 'in' | 'out', fitted: number): number {
-	if (direction === 'in') return SCALES.find((step) => step >= scale * MIN_STEP) ?? MAX_SCALE
+function nextScale(
+	scale: number,
+	direction: 'in' | 'out',
+	{ fitted, largest }: ScaleRange,
+): number {
+	if (direction === 'in') {
+		return SCALES.find((step) => step >= scale * MIN_STEP && step <= largest) ?? largest
+	}
 	return SCALES.findLast((step) => step <= scale / MIN_STEP && step >= fitted * MIN_STEP) ?? fitted
 }
 
@@ -53,9 +63,9 @@ function nextScale(scale: number, direction: 'in' | 'out', fitted: number): numb
 function movePicture(
 	view: PictureView,
 	{ scale = view.scale, at = { x: 0, y: 0 }, by = { x: 0, y: 0 } }: PictureMove,
-	{ picture, area, fitted }: PictureFrame,
+	{ picture, area, fitted, largest }: PictureFrame,
 ): PictureView {
-	const newScale = clamp(scale, fitted, MAX_SCALE)
+	const newScale = clamp(scale, fitted, largest)
 	const factor = newScale / view.scale
 	const maxX = Math.max(0, (picture.width * newScale - area.width) / 2)
 	const maxY = Math.max(0, (picture.height * newScale - area.height) / 2)
@@ -66,13 +76,25 @@ function movePicture(
 	}
 }
 
+// The part of the picture that the area shows, in pixels of the picture. It reaches over
+// the picture's edge where that is shorter than the area.
+function visiblePart({ scale, x, y }: PictureView, { picture, area }: PictureFrame): Point & Size {
+	return {
+		x: picture.width / 2 - (area.width / 2 + x) / scale,
+		y: picture.height / 2 - (area.height / 2 + y) / scale,
+		width: area.width / scale,
+		height: area.height / scale,
+	}
+}
+
 export {
 	fittedScale,
-	MAX_SCALE,
 	movePicture,
 	nextScale,
 	type PictureFrame,
 	type PictureMove,
 	type PictureView,
 	type Point,
+	type Size,
+	visiblePart,
 }

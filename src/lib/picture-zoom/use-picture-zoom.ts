@@ -2,17 +2,36 @@ import * as React from 'react'
 
 import {
 	fittedScale,
-	MAX_SCALE,
 	movePicture,
 	nextScale,
 	type PictureFrame,
 	type PictureMove,
 	type PictureView,
 	type Point,
+	type Size,
+	visiblePart,
 } from './move-picture'
 
 // How far an arrow key moves the picture.
 const KEY_STEP = 80
+
+// The largest scale of a picture; above it, it only gets blurred.
+const MAX_PICTURE_SCALE = 4
+
+// How far the wheel turns until the scale has grown about 2.7 times: a turn of it comes in
+// larger numbers than a pinch.
+const PINCH_TRAVEL = 100
+const WHEEL_TRAVEL = 400
+
+// Firefox counts the turn of a mouse wheel in lines, three where others say 120px.
+const LINE_HEIGHT = 40
+
+interface PictureZoomOptions {
+	// The size of a drawing. It stays sharp, so it fills the area and grows up to its own
+	// `largest` scale, and it is all the area is for, so the plain wheel zooms it too. Without
+	// it the picture is the <img> in the area, never fitted larger than it is.
+	drawing?: Size & { readonly largest: number }
+}
 
 const ARROWS: Record<string, Point> = {
 	ArrowLeft: { x: KEY_STEP, y: 0 },
@@ -35,10 +54,10 @@ function pointIn(area: HTMLElement, { clientX, clientY }: { clientX: number; cli
 	return { x: clientX - left - width / 2, y: clientY - top - height / 2 }
 }
 
-// Zooms and moves the one picture in an area: by buttons, by keys, with one pointer
-// that drags and with two that pinch. The padding of the area is the space around the
+// Zooms and moves the one picture in an area: by buttons, by keys, by the wheel, with one
+// pointer that drags and with two that pinch. The padding of the area is the space around the
 // whole picture; an enlarged one fills the area to its edges.
-export function usePictureZoom() {
+export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 	const areaRef = React.useRef<HTMLDivElement>(null)
 	const pointersRef = React.useRef(new Map<number, Point>())
 	const [frame, setFrame] = React.useState<PictureFrame>()
@@ -63,30 +82,42 @@ export function usePictureZoom() {
 	const zoomByWheel = React.useEffectEvent((event: WheelEvent) => {
 		const area = areaRef.current
 		// A pinch on a touchpad arrives as a wheel with Ctrl.
-		if (!area || !event.ctrlKey) return
+		if (!area || !(event.ctrlKey || drawing)) return
 		event.preventDefault()
 		const at = pointIn(area, event)
-		change(({ scale }) => ({ scale: scale * Math.exp(-event.deltaY / 100), at }))
+		const isInLines = event.deltaMode === WheelEvent.DOM_DELTA_LINE
+		const turn = isInLines ? event.deltaY * LINE_HEIGHT : event.deltaY
+		const factor = Math.exp(-turn / (event.ctrlKey ? PINCH_TRAVEL : WHEEL_TRAVEL))
+		change(({ scale }) => ({ scale: scale * factor, at }))
+	})
+
+	const measure = React.useEffectEvent(() => {
+		const area = areaRef.current
+		const image = area?.querySelector('img')
+		const picture = drawing ?? { width: image?.naturalWidth, height: image?.naturalHeight }
+		if (!area || !picture.width || !picture.height) return
+		const { paddingLeft, paddingRight, paddingTop, paddingBottom } = getComputedStyle(area)
+		const { clientWidth: width, clientHeight: height } = area
+		const size = { width: picture.width, height: picture.height }
+		const whole = fittedScale(size, {
+			width: width - Number.parseFloat(paddingLeft) - Number.parseFloat(paddingRight),
+			height: height - Number.parseFloat(paddingTop) - Number.parseFloat(paddingBottom),
+		})
+		setFrame({
+			picture: size,
+			area: { width, height },
+			fitted: drawing ? whole : Math.min(1, whole),
+			largest: drawing ? Math.max(drawing.largest, whole) : MAX_PICTURE_SCALE,
+		})
 	})
 
 	React.useEffect(() => {
 		const area = areaRef.current
 		const picture = area?.querySelector('img')
-		if (!area || !picture) return
+		if (!area) return
 
 		function handleMeasure() {
-			if (!area || !picture?.naturalWidth) return
-			const { paddingLeft, paddingRight, paddingTop, paddingBottom } = getComputedStyle(area)
-			const { clientWidth: width, clientHeight: height } = area
-			const size = { width: picture.naturalWidth, height: picture.naturalHeight }
-			setFrame({
-				picture: size,
-				area: { width, height },
-				fitted: fittedScale(size, {
-					width: width - Number.parseFloat(paddingLeft) - Number.parseFloat(paddingRight),
-					height: height - Number.parseFloat(paddingTop) - Number.parseFloat(paddingBottom),
-				}),
-			})
+			measure()
 		}
 		function handleWheel(event: WheelEvent) {
 			zoomByWheel(event)
@@ -94,19 +125,23 @@ export function usePictureZoom() {
 
 		const observer = new ResizeObserver(handleMeasure)
 		observer.observe(area)
-		picture.addEventListener('load', handleMeasure)
+		picture?.addEventListener('load', handleMeasure)
 		// React's own wheel listener is passive and can't keep the browser from zooming the page.
 		area.addEventListener('wheel', handleWheel, { passive: false })
 		return () => {
 			observer.disconnect()
-			picture.removeEventListener('load', handleMeasure)
+			picture?.removeEventListener('load', handleMeasure)
 			area.removeEventListener('wheel', handleWheel)
 		}
 	}, [])
 
 	function zoom(direction: 'in' | 'out') {
 		if (!frame) return
-		change(({ scale }) => ({ scale: nextScale(scale, direction, frame.fitted) }))
+		change(({ scale }) => ({ scale: nextScale(scale, direction, frame) }))
+	}
+
+	function fit() {
+		setZoomed(undefined)
 	}
 
 	function handleKeyDown(event: React.KeyboardEvent) {
@@ -163,9 +198,11 @@ export function usePictureZoom() {
 		},
 		handleKeyDown,
 		zoom,
+		fit,
 		scale: view?.scale,
 		isFitted: !frame || !view || view.scale <= frame.fitted,
-		isLargest: view !== undefined && view.scale >= MAX_SCALE,
+		isLargest: frame !== undefined && view !== undefined && view.scale >= frame.largest,
+		visible: frame && view && visiblePart(view, frame),
 		pictureStyle: frame &&
 			view && {
 				width: frame.picture.width * view.scale,
@@ -174,3 +211,5 @@ export function usePictureZoom() {
 			},
 	}
 }
+
+export type PictureZoom = ReturnType<typeof usePictureZoom>

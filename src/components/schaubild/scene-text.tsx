@@ -2,6 +2,8 @@ import type * as React from 'react'
 
 import type { SceneText as SceneTextData } from '@/lib/content'
 
+import { toPixels } from './type-size'
+
 interface SceneTextProps {
 	text: SceneTextData
 	width: number
@@ -17,10 +19,6 @@ const ALIGN_SELF = { left: 'flex-start', center: 'center', right: 'flex-end' } a
 // PowerPoint's own body face. Carlito has the same widths, so lines break as the
 // author saw them where one of the two is installed.
 const DEFAULT_FONT = 'Calibri, Carlito, Arial, sans-serif'
-
-function toPixels(points: number): number {
-	return (points * 96) / 72
-}
 
 // The words on a form, set as the author did. SVG can't break lines, so they are HTML in
 // a foreignObject. Nothing in it may be positioned, transformed or transparent:

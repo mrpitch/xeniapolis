@@ -271,10 +271,14 @@ Figma `37123:12787`, the screens in section `37143:32318` (issue #317, `src/comp
 
 ### Page of a Schaubild
 
-Not drawn in Figma (issue #359, `src/components/schaubild/`). An Abbildung with a Schaubild has a second control beside "Vergrößern", a link that looks the same: "Schaubild öffnen".
+Not drawn in Figma (issues #359 and #360, `src/components/schaubild/`). An Abbildung with a Schaubild has a second control beside "Vergrößern", a link that looks the same: "Schaubild öffnen".
 
 - The page is exactly one viewport tall and doesn't scroll: Header, the way back to the section of the Werk, the title, then the stage. It has no Footer (`SiteShell`, `layout="buehne"`), and its content may be 1440px wide instead of 1280px.
 - The drawing is one SVG that fits the stage without a script. Its description is the `alt` of the Abbildung.
+- The wheel and a pinch zoom around the pointer, and a drag moves the sheet up to its edge. So does an arrow key once the stage or a zoom button has the focus; `+` and `-` zoom.
+- The zoom buttons are those of the Vollbild (`src/components/ui/zoom-leiste.tsx`) with a third one, "Einpassen", because the way back to the whole sheet can be many steps long. They stand in the row of the title: laid over the stage, they would hide a corner of the sheet for good.
+- The percentages are of the slide's own size. The range ends where the smallest label is 12px large, at 400 % or more.
+- A label whose largest words would be under 6.5px on the screen is left out until the reader zooms in; its shape stays (`src/components/schaubild/type-size.ts`). Without JavaScript every label is drawn and there are no buttons.
 - In a window too low for a stage of 192px the page scrolls.
 - It shows the author's colours and typefaces in the light and the dark Darstellung alike.
 

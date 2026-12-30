@@ -14,6 +14,7 @@ import {
 	DialogTrigger,
 } from '@/components/ui/dialog'
 import { Icon } from '@/components/ui/icons'
+import { ZoomLeiste } from '@/components/ui/zoom-leiste'
 import { t } from '@/lib/dictionary'
 import { usePictureZoom } from '@/lib/picture-zoom'
 
@@ -23,9 +24,6 @@ interface VollbildProps extends React.ComponentProps<typeof DialogTrigger> {
 	children: React.ReactNode
 }
 
-// A zoom button at the end of its range keeps the focus, so the keys still work.
-const zoomButton = 'size-11 data-disabled:cursor-default data-disabled:opacity-50 lg:size-9'
-
 // The open screen, mounted each time it opens, so it always starts with the whole picture.
 function VollbildFlaeche({
 	unterschrift,
@@ -33,16 +31,8 @@ function VollbildFlaeche({
 }: Pick<VollbildProps, 'unterschrift' | 'children'>) {
 	const zoomInRef = React.useRef<HTMLButtonElement>(null)
 	const pictureId = React.useId()
-	const { areaRef, areaProps, handleKeyDown, zoom, scale, isFitted, isLargest, pictureStyle } =
-		usePictureZoom()
-
-	function handleZoomIn() {
-		zoom('in')
-	}
-
-	function handleZoomOut() {
-		zoom('out')
-	}
+	const pictureZoom = usePictureZoom()
+	const { areaRef, areaProps, handleKeyDown, isFitted, pictureStyle } = pictureZoom
 
 	return (
 		<DialogPopup
@@ -53,36 +43,7 @@ function VollbildFlaeche({
 			className="inset-0 flex flex-col overflow-y-auto bg-background text-sm text-foreground outline-none"
 		>
 			<div className="flex shrink-0 items-center justify-between gap-2 border-b px-5 py-3 lg:px-6">
-				<div className="flex items-center gap-2">
-					<Button
-						variant="outline"
-						size="icon-lg"
-						className={zoomButton}
-						focusableWhenDisabled
-						disabled={isFitted}
-						aria-label={t('teil.vollbild.verkleinern')}
-						onClick={handleZoomOut}
-					>
-						<Icon iconName="minusSign" className="size-5" />
-					</Button>
-					<output data-slot="zoomstufe" className="font-medium">
-						{isFitted || scale === undefined
-							? t('teil.vollbild.eingepasst')
-							: t('teil.vollbild.zoomstufe', { prozent: Math.round(scale * 100) })}
-					</output>
-					<Button
-						ref={zoomInRef}
-						variant="outline"
-						size="icon-lg"
-						className={zoomButton}
-						focusableWhenDisabled
-						disabled={isLargest}
-						aria-label={t('teil.vollbild.vergroessern')}
-						onClick={handleZoomIn}
-					>
-						<Icon iconName="plusSign" className="size-5" />
-					</Button>
-				</div>
+				<ZoomLeiste pictureZoom={pictureZoom} zoomInRef={zoomInRef} />
 				<DialogClose
 					render={<Button variant="outline" size="icon-lg" className="size-11 lg:size-9" />}
 					aria-label={t('teil.vollbild.schliessen')}
