@@ -4,7 +4,7 @@ title: Testing conventions
 description: Vitest setup, where test files and fixture content directories live, how content:check tests itself, and the e2e/ Playwright checks against the built export.
 tags: [testing, vitest, fixtures, content, playwright, e2e]
 status: stable
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-30
 authoritative: true
 ---
 
@@ -42,6 +42,27 @@ Keep a fixture tree minimal: enough documents to prove the rule under test, not 
 ## Testing `content:check`
 
 `content:check` is a script, not a module, so its test (`scripts/content-check.test.ts`) spawns it with `node:child_process` and asserts on the exit code: non-zero against the `invalid` fixture, zero against the `valid` fixture and zero against the real `src/content` directory. `execFileSync` throwing is treated as the non-zero case; not throwing is the zero case.
+
+## Shared and isolated workers
+
+`vitest.config.mts` splits the tests into two projects, and `pnpm test` runs both. The split follows from each file's imports, so there is no list to maintain:
+
+| Project    | Files                                                            | Isolation                                                     |
+| ---------- | ---------------------------------------------------------------- | ------------------------------------------------------------- |
+| `shared`   | Tests in `src/components/` and `src/lib/` that don't import `vi` | Off: files share a worker, which loads React and Base UI once |
+| `isolated` | Every other test                                                 | On: a mock or stubbed global would leak into the next file    |
+
+Mock modules and stub globals only through `vi`. A test that sets `process.env` or a global by hand lands in `shared` and can break its neighbours. The shared tests have to pass in any order:
+
+```bash
+pnpm test --project shared --sequence.shuffle.files --sequence.shuffle.tests
+```
+
+## Tests that start a process
+
+A `describe` whose tests start a process takes `{ timeout: PROCESS_TIMEOUT_MS }` from `scripts/process-timeout.ts`. Vitest's default of 5 s is too short on a loaded machine.
+
+Every process start costs a second or more, so tests that only read a script's output share one run per distinct input, such as `sharedFixtureOutput()` in `scripts/import-xeniapolis.test.ts`. A test that checks a repeated run, unchanged files or an exit code starts its own.
 
 ## `e2e/`: Playwright against the built export
 

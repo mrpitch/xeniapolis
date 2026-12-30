@@ -1,4 +1,4 @@
-import { createProcessor } from '@mdx-js/mdx'
+import { createRequire } from 'node:module'
 
 import { BODY_FIELD, ContentValidationError } from './errors'
 
@@ -25,7 +25,20 @@ export interface BodyNode {
 	readonly data?: Expression['data']
 }
 
-const processor = createProcessor()
+const require = createRequire(import.meta.url)
+
+let processor: ReturnType<typeof import('@mdx-js/mdx').createProcessor> | undefined
+
+// The MDX compiler takes longer to load than the rest of the content layer, and
+// most tests and scripts that import the layer never parse a body (issue #383).
+// So the first parse loads it, with `require` because parsing is synchronous.
+function mdxProcessor() {
+	if (!processor) {
+		const mdx = require('@mdx-js/mdx') as typeof import('@mdx-js/mdx')
+		processor = mdx.createProcessor()
+	}
+	return processor
+}
 
 // `next dev` builds the graph on every request, and a Teil can have 18,000 words.
 const parsed = new Map<string, BodyNode>()
@@ -36,8 +49,9 @@ const parsed = new Map<string, BodyNode>()
 export function parseBody(file: string, body: string): BodyNode {
 	const known = parsed.get(body)
 	if (known) return known
+	const mdx = mdxProcessor()
 	try {
-		const tree = processor.parse(body) as BodyNode
+		const tree = mdx.parse(body) as BodyNode
 		parsed.set(body, tree)
 		return tree
 	} catch (error) {

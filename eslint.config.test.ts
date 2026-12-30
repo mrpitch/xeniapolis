@@ -1,9 +1,14 @@
 import { ESLint } from 'eslint'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 // Exercises the content-graph boundary restrictions (issue #55) through ESLint's own API against
 // virtual files, rather than real fixture files that `pnpm lint` would also pick up and fail on.
 const eslint = new ESLint({ cwd: process.cwd() })
+
+// The first `lintText` call in the file pays ESLint's one-time project setup cost (building the
+// TypeScript program over the whole repo), a cost the default 5s test timeout doesn't leave enough
+// room for once the full suite is running under load. Which test comes first depends on the filter.
+vi.setConfig({ testTimeout: 20_000 })
 
 async function ruleIdsFor(code: string, filePath: string): Promise<(string | null)[]> {
 	const [result] = await eslint.lintText(code, { filePath })
@@ -11,17 +16,13 @@ async function ruleIdsFor(code: string, filePath: string): Promise<(string | nul
 }
 
 describe('content-graph boundaries', () => {
-	// This is the first `lintText` call in the file, so it pays ESLint's
-	// one-time project setup cost (building the TypeScript program over the
-	// whole repo) — a cost the default 5s test timeout doesn't leave enough
-	// room for once the full suite is running under load.
 	it('fails fs access outside src/lib/content', async () => {
 		const ruleIds = await ruleIdsFor(
 			`import fs from 'node:fs'\nconsole.log(fs)\n`,
 			'src/app/foo.ts',
 		)
 		expect(ruleIds).toContain('restrictions/content-fs-imports')
-	}, 20000)
+	})
 
 	it('passes fs access inside src/lib/content', async () => {
 		const ruleIds = await ruleIdsFor(
@@ -217,6 +218,29 @@ describe('content-graph boundaries', () => {
 			'src/app/foo.tsx',
 		)
 		expect(fromGraph).not.toContain('restrictions/content-url-literals')
+	})
+})
+
+describe('icon registry', () => {
+	const importIcon = (source: string) => `import Icon from '${source}'\nconsole.log(Icon)\n`
+
+	it.each([
+		'@hugeicons/core-free-icons',
+		'@hugeicons/core-free-icons/Tick02Icon',
+		'@hugeicons/core-free-icons/dist/esm/Tick02Icon',
+	])('fails an import of %s outside the wrapper', async (source) => {
+		expect(await ruleIdsFor(importIcon(source), 'src/components/foo/foo.tsx')).toContain(
+			'restrictions/icon-registry-imports',
+		)
+	})
+
+	it('passes an icon subpath inside the wrapper', async () => {
+		expect(
+			await ruleIdsFor(
+				importIcon('@hugeicons/core-free-icons/Tick02Icon'),
+				'src/components/ui/icons.tsx',
+			),
+		).not.toContain('restrictions/icon-registry-imports')
 	})
 })
 
