@@ -5,7 +5,7 @@ description: The decisions of the Kartei style that neither Figma nor the token 
 tags:
   [design, design-system, design-tokens, kartei, figma, colors, typography, layout, illustrations]
 status: stable
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-30
 authoritative: true
 ---
 
@@ -268,6 +268,15 @@ Figma `37123:12787`, the screens in section `37143:32318` (issue #317, `src/comp
 - Below a window height of about 320px the screen scrolls, so the picture keeps its room.
 - Zooming has no animation. The screen fades in only with `motion-safe:`.
 - Escape or the close button leads back to the "Vergrößern" button that opened it.
+
+### Page of a Schaubild
+
+Not drawn in Figma (issue #359, `src/components/schaubild/`). An Abbildung with a Schaubild has a second control beside "Vergrößern", a link that looks the same: "Schaubild öffnen".
+
+- The page is exactly one viewport tall and doesn't scroll: Header, the way back to the section of the Werk, the title, then the stage. It has no Footer (`SiteShell`, `layout="buehne"`), and its content may be 1440px wide instead of 1280px.
+- The drawing is one SVG that fits the stage without a script. Its description is the `alt` of the Abbildung.
+- In a window too low for a stage of 192px the page scrolls.
+- It shows the author's colours and typefaces in the light and the dark Darstellung alike.
 
 ### Footnotes of a Teil and of an Aufsatz
 

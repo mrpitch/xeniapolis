@@ -25,8 +25,11 @@ afterEach(() => {
 	}
 })
 
-function runContentImages(contentDir: string, publicDir: string) {
-	execFileSync('node', [scriptPath, contentDir, publicDir], { encoding: 'utf8', stdio: 'pipe' })
+function runContentImages(contentDir: string, publicDir: string, ...flags: string[]) {
+	execFileSync('node', [scriptPath, contentDir, publicDir, ...flags], {
+		encoding: 'utf8',
+		stdio: 'pipe',
+	})
 }
 
 describe('content:images', () => {
@@ -38,6 +41,27 @@ describe('content:images', () => {
 		expect(fs.existsSync(path.join(publicDir, 'content', 'wissensstadt', 'foto.svg'))).toBe(true)
 		expect(fs.existsSync(path.join(publicDir, 'wissensstadt', 'foto.svg'))).toBe(false)
 	})
+
+	it.each([
+		{ flags: [], withDraft: false },
+		{ flags: ['--drafts'], withDraft: true },
+	])(
+		'copies the pictures of a Schaubild, of a Draft: $withDraft, with $flags',
+		({ flags, withDraft }) => {
+			const publicDir = makeTempDir()
+			const folder = path.join(
+				publicDir,
+				'content/atelier-fuer-innovationen/ein-werk/ein-teil/schaubilder',
+			)
+
+			runContentImages(path.join(fixturesDir, 'schaubild-valid'), publicDir, ...flags)
+
+			expect(fs.existsSync(path.join(folder, 'der-plan-2/bild.svg'))).toBe(true)
+			expect(fs.existsSync(path.join(folder, 'abbildung-4-der-entwurf/entwurf.svg'))).toBe(
+				withDraft,
+			)
+		},
+	)
 
 	it('removes the images of an earlier build from another content directory', () => {
 		const publicDir = makeTempDir()

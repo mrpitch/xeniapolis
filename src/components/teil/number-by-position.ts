@@ -1,5 +1,6 @@
-import { Children, cloneElement, isValidElement, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
+import { cloneWhere } from '@/components/teil/clone-where'
 import { Matrix } from '@/components/teil/matrix'
 import { Uebersicht } from '@/components/teil/uebersicht'
 
@@ -9,27 +10,12 @@ interface NumberedProps {
 	children?: ReactNode
 }
 
-// The body with the position, as `nummer`, on every element `counts` picks. It
-// reads the elements before React renders them, like fussnotenOf.
+// The body with the position, as `nummer`, on every element `counts` picks.
 function numberWhere(
 	body: ReactNode,
 	counts: (type: unknown, props: NumberedProps) => boolean,
 ): { body: ReactNode; count: number } {
-	let count = 0
-
-	function visit(nodes: ReactNode): ReactNode {
-		return Children.map(nodes, (node) => {
-			if (!isValidElement<NumberedProps>(node)) return node
-			if (counts(node.type, node.props)) {
-				count += 1
-				return cloneElement(node, { nummer: count })
-			}
-			const { children } = node.props
-			return children ? cloneElement(node, undefined, visit(children)) : node
-		})
-	}
-
-	return { body: visit(body), count }
+	return cloneWhere(body, counts, (position) => ({ nummer: position + 1 }))
 }
 
 // A Teil's body with every Matrix without a title numbered. Each is a named

@@ -18,7 +18,7 @@ tags:
     seo,
   ]
 status: stable
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-30
 authoritative: true
 ---
 
@@ -94,6 +94,7 @@ A document's type is decided by where its file sits under `src/content`, not by 
 | Person          | `wissensstadt/mitwirkende/<slug>/`                                 | `gruppe` (`team` or `partner`), `aufgabe`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Werk            | `atelier-fuer-innovationen/<slug>/` (slug is not `werkgeschichte`) | `zaehlung` (`arabisch` or `roemisch`), `untertitel`, `autor`, `entstehung`, `jahre`, `stand`                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Teil            | `atelier-fuer-innovationen/<werk>/<slug>/`                         | `rolle` (`prolog`, `teil` or `anhang`), `zustand` (`vollstaendig`, `luecke` or `nicht-eingearbeitet`), `vermerk` (optional), `stand` (optional, the date of the text, as display text: "Frühjahr 1999")                                                                                                                                                                                                                                                                                                                            |
+| Schaubild       | `atelier-fuer-innovationen/<werk>/<teil>/schaubilder/<slug>/`      | none: `scene.json` instead of an MDX file, see [Schaubilder](#schaubilder)                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 - A Werk and a Teil ([ADR-0008](../../adr/adr-0008-werk-teil-and-werkgeschichte.md), issue #312) are checked in `werk.ts`. A Teil in the state `nicht-eingearbeitet` has to have the role `anhang`. A Teil needs a Werk around it and no document below it, and a published Werk needs a published Teil. A `vollstaendig` Teil may contain marked gaps, and a Teil in the state `luecke` may have none: ADR-0008 records both and lets them differ.
 - A Werk's `untertitel`, `autor`, `entstehung` and `stand` (issue #314) stand in the head of its page and are written as they read there. `entstehung` is a whole line ("Entstanden 2019 bis 2025"), because a Werk may name its first publication instead; `stand` is the date after "Stand:" and may carry a note ("1998, unvollendet"). A Teil's own `stand` is only needed where its text has another date than the Werk: its page shows the Werk's `stand` without one. A Teil's `vermerk` is a line under its title on that page, for what the state alone doesn't say ("Zehn von zwölf Kapiteln fehlen").
@@ -126,6 +127,47 @@ A document's type is decided by where its file sits under `src/content`, not by 
 - Schemas live in `src/lib/content/schemas.ts`; types are inferred from them, with no code generation step. A key a schema doesn't know (e.g. a `number`) is dropped, so a number can never be typed into frontmatter.
 - Frontmatter is parsed with the `yaml` package, not `gray-matter` 4, which is unmaintained.
 
+## Schaubilder
+
+A Schaubild (glossary, [ADR-0009](../../adr/adr-0009-schaubild-redrawn-in-kartei-look.md), issue #359) is the one document without an MDX file. Its folder lies in its Teil and holds a drawing as data, the scene:
+
+```text
+<teil>/schaubilder/<slug>/scene.json   the scene
+<teil>/schaubilder/<slug>/*.webp       its pictures
+<teil>/schaubilder/<slug>/group.json   optional: the Schaubilder that lie in it
+```
+
+- **The slug ties it to its Abbildung.** It is the caption as an anchor, by the rule for headings: "Abbildung 1 Der große Plan" is `abbildung-1-der-gro-e-plan`. Changing the caption means renaming the folder; until then the build fails.
+- **Title, description and place come from the Abbildung** and are never written twice: the caption, the `alt` of its picture, and the nearest H2 or H3 above it (`stelle`), or the Teil itself without one. They stay German in every locale.
+- **One without an Abbildung lies in another one**, for example an embedded slide. It has a folder of its own beside that Schaubild, whose `group.json` lists it as `[{ "slug", "title", "description" }]`. Its place is that of the Schaubild it lies in.
+- **`"draft": true` in the scene** makes it a [Draft](#drafts).
+- **These fail**, naming the file: a scene that breaks the contract or names a missing picture, a scene with neither an Abbildung nor an entry in a group (`(abbildung)`), an entry without a scene, a group beside a Schaubild without an Abbildung, two Schaubilder of a Werk with one address, and a published Schaubild in a Draft.
+- `graph.schaubilder`, `graph.getSchaubilderByTeil(teilId)` and `graph.getSchaubild(id)` return them. `abbildung.position` counts the `<Abbildung>` of the text from 0, which is how the page of the Teil finds the one to put the link on (`link-schaubilder.ts`).
+
+### The scene
+
+The schema is `sceneSchema` in `src/lib/content/scene.ts`. It is strict: an unknown key fails. Lengths are pixels of the slide, type sizes points, colours `#rrggbb`.
+
+| Key               | Meaning                                                                |
+| ----------------- | ---------------------------------------------------------------------- |
+| `draft`           | optional, `false` without it                                           |
+| `width`, `height` | the size of the sheet                                                  |
+| `background`      | its colour                                                             |
+| `nodes`           | a flat list in the order they are painted, the first one at the bottom |
+
+Every node has an `id` that is unique in the scene, a `kind` and its box on the sheet: `x`, `y`, `width`, `height`. Optional are `rotation` (degrees, clockwise around the middle), `flipH`, `flipV`, `scale` (how much an embedded slide is made smaller; its texts and insets keep the size of their own slide) and `parent` (the ID of the frame it lies on, listed before it).
+
+| `kind`      | Further keys                                                                                                                                                         |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shape`     | `shape` (PowerPoint's name of the form), `adjust` (its first adjust value), `fill`, `fillOpacity`, `line`, `lineWidth`, `href`, `text`; all but `shape` are optional |
+| `connector` | `line`, and optional `lineWidth`, `arrowStart`, `arrowEnd`                                                                                                           |
+| `image`     | `src`, the name of a file beside the scene                                                                                                                           |
+| `frame`     | an embedded slide: `slideWidth`, `slideHeight`, and optional `background`                                                                                            |
+
+A `text` has an `anchor` (`top`, `middle`, `bottom`), `paragraphs` of `{ align, runs }`, and optional `nowrap` and `insets` (left, top, right, bottom). A run is `{ text }` with optional `size` (18), `bold`, `italic`, `color` (black), `font` and `href`.
+
+One module draws a node, `src/components/schaubild/scene-node.tsx`. It knows the outlines in `shape-path.ts` and shows any other form as a faint dashed box, so the owner sees in the Draft what is missing. An `href` in a text is underlined but not yet a link.
+
 ## Document IDs
 
 A document's ID is its path under `src/content` without extension or locale suffix. `index.mdx` stands for its folder: `src/content/impressum/index.mdx` is `impressum`, `src/content/wissensstadt/index.mdx` is `wissensstadt`, and an `index.mdx` at the top, the document at `/`, is `''`. A translation (`index.<locale>.mdx`) shares its German document's ID. IDs are unique across types because paths are, and an ID is also the document's folder, which is what relative body image paths resolve against.
@@ -146,7 +188,7 @@ A document's top folder decides its Strang (glossary, [ADR-0007](../../adr/adr-0
 
 `graph.getStrang(id)` answers for a document of every type with the folder name or `'shared'`, and with `undefined` for an unknown or hidden ID. No frontmatter field names the Strang, and no component reads it off an ID or a URL. In `src/content` the `atelier-fuer-innovationen` folder holds the Einstieg and the released Werke; the fixtures have their own, invented ones.
 
-**A Strang without published content appears nowhere** (`strang.ts`, issue #312). The Atelier has published content once one Werk is published; its Einstieg or the Werkgeschichte alone doesn't count. Until then its Seiten are treated as Drafts: no page, nothing in the Sitemap, but visible in `next dev`. A Menu entry naming one of its documents is left out instead of failing, so the Menus can be written before the first Werk is published. Because the static export fails for a dynamic route without a page, Werke and Teile have no dedicated route. `src/app/[[...slug]]/page.tsx` serves them.
+**A Strang without published content appears nowhere** (`strang.ts`, issue #312). The Atelier has published content once one Werk is published; its Einstieg or the Werkgeschichte alone doesn't count. Until then its Seiten are treated as Drafts: no page, nothing in the Sitemap, but visible in `next dev`. A Menu entry naming one of its documents is left out instead of failing, so the Menus can be written before the first Werk is published. Because the static export fails for a dynamic route without a page, Werke, Teile and Schaubilder have no dedicated route. `src/app/[[...slug]]/page.tsx` serves them.
 
 ## URLs
 
@@ -155,6 +197,7 @@ Each type has exactly one URL rule, in `src/lib/content/urls.ts` (ADR-0003; [ADR
 - Seite, Viertel, Zentrum, Rundgang, Thema: the folder path (`''` is `/`, `wissensstadt/stadt/kontexte` is `/wissensstadt/stadt/kontexte`).
 - Kapitel: its Viertel's URL plus `kapitel-{n}`. Abschnitt: its Kapitel's URL plus its position. Station: its Rundgang's URL plus its number. Dossier-Eintrag (issue #230): its Dossier's URL plus its own slug, or its number when it sets none — the same shape as a Station's URL off its Rundgang.
 - Werk: the folder path. Teil: its Werk's URL plus its own folder slug, never its number.
+- Schaubild (issue #359): its Werk's URL plus `schaubilder` and its own folder slug, without the Teil.
 - Aufsatz, Dossier, Mosaik-Baustein (issue #190): the Bibliothek area's own URL plus the document's own folder slug — not its own Bibliothek subfolder (`aufsaetze/`, `dossiers/`, `mosaik-bausteine/`), which only disambiguates the type on disk.
 - Ereignis (issue #190): the Chronik area's own URL plus its own folder slug, the same shape.
 - Person: the Mitwirkende area's own URL plus its own folder slug, the same shape.
@@ -205,7 +248,7 @@ Numbers are assigned after Drafts are left out, so a production graph has no gap
 
 - The **Navigation** tree is the Seite folder hierarchy in `meta.json` order, rooted at the root Seite. Only Seiten are in it. The root Seite is the one at `/`, or, in a content tree without a published one, the one at `wissensstadt`, which then also holds the shared Seiten (issue #331). A tree with neither published fails to build; `next dev` accepts a Draft there.
 - The **front page** of a Strang is the Seite its `frontPageId` in `site.json` names (Site data and Menus, below). `graph.getFrontPage(strang)` answers with it, or with the root Seite for a Strang without one and for `'shared'`.
-- **Breadcrumbs** cover every type and start at the front page of the document's Strang; a shared document's start at the root Seite. Then come Seite ancestors, then type ancestors, the document last. A Kapitel is read inside its Viertel, an Abschnitt inside its Kapitel, a Station inside its Rundgang, a Dossier-Eintrag inside its Dossier (issue #230), a Teil inside its Werk (Start › Stadt › Viertel › Kapitel › Abschnitt).
+- **Breadcrumbs** cover every type and start at the front page of the document's Strang; a shared document's start at the root Seite. Then come Seite ancestors, then type ancestors, the document last. A Kapitel is read inside its Viertel, an Abschnitt inside its Kapitel, a Station inside its Rundgang, a Dossier-Eintrag inside its Dossier (issue #230), a Teil inside its Werk, a Schaubild inside its Teil (Start › Stadt › Viertel › Kapitel › Abschnitt).
 - **Previous/next** walks one sequence per type: Seiten their Navigation siblings of the same Strang, or the shared ones among themselves (a front page has no previous or next); Viertel their `wissensstadt/stadt/meta.json` number order; Rundgänge their `wissensstadt/rundgaenge/meta.json` order (issue #116); Kapitel in number order; Abschnitte in number order across Kapitel boundaries; Stationen within their own Rundgang; Dossier-Einträge within their own Dossier (issue #230), the same per-parent split as Stationen; Teile within their own Werk, from Prolog to Anhang, except a Teil in the state `nicht-eingearbeitet`, which has no neighbour and is nobody's; Themen in the Ortsleiste order (issue #124): the Leitthema, then every Themen-Ort by its own branch Kapitel's number, never wrapping around — not the order their files are read in, which `graph.themen` itself keeps, since that folder takes no `meta.json` (issue #82); Mosaik-Bausteine in their own `number` order (issue #185). The Zentrum, a Dossier, an Ereignis and every other type have none: a one-document "sequence" never has a previous or a next.
 - A link's label is the target's Short title, else its title. The page's own `<h1>` is always the full title.
 
@@ -254,7 +297,7 @@ German is the default locale: no file suffix, no URL prefix ([ADR-0001](../../ad
 - **An Aufsatz, a Teil and every text that links into the Atelier are parsed** with the MDX compiler's own parser (`body-tree.ts`), so invalid MDX in them already fails `content:check`.
 - **A Teil's images** have to be written as `![alt](path)`. A reference (`![alt][id]`) or a literal `<img>` would be neither checked nor copied, so it fails.
 - **Images sit next to their MDX file** and are referenced relatively with `![alt](path)`, because content can't know its page URL (a Kapitel's URL isn't its folder). A missing image fails, naming the file and path. The same image used by two documents is copied into each folder, never referenced across folders: a document stays self-contained, and the few duplicate bytes are accepted (Xeniapolis import: [written pages](../xeniapolis-written-pages.md), "Bilder-Richtlinie").
-- **Images are copied, not served from `src`.** A static export has no server, so `pnpm content:images` (first step of `pnpm build`) copies published bodies' images to `public/content/`, which is generated and gitignored. It empties the folder first, so no image of an earlier build is published. A Draft's images are checked but not copied.
+- **Images are copied, not served from `src`.** A static export has no server, so `pnpm content:images` (first step of `pnpm build`) copies published bodies' images to `public/content/`, which is generated and gitignored. It empties the folder first, so no image of an earlier build is published. A scene's pictures are copied with them. A Draft's images are checked but not copied, except by `pnpm dev`, which passes `--drafts`.
 - **Every route renders a body as `<Body components={bodyImageComponents(id)} />`**, which points relative `img` paths at their copied location. A body rendered without it has broken images. The pages of a Teil and an Aufsatz call the body as a function with the same components instead, because `numberedBody` reads the elements it returns: it numbers the footnotes, and the Matrizen without a title and the Übersichten. Images are plain `<img>`: their dimensions are unknown and the export is unoptimized anyway ([Static export](../react/static-export.md)).
 - **Bodies are compiled modules.** `graph.getBody(id, locale)` imports the MDX through the `@/content` alias, the one place that import is allowed. Because it is bundler-resolved, fixture-based graph tests don't cover it; the static build does, and the specs for the [fixture build](#building-another-content-directory) check the result.
 
@@ -274,7 +317,7 @@ Each Viertel, the Zentrum, each Thema and each Rundgang has an illustration, loo
 
 ## Sitemap and page metadata
 
-- `graph.sitemap` is one published-only tree (only in `next dev` may its root be a Draft, when no published Seite can be the root): the Navigation tree of the published Seiten, with each type nested under its area's Seite (Zentrum and Viertel under Stadt, Aufsätze, Dossiers (each with their Dossier-Einträge, issue #230) and Mosaik-Bausteine under Bibliothek, Kapitel with their Abschnitte under Leitthema, Themen under Themen, Rundgänge with their Stationen under Rundgänge, Ereignisse under Chronik, Personen under Mitwirkende, Werke with their Teile under the Einstieg), each in its own number or list order. An area without a published Seite attaches to the nearest published ancestor.
+- `graph.sitemap` is one published-only tree (only in `next dev` may its root be a Draft, when no published Seite can be the root): the Navigation tree of the published Seiten, with each type nested under its area's Seite (Zentrum and Viertel under Stadt, Aufsätze, Dossiers (each with their Dossier-Einträge, issue #230) and Mosaik-Bausteine under Bibliothek, Kapitel with their Abschnitte under Leitthema, Themen under Themen, Rundgänge with their Stationen under Rundgänge, Ereignisse under Chronik, Personen under Mitwirkende, Werke with their Teile and the Schaubilder of each under the Einstieg), each in its own number or list order. An area without a published Seite attaches to the nearest published ancestor.
 - `sitemap.xml` reads this tree whole. The Sitemap Seite's own layout (`SitemapHub`, rendering `SitemapList`) reads the same pages as `graph.sitemapGroups`: one group per Strang, then one for the shared pages, each page once with its subtree. The Seite at the top folder of a Strang stands first in its group, before its pages instead of above them. No Menu is involved, so a new document needs no Menu entry to appear. Most need one in a `meta.json` ([Order and numbers](#order-and-numbers)).
 - Every page gets its canonical URL and Open Graph tags from one helper, `documentMetadata` in `src/lib/utils/document-metadata.ts`, never written per page. URLs become absolute through `metadataBase`, set from `site.baseUrl`.
 - **`pnpm pages:check`** (part of `pnpm build`) checks the built `out/`: every page is in `sitemap.xml` and has a canonical link and `og:title`, `og:description`, `og:url` and `og:site_name` pointing at itself. A `sitemap.xml` without entries fails. It also fails when a built page, a link (the 404 page's included), a canonical link or a `sitemap.xml` entry sits at an old address: one whose first segment the host answers with a 301. The script runs the CloudFront Function's own rules (`URL_FUNCTION` in `cdk/lib/url-function.ts`), so a first segment added to its 301 redirects is checked too. Page routes arrive one content type at a time; this catches a new route that skips the sitemap or the metadata helper. `pnpm search:index`, `pnpm search:budget` and `pnpm search:check` follow it: see [Search index](../global/search-index.md).

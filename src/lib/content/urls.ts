@@ -1,5 +1,5 @@
 import type { Area } from './locations'
-import { AREA_IDS } from './locations'
+import { AREA_IDS, SCHAUBILDER_FOLDER } from './locations'
 import type { ContentKind } from './types'
 
 // URL rules (ADR-0001, ADR-0003, table in ADR-0007), one place for German and localized URLs.
@@ -55,6 +55,13 @@ export function teilUrl(werkUrl: string, id: string, slug?: string): string {
 	return childUrl(werkUrl, slug ?? ownSlug(id))
 }
 
+// Schaubild: its Werk's URL, the segment `schaubilder` and its own folder slug. The
+// Teil isn't in it, so a Schaubild is addressed the same way whether it has an
+// Abbildung or lies in another Schaubild (issue #359).
+export function schaubildUrl(werkUrl: string, id: string): string {
+	return childUrl(childUrl(werkUrl, SCHAUBILDER_FOLDER), ownSlug(id))
+}
+
 // Station: its Rundgang's URL plus its number.
 export function stationUrl(rundgangUrl: string, number: number, slug?: string): string {
 	return childUrl(rundgangUrl, slug ?? String(number))
@@ -76,7 +83,7 @@ export function ownSlug(id: string): string {
 // The area whose URL every document of a type continues. Where the files sit
 // can differ: a Kapitel is in the Leitthema's folder and has its Viertel's
 // address. A Seite belongs to no single area, and the Atelier has none.
-const URL_AREAS: Record<Exclude<ContentKind, 'seite' | 'werk' | 'teil'>, Area> = {
+const URL_AREAS: Record<Exclude<ContentKind, 'seite' | 'werk' | 'teil' | 'schaubild'>, Area> = {
 	viertel: 'stadt',
 	zentrum: 'stadt',
 	kapitel: 'stadt',

@@ -1,6 +1,6 @@
 import path from 'node:path'
 
-import type { ContentKind } from './types'
+import type { MdxKind } from './types'
 
 // Where a content type's files sit under src/content, and how a file path
 // turns into a document ID (content-layer.md, "Content types"). A content
@@ -184,6 +184,20 @@ const WERK_CHILD_PATTERN = below(ATELIER_ID)
 const TEIL_CHILD_PATTERN = below(ATELIER_ID, 2)
 export const WERKGESCHICHTE_ID = `${ATELIER_ID}/werkgeschichte`
 
+// Schaubilder (issue #359) lie in this folder of their Teil, one folder each. The
+// folder's name is also a segment of their address (urls.ts).
+export const SCHAUBILDER_FOLDER = 'schaubilder'
+
+// The ID of the Teil whose Schaubild has this ID, by the place alone; undefined for
+// a folder where no Schaubild can lie.
+export function teilIdOfSchaubild(id: string): string | undefined {
+	const folder = parentId(id) ?? ''
+	const teilId = parentId(folder) ?? ''
+	return folder.endsWith(`/${SCHAUBILDER_FOLDER}`) && TEIL_CHILD_PATTERN.test(teilId)
+		? teilId
+		: undefined
+}
+
 // Whether a document sits below a Teil, where none can: a Teil is one page.
 export function isBelowTeil(id: string): boolean {
 	return strangOfId(id) === ATELIER_ID && id.split('/').length > 3
@@ -194,7 +208,7 @@ function isWerkDir(dir: string): boolean {
 }
 
 // The content type a (non-translation) file under src/content belongs to.
-export function kindOfPath(relativePath: string): ContentKind {
+export function kindOfPath(relativePath: string): MdxKind {
 	const dir = relativeDir(relativePath)
 	const stadtSlug = STADT_CHILD_PATTERN.exec(dir)?.[1]
 	if (stadtSlug !== undefined) return stadtSlug === ZENTRUM_SLUG ? 'zentrum' : 'viertel'

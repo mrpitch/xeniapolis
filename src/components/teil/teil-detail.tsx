@@ -6,6 +6,7 @@ import { toBaumTeile } from '@/components/teil/baum-teile'
 import { FussnotenListe } from '@/components/teil/fussnoten-liste'
 import { InhaltsLeiste } from '@/components/teil/inhalts-leiste'
 import { KlebendeLeiste } from '@/components/teil/klebende-leiste'
+import { linkSchaubilder } from '@/components/teil/link-schaubilder'
 import { numberedBody } from '@/components/teil/numbered-body'
 import { StandVermerk } from '@/components/teil/stand-vermerk'
 import { teilBezeichnung } from '@/components/teil/teil-bezeichnung'
@@ -37,17 +38,19 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 	const werk = graph.getWerk(teil.werkId, locale)
 	if (!werk) throw new Error(`TeilDetail: unknown Werk ID: ${teil.werkId}`)
 	const renderBody = await graph.getBody(teil.id, locale)
-	const { body, fussnoten } = numberedBody(
-		renderBody({
-			components: {
-				...bodyImageComponents(teil.id),
-				...headingAnchorComponents({
-					h2: teil.outline.filter(({ level }) => level === 2),
-					h3: teil.outline.filter(({ level }) => level === 3),
-				}),
-			},
-		}),
-	)
+	const schaubilder = graph
+		.getSchaubilderByTeil(teil.id)
+		.map((item) => graph.getSchaubild(item.id, locale) ?? item)
+	const text = renderBody({
+		components: {
+			...bodyImageComponents(teil.id),
+			...headingAnchorComponents({
+				h2: teil.outline.filter(({ level }) => level === 2),
+				h3: teil.outline.filter(({ level }) => level === 3),
+			}),
+		},
+	})
+	const { body, fussnoten } = numberedBody(linkSchaubilder(text, schaubilder))
 
 	function getTeileOf(werkId: string): Teil[] {
 		return graph.getTeileByWerk(werkId).map((item) => graph.getTeil(item.id, locale) ?? item)

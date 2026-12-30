@@ -4,7 +4,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"dev": "pnpm content:images && next dev",
+		"dev": "pnpm content:images --drafts && next dev",
 		"build": "pnpm content:images && next build && pnpm pages:check && pnpm search:index && pnpm search:budget && pnpm search:check && pnpm export:flat-check",
 		"build:fixture": "CONTENT_DIR=e2e/__fixtures__/content pnpm build",
 		"start": "next start",

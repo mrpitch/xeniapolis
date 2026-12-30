@@ -1,0 +1,36 @@
+import path from 'node:path'
+
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+
+import { buildContentGraph } from '@/lib/content'
+
+import { SchaubildDetail } from './schaubild-detail'
+
+const graph = buildContentGraph(path.resolve('src/lib/content/__fixtures__/schaubild-valid'))
+const TEIL = 'atelier-fuer-innovationen/ein-werk/ein-teil'
+
+function renderPage(slug: string) {
+	const schaubild = graph.getSchaubild(`${TEIL}/schaubilder/${slug}`)
+	if (!schaubild) throw new Error(`no Schaubild ${slug}`)
+	return renderToStaticMarkup(<SchaubildDetail schaubild={schaubild} />)
+}
+
+describe('SchaubildDetail', () => {
+	it('leads back to the section of the Werk and shows the drawing with its description', () => {
+		const html = renderPage('der-plan-2')
+
+		expect(html).toMatch(
+			new RegExp(`<a [^>]*href="/${TEIL}#der-plan">Zurück zum Abschnitt „Der Plan“</a>`),
+		)
+		expect(html).toMatch(/<h1[^>]*>Der Plan<\/h1>/)
+		expect(html).toContain('role="img" aria-label="Zwei Felder und ein Pfeil dazwischen"')
+		expect(html).toContain(`href="/content/${TEIL}/schaubilder/der-plan-2/bild.svg"`)
+	})
+
+	it('leads back to the Teil from an Abbildung before its first heading', () => {
+		expect(renderPage('abbildung-1-vor-dem-anfang')).toMatch(
+			new RegExp(`<a [^>]*href="/${TEIL}">Zurück zum Teil</a>`),
+		)
+	})
+})

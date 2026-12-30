@@ -7,6 +7,8 @@ import type { ContentDocument, Visibility } from './types'
 export interface Referenceable {
 	readonly id: string
 	readonly draft: boolean
+	// The document's own file, where the ID doesn't tell it.
+	readonly file?: string
 }
 
 // The document holding a reference: the file named in an error, and whether
@@ -31,7 +33,7 @@ export function assertNotDraft(
 		throw new ContentValidationError(
 			referrer.file,
 			field,
-			`references a Draft: ${documentFile(target.id)}`,
+			`references a Draft: ${target.file ?? documentFile(target.id)}`,
 		)
 	}
 }

@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
-import { abschnittUrl, bibliothekUrl, chronikUrl, kapitelUrl, pathUrl, stationUrl } from './urls'
+import {
+	abschnittUrl,
+	bibliothekUrl,
+	chronikUrl,
+	kapitelUrl,
+	pathUrl,
+	schaubildUrl,
+	stationUrl,
+} from './urls'
 
 describe('pathUrl', () => {
 	it('is the folder path for German, with the root as /', () => {
@@ -63,6 +71,22 @@ describe('bibliothekUrl', () => {
 		expect(
 			bibliothekUrl('wissensstadt/bibliothek/aufsaetze/ein-aufsatz', { locale: 'xx' }, 'an-essay'),
 		).toBe('/xx/wissensstadt/bibliothek/an-essay')
+	})
+})
+
+describe('schaubildUrl', () => {
+	const id = 'atelier-fuer-innovationen/vitafutur/ein-teil/schaubilder/abbildung-5-3'
+
+	it("is the Werk's URL, `schaubilder` and the own folder slug, without the Teil", () => {
+		expect(schaubildUrl('/atelier-fuer-innovationen/vitafutur', id)).toBe(
+			'/atelier-fuer-innovationen/vitafutur/schaubilder/abbildung-5-3',
+		)
+	})
+
+	it("continues the Werk's translated URL", () => {
+		expect(schaubildUrl('/xx/atelier-fuer-innovationen/a-work', id)).toBe(
+			'/xx/atelier-fuer-innovationen/a-work/schaubilder/abbildung-5-3',
+		)
 	})
 })
 

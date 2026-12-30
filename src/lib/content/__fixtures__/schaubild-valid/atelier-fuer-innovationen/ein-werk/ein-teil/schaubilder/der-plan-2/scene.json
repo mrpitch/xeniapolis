@@ -1,0 +1,9 @@
+{
+"width": 100,
+"height": 50,
+"background": "#ffffff",
+"nodes": [
+{ "id": "rahmen", "kind": "frame", "x": 0, "y": 0, "width": 40, "height": 30, "slideWidth": 400, "slideHeight": 300 },
+{ "id": "bild", "kind": "image", "x": 1, "y": 1, "width": 10, "height": 10, "scale": 0.1, "parent": "rahmen", "src": "bild.svg" }
+]
+}

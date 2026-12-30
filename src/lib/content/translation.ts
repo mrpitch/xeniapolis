@@ -1,4 +1,5 @@
 import type { Translation } from './loader'
+import { stelleOf } from './schaubild'
 import { measureTeilText } from './teil-text'
 import type {
 	Abschnitt,
@@ -19,6 +20,7 @@ import {
 	kapitelUrl,
 	mitwirkendeUrl,
 	pathUrl,
+	schaubildUrl,
 	stationUrl,
 	teilUrl,
 } from './urls'
@@ -280,6 +282,24 @@ export function localizeSet(
 		return { ...localized, ...measureTeilText(translation.file, localized.body) }
 	})
 
+	// Schaubild: its texts stay German, since its scene can't be translated. Its address
+	// and its place in the Werk continue the translated ones.
+	const teilById = new Map(teil.map((item) => [item.id, item]))
+	const germanOutlines = new Map(set.teil.map(({ id, outline }) => [id, outline]))
+	const schaubild = set.schaubild.map((document) => {
+		const { teilId, werkId, stelle } = document
+		const { url = '', outline = [] } = teilById.get(teilId) ?? {}
+		// A translated heading has another anchor, so the section is the one at the same
+		// position; index -1 has none.
+		const section =
+			outline[germanOutlines.get(teilId)?.findIndex(({ id }) => id === stelle.anchor) ?? -1]
+		return {
+			...document,
+			url: schaubildUrl(werkUrls.get(werkId) ?? '', document.id),
+			stelle: stelleOf(url, section),
+		}
+	})
+
 	return {
 		seite: localizeAtPath(set.seite),
 		viertel,
@@ -297,5 +317,6 @@ export function localizeSet(
 		person,
 		werk,
 		teil,
+		schaubild,
 	}
 }
