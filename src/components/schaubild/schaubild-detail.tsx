@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import type * as React from 'react'
 
-import { Zeichnung } from '@/components/schaubild/zeichnung'
+import { SchaubildBuehne } from '@/components/schaubild/schaubild-buehne'
 import type { Schaubild } from '@/lib/content'
 import { contentAssetUrl } from '@/lib/content'
 import { t } from '@/lib/dictionary'
@@ -22,27 +22,20 @@ function SchaubildDetail({ schaubild, className, ...props }: SchaubildDetailProp
 			className={cn('flex min-h-0 flex-1 flex-col', className)}
 			{...props}
 		>
-			<div className="flex flex-col items-start gap-1 px-5 py-3 md:px-6">
-				<Link
-					href={stelle.url}
-					data-pagefind-ignore=""
-					className="text-sm text-primary underline underline-offset-4"
-				>
-					{stelle.title === undefined
-						? t('schaubild.zumTeil')
-						: t('schaubild.zumAbschnitt', { titel: stelle.title })}
-				</Link>
-				<h1 className="font-heading text-2xl text-foreground">{title}</h1>
-			</div>
-			<div data-slot="buehne" className="relative min-h-48 flex-1">
-				<Zeichnung
-					scene={scene}
-					imageBase={contentAssetUrl(id)}
-					label={description}
-					data-pagefind-ignore=""
-					className="absolute inset-0"
-				/>
-			</div>
+			<SchaubildBuehne scene={scene} imageBase={contentAssetUrl(id)} label={description}>
+				<div className="flex flex-col items-start gap-1">
+					<Link
+						href={stelle.url}
+						data-pagefind-ignore=""
+						className="text-sm text-primary underline underline-offset-4"
+					>
+						{stelle.title === undefined
+							? t('schaubild.zumTeil')
+							: t('schaubild.zumAbschnitt', { titel: stelle.title })}
+					</Link>
+					<h1 className="font-heading text-2xl text-foreground">{title}</h1>
+				</div>
+			</SchaubildBuehne>
 		</div>
 	)
 }

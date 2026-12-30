@@ -5,6 +5,7 @@
 	"nodes": [
 		{ "kind": "shape", "id": "haus", "x": 100, "y": 200, "width": 400, "height": 300, "shape": "rect", "fill": "#aa3322", "line": "#000000", "lineWidth": 4, "text": { "anchor": "middle", "paragraphs": [{ "align": "center", "runs": [{ "text": "Das Haus", "size": 36, "bold": true, "color": "#ffffff" }] }] } },
 		{ "kind": "connector", "id": "weg", "x": 500, "y": 350, "width": 280, "height": 0, "line": "#000000", "lineWidth": 3, "arrowEnd": true },
-		{ "kind": "image", "id": "stift", "x": 780, "y": 250, "width": 400, "height": 200, "src": "stift.svg" }
+		{ "kind": "image", "id": "stift", "x": 780, "y": 250, "width": 400, "height": 200, "src": "stift.svg" },
+		{ "kind": "shape", "id": "fenster", "x": 1000, "y": 500, "width": 100, "height": 60, "shape": "rect", "fill": "#ffffff", "text": { "anchor": "middle", "paragraphs": [{ "align": "center", "runs": [{ "text": "Das Fenster", "size": 3 }] }] } }
 	]
 }
