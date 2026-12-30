@@ -4,6 +4,7 @@ import type * as React from 'react'
 
 import { AbbildungVergleich } from '@/components/schaubild/abbildung-vergleich'
 import { GruppenLeiste } from '@/components/schaubild/gruppen-leiste'
+import { kindsIn } from '@/components/schaubild/kartei-kind'
 import { SchaubildBuehne } from '@/components/schaubild/schaubild-buehne'
 import { stillScene, STRIP_WIDTH } from '@/components/schaubild/still-scene'
 import type { GruppenEintrag, Schaubild } from '@/lib/content'
@@ -73,6 +74,7 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 				scene={scene}
 				imageBase={contentAssetUrl(id)}
 				label={description}
+				kinds={kindsIn(scene.nodes)}
 				miniaturen={miniaturenOf(schaubild, gruppe)}
 				beside={
 					hasVergleich &&

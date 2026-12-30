@@ -102,4 +102,4 @@ function karteiLook(node: SceneNode): KarteiLook {
 	return LOOKS[karteiKind(node)]
 }
 
-export { type KarteiLook, karteiLook, type Look }
+export { type KarteiLook, karteiLook, type Look, LOOKS }

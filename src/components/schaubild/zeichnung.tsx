@@ -6,6 +6,7 @@ import * as React from 'react'
 import type { Scene } from '@/lib/content'
 
 import { fitWords } from './fit-words'
+import { isOfKind, type KarteiKind } from './kartei-kind'
 import type { Look } from './kartei-look'
 import { SceneNode } from './scene-node'
 import { isLabelReadable } from './type-size'
@@ -17,6 +18,8 @@ interface BlattProps {
 	// How large the sheet stands on the screen, 1 being its own size. Labels too small to
 	// read at that size are left out; without it, every label is drawn.
 	scale?: number
+	// The kind of node that comes forward while the rest steps back.
+	emphasis?: KarteiKind
 }
 
 interface ZeichnungProps extends Omit<React.ComponentProps<'svg'>, 'scale'>, BlattProps {
@@ -27,7 +30,13 @@ interface ZeichnungProps extends Omit<React.ComponentProps<'svg'>, 'scale'>, Bla
 
 // The sheet with everything on it. Moving it changes nothing in here.
 // eslint-disable-next-line restrictions/memoization-syntax -- measured on Abbildung 5-3 in the dev build: a step of a drag takes 5ms with it, 78ms without
-const Blatt = React.memo(function Blatt({ scene, imageBase, look = 'kartei', scale }: BlattProps) {
+const Blatt = React.memo(function Blatt({
+	scene,
+	imageBase,
+	look = 'kartei',
+	scale,
+	emphasis,
+}: BlattProps) {
 	const { width, height, background, nodes } = scene
 	const sheetRef = React.useRef<SVGSVGElement>(null)
 
@@ -66,6 +75,7 @@ const Blatt = React.memo(function Blatt({ scene, imageBase, look = 'kartei', sca
 					look={look}
 					imageBase={imageBase}
 					hasLabel={scale === undefined || isLabelReadable(node, scale, look)}
+					isFaded={emphasis !== undefined && !isOfKind(node, emphasis)}
 				/>
 			))}
 		</svg>
@@ -77,7 +87,16 @@ const Blatt = React.memo(function Blatt({ scene, imageBase, look = 'kartei', sca
 // `viewBox` shows a part of it. The inner <svg> cuts off what reaches over the edge of the
 // sheet, as PowerPoint does. Its words are no text to read one after the other, so a screen
 // reader gets the description.
-function Zeichnung({ scene, imageBase, look, label, scale, className, ...props }: ZeichnungProps) {
+function Zeichnung({
+	scene,
+	imageBase,
+	look,
+	label,
+	scale,
+	emphasis,
+	className,
+	...props
+}: ZeichnungProps) {
 	return (
 		<svg
 			data-slot="zeichnung"
@@ -86,7 +105,7 @@ function Zeichnung({ scene, imageBase, look, label, scale, className, ...props }
 			className={cn('size-full', className)}
 			{...props}
 		>
-			<Blatt scene={scene} imageBase={imageBase} look={look} scale={scale} />
+			<Blatt scene={scene} imageBase={imageBase} look={look} scale={scale} emphasis={emphasis} />
 		</svg>
 	)
 }

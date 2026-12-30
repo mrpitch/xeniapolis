@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { sceneSchema } from '@/lib/content'
 
-import { karteiKind } from './kartei-kind'
+import { isOfKind, karteiKind, kindsIn } from './kartei-kind'
 
 const LARGE = { width: 200, height: 100 }
 
@@ -67,5 +67,34 @@ describe('karteiKind', () => {
 		['a picture', { kind: 'image', src: 'netz.webp' }, undefined, 'bild'],
 	])('takes %s for its kind', (_name, fields, words, kind) => {
 		expect(kindOf(fields, words)).toBe(kind)
+	})
+})
+
+describe('the kinds of a scene', () => {
+	const box = { x: 0, y: 0, width: 40, height: 20 }
+	const { nodes } = sceneSchema.parse({
+		width: 1280,
+		height: 720,
+		background: '#000000',
+		nodes: [
+			{ kind: 'image', id: 'bild', ...box, src: 'netz.webp' },
+			{ kind: 'connector', id: 'weg', ...box, line: '#000000' },
+			{ kind: 'frame', id: 'folie', ...box, slideWidth: 800, slideHeight: 400 },
+			{ kind: 'connector', id: 'weg-der-folie', parent: 'folie', ...box, line: '#000000' },
+		],
+	})
+
+	it('are listed once each, in an order that no scene changes', () => {
+		expect(kindsIn(nodes)).toEqual(['linie', 'folie', 'bild'])
+		expect(kindsIn(nodes.toReversed())).toEqual(['linie', 'folie', 'bild'])
+		expect(kindsIn([])).toEqual([])
+	})
+
+	it('count what lies on an embedded slide as part of the slide too', () => {
+		function idsOf(kind: 'linie' | 'folie') {
+			return nodes.filter((node) => isOfKind(node, kind)).map(({ id }) => id)
+		}
+		expect(idsOf('linie')).toEqual(['weg', 'weg-der-folie'])
+		expect(idsOf('folie')).toEqual(['folie', 'weg-der-folie'])
 	})
 })

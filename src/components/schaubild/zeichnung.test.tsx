@@ -1,7 +1,8 @@
+import type * as React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { buildContentGraph, REAL_CONTENT_DIR, type Schaubild } from '@/lib/content'
+import { buildContentGraph, REAL_CONTENT_DIR, sceneSchema, type Schaubild } from '@/lib/content'
 
 import type { Look } from './kartei-look'
 import { Zeichnung } from './zeichnung'
@@ -69,4 +70,27 @@ describe('the Kartei drawing', () => {
 			expect(contentsOf(draw(schaubild, 'kartei'))).toEqual(original)
 		},
 	)
+})
+
+describe('a picked kind', () => {
+	const { nodes, ...sheet } = sceneSchema.parse({
+		width: 1280,
+		height: 720,
+		background: '#000000',
+		nodes: [
+			{ kind: 'image', id: 'bild', x: 0, y: 0, width: 40, height: 20, src: 'netz.webp' },
+			{ kind: 'connector', id: 'weg', x: 0, y: 0, width: 40, height: 0, line: '#000000' },
+		],
+	})
+	function fadedIn(props: Partial<React.ComponentProps<typeof Zeichnung>>) {
+		const html = renderToStaticMarkup(
+			<Zeichnung scene={{ ...sheet, nodes }} imageBase="" {...props} />,
+		)
+		return [...html.matchAll(/data-node="([^"]+)"[^>]*class="opacity-/g)].map(([, id]) => id)
+	}
+
+	it('stays as it is while every other node is faded', () => {
+		expect(fadedIn({ emphasis: 'linie' })).toEqual(['bild'])
+		expect(fadedIn({})).toEqual([])
+	})
 })
