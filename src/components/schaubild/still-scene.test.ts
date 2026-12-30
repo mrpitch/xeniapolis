@@ -41,4 +41,11 @@ describe('stillScene', () => {
 			['embedded', false],
 		])
 	})
+
+	it('counts the smaller type of the Kartei drawing', () => {
+		// 16pt are 5.3px on the picture in the author's type and 4.6px in the Kartei's.
+		const [node] = still([{ ...BOX, id: 'haus', text: words(16) }])
+
+		expect(node).toMatchObject({ id: 'haus', text: undefined })
+	})
 })

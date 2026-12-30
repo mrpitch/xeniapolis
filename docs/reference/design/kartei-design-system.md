@@ -306,7 +306,7 @@ The Kartei drawing is a picture, not interface, so the Petrol Rule, the Mist Rul
 | `bild`    | a picture                                 | grey                                                     |
 
 - A kind without a line of its own gets a thin Karteikarte line where the original has one, or a blue form on a blue ground would be gone.
-- Schibsted Grotesk and DM Mono run wider than Calibri, so they are set smaller than the author's type (`kartei-look.ts`). Words that still don't fit get smaller in steps, and blank lines the author typed go before the words get much smaller (`fit-words.ts`). This needs JavaScript.
+- Schibsted Grotesk and DM Mono run wider than Calibri, so they are set smaller than the author's type (`kartei-look.ts`). The words of an arrow keep to its shaft (`shape-path.ts`). Words that still don't fit the outline of their form get smaller in steps, and blank lines the author typed go before the words get much smaller (`fit-words.ts`). This needs JavaScript.
 - In the dev build a Draft has "Abbildung daneben zeigen": the image of its Abbildung beside the stage, with zoom buttons of its own, for the check before the release. A Schaubild without an Abbildung has no such view.
 
 ### Overview of the Schaubilder of a Werk
@@ -314,7 +314,7 @@ The Kartei drawing is a picture, not interface, so the Petrol Rule, the Mist Rul
 Not drawn in Figma (issue #373, `src/components/schaubild/schaubild-uebersicht-detail.tsx`).
 
 - The Ortsleiste, a head in a 608px column with the title of the Werk as its eyebrow, then one card per Schaubild: a still picture above the title. One in a row, two from `sm`, three from `lg`.
-- The still picture is drawn by the same module as the page of the Schaubild, in a 16:9 box. It leaves out what would be smaller than 2px and words under 5px (`still-scene.ts`).
+- The still picture is drawn by the same module as the page of the Schaubild, in a 16:9 box. It leaves out what would be smaller than 2px and words whose type would be under 5px in the Kartei faces, before they are fitted to their form (`still-scene.ts`).
 - The page of the Werk leads there with "Alle N Schaubilder ansehen". The entry stands above the table of contents, and from `xl` in the margin beside it, so that the table keeps its 896px.
 
 ### Footnotes of a Teil and of an Aufsatz

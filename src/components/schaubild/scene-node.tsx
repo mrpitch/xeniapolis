@@ -7,7 +7,7 @@ import { wordsOf } from './kartei-kind'
 import type { KarteiLook, Look } from './kartei-look'
 import { karteiLook } from './kartei-look'
 import { SceneText } from './scene-text'
-import { shapeDetail, shapePath, shapeShade, wordInsets } from './shape-path'
+import { isBoundByOutline, shapeDetail, shapePath, shapeShade, wordInsets } from './shape-path'
 
 interface SceneNodeProps {
 	node: SceneNodeData
@@ -140,6 +140,8 @@ const SceneNode = React.memo(function SceneNode({
 	const width = node.width / scale
 	const height = node.height / scale
 	const kartei = look === 'kartei' ? karteiLook(node) : undefined
+	const [left, top, right, bottom] =
+		node.kind === 'shape' ? wordInsets(node.shape, width, height, node.adjust) : [0, 0, 0, 0]
 	const place = [
 		`translate(${x} ${y})`,
 		scale !== 1 && `scale(${scale})`,
@@ -184,8 +186,14 @@ const SceneNode = React.memo(function SceneNode({
 					width={width}
 					height={height}
 					kartei={kartei}
-					isFreeform={node.path !== undefined}
-					formInsets={wordInsets(node.shape, width, height, node.adjust)}
+					fitTo={isBoundByOutline(node.shape) ? 'outline' : 'box'}
+					// The words stay as they are in a flipped form, but their place moves with it.
+					formInsets={[
+						flipH ? right : left,
+						flipV ? bottom : top,
+						flipH ? left : right,
+						flipV ? top : bottom,
+					]}
 				/>
 			)}
 		</g>

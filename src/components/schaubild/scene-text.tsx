@@ -14,8 +14,8 @@ interface SceneTextProps {
 	kartei?: KarteiLook
 	// What the outline of the form takes from its box, on top of the insets of the text.
 	formInsets?: readonly number[]
-	// The author drew the form by hand, so its box says little about its outline.
-	isFreeform?: boolean
+	// What the words of a Kartei drawing must not cross (`fitWords`).
+	fitTo?: 'box' | 'outline'
 }
 
 const JUSTIFY = { top: 'flex-start', middle: 'center', bottom: 'flex-end' } as const
@@ -42,7 +42,7 @@ function SceneText({
 	height,
 	kartei,
 	formInsets = [0, 0, 0, 0],
-	isFreeform,
+	fitTo = 'box',
 }: SceneTextProps) {
 	const { anchor, paragraphs } = text
 	const nowrap = text.nowrap || kartei?.nowrap
@@ -95,7 +95,7 @@ function SceneText({
 			className="overflow-visible"
 		>
 			<div
-				data-fit={kartei && (isFreeform ? 'outline' : 'box')}
+				data-fit={kartei && fitTo}
 				className={cn(
 					'box-border flex flex-col',
 					kartei ? ['leading-[1.15]', kartei.words] : 'leading-[1.2]',

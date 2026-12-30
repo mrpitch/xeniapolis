@@ -41,4 +41,4 @@ function largestScale(nodes: readonly SceneNode[]): number {
 	return Math.max(MIN_LARGEST_SCALE, COMFORTABLE_LABEL_SIZE / Math.min(...sizes))
 }
 
-export { isLabelReadable, largestScale }
+export { isLabelReadable, labelSize, largestScale }

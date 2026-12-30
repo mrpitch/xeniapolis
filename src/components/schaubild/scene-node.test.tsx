@@ -129,6 +129,19 @@ describe('SceneNode', () => {
 		expect(html).not.toContain('#ff0000')
 	})
 
+	it('keeps the words of a flipped arrow off its tip, which is on the left', () => {
+		const text = { anchor: 'middle', insets: [0, 0, 0, 0] }
+		const paragraphs = [{ align: 'left', runs: [{ text: 'Zurück' }] }]
+		const arrow = { kind: 'shape', shape: 'rightArrow', text: { ...text, paragraphs } }
+
+		// The insets of the arrow, and 2 % of each side: top, right, bottom, left.
+		expect(draw(arrow, true, 'kartei')).toContain('padding:13.5px 14.5px 13.5px 2px')
+		expect(draw({ ...arrow, flipH: true }, true, 'kartei')).toContain(
+			'padding:13.5px 2px 13.5px 14.5px',
+		)
+		expect(draw(arrow, true, 'kartei')).toContain('data-fit="outline"')
+	})
+
 	it('draws connectors and pictures in the colours of the Kartei', () => {
 		const connector = { kind: 'connector', line: '#112233', arrowEnd: true }
 

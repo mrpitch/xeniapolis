@@ -328,19 +328,34 @@ test('sets words smaller that would not fit their form in the Kartei drawing', a
 	expect(await fitOf('dach')).toBeLessThan(1)
 	// Its box has room for the words, its outline doesn't.
 	expect(await fitOf('hang')).toBeLessThan(1)
-	const isInside = await drawing(page)
-		.locator('[data-node="hang"]')
-		.evaluate((node) => {
-			const outline = node.querySelector('path')
-			const toOutline = outline?.getScreenCTM()?.inverse()
-			const line = node.querySelector('span')?.getBoundingClientRect()
-			if (!outline || !toOutline || !line) throw new Error('the node has no form or no words')
-			const y = line.top + line.height * 0.75
-			return [line.left, line.right].every((x) =>
-				outline.isPointInFill(new DOMPoint(x, y).matrixTransform(toOutline)),
-			)
-		})
-	expect(isInside).toBe(true)
+	const isInside = (id: string) =>
+		drawing(page)
+			.locator(`[data-node="${id}"]`)
+			.evaluate((node) => {
+				// Upright, because the browser gives no corners of a turned line.
+				const transform = node.getAttribute('transform') ?? ''
+				node.setAttribute('transform', transform.replace(/rotate\([^)]*\)/, ''))
+				const outline = node.querySelector('path')
+				const toOutline = outline?.getScreenCTM()?.inverse()
+				const line = node.querySelector('span')?.getBoundingClientRect()
+				if (!outline || !toOutline || !line) throw new Error('the node has no form or no words')
+				const isLineInside = [line.left, line.right].every((x) =>
+					[0.25, 0.75].every((part) =>
+						outline.isPointInFill(
+							new DOMPoint(x, line.top + line.height * part).matrixTransform(toOutline),
+						),
+					),
+				)
+				node.setAttribute('transform', transform)
+				return isLineInside
+			})
+	expect(await isInside('hang')).toBe(true)
+	// A turned arrow with its tip on the left, where the words begin, as on Abbildung 5-3.
+	expect(await isInside('rueckweg')).toBe(true)
+	await expect(drawing(page).locator('[data-node="rueckweg"]')).toHaveAttribute(
+		'transform',
+		/rotate\(330 /,
+	)
 	// Its blank lines go before its words get small.
 	expect(await fitOf('keller')).toBeGreaterThan(0.7)
 })
