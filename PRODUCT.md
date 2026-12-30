@@ -54,7 +54,7 @@ The Städte des Wissens are laid out as a **Wissensstadt** the visitor walks thr
 
 ## Product Principles
 
-1. The original text is the product. Navigation and design serve reading it; nothing alters it. A Schaubild redraws a diagram of a Werk in the Kartei look and shows that drawing first, but it keeps every shape, text and position, the original drawing is one switch away, and the image in the Teil stays the author's ([ADR-0009](docs/adr/adr-0009-schaubild-redrawn-in-kartei-look.md)).
+1. The original text is the product. Navigation and design serve reading it; nothing alters it. The one exception is the look of a Schaubild, which redraws a diagram of a Werk in the Kartei look. The redrawing keeps every shape, text and position, and the original drawing is one switch away. The image in the Teil stays the author's ([ADR-0009](docs/adr/adr-0009-schaubild-redrawn-in-kartei-look.md)).
 2. The city is the map. Every place in the Städte des Wissens has a location in the Wissensstadt, and the visitor can always tell where they are and how to get to the next place.
 3. Several ways through one city: guided (Rundgang), by topic (Thema), by district (Viertel), or by archive (Bibliothek, Chronik). Switching between them must not lose the visitor's place.
 4. Newcomers get a guided start. Returning readers get back to where they left off.

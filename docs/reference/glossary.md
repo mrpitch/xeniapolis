@@ -201,7 +201,7 @@ How a Werk counts its Teile, following the manuscript: Arabic (1, 2, 3) or Roman
 _Avoid_: number format
 
 **Schaubild**
-A diagram of a Werk on a page of its own, drawn from its shapes so that a reader can zoom in and every label stays sharp. It opens in the Kartei look, with the original drawing one switch away ([ADR-0009](../adr/adr-0009-schaubild-redrawn-in-kartei-look.md)). Most belong to an Abbildung, the image with its caption in a Teil; one that has none belongs to the Schaubild it lies in. "Folie" is the source slide a Schaubild was taken from, not a term of the site.
+A diagram of a Werk on a page of its own, drawn from its shapes so that a reader can zoom in and every label stays sharp ([ADR-0009](../adr/adr-0009-schaubild-redrawn-in-kartei-look.md)). Most belong to an Abbildung, the image with its caption in a Teil; one that has none belongs to the Schaubild it lies in. "Folie" is the source slide a Schaubild was taken from, not a term of the site.
 _Avoid_: Folie, Abbildung (for the page), Diagramm, Grafik
 
 **Lesegang**
@@ -209,7 +209,7 @@ The guided reading of one Schaubild: an ordered sequence of Blickpunkte that fol
 _Avoid_: Rundgang, Route, tour
 
 **Blickpunkt**
-One part of the picture that a Lesegang leads to, with its own number, a Lesehilfe and the sentences of the Werk that speak of it. Not a Station, which is a place on a Rundgang; a Schaubild never has a Station.
+One part of a Schaubild that a Lesegang leads to, with its own number, a Lesehilfe and the sentences of the Werk that speak of it. Not a Station, which is a place on a Rundgang; a Schaubild never has a Station.
 _Avoid_: Station, Stopp, step
 
 **Lesehilfe**
