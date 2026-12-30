@@ -8,8 +8,9 @@ import { SceneNode } from './scene-node'
 interface ZeichnungProps extends React.ComponentProps<'svg'> {
 	scene: Scene
 	imageBase: string
-	// What the drawing shows, for a reader who can't see it.
-	label: string
+	// What the drawing shows, for a reader who can't see it. Without one the drawing is
+	// decoration: its title stands beside it.
+	label?: string
 }
 
 // The whole sheet of a scene, fitted into the box it stands in without a script. The
@@ -20,8 +21,7 @@ function Zeichnung({ scene, imageBase, label, className, ...props }: ZeichnungPr
 	return (
 		<svg
 			data-slot="zeichnung"
-			role="img"
-			aria-label={label}
+			{...(label === undefined ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label })}
 			viewBox={`0 0 ${width} ${height}`}
 			className={cn('size-full', className)}
 			{...props}

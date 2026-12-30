@@ -1,0 +1,9 @@
+{
+	"draft": true,
+	"width": 800,
+	"height": 600,
+	"background": "#ffffff",
+	"nodes": [
+		{ "kind": "shape", "id": "entwurf", "x": 200, "y": 150, "width": 400, "height": 300, "shape": "ellipse", "fill": "#335577" }
+	]
+}

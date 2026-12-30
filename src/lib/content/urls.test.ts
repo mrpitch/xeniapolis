@@ -6,6 +6,7 @@ import {
 	chronikUrl,
 	kapitelUrl,
 	pathUrl,
+	schaubildUebersichtUrl,
 	schaubildUrl,
 	stationUrl,
 } from './urls'
@@ -71,6 +72,17 @@ describe('bibliothekUrl', () => {
 		expect(
 			bibliothekUrl('wissensstadt/bibliothek/aufsaetze/ein-aufsatz', { locale: 'xx' }, 'an-essay'),
 		).toBe('/xx/wissensstadt/bibliothek/an-essay')
+	})
+})
+
+describe('schaubildUebersichtUrl', () => {
+	it("is the Werk's URL and `schaubilder`, translated or not", () => {
+		expect(schaubildUebersichtUrl('/atelier-fuer-innovationen/vitafutur')).toBe(
+			'/atelier-fuer-innovationen/vitafutur/schaubilder',
+		)
+		expect(schaubildUebersichtUrl('/xx/atelier-fuer-innovationen/a-work')).toBe(
+			'/xx/atelier-fuer-innovationen/a-work/schaubilder',
+		)
 	})
 })
 

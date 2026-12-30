@@ -20,9 +20,12 @@ export const CONTENT_KINDS = [
 	'werk',
 	'teil',
 	'schaubild',
+	'schaubildUebersicht',
 ] as const satisfies readonly ContentKind[]
 
-export const MDX_KINDS = CONTENT_KINDS.filter((kind): kind is MdxKind => kind !== 'schaubild')
+export const MDX_KINDS = CONTENT_KINDS.filter(
+	(kind): kind is MdxKind => kind !== 'schaubild' && kind !== 'schaubildUebersicht',
+)
 
 // Every document of a set as one list of tagged documents, kind by kind.
 export function flattenSet(set: ContentSet): ContentDocument[] {

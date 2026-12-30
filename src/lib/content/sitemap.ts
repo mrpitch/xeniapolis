@@ -14,6 +14,7 @@ import type {
 	Person,
 	Rundgang,
 	Schaubild,
+	SchaubildUebersicht,
 	Station,
 	Teil,
 	Thema,
@@ -60,6 +61,8 @@ export interface SitemapInput {
 	readonly teile: readonly Teil[]
 	// Each Teil's Schaubilder, in the order of its text.
 	readonly schaubilder: readonly Schaubild[]
+	// The overview of each Werk with Schaubilder.
+	readonly schaubildUebersichten: readonly SchaubildUebersicht[]
 }
 
 // Children are built before the node is returned, so a node's list is
@@ -88,7 +91,8 @@ function node(document: Parameters<typeof toLink>[0], children: MutableNode[] = 
 //     Chronik     → Ereignisse (issue #190)
 //     Mitwirkende → Personen
 //     Atelier     → Werke, each followed by its Teile (order files, issue #312),
-//                   each Teil by its Schaubilder (issue #359)
+//                   each Teil by its Schaubilder (issue #359), then the
+//                   overview of the Schaubilder (issue #373)
 //
 // An area is the folder its type's documents sit in (AREA_IDS, locations.ts).
 // With no published Seite at that folder — real content has none for the
@@ -173,9 +177,8 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 	attach(
 		ATELIER_ID,
 		input.werke.map((werk) =>
-			node(
-				werk,
-				input.teile
+			node(werk, [
+				...input.teile
 					.filter((teil) => teil.werkId === werk.id)
 					.map((teil) =>
 						node(
@@ -185,7 +188,10 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 								.map((schaubild) => node(schaubild)),
 						),
 					),
-			),
+				...input.schaubildUebersichten
+					.filter((uebersicht) => uebersicht.werkId === werk.id)
+					.map((uebersicht) => node(uebersicht)),
+			]),
 		),
 	)
 
