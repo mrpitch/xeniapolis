@@ -85,6 +85,7 @@ export type {
 	SceneNode,
 	SceneText,
 	Schaubild,
+	SchaubildUebersicht,
 	Seite,
 	Site,
 	Station,

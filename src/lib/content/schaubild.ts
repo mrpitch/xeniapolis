@@ -92,6 +92,7 @@ export interface SchaubildAddress {
 	readonly file: string
 	readonly draft: boolean
 	readonly url: string
+	readonly werkId: string
 }
 
 export interface ResolvedSchaubilder {
@@ -101,7 +102,7 @@ export interface ResolvedSchaubilder {
 
 // Gives every scene its texts and its place in the Werk (issue #359). `teile` are the
 // loaded Teile, `visibleTeile` the ones the graph shows, whose order the result follows; within
-// a Teil it follows the text, a group after the Schaubild it lies in.
+// a Teil it follows the text, a group after the Schaubild it lies in, in the order of its entries.
 export function resolveSchaubilder(
 	scenes: readonly LoadedScene[],
 	groups: readonly LoadedGroup[],
@@ -121,7 +122,7 @@ export function resolveSchaubilder(
 
 	const addresses = scenes.map(({ id, file, draft }) => {
 		const werkId = parentId(teilIdOfSchaubild(id) ?? '') ?? ''
-		return { id, file, draft, url: schaubildUrl(pathUrl(werkId), id) }
+		return { id, file, draft, werkId, url: schaubildUrl(pathUrl(werkId), id) }
 	})
 	assertUniqueUrls(addresses)
 	const urlById = new Map(addresses.map(({ id, url }) => [id, url]))
@@ -157,7 +158,6 @@ export function resolveSchaubilder(
 					url: urlById.get(id) ?? '',
 					title: group?.title ?? abbildung.unterschrift,
 					description: group?.description ?? abbildung.beschreibung,
-					body: '',
 					draft,
 					werkId: parentId(teil.id) ?? '',
 					teilId: teil.id,
@@ -170,7 +170,12 @@ export function resolveSchaubilder(
 			function positionOf({ id, gruppeId }: Schaubild): number {
 				return (origins.get(id)?.abbildung.position ?? 0) + (gruppeId === undefined ? 0 : 0.5)
 			}
-			return [teil.id, schaubilder.sort((a, b) => positionOf(a) - positionOf(b))]
+			// The entries of a group share a position, and `origins` has them in its order.
+			const order = [...origins.keys()]
+			schaubilder.sort(
+				(a, b) => positionOf(a) - positionOf(b) || order.indexOf(a.id) - order.indexOf(b.id),
+			)
+			return [teil.id, schaubilder]
 		}),
 	)
 

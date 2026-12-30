@@ -404,6 +404,9 @@ export const de = {
 	'werk.begleittexte.meta': '{woerter} · {lesezeit}',
 	'werk.begleittexte.metaMitStand': '{stand} · {woerter} · {lesezeit}',
 	'werk.noResults.hint': 'Versuchen Sie einen kürzeren Wortanfang oder eine andere Schreibweise.',
+	'werk.schaubilder': 'Schaubilder',
+	'werk.schaubilder.ansehen.one': '{n}\u00a0Schaubild ansehen',
+	'werk.schaubilder.ansehen.other': 'Alle {n}\u00a0Schaubilder ansehen',
 	'werk.zumWerk': 'Zum Werk {werk}',
 	'werk.werkgeschichte': 'Werkgeschichte',
 	'werk.werkgeschichte.zeitraum': 'Fassungen und Vorstufen von {von} bis {bis}.',
@@ -469,6 +472,10 @@ export const de = {
 	'teil.vollbild.schliessen': 'Vollbild schließen',
 	'schaubild.zumAbschnitt': 'Zurück zum Abschnitt „{titel}“',
 	'schaubild.zumTeil': 'Zurück zum Teil',
+	'schaubildUebersicht.title': 'Schaubilder zu „{werk}“',
+	'schaubildUebersicht.shortTitle': 'Schaubilder',
+	'schaubildUebersicht.description':
+		'Die Schaubilder stehen in der Reihenfolge des Textes. Jedes öffnet sich auf einer eigenen Seite.',
 	'leseseite.werkWechseln': 'Werk wechseln',
 	'leseseite.suchen': 'Suchen',
 	'leseseite.imWerkSuchen': 'Suchen in „{werk}“',
@@ -531,6 +538,7 @@ export const de = {
 	'search.resultType.werk': 'Werk',
 	'search.resultType.teil': 'Teil',
 	'search.resultType.schaubild': 'Schaubild',
+	'search.resultType.schaubildUebersicht': 'Übersicht',
 } as const
 
 export type DictionaryKey = keyof typeof de

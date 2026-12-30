@@ -54,6 +54,13 @@ describe('pagefindOrigin', () => {
 		expect(origin).not.toHaveProperty('data-search-teil')
 	})
 
+	it('names the Werk, and no Teil, on the overview of its Schaubilder', () => {
+		const origin = pagefindOrigin(graph, `${ATELIER}/haus-am-hang/schaubilder`)
+
+		expect(origin).toMatchObject({ 'data-search-werk': 'Das Haus am Hang' })
+		expect(origin).not.toHaveProperty('data-search-teil')
+	})
+
 	it.each([['impressum'], [undefined]])('is empty outside the Stränge (%s)', (documentId) => {
 		expect(pagefindOrigin(graph, documentId)).toEqual({})
 	})

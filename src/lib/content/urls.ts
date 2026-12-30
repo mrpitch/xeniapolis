@@ -55,11 +55,16 @@ export function teilUrl(werkUrl: string, id: string, slug?: string): string {
 	return childUrl(werkUrl, slug ?? ownSlug(id))
 }
 
-// Schaubild: its Werk's URL, the segment `schaubilder` and its own folder slug. The
+// The overview of a Werk's Schaubilder (issue #373): its Werk's URL plus `schaubilder`.
+export function schaubildUebersichtUrl(werkUrl: string): string {
+	return childUrl(werkUrl, SCHAUBILDER_FOLDER)
+}
+
+// Schaubild: the URL of its Werk's overview plus its own folder slug. The
 // Teil isn't in it, so a Schaubild is addressed the same way whether it has an
 // Abbildung or lies in another Schaubild (issue #359).
 export function schaubildUrl(werkUrl: string, id: string): string {
-	return childUrl(childUrl(werkUrl, SCHAUBILDER_FOLDER), ownSlug(id))
+	return childUrl(schaubildUebersichtUrl(werkUrl), ownSlug(id))
 }
 
 // Station: its Rundgang's URL plus its number.
@@ -83,7 +88,10 @@ export function ownSlug(id: string): string {
 // The area whose URL every document of a type continues. Where the files sit
 // can differ: a Kapitel is in the Leitthema's folder and has its Viertel's
 // address. A Seite belongs to no single area, and the Atelier has none.
-const URL_AREAS: Record<Exclude<ContentKind, 'seite' | 'werk' | 'teil' | 'schaubild'>, Area> = {
+const URL_AREAS: Record<
+	Exclude<ContentKind, 'seite' | 'werk' | 'teil' | 'schaubild' | 'schaubildUebersicht'>,
+	Area
+> = {
 	viertel: 'stadt',
 	zentrum: 'stadt',
 	kapitel: 'stadt',
