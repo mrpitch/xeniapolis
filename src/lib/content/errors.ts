@@ -117,6 +117,9 @@ export const GROUP_FIELD = '(group)'
 // group, so nothing gives it a title or a place in the Werk.
 export const SCHAUBILD_ABBILDUNG_FIELD = '(abbildung)'
 
+// The field name when two scenes of a Werk are drawn from the same slide (issue #366).
+export const SCHAUBILD_HASH_FIELD = '(schaubild-hash)'
+
 // The field name when two Schaubilder of a Werk have the same address.
 export const SCHAUBILD_SLUG_FIELD = '(schaubild-slug)'
 

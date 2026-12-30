@@ -273,7 +273,7 @@ Figma `37123:12787`, the screens in section `37143:32318` (issue #317, `src/comp
 
 Not drawn in Figma (issues #359 and #360, `src/components/schaubild/`). An Abbildung with a Schaubild has a second control beside "Vergrößern", a link that looks the same: "Schaubild öffnen".
 
-- The page is exactly one viewport tall and doesn't scroll: Header, the way back to the section of the Werk, the title, then the stage. It has no Footer (`SiteShell`, `layout="buehne"`), and its content may be 1440px wide instead of 1280px.
+- The page is exactly one viewport tall and doesn't scroll: Header, the line of its group if it has one, the way back, the title, then the stage. The way back leads to the section of the Werk. It has no Footer (`SiteShell`, `layout="buehne"`), and its content may be 1440px wide instead of 1280px.
 - The drawing is one SVG that fits the stage without a script. Its description is the `alt` of the Abbildung.
 - The wheel and a pinch zoom around the pointer, and a drag moves the sheet up to its edge. So does an arrow key once the stage or a zoom button has the focus; `+` and `-` zoom.
 - The zoom buttons are those of the Vollbild (`src/components/ui/zoom-leiste.tsx`) with a third one, "Einpassen", because the way back to the whole sheet can be many steps long. They stand in the row of the title: laid over the stage, they would hide a corner of the sheet for good.
@@ -308,6 +308,13 @@ The Kartei drawing is a picture, not interface, so the Petrol Rule, the Mist Rul
 - A kind without a line of its own gets a thin Karteikarte line where the original has one, or a blue form on a blue ground would be gone.
 - Schibsted Grotesk and DM Mono run wider than Calibri, so they are set smaller than the author's type (`kartei-look.ts`). The words of an arrow keep to its shaft (`shape-path.ts`). Words that still don't fit the outline of their form get smaller in steps, and blank lines the author typed go before the words get much smaller (`fit-words.ts`). This needs JavaScript.
 - In the dev build a Draft has "Abbildung daneben zeigen": the image of its Abbildung beside the stage, with zoom buttons of its own, for the check before the release. A Schaubild without an Abbildung has no such view.
+
+The line of a group (issue #366, `gruppen-leiste.tsx`) stands above the way back, on a page whose Schaubild belongs to one:
+
+- One tab per Schaubild with its number, its title and how it relates to the one in view: "liegt in diesem Schaubild", "enthält dieses Schaubild", "liegt im selben Schaubild". The current one is filled with Petrol and says "Sie sind hier". A line too long for the window scrolls sideways and starts at the current tab.
+- "Bilder" unfolds the line into a strip with a still picture above each title. A tab is 176 to 240px wide. Folded, a title takes two lines at most.
+- On the drawing, each miniature that is a Schaubild of its own has a Petrol tag with its number and an arrow, 48 × 28px at every zoom, above the corner of the miniature. Tags that would cover each other stand one below the other (`place-tags.ts`). They need JavaScript; the tabs don't.
+- A Schaubild without an Abbildung leads back to the Schaubild it lies in, not to the Werk.
 
 ### Overview of the Schaubilder of a Werk
 

@@ -39,6 +39,15 @@ function scene(nodes: unknown[] = [], fields: object = {}): string {
 	return JSON.stringify({ width: 100, height: 50, background: '#ffffff', nodes, ...fields })
 }
 
+// The hash of the fixture's "innen", and one for a slide a test adds.
+const HASH_INNEN = 'aaaaaaaaaa'
+const HASH_NEU = 'bbbbbbbbbb'
+
+function frame(id: string, hash: string) {
+	return { ...FRAME, id, hash }
+}
+
+const FRAME = { kind: 'frame', x: 0, y: 0, width: 8, height: 4, slideWidth: 80, slideHeight: 40 }
 const BOX = { id: 'a', kind: 'shape', x: 0, y: 0, width: 10, height: 10, shape: 'rect' }
 
 describe('Schaubild (issue #359)', () => {
@@ -68,16 +77,26 @@ describe('Schaubild (issue #359)', () => {
 		expect(schaubild?.stelle).toEqual({ title: undefined, url: `/${TEIL}` })
 	})
 
-	it('takes the texts of one without an Abbildung from the group it is listed in', () => {
+	it('loads one named only in a group without Abbildung, Teil and place', () => {
 		const schaubild = graph.getSchaubild(`${TEIL}/schaubilder/innen`)
 
 		expect(schaubild).toMatchObject({
 			title: 'Das innere Schaubild',
 			description: 'Ein Kreis im Plan',
 			gruppeId: PLAN,
-			stelle: { url: `/${TEIL}#der-plan` },
+			werkId: WERK,
 		})
 		expect(schaubild?.abbildung).toBeUndefined()
+		expect(schaubild?.teilId).toBeUndefined()
+		expect(schaubild?.stelle).toBeUndefined()
+		expect(graph.getBreadcrumbs(`${TEIL}/schaubilder/innen`).map(({ id }) => id)).toEqual([
+			'atelier-fuer-innovationen',
+			WERK,
+			TEIL,
+			PLAN,
+			`${TEIL}/schaubilder/innen`,
+		])
+		expect(flattenNavigation(graph.sitemap).map(({ url }) => url)).toContain(schaubild?.url)
 	})
 
 	it('is found by its address, in the Sitemap and in breadcrumbs', () => {
@@ -91,7 +110,7 @@ describe('Schaubild (issue #359)', () => {
 			TEIL,
 			PLAN,
 		])
-		expect(graph.getSchaubilderByTeil(TEIL)).toHaveLength(3)
+		expect(graph.getSchaubilderByTeil(TEIL)).toHaveLength(2)
 	})
 
 	it('publishes the pictures of its scene', () => {
@@ -160,8 +179,9 @@ describe('Schaubild (issue #359)', () => {
 	it('lists those that lie in another one in the order of its group', () => {
 		const entries = ['zuerst', 'innen'].map((slug) => ({ slug, title: slug, description: 'D' }))
 		const directory = changed({
+			[`${PLAN}/scene.json`]: scene([frame('a', HASH_INNEN), frame('b', HASH_NEU)]),
 			[`${PLAN}/group.json`]: JSON.stringify(entries),
-			[`${TEIL}/schaubilder/zuerst/scene.json`]: scene(),
+			[`${TEIL}/schaubilder/zuerst/scene.json`]: scene([], { hash: HASH_NEU }),
 		})
 
 		const titles = buildContentGraph(directory)
@@ -172,12 +192,11 @@ describe('Schaubild (issue #359)', () => {
 
 	it('has no overview in a release graph while every Schaubild is a Draft', () => {
 		const url = `/${WERK}/schaubilder`
-		const drafts = Object.fromEntries(
-			['abbildung-1-vor-dem-anfang', 'der-plan-2', 'innen'].map((slug) => [
-				`${TEIL}/schaubilder/${slug}/scene.json`,
-				scene([], { draft: true }),
-			]),
-		)
+		const drafts = {
+			[`${TEIL}/schaubilder/abbildung-1-vor-dem-anfang/scene.json`]: scene([], { draft: true }),
+			[`${PLAN}/scene.json`]: scene([frame('a', HASH_INNEN)], { draft: true }),
+			[`${TEIL}/schaubilder/innen/scene.json`]: scene([], { draft: true, hash: HASH_INNEN }),
+		}
 		const directory = changed(drafts)
 		const release = buildContentGraph(directory)
 		const development = buildContentGraph(directory, { development: true })
@@ -236,6 +255,94 @@ describe('Schaubild (issue #359)', () => {
 		expect(() => buildContentGraph(changed(einstieg('abbildung-4-der-entwurf')))).toThrow(
 			/references a Draft: .*abbildung-4-der-entwurf\/scene\.json/,
 		)
+	})
+
+	describe('groups (issue #366)', () => {
+		// "Abbildung 4" and "innen" lie in the Plan; "Abbildung 1" holds "Abbildung 4" too.
+		const ANFANG = `${TEIL}/schaubilder/abbildung-1-vor-dem-anfang`
+		const INNEN = `${TEIL}/schaubilder/innen`
+		const files = {
+			[`${ANFANG}/scene.json`]: scene([frame('x', HASH_NEU)]),
+			[`${ENTWURF}/scene.json`]: scene([], { hash: HASH_NEU }),
+			[`${PLAN}/scene.json`]: scene([frame('a', HASH_INNEN), frame('b', HASH_NEU)]),
+			[`${PLAN}/group.json`]: JSON.stringify([
+				{ slug: 'abbildung-4-der-entwurf' },
+				{ slug: 'innen', title: 'Innen', description: 'D' },
+			]),
+		}
+		function gruppe(of: string, content = files) {
+			return buildContentGraph(changed(content))
+				.getSchaubildGruppe(of)
+				.map(({ nummer, lage, schaubild }) => [nummer, lage, schaubild.id])
+		}
+
+		it('lists the Schaubilder of a group with number and relation', () => {
+			expect(gruppe(PLAN)).toEqual([
+				[1, 'aktuell', PLAN],
+				[2, 'liegtDarin', ENTWURF],
+				[3, 'liegtDarin', INNEN],
+			])
+			expect(gruppe(INNEN)).toEqual([
+				[1, 'enthaelt', PLAN],
+				[2, 'daneben', ENTWURF],
+				[3, 'aktuell', INNEN],
+			])
+		})
+
+		it('takes the same embedded slide in two decks for one Schaubild', () => {
+			const twoDecks = buildContentGraph(changed(files))
+
+			expect(twoDecks.schaubilder.filter(({ scene: { hash } }) => hash === HASH_NEU)).toHaveLength(
+				1,
+			)
+			expect(twoDecks.getSchaubild(ANFANG)?.enthaelt).toEqual([ENTWURF])
+			expect(twoDecks.getSchaubild(PLAN)?.enthaelt).toEqual([ENTWURF, INNEN])
+			expect(gruppe(ENTWURF)).toEqual([
+				[1, 'enthaelt', ANFANG],
+				[2, 'aktuell', ENTWURF],
+				[3, 'enthaelt', PLAN],
+				[4, 'daneben', INNEN],
+			])
+		})
+
+		it('is empty for a Schaubild that neither contains one nor lies in one', () => {
+			expect(graph.getSchaubildGruppe(ANFANG)).toEqual([])
+		})
+
+		it('leaves a Draft out of a release graph', () => {
+			const draft = scene([], { hash: HASH_NEU, draft: true })
+			expect(gruppe(PLAN, { ...files, [`${ENTWURF}/scene.json`]: draft })).toEqual([
+				[1, 'aktuell', PLAN],
+				[2, 'liegtDarin', INNEN],
+			])
+		})
+
+		it('names one of another Teil, and has localized addresses', () => {
+			const second = `${WERK}/zweiter-teil`
+			const directory = changed({
+				...files,
+				[`${WERK}/index.xx.mdx`]: '---\nslug: a-work\n---\n\nText.\n',
+				[`${WERK}/meta.json`]: JSON.stringify([TEIL, second]),
+				[`${second}/index.mdx`]:
+					'---\ntitle: Z\ndescription: D\nrolle: teil\nzustand: vollstaendig\n---\n\n<Abbildung unterschrift="Dort">\n![Ein Plan](./bild.svg)\n</Abbildung>\n',
+				[`${second}/bild.svg`]: '<svg />',
+				[`${second}/schaubilder/dort/scene.json`]: scene([], { hash: 'cccccccccc' }),
+				[`${PLAN}/scene.json`]: scene([frame('a', HASH_INNEN), frame('b', 'cccccccccc')]),
+				[`${PLAN}/group.json`]: JSON.stringify([
+					{ slug: 'dort' },
+					{ slug: 'innen', title: 'Innen', description: 'D' },
+				]),
+			})
+			const translated = buildContentGraph(directory, { locales: ['xx'] })
+
+			expect(
+				translated.getSchaubildGruppe(PLAN, 'xx').map(({ schaubild: { url } }) => url),
+			).toEqual(
+				['der-plan-2', 'dort', 'innen'].map(
+					(slug) => `/xx/atelier-fuer-innovationen/a-work/schaubilder/${slug}`,
+				),
+			)
+		})
 	})
 
 	const planScene = `${PLAN}/scene.json`
@@ -337,6 +444,41 @@ describe('Schaubild (issue #359)', () => {
 			/already/,
 		],
 		[
+			'a scene named twice',
+			{ [planGroup]: JSON.stringify([entry, { slug: 'innen' }]) },
+			planGroup,
+			'innen',
+			/already/,
+		],
+		[
+			'a group entry with a title and no description',
+			{ [planGroup]: JSON.stringify([{ slug: 'innen', title: 'T' }]) },
+			planGroup,
+			'0',
+			/neither/,
+		],
+		[
+			'a named Schaubild that no scene has',
+			{ [planGroup]: JSON.stringify([entry, { slug: 'fehlt' }]) },
+			planGroup,
+			'fehlt',
+			/no scene/,
+		],
+		[
+			'a group entry that lies in no frame',
+			{ [planGroup]: JSON.stringify([entry, { slug: 'abbildung-4-der-entwurf' }]) },
+			planGroup,
+			'abbildung-4-der-entwurf',
+			/no frame/,
+		],
+		[
+			'two scenes of the same slide',
+			{ [planScene]: scene([frame('a', HASH_INNEN)], { hash: HASH_INNEN }) },
+			`${TEIL}/schaubilder/innen/scene.json`,
+			'(schaubild-hash)',
+			/der-plan-2/,
+		],
+		[
 			'a group without a scene of its own',
 			{ [`${TEIL}/schaubilder/leer/group.json`]: '[]' },
 			`${TEIL}/schaubilder/leer/group.json`,
@@ -345,7 +487,7 @@ describe('Schaubild (issue #359)', () => {
 		],
 		[
 			'a published one in a Draft group',
-			{ [planScene]: scene([], { draft: true }) },
+			{ [planScene]: scene([frame('a', HASH_INNEN)], { draft: true }) },
 			`${TEIL}/schaubilder/innen/scene.json`,
 			'(parent)',
 			/Draft/,

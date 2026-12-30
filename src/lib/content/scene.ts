@@ -7,6 +7,8 @@ import { z } from 'zod'
 
 const colorSchema = z.string().regex(/^#[0-9a-f]{6}$/i, 'expected a colour as #rrggbb')
 const lengthSchema = z.number().nonnegative()
+// The mark of a slide's content: the same slide embedded in several decks has the same one.
+const hashSchema = z.string().regex(/^[0-9a-f]{10,}$/, 'expected a hash of at least 10 hex digits')
 
 const runSchema = z.strictObject({
 	text: z.string(),
@@ -99,6 +101,7 @@ const nodeSchema = z.discriminatedUnion('kind', [
 		background: colorSchema.optional(),
 		slideWidth: z.number().positive(),
 		slideHeight: z.number().positive(),
+		hash: hashSchema.optional(),
 	}),
 ])
 
@@ -108,6 +111,8 @@ export const sceneSchema = z
 	.strictObject({
 		// The state of the Schaubild: a Draft until its owner released it (ADR-0009).
 		draft: z.boolean().default(false),
+		// The mark of the slide it was drawn from, which a frame that holds the same slide carries too.
+		hash: hashSchema.optional(),
 		width: z.number().positive(),
 		height: z.number().positive(),
 		background: colorSchema,
@@ -146,14 +151,18 @@ export const sceneSchema = z
 
 export type Scene = Omit<z.infer<typeof sceneSchema>, 'draft'>
 
-// The group of a Schaubild: the ones without an Abbildung that lie in it, with the
-// texts an Abbildung would give them.
+// The group of a Schaubild: the ones that lie in it, in their order (issue #366). One without an
+// Abbildung has the texts here that an Abbildung would give it; one with its own is only named.
 export const groupSchema = z.array(
-	z.strictObject({
-		slug: z.string().min(1),
-		title: z.string().min(1),
-		description: z.string().min(1),
-	}),
+	z
+		.strictObject({
+			slug: z.string().min(1),
+			title: z.string().min(1).optional(),
+			description: z.string().min(1).optional(),
+		})
+		.refine(({ title, description }) => (title === undefined) === (description === undefined), {
+			message: 'has a title and a description, or neither',
+		}),
 )
 
 export type Group = z.infer<typeof groupSchema>

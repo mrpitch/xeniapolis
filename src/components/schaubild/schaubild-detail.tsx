@@ -3,47 +3,92 @@ import Link from 'next/link'
 import type * as React from 'react'
 
 import { AbbildungVergleich } from '@/components/schaubild/abbildung-vergleich'
+import { GruppenLeiste } from '@/components/schaubild/gruppen-leiste'
 import { SchaubildBuehne } from '@/components/schaubild/schaubild-buehne'
-import type { Schaubild } from '@/lib/content'
-import { contentAssetUrl } from '@/lib/content'
+import { stillScene, STRIP_WIDTH } from '@/components/schaubild/still-scene'
+import type { GruppenEintrag, Schaubild } from '@/lib/content'
+import { contentAssetUrl, contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 
 interface SchaubildDetailProps extends React.ComponentProps<'div'> {
 	schaubild: Schaubild
+	locale?: string
 }
 
-// The page of a Schaubild (issue #359): the way back to its place in the Werk, its title,
-// and the drawing on a stage that takes the rest of the window (SiteShell, `buehne`). In a
+// The way out of a Schaubild: to its place in the Werk, or, without an Abbildung, to the
+// Schaubild it lies in (issue #366).
+function wayBack({ stelle }: Schaubild, deck: Schaubild | undefined) {
+	if (stelle?.title !== undefined) {
+		return { url: stelle.url, label: t('schaubild.zumAbschnitt', { titel: stelle.title }) }
+	}
+	if (stelle) return { url: stelle.url, label: t('schaubild.zumTeil') }
+	return deck && { url: deck.url, label: t('schaubild.zumSchaubild', { titel: deck.title }) }
+}
+
+// The embedded slides on this sheet that are Schaubilder of its group.
+function miniaturenOf({ scene }: Schaubild, gruppe: readonly GruppenEintrag[]) {
+	return scene.nodes.flatMap((node) => {
+		if (node.kind !== 'frame' || node.hash === undefined) return []
+		const eintrag = gruppe.find(
+			({ lage, schaubild }) => lage === 'liegtDarin' && schaubild.scene.hash === node.hash,
+		)
+		if (!eintrag) return []
+		const { id, x, y, width, height } = node
+		const { nummer, schaubild } = eintrag
+		return [{ id, x, y, width, height, nummer, url: schaubild.url, title: schaubild.title }]
+	})
+}
+
+// The page of a Schaubild (issue #359): the line of its group, the way back, its title, and
+// the drawing on a stage that takes the rest of the window (SiteShell, `buehne`). In a
 // window too low for it the page scrolls instead of losing the picture.
-function SchaubildDetail({ schaubild, className, ...props }: SchaubildDetailProps) {
-	const { id, title, description, draft, abbildung, scene, stelle } = schaubild
+function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDetailProps) {
+	const { id, title, description, draft, abbildung, gruppeId, scene } = schaubild
+	const graph = contentGraph()
+	const gruppe = graph.getSchaubildGruppe(id, locale)
+	const back = wayBack(schaubild, gruppeId ? graph.getSchaubild(gruppeId, locale) : undefined)
 	// For the check before the release (ADR-0009): a release has neither the Draft nor this view.
 	const hasVergleich = process.env.NODE_ENV === 'development' && draft
 	return (
 		<div
+			// Zoom, drawing and the place of the line start anew on the next Schaubild.
+			key={id}
 			data-slot="schaubild-detail"
 			className={cn('flex min-h-0 flex-1 flex-col', className)}
 			{...props}
 		>
+			{gruppe.length > 0 && (
+				<GruppenLeiste
+					eintraege={gruppe.map(({ nummer, lage, schaubild: item }) => ({
+						nummer,
+						lage,
+						url: item.url,
+						title: item.title,
+						imageBase: contentAssetUrl(item.id),
+						still: stillScene(item.scene, STRIP_WIDTH),
+					}))}
+				/>
+			)}
 			<SchaubildBuehne
 				scene={scene}
 				imageBase={contentAssetUrl(id)}
 				label={description}
+				miniaturen={miniaturenOf(schaubild, gruppe)}
 				beside={
 					hasVergleich &&
 					abbildung && <AbbildungVergleich src={abbildung.bildUrl} alt={description} />
 				}
 			>
 				<div className="flex flex-col items-start gap-1">
-					<Link
-						href={stelle.url}
-						data-pagefind-ignore=""
-						className="text-sm text-primary underline underline-offset-4"
-					>
-						{stelle.title === undefined
-							? t('schaubild.zumTeil')
-							: t('schaubild.zumAbschnitt', { titel: stelle.title })}
-					</Link>
+					{back && (
+						<Link
+							href={back.url}
+							data-pagefind-ignore=""
+							className="text-sm text-primary underline underline-offset-4"
+						>
+							{back.label}
+						</Link>
+					)}
 					<h1 className="font-heading text-2xl text-foreground">{title}</h1>
 				</div>
 			</SchaubildBuehne>

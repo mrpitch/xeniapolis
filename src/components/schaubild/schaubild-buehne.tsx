@@ -5,6 +5,8 @@ import * as React from 'react'
 
 import type { Look } from '@/components/schaubild/kartei-look'
 import { LookSwitch } from '@/components/schaubild/look-switch'
+import type { Miniatur } from '@/components/schaubild/miniatur-marken'
+import { MiniaturMarken } from '@/components/schaubild/miniatur-marken'
 import { largestScale } from '@/components/schaubild/type-size'
 import { Zeichnung } from '@/components/schaubild/zeichnung'
 import { ZoomLeiste } from '@/components/ui/zoom-leiste'
@@ -20,6 +22,8 @@ interface SchaubildBuehneProps {
 	// The head of the page, which shares its row with the zoom buttons: laid over the stage,
 	// they would hide a corner of the sheet for good.
 	children: React.ReactNode
+	// The embedded slides on the sheet that are Schaubilder of their own.
+	miniaturen?: readonly Miniatur[]
 	// What stands next to the stage.
 	beside?: React.ReactNode
 }
@@ -27,8 +31,16 @@ interface SchaubildBuehneProps {
 // The stage of a Schaubild (issue #360): the reader zooms with the wheel, a pinch, the buttons
 // or `+` and `-`, and moves the sheet by dragging or with the arrow keys. Until the script
 // has measured the stage, and without JavaScript, the whole sheet stands there with every label.
-// A switch changes between the Kartei drawing and the original one (issue #361).
-function SchaubildBuehne({ scene, imageBase, label, children, beside }: SchaubildBuehneProps) {
+// A switch changes between the Kartei drawing and the original one (issue #361). A tag on each
+// miniature leads to its own page (issue #366).
+function SchaubildBuehne({
+	scene,
+	imageBase,
+	label,
+	children,
+	miniaturen = [],
+	beside,
+}: SchaubildBuehneProps) {
 	// The Kartei drawing first (ADR-0009).
 	const [look, handleLookChange] = React.useState<Look>('kartei')
 	const pictureZoom = usePictureZoom({
@@ -79,6 +91,9 @@ function SchaubildBuehne({ scene, imageBase, label, children, beside }: Schaubil
 						data-pagefind-ignore=""
 						className="absolute inset-0"
 					/>
+					{visible && scale !== undefined && (
+						<MiniaturMarken miniaturen={miniaturen} visible={visible} scale={scale} />
+					)}
 				</div>
 				{beside}
 			</div>

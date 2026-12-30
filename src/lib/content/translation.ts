@@ -289,15 +289,17 @@ export function localizeSet(
 	const germanOutlines = new Map(set.teil.map(({ id, outline }) => [id, outline]))
 	const schaubild = set.schaubild.map((document) => {
 		const { teilId, werkId, stelle } = document
-		const { url = '', outline = [] } = teilById.get(teilId) ?? {}
+		const url = schaubildUrl(werkUrls.get(werkId) ?? '', document.id)
+		if (teilId === undefined || !stelle) return { ...document, url }
+		const { url: urlOfTeil = '', outline = [] } = teilById.get(teilId) ?? {}
 		// A translated heading has another anchor, so the section is the one at the same
 		// position; index -1 has none.
 		const section =
 			outline[germanOutlines.get(teilId)?.findIndex(({ id }) => id === stelle.anchor) ?? -1]
 		return {
 			...document,
-			url: schaubildUrl(werkUrls.get(werkId) ?? '', document.id),
-			stelle: stelleOf(url, section),
+			url,
+			stelle: stelleOf(urlOfTeil, section),
 		}
 	})
 

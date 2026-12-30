@@ -61,6 +61,16 @@ describe('pagefindOrigin', () => {
 		expect(origin).not.toHaveProperty('data-search-teil')
 	})
 
+	it.each([
+		['abbildung-1-der-gro-e-plan', 'Anhang'],
+		['der-hammer-im-plan', undefined],
+	])('names the Teil of a Schaubild only through its Abbildung (%s)', (slug, teil) => {
+		const origin = pagefindOrigin(graph, `${ATELIER}/haus-am-hang/werkzeug/schaubilder/${slug}`)
+
+		expect(origin['data-search-werk']).toBe('Das Haus am Hang')
+		expect(origin['data-search-teil']).toBe(teil)
+	})
+
 	it.each([['impressum'], [undefined]])('is empty outside the Stränge (%s)', (documentId) => {
 		expect(pagefindOrigin(graph, documentId)).toEqual({})
 	})
