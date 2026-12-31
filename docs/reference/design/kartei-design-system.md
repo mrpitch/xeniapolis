@@ -327,7 +327,7 @@ Below `lg` the page is arranged for a phone (issue #374). There is no design for
 
 A legend (issue #362, `legende.tsx`) lies over the top left corner of a wide stage and explains the signs of the Kartei drawing:
 
-- It lists the kinds that occur in the scene, each with its sign (`kartei-zeichen.tsx`, drawn with the look of the kind, so the exemptions of the drawing hold for the signs too) and its name (`schaubild.zeichen.*` in the dictionary). A new kind needs a sign, a name and a place in the order (`kartei-kind.ts`).
+- It lists the kinds that occur in the scene, each with its sign (`kartei-zeichen.tsx`, drawn with the look of the kind, so the exemptions of the drawing hold for the signs too) its name (`schaubild.zeichen.*` in the dictionary) and what it means (`schaubild.zeichen.*.bedeutung`), which the line of a narrow window leaves out. A new kind needs a sign, a name, a meaning and a place in the order (`kartei-kind.ts`).
 - Picking a sign fades every node of another kind. Picking it again releases it, and so does a step in the Lesegang. A miniature comes forward with everything that lies on it. The tags of the miniatures never fade, and one with the keyboard focus stands above the legend.
 - It starts folded, because open it hides a part of the sheet. Folded, its button names the picked sign: "Legende: Halt". It ends before the middle of the stage, so the middle of the fitted sheet stays free; a list longer than the stage scrolls.
 - It stands beside the zoom area in the DOM, not in it: in the area, the wheel and the arrow keys would move the sheet.

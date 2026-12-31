@@ -49,6 +49,20 @@ describe('Legende', () => {
 
 		expect(html).toMatch(/<button[^>]*aria-label="Legende: Halt"[^>]*><span[^>]*>Legende</)
 		expect(html).toMatch(/<button[^>]*aria-pressed="true"[^>]*>.*Halt</)
+		expect(html).not.toContain('ein benannter Ort')
+	})
+
+	it('as a card, says what each sign means beside its name', () => {
+		const html = renderToStaticMarkup(
+			<Legende
+				kinds={['halt']}
+				onKindChange={handleKindChange}
+				isOpen
+				onOpenChange={handleOpenChange}
+			/>,
+		)
+
+		expect(html).toMatch(/<span>Halt<\/span><span[^>]*>ein benannter Ort auf dem Weg</)
 	})
 
 	it('is not there without a sign to explain', () => {

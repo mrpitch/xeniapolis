@@ -82,7 +82,8 @@ interface LegendeProps extends React.ComponentProps<'div'>, VariantProps<typeof 
 	cardRef?: React.Ref<HTMLDivElement>
 }
 
-// The legend on a Schaubild (issue #362): the signs that occur in it, each a button that brings
+// The legend on a Schaubild (issue #362): the signs that occur in it, each with what it means, which
+// the line of a narrow window has no room for, and a button that brings
 // its kind of shape forward and, pressed again, releases it. As a card it lies over the top left
 // corner of the stage and ends before the middle, where the middle of the fitted sheet is. A narrow
 // stage has no corner to spare, so there it is a line above it that scrolls sideways (issue #374).
@@ -158,7 +159,14 @@ function Legende({
 								className={cn(legendeSignVariants({ layout }))}
 							>
 								<KarteiZeichen kind={item} />
-								<span className="min-w-0 hyphens-auto">{t(`schaubild.zeichen.${item}`)}</span>
+								<span className="flex min-w-0 flex-col hyphens-auto">
+									<span>{t(`schaubild.zeichen.${item}`)}</span>
+									{!isLine && (
+										<span className="text-xs font-normal text-muted-foreground">
+											{t(`schaubild.zeichen.${item}.bedeutung`)}
+										</span>
+									)}
+								</span>
 							</ToggleGroupItem>
 						))}
 					</ToggleGroup>

@@ -117,7 +117,7 @@ test('a sign picked in the legend brings the whole drawing back until the next s
 }) => {
 	await open(page, '#blickpunkt-1')
 	await page.getByRole('button', { name: /^Legende/ }).click()
-	await page.getByRole('button', { name: 'Marke', exact: true }).click()
+	await page.getByRole('button', { name: /^Marke / }).click()
 	await expect(node(page, 'beet')).toBeVisible()
 	await expect(node(page, 'weg')).toHaveCSS('opacity', '0.15')
 	await expect(node(page, 'eins')).toHaveCSS('opacity', '1')

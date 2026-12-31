@@ -14,7 +14,9 @@ const legend = (page: Page) => page.locator('[data-slot="legende"]')
 const toggle = (page: Page) => legend(page).getByRole('button', { name: /^Legende/ })
 const signs = (page: Page) =>
 	legend(page).getByRole('group', { name: 'Zeichen hervorheben' }).getByRole('button')
-const sign = (page: Page, name: string) => legend(page).getByRole('button', { name, exact: true })
+// On a wide stage, what it means follows its name.
+const sign = (page: Page, name: string) =>
+	legend(page).getByRole('button', { name: new RegExp(`^${name}(?: |$)`) })
 
 async function open(page: Page, path = PLAN) {
 	await page.goto(path)
@@ -42,19 +44,19 @@ test('lists only the kinds that occur, each with its sign and name', async ({ pa
 	await expect(signs(page)).toHaveCount(0)
 	await unfold(page)
 	await expect(signs(page)).toHaveText([
-		'Linie',
-		'Feld',
-		'Begriff',
-		'Etikett',
-		'Blaue Form',
-		'Miniatur',
-		'Bild',
+		'Linieverbindet oder umrandet etwas',
+		'Feldeine große, helle Fläche',
+		'Begriffein hervorgehobenes Wort',
+		'Etiketteine kleine Beschriftung',
+		'Blaue Formeine Form, die im Original blau ist',
+		'Miniaturein kleines Bild im Bild',
+		'Bildein Foto oder eine Grafik',
 	])
 	await expect(signs(page).locator('svg')).toHaveCount(7)
 
 	await open(page, HAMMER)
 	await unfold(page)
-	await expect(signs(page)).toHaveText(['Etikett', 'Blaue Form'])
+	await expect(signs(page)).toHaveText([/^Etikett/, /^Blaue Form/])
 })
 
 test('a picked sign brings its kind forward, and picked again releases it', async ({ page }) => {
