@@ -353,7 +353,7 @@ The Lesekarte (issue #368, `lesekarte.tsx`) leads through the Lesegang, on a pag
 - The view glides there in 450ms, and stops for a wheel, a drag or a key. With reduced motion it cuts, as it does on arrival by an address and in a window of another size.
 - The address has the Blickpunkt: `#blickpunkt-3`. It adds no entry to the history.
 - A chevron folds the card down to one line with the number, the title and the way on.
-- All Blickpunkte with their sentences are in the page as headings and a list. Those not in view are there for a screen reader only; without JavaScript they all show, and the buttons don't.
+- All Blickpunkte are in the page as headings and a list. Those not in view are there for a screen reader only, with their sentences; the one in view has its sentences in the page once "Sätze des Werks" is open; without JavaScript they all show, and the buttons don't.
 
 On the drawing, a Blickpunkt (issue #369, `blickpunkt-marken.tsx`) shows what the card speaks of, in both drawings:
 
