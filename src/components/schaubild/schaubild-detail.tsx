@@ -38,8 +38,8 @@ function miniaturenOf({ scene }: Schaubild, gruppe: readonly GruppenEintrag[]) {
 		)
 		if (!eintrag) return []
 		const { id, x, y, width, height } = node
-		const { nummer, schaubild } = eintrag
-		return [{ id, x, y, width, height, nummer, url: schaubild.url, title: schaubild.title }]
+		const { url, title } = eintrag.schaubild
+		return [{ id, x, y, width, height, url, title }]
 	})
 }
 
@@ -82,8 +82,7 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 		>
 			{gruppe.length > 0 && (
 				<GruppenLeiste
-					eintraege={gruppe.map(({ nummer, lage, schaubild: item }) => ({
-						nummer,
+					eintraege={gruppe.map(({ lage, schaubild: item }) => ({
 						lage,
 						url: item.url,
 						title: item.title,

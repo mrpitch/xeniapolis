@@ -13,7 +13,7 @@ const line = (page: Page) => page.getByRole('navigation', { name: 'Zusammengehö
 const tabs = (page: Page) => line(page).getByRole('link')
 const toggle = (page: Page) => line(page).getByRole('button', { name: 'Bilder' })
 const tag = (page: Page) =>
-	page.getByRole('link', { name: 'Schaubild 2 öffnen: Der Hammer im Plan', exact: true })
+	page.getByRole('link', { name: 'Schaubild öffnen: Der Hammer im Plan', exact: true })
 
 async function open(page: Page, path: string) {
 	await page.goto(path)
@@ -23,8 +23,8 @@ async function open(page: Page, path: string) {
 test('the line names every Schaubild of the group and marks the current one', async ({ page }) => {
 	await open(page, PLAN)
 	await expect(tabs(page)).toHaveText([
-		/^1Abbildung 1 Der große PlanSie sind hier$/,
-		/^2Der Hammer im Planliegt in diesem Schaubild · 2\u00a0Verweise$/,
+		/^Abbildung 1 Der große PlanSie sind hier$/,
+		/^Der Hammer im Planliegt in diesem Schaubild · 2\u00a0Verweise$/,
 	])
 	await expect(tabs(page).nth(0)).toHaveAttribute('aria-current', 'page')
 	await expect(tabs(page).nth(1)).not.toHaveAttribute('aria-current')

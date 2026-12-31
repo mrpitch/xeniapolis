@@ -500,9 +500,8 @@ export interface Schaubild extends PageDocument {
 // or lies in the same one.
 export type SchaubildLage = 'aktuell' | 'liegtDarin' | 'enthaelt' | 'daneben'
 
-// One Schaubild of a group (issue #366, gruppe.ts), numbered from 1.
+// One Schaubild of a group (issue #366, gruppe.ts).
 export interface GruppenEintrag {
-	readonly nummer: number
 	readonly lage: SchaubildLage
 	readonly schaubild: Schaubild
 }

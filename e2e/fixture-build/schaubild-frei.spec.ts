@@ -21,7 +21,7 @@ const way = (page: Page, name: 'Lesegang' | 'Frei') =>
 const tabs = (page: Page) =>
 	page.getByRole('navigation', { name: 'Zusammengehörige Schaubilder' }).getByRole('link')
 const tag = (page: Page) =>
-	page.getByRole('link', { name: 'Schaubild 2 öffnen: Die Bank bei Nacht', exact: true })
+	page.getByRole('link', { name: 'Schaubild öffnen: Die Bank bei Nacht', exact: true })
 const blickpunkt = (page: Page) =>
 	card(page).locator('[data-slot="blickpunkt"][aria-current="step"]').getByRole('heading')
 

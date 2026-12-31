@@ -13,7 +13,6 @@ interface Miniatur extends Box {
 	id: string
 	url: string
 	title: string
-	nummer: number
 }
 
 interface MiniaturMarkenProps extends React.ComponentProps<'ul'> {
@@ -54,7 +53,7 @@ function MiniaturMarken({
 			className={cn('pointer-events-none absolute inset-0', className)}
 			{...props}
 		>
-			{miniaturen.map(({ id, url, title, nummer }, index) => {
+			{miniaturen.map(({ id, url, title }, index) => {
 				const place = places[index]
 				if (!place) return null
 				return (
@@ -67,12 +66,11 @@ function MiniaturMarken({
 						<SchaubildLink
 							href={url}
 							draggable={false}
-							aria-label={t('schaubild.marke', { n: nummer, titel: title })}
+							aria-label={t('schaubild.marke', { titel: title })}
 							title={title}
-							className="pointer-events-auto flex h-7 w-12 cursor-pointer items-center justify-center gap-1 rounded-sm border border-background bg-primary font-mono text-xs text-primary-foreground outline-none hover:bg-foreground hover:text-background focus-visible:ring-3 focus-visible:ring-ring"
+							className="pointer-events-auto flex h-7 w-12 cursor-pointer items-center justify-center rounded-sm border border-background bg-primary text-primary-foreground outline-none hover:bg-foreground hover:text-background focus-visible:ring-3 focus-visible:ring-ring"
 						>
-							{nummer}
-							<Icon iconName="arrowRight" className="size-3.5" />
+							<Icon iconName="arrowRight" className="size-4" />
 						</SchaubildLink>
 					</li>
 				)

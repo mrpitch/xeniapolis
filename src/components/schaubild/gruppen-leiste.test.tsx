@@ -9,7 +9,6 @@ describe('GruppenLeiste', () => {
 	const html = renderToStaticMarkup(
 		<GruppenLeiste
 			eintraege={(['enthaelt', 'aktuell', 'daneben', 'liegtDarin'] as const).map((lage, index) => ({
-				nummer: index + 1,
 				lage,
 				url: `/werk/schaubilder/${lage}`,
 				title: `Titel ${lage}`,
@@ -21,14 +20,14 @@ describe('GruppenLeiste', () => {
 	)
 	const tabs = html.split('<li').slice(1)
 
-	it('names number, title, relation and count of shared labels of every Schaubild', () => {
+	it('names title, relation and count of shared labels of every Schaubild', () => {
 		const texts = tabs.map((tab) => tab.split('</li>')[0].match(/(?<=>)[^<]+/g))
 
 		expect(texts).toEqual([
-			['1', 'Titel enthaelt', 'enthält dieses Schaubild · kein\u00a0Verweis'],
-			['2', 'Titel aktuell', 'Sie sind hier'],
-			['3', 'Titel daneben', 'liegt im selben Schaubild · 2\u00a0Verweise'],
-			['4', 'Titel liegtDarin', 'liegt in diesem Schaubild · 3\u00a0Verweise'],
+			['Titel enthaelt', 'enthält dieses Schaubild · kein\u00a0Verweis'],
+			['Titel aktuell', 'Sie sind hier'],
+			['Titel daneben', 'liegt im selben Schaubild · 2\u00a0Verweise'],
+			['Titel liegtDarin', 'liegt in diesem Schaubild · 3\u00a0Verweise'],
 		])
 	})
 
@@ -37,7 +36,6 @@ describe('GruppenLeiste', () => {
 			<GruppenLeiste
 				eintraege={[
 					{
-						nummer: 1,
 						lage: 'daneben',
 						url: '/a',
 						title: 'A',

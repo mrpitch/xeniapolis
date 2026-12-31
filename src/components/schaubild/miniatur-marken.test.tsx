@@ -7,7 +7,6 @@ const HAMMER = {
 	id: 'n1',
 	url: '/werk/schaubilder/hammer',
 	title: 'Der Hammer',
-	nummer: 2,
 	x: 100,
 	y: 100,
 	width: 20,
@@ -22,7 +21,7 @@ describe('MiniaturMarken', () => {
 		)
 
 		expect(html).toContain('style="left:200px;top:172px"')
-		expect(html).toMatch(/<a [^>]*aria-label="Schaubild 2 öffnen: Der Hammer"/)
+		expect(html).toMatch(/<a [^>]*aria-label="Schaubild öffnen: Der Hammer"/)
 		expect(html).toContain('href="/werk/schaubilder/hammer"')
 	})
 

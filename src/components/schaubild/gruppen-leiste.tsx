@@ -12,7 +12,6 @@ import { pluralForm, t } from '@/lib/dictionary'
 import { useCurrentInLine } from '@/lib/hooks/use-current-in-line'
 
 interface LeistenEintrag {
-	nummer: number
 	lage: SchaubildLage
 	url: string
 	title: string
@@ -42,7 +41,7 @@ function verweiseLabel(count: number): string {
 	)
 }
 
-// The line of a group above the stage (issue #366): every Schaubild with its number, its title, how
+// The line of a group above the stage (issue #366): every Schaubild with its title, how
 // it relates to the one in view and how many labels both have. "Bilder" unfolds it into a strip with a small picture of
 // each. The tab of the one the reader came from leads back to the Blickpunkt they left there (issue
 // #370). Without JavaScript the line stands there folded, and its links work.
@@ -69,7 +68,7 @@ function GruppenLeiste({ eintraege, className, ...props }: GruppenLeisteProps) {
 				id={listId}
 				className="flex min-w-0 flex-1 gap-1 overflow-x-auto pl-5 md:pl-6 lg:pl-0"
 			>
-				{eintraege.map(({ nummer, lage, url, title, verweiseCount, imageBase, still }) => (
+				{eintraege.map(({ lage, url, title, verweiseCount, imageBase, still }) => (
 					<li key={url} className="max-w-60 min-w-60 flex-1 lg:min-w-44">
 						<SchaubildLink
 							href={url}
@@ -83,11 +82,8 @@ function GruppenLeiste({ eintraege, className, ...props }: GruppenLeisteProps) {
 									<Zeichnung scene={still} imageBase={imageBase} className="absolute inset-0" />
 								</span>
 							)}
-							<span className="flex items-baseline gap-2">
-								<span className="font-mono text-xs">{nummer}</span>
-								<span className={cn('font-medium', !hasBilder && 'line-clamp-1 lg:line-clamp-2')}>
-									{title}
-								</span>
+							<span className={cn('font-medium', !hasBilder && 'line-clamp-1 lg:line-clamp-2')}>
+								{title}
 							</span>
 							<span className="text-xs">
 								{lage === 'aktuell'

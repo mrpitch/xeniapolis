@@ -489,7 +489,7 @@ export const de = {
 	'schaubild.verweise.stehtAuch': '„{text}“ steht auch auf:',
 	'schaubild.verweise.verwandte': 'Verwandte Schaubilder',
 	'schaubild.lesekarte': 'Lesekarte',
-	'schaubild.marke': 'Schaubild {n} öffnen: {titel}',
+	'schaubild.marke': 'Schaubild öffnen: {titel}',
 	'schaubild.look': 'Zeichnung im Aussehen',
 	'schaubild.look.kartei': 'Kartei',
 	'schaubild.look.original': 'Original',

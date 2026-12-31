@@ -299,19 +299,19 @@ describe('Schaubild (issue #359)', () => {
 		function gruppe(of: string, content = files) {
 			return buildContentGraph(changed(content))
 				.getSchaubildGruppe(of)
-				.map(({ nummer, lage, schaubild }) => [nummer, lage, schaubild.id])
+				.map(({ lage, schaubild }) => [lage, schaubild.id])
 		}
 
-		it('lists the Schaubilder of a group with number and relation', () => {
+		it('lists the Schaubilder of a group with their relation, in the order of the decks', () => {
 			expect(gruppe(PLAN)).toEqual([
-				[1, 'aktuell', PLAN],
-				[2, 'liegtDarin', ENTWURF],
-				[3, 'liegtDarin', INNEN],
+				['aktuell', PLAN],
+				['liegtDarin', ENTWURF],
+				['liegtDarin', INNEN],
 			])
 			expect(gruppe(INNEN)).toEqual([
-				[1, 'enthaelt', PLAN],
-				[2, 'daneben', ENTWURF],
-				[3, 'aktuell', INNEN],
+				['enthaelt', PLAN],
+				['daneben', ENTWURF],
+				['aktuell', INNEN],
 			])
 		})
 
@@ -324,10 +324,10 @@ describe('Schaubild (issue #359)', () => {
 			expect(twoDecks.getSchaubild(ANFANG)?.enthaelt).toEqual([ENTWURF])
 			expect(twoDecks.getSchaubild(PLAN)?.enthaelt).toEqual([ENTWURF, INNEN])
 			expect(gruppe(ENTWURF)).toEqual([
-				[1, 'enthaelt', ANFANG],
-				[2, 'aktuell', ENTWURF],
-				[3, 'enthaelt', PLAN],
-				[4, 'daneben', INNEN],
+				['enthaelt', ANFANG],
+				['aktuell', ENTWURF],
+				['enthaelt', PLAN],
+				['daneben', INNEN],
 			])
 		})
 
@@ -338,8 +338,8 @@ describe('Schaubild (issue #359)', () => {
 		it('leaves a Draft out of a release graph', () => {
 			const draft = scene([], { hash: HASH_NEU, draft: true })
 			expect(gruppe(PLAN, { ...files, [`${ENTWURF}/scene.json`]: draft })).toEqual([
-				[1, 'aktuell', PLAN],
-				[2, 'liegtDarin', INNEN],
+				['aktuell', PLAN],
+				['liegtDarin', INNEN],
 			])
 		})
 
