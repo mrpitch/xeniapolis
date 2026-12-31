@@ -4,7 +4,7 @@ title: Glossary
 description: Canonical definitions for domain terms — the shared vocabulary used by the codebase, docs, and AI agents.
 tags: [glossary, domain, language]
 status: stable
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 authoritative: true
 ---
 
@@ -205,7 +205,7 @@ A diagram of a Werk on a page of its own, drawn from its shapes so that a reader
 _Avoid_: Folie, Abbildung (for the page), Diagramm, Grafik
 
 **Lesegang**
-The guided reading of one Schaubild: an ordered sequence of Blickpunkte that follows the text of the Werk. Not every Schaubild has one. Not a Rundgang, which leads through the Wissensstadt; a Schaubild never has a Rundgang.
+The guided reading of one Schaubild: an ordered sequence of Blickpunkte that follows the text of the Werk. Not every Schaubild has one. The reader can leave it for "Frei", the whole picture without a guide, and come back to the same Blickpunkt. Not a Rundgang, which leads through the Wissensstadt; a Schaubild never has a Rundgang.
 _Avoid_: Rundgang, Route, tour
 
 **Blickpunkt**

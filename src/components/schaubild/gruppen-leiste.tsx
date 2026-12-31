@@ -1,9 +1,9 @@
 'use client'
 
 import { cn } from 'cn'
-import Link from 'next/link'
 import * as React from 'react'
 
+import { SchaubildLink } from '@/components/schaubild/schaubild-link'
 import { Zeichnung } from '@/components/schaubild/zeichnung'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
@@ -43,7 +43,8 @@ function verweiseLabel(count: number): string {
 
 // The line of a group above the stage (issue #366): every Schaubild with its number, its title, how
 // it relates to the one in view and how many labels both have. "Bilder" unfolds it into a strip with a small picture of
-// each. Without JavaScript the line stands there folded, and its links work.
+// each. The tab of the one the reader came from leads back to the Blickpunkt they left there (issue
+// #370). Without JavaScript the line stands there folded, and its links work.
 function GruppenLeiste({ eintraege, className, ...props }: GruppenLeisteProps) {
 	const [hasBilder, setHasBilder] = React.useState(false)
 	const listRef = React.useRef<HTMLUListElement>(null)
@@ -74,8 +75,9 @@ function GruppenLeiste({ eintraege, className, ...props }: GruppenLeisteProps) {
 			<ul ref={listRef} id={listId} className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
 				{eintraege.map(({ nummer, lage, url, title, verweiseCount, imageBase, still }) => (
 					<li key={url} className="max-w-60 min-w-44 flex-1">
-						<Link
+						<SchaubildLink
 							href={url}
+							isReturn
 							title={title}
 							aria-current={lage === 'aktuell' ? 'page' : undefined}
 							className="flex h-full min-h-11 flex-col gap-1 border bg-background px-2 py-1.5 text-sm text-foreground outline-none hover:border-primary focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground"
@@ -97,7 +99,7 @@ function GruppenLeiste({ eintraege, className, ...props }: GruppenLeisteProps) {
 											verweise: verweiseLabel(verweiseCount),
 										})}
 							</span>
-						</Link>
+						</SchaubildLink>
 					</li>
 				))}
 			</ul>
