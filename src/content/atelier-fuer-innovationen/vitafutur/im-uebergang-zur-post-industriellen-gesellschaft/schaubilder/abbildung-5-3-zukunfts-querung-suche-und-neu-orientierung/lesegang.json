@@ -86,7 +86,7 @@
 		},
 		{
 			"title": "Die Überlagerung",
-			"lesehilfe": "Jetzt tritt das Gerüst nach vorn, und die schrägen Bahnen treten zurück. Suchen Sie noch einmal Kontextwissen und Gestaltungwissen, Gedächtnisse und Systeme: Alle stehen, wo sie vorher standen. Die Querung liegt darüber und verschiebt nichts.",
+			"lesehilfe": "Jetzt tritt das Gerüst nach vorn, und die schrägen Bahnen treten zurück. Suchen Sie noch einmal Kontextwissen und Gestaltungwissen, Gedächtnisse und Systeme: Alle stehen, wo sie vorher standen.",
 			"opening": "Die Zukunfts-Querung überlagert",
 			"drawn": [
 				{
@@ -444,12 +444,73 @@
 				},
 				{
 					"kind": "querung"
+				},
+				{
+					"kind": "pfeil",
+					"region": {
+						"x": 240,
+						"y": 270,
+						"width": 360,
+						"height": 340
+					},
+					"without": {
+						"region": {
+							"x": 410,
+							"y": 465,
+							"width": 20,
+							"height": 25
+						}
+					}
+				},
+				{
+					"kind": "pfeil",
+					"region": {
+						"x": 610,
+						"y": 270,
+						"width": 140,
+						"height": 60
+					}
+				},
+				{
+					"kind": "pfeil",
+					"region": {
+						"x": 770,
+						"y": 105,
+						"width": 30,
+						"height": 150
+					}
+				},
+				{
+					"kind": "pfeil",
+					"region": {
+						"x": 915,
+						"y": 280,
+						"width": 10,
+						"height": 10
+					}
 				}
 			],
 			"framed": [
 				{
 					"kind": "marke",
 					"label": ["22", "20", "18", "19", "21"]
+				},
+				{
+					"kind": "pfeil",
+					"region": {
+						"x": 240,
+						"y": 395,
+						"width": 250,
+						"height": 215
+					},
+					"without": {
+						"region": {
+							"x": 410,
+							"y": 465,
+							"width": 20,
+							"height": 25
+						}
+					}
 				}
 			]
 		},

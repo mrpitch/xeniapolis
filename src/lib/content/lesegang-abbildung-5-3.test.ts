@@ -3,8 +3,12 @@ import path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
+import { karteiKind } from '@/lib/schaubild'
+
 import { buildContentGraph } from './graph'
 import { REAL_CONTENT_DIR } from './index'
+import type { SceneNode } from './scene'
+import type { SheetBox } from './types'
 
 // The Lesegang of Abbildung 5-3 as it is checked in (issue #376): eleven Blickpunkte whose
 // selectors pick from the real scene, and whose sentences come from the real Teil.
@@ -32,6 +36,29 @@ function tracks(ids: readonly string[] = []) {
 	}
 }
 
+function middle({ x, y, width, height }: SheetBox) {
+	return { x: x + width / 2, y: y + height / 2 }
+}
+
+// Whether the middle of a node lies on a turned track, across its narrow side.
+function liesOn(node: SceneNode, track: SceneNode): boolean {
+	const angle = (track.rotation * Math.PI) / 180
+	const from = middle(track)
+	const to = middle(node)
+	const across = (to.y - from.y) * Math.cos(angle) - (to.x - from.x) * Math.sin(angle)
+	return Math.abs(across) <= track.height / 2
+}
+
+function isIn(node: SceneNode, box: SheetBox | undefined): boolean {
+	return (
+		box !== undefined &&
+		node.x >= box.x &&
+		node.y >= box.y &&
+		node.x + node.width <= box.x + box.width &&
+		node.y + node.height <= box.y + box.height
+	)
+}
+
 describe('The Lesegang of Abbildung 5-3', () => {
 	it('is a Draft that no release has', () => {
 		expect(schaubild?.draft).toBe(true)
@@ -55,7 +82,7 @@ describe('The Lesegang of Abbildung 5-3', () => {
 			[531, 9, false],
 			[531, 428, true],
 			[578, 96, false],
-			[578, 10, true],
+			[578, 24, true],
 			[undefined, 6, true],
 			[undefined, 3, true],
 			[undefined, undefined, false],
@@ -65,6 +92,23 @@ describe('The Lesegang of Abbildung 5-3', () => {
 	it('brings forward the tracks that the sentence speaks of', () => {
 		expect(tracks(blickpunkte[3].emphasised)).toEqual({ diagonal: 0, horizontal: 6, vertical: 0 })
 		expect(tracks(blickpunkte[4].emphasised)).toEqual({ diagonal: 0, horizontal: 0, vertical: 6 })
+	})
+
+	it('shows an arrow on every track where the Lesehilfe says which way the arrows point', () => {
+		const { emphasised = [], framed } = blickpunkte[7]
+		const nodes = emphasised.flatMap((id) => nodeById.get(id) ?? [])
+		const arrows = nodes.filter((node) => karteiKind(node) === 'pfeil')
+		const diagonal = nodes.filter((node) => karteiKind(node) === 'querung')
+		const arrowsByTrack = diagonal.map((track) => arrows.filter((arrow) => liesOn(arrow, track)))
+
+		expect(arrowsByTrack.flat()).toHaveLength(arrows.length)
+		expect(arrowsByTrack.map((onTrack) => onTrack.some((arrow) => isIn(arrow, framed)))).toEqual([
+			true,
+			true,
+			true,
+			true,
+			true,
+		])
 	})
 
 	it('quotes the passage once, word for word, from the first opening to the end of its section', () => {
