@@ -59,6 +59,24 @@ function arrowHead(length: number, breadth: number): number {
 	return Math.min(length, breadth / 2)
 }
 
+// The shaft and the head of the arrow with a notch, whose values are the thickness of the one and
+// the length of the other. The notch is as steep as the head.
+function notchedArrow({ w, h, m, adjusts }: Box) {
+	const [shaft = 0.5, length = 0.5] = adjusts
+	const thickness = Math.min(shaft, 1)
+	const head = Math.min(w, m * length)
+	return { head, notch: head * thickness, top: (h * (1 - thickness)) / 2 }
+}
+
+// The arrow that points up and down, with the same two values. Its heads take half its height at
+// the most.
+function doubleArrow({ w, h, m, adjusts }: Box) {
+	const [shaft = 0.5, length = 0.5] = adjusts
+	const thickness = Math.min(shaft, 1)
+	const head = Math.min(h / 2, m * length)
+	return { head, slope: head * thickness, side: (w * (1 - thickness)) / 2 }
+}
+
 function round(value: number): number {
 	return Math.round(value * 1000) / 1000
 }
@@ -118,6 +136,16 @@ const OUTLINES: Record<string, (box: Box) => string> = {
 		const a = Math.min(w, m * adjust)
 		return `M0,0H${w - a}L${w},${h / 2}L${w - a},${h}H0Z`
 	},
+	upDownArrow(box) {
+		const { w, h } = box
+		const { head, side } = doubleArrow(box)
+		return `M${w / 2},0L${w},${head}H${w - side}V${h - head}H${w}L${w / 2},${h}L0,${h - head}H${side}V${head}H0Z`
+	},
+	notchedRightArrow(box) {
+		const { w, h } = box
+		const { head, notch, top } = notchedArrow(box)
+		return `M0,${top}H${w - head}V0L${w},${h / 2}L${w - head},${h}V${h - top}H0L${notch},${h / 2}Z`
+	},
 	diamond({ w, h }) {
 		return `M${w / 2},0L${w},${h / 2}L${w / 2},${h}L0,${h / 2}Z`
 	},
@@ -147,6 +175,24 @@ const OUTLINES: Record<string, (box: Box) => string> = {
 	},
 	cloud(box) {
 		return `${cloudPath(box, CLOUD_START, CLOUD_ARCS)}Z`
+	},
+	// A ring: its inner edge is a hole by the even-odd rule.
+	donut({ w, h, m, adjust = 0.25 }) {
+		const t = m * Math.min(adjust, 0.5)
+		const [rx, ry] = [w / 2, h / 2]
+		return `M0,${ry}A${rx},${ry} 0 1 0 ${w},${ry}A${rx},${ry} 0 1 0 0,${ry}ZM${t},${ry}A${rx - t},${ry - t} 0 1 0 ${w - t},${ry}A${rx - t},${ry - t} 0 1 0 ${t},${ry}Z`
+	},
+	// Ten points, the first at the top. Its first value is how far out the corners between them
+	// lie, its second widens the star until its points reach the sides of the box.
+	star10({ w, h, adjusts }) {
+		const [inner = 0.42533, widen = 1.05146] = adjusts
+		const corners = Array.from({ length: 20 }, (_, index) => {
+			const angle = (index * Math.PI) / 10 - Math.PI / 2
+			const reach = index % 2 === 0 ? 1 : Math.min(inner, 0.5) * 2
+			const x = w / 2 + (w / 2) * widen * reach * Math.cos(angle)
+			return `${round(x)},${round(h / 2 + (h / 2) * reach * Math.sin(angle))}`
+		})
+		return `M${corners.join('L')}Z`
 	},
 	// A piece of a ring, clockwise from its first angle to its second. PowerPoint counts an
 	// angle in 60000ths of a degree. Its third value is the thickness.
@@ -207,6 +253,15 @@ const WORD_INSETS: Record<string, (box: Box) => Insets> = {
 	},
 	// The shaft, and the head as far as it is as wide as the shaft.
 	rightArrow: ({ w, h }) => [0, h * 0.25, arrowHead(w, h) / 2, h * 0.25],
+	upDownArrow(box) {
+		const { slope, side } = doubleArrow(box)
+		return [side, slope, side, slope]
+	},
+	// The slope of the head meets the edge of the shaft as far from the tip as the notch is deep.
+	notchedRightArrow(box) {
+		const { notch, top } = notchedArrow(box)
+		return [notch, top, notch, top]
+	},
 	leftArrow: ({ w, h }) => [arrowHead(w, h) / 2, h * 0.25, 0, h * 0.25],
 	upArrow: ({ w, h }) => [w * 0.25, arrowHead(h, w) / 2, w * 0.25, 0],
 	downArrow: ({ w, h }) => [w * 0.25, 0, w * 0.25, arrowHead(h, w) / 2],
