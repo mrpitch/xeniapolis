@@ -179,7 +179,8 @@ const SceneNode = React.memo(function SceneNode({
 						width={width}
 						height={height}
 						preserveAspectRatio="none"
-						className={kartei && 'contrast-85 grayscale'}
+						// eslint-disable-next-line restrictions/dark-variant-classes -- a filter, not a colour: no token darkens the white ground of a picture
+						className={kartei && 'contrast-85 grayscale dark:brightness-75'}
 					/>
 				)}
 				{node.kind === 'frame' && node.background && (
