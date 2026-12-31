@@ -9,7 +9,7 @@ import { planWidth, stillScene, STRIP_WIDTH } from '@/components/schaubild/still
 import type { GruppenEintrag, Schaubild } from '@/lib/content'
 import { contentAssetUrl, contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
-import { kindsIn } from '@/lib/schaubild'
+import { kindsIn, tieLesegang } from '@/lib/schaubild'
 
 interface SchaubildDetailProps extends React.ComponentProps<'div'> {
 	schaubild: Schaubild
@@ -54,6 +54,13 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 	const back = wayBack(schaubild, gruppeId ? graph.getSchaubild(gruppeId, locale) : undefined)
 	// For the check before the release (ADR-0009): a release has neither the Draft nor this view.
 	const hasVergleich = process.env.NODE_ENV === 'development' && draft
+	// The words that find a sentence in the Werk are in its address already.
+	const tied =
+		lesegang &&
+		tieLesegang(
+			lesegang.map(({ suchworte: _, ...blickpunkt }) => blickpunkt),
+			scene.nodes,
+		)
 	return (
 		<div
 			// Zoom, drawing and the place of the line start anew on the next Schaubild.
@@ -87,8 +94,8 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 					title: item.title,
 					verweise,
 				}))}
-				// The words that find a sentence in the Werk are in its address already.
-				lesegang={lesegang?.map(({ suchworte: _, ...blickpunkt }) => blickpunkt)}
+				lesegang={tied?.lesegang}
+				beschriftungen={tied?.beschriftungen}
 				beside={
 					hasVergleich &&
 					abbildung && <AbbildungVergleich src={abbildung.bildUrl} alt={description} />

@@ -542,6 +542,12 @@ export const de = {
 	'schaubild.lesegang.saetze': 'Sätze des Werks',
 	'schaubild.lesegang.imWerk': 'Im Werk: „{titel}“',
 	'schaubild.lesegang.imWerkOhneTitel': 'Im Werk lesen',
+	'schaubild.beschriftung.hinweis':
+		'Unterstrichene Wörter stehen auch im Bild: Zeigen Sie auf eines, leuchtet dort seine Beschriftung auf, und wenn Sie es wählen, rückt sie in den Blick. Wählen Sie eine solche Beschriftung im Bild, nennt die Karte die Blickpunkte, in deren Text sie vorkommt.',
+	'schaubild.beschriftung.marken': 'Beschriftungen, die im Lesegang vorkommen',
+	'schaubild.beschriftung.marke': 'Beschriftung: {text}',
+	'schaubild.beschriftung.kommtVor': '„{text}“ kommt vor in:',
+	'schaubild.beschriftung.loesen': 'Auswahl aufheben',
 	'zoom.vergroessern': 'Vergrößern',
 	'zoom.verkleinern': 'Verkleinern',
 	'zoom.einpassen': 'Einpassen',

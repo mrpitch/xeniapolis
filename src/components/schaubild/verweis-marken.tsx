@@ -1,6 +1,7 @@
 import { cn } from 'cn'
 import type * as React from 'react'
 
+import { placeOutline } from '@/components/schaubild/place-outline'
 import type { SceneNode, SchaubildVerweis } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import type { Box, Size } from '@/lib/picture-zoom'
@@ -11,6 +12,8 @@ interface VerweisMarkenProps extends Omit<React.ComponentProps<'ul'>, 'onSelect'
 	// The key of the picked one.
 	selected?: string
 	onSelect: (key: string, nodeId: string) => void
+	// The node whose outline is under the pointer or has the focus; undefined once it is left.
+	onPoint?: (nodeId: string | undefined) => void
 	// The part of the sheet the stage shows, and its scale (usePictureZoom).
 	visible: Box
 	scale: number
@@ -21,6 +24,7 @@ interface MarkeProps extends Size {
 	nodeId: string
 	isSelected: boolean
 	onSelect: (key: string, nodeId: string) => void
+	onPoint?: (nodeId: string | undefined) => void
 }
 
 function Marke({
@@ -28,11 +32,20 @@ function Marke({
 	nodeId,
 	isSelected,
 	onSelect,
+	onPoint,
 	width,
 	height,
 }: MarkeProps) {
 	function handleClick() {
 		onSelect(key, nodeId)
+	}
+
+	function handleEnter() {
+		onPoint?.(nodeId)
+	}
+
+	function handleLeave() {
+		onPoint?.(undefined)
 	}
 
 	return (
@@ -41,6 +54,10 @@ function Marke({
 			aria-pressed={isSelected}
 			aria-label={t('schaubild.verweis.marke', { text })}
 			title={text}
+			onPointerEnter={handleEnter}
+			onPointerLeave={handleLeave}
+			onFocus={handleEnter}
+			onBlur={handleLeave}
 			onClick={handleClick}
 			className="group/verweis pointer-events-auto absolute flex min-h-6 min-w-6 -translate-1/2 cursor-pointer items-center justify-center outline-none"
 		>
@@ -60,6 +77,7 @@ function VerweisMarken({
 	verweise,
 	selected,
 	onSelect: handleSelect,
+	onPoint: handlePoint,
 	visible,
 	scale,
 	className,
@@ -78,33 +96,25 @@ function VerweisMarken({
 			className={cn('pointer-events-none absolute inset-0 overflow-clip', className)}
 			{...props}
 		>
-			{nodes.map(({ id, x, y, width, height, rotation }) => {
+			{nodes.map((node) => {
+				const { id } = node
 				const verweis = verweisByNode.get(id)
-				if (!verweis) return null
-				const left = (x + width / 2 - visible.x) * scale
-				const top = (y + height / 2 - visible.y) * scale
-				// Its outermost point at any rotation.
-				const reach = (Math.hypot(width, height) / 2) * scale
-				const isInView =
-					left > -reach &&
-					top > -reach &&
-					left < visible.width * scale + reach &&
-					top < visible.height * scale + reach
-				if (!isInView) return null
+				const place = verweis && placeOutline(node, visible, scale)
+				if (!place) return null
 				return (
 					<li
 						key={id}
 						// With the focus, an outline stands above the legend.
 						className="absolute size-0 has-focus-visible:z-10"
-						style={{ left, top, rotate: `${rotation}deg` }}
+						style={place.middle}
 					>
 						<Marke
 							verweis={verweis}
 							nodeId={id}
 							isSelected={verweis.key === selected}
 							onSelect={handleSelect}
-							width={width * scale}
-							height={height * scale}
+							onPoint={handlePoint}
+							{...place.size}
 						/>
 					</li>
 				)

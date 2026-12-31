@@ -122,4 +122,11 @@ describe('what comes forward', () => {
 
 		expect(hidden).toEqual(['bild', 'haus'])
 	})
+
+	it('is a lit node with its words, whatever the rest says (issue #371)', () => {
+		const rest = { emphasis: ['weg'], drawn: ['weg'], isCloseUp: true, scale: 0.1 }
+		expect(draw(rest)).not.toContain('Das Haus')
+		expect(draw({ ...rest, lit: ['haus'] })).toContain('Das Haus')
+		expect(draw({ ...rest, lit: ['haus'] })).toMatch(/data-node="haus" transform="[^"]*">/)
+	})
 })

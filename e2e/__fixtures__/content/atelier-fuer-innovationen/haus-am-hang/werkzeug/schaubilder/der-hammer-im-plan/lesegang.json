@@ -1,7 +1,7 @@
 [
 	{
 		"title": "Der Stiel",
-		"lesehilfe": "Oben in der Mitte liegt der Stiel.",
+		"lesehilfe": "Oben in der Mitte liegt der Stiel. Der Stiel gehört zum Hammer. Das Haus steht links davon.",
 		"opening": "Ein Hammer",
 		"framed": [{ "label": "Der Stiel" }]
 	}

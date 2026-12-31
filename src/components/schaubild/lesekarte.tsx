@@ -3,17 +3,18 @@ import * as React from 'react'
 
 import { BlickpunktLeiste } from '@/components/schaubild/blickpunkt-leiste'
 import { BlickpunktNummer } from '@/components/schaubild/blickpunkt-nummer'
-import { Luecke } from '@/components/teil/luecke'
+import { Fundstellen, type FundstellenProps } from '@/components/schaubild/fundstellen'
+import { LeseText, type WortBezug } from '@/components/schaubild/lese-text'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import { MonoLabel } from '@/components/ui/mono-label'
 import { SatzLink } from '@/components/werk/satz-link'
 import type { Blickpunkt } from '@/lib/content'
 import { t } from '@/lib/dictionary'
-import { GAP_MARK } from '@/lib/schaubild'
+import type { Tied } from '@/lib/schaubild'
 
 // What the page of a Schaubild gets of a Blickpunkt.
-type LesegangBlickpunkt = Omit<Blickpunkt, 'suchworte'>
+type LesegangBlickpunkt = Tied<Omit<Blickpunkt, 'suchworte'>>
 
 interface LesekarteProps extends React.ComponentProps<'section'> {
 	lesegang: readonly LesegangBlickpunkt[]
@@ -23,6 +24,10 @@ interface LesekarteProps extends React.ComponentProps<'section'> {
 	onBlickpunktChange: (nummer: number | undefined) => void
 	// To the next one or back to the one before, which is the introduction before the first.
 	onStep: (step: -1 | 1) => void
+	// What its words do to the labels in the picture; undefined if it names none.
+	bezug?: WortBezug
+	// The chosen label. The card says at which Blickpunkte the text names it.
+	fundstellen?: Pick<FundstellenProps, 'beschriftung' | 'onBlickpunktSelect' | 'onRelease'>
 }
 
 // The introduction or a Blickpunkt. Only the current one is to be seen; a screen reader has
@@ -31,17 +36,6 @@ const PART_CLASS =
 	'flex flex-col gap-3 not-aria-[current=step]:sr-only not-aria-[current=step]:noscript:not-sr-only'
 
 const HEADING_CLASS = 'font-heading text-2xl text-foreground'
-
-// A paragraph of the Werk with the short mark of a Teil at each gap, also at one on a line of its own.
-function withLuecken(absatz: string): React.ReactNode {
-	return absatz.split(GAP_MARK).map((text, index) => (
-		// eslint-disable-next-line restrictions/array-index-key -- a piece has no ID and never moves
-		<React.Fragment key={index}>
-			{index > 0 && <Luecke />}
-			{text}
-		</React.Fragment>
-	))
-}
 
 // The way to the sentence of the Werk a Blickpunkt opens with (issue #372). The title of a
 // section can be longer than the card is wide.
@@ -70,6 +64,8 @@ function Lesekarte({
 	visited,
 	onBlickpunktChange: handleChange,
 	onStep,
+	bezug,
+	fundstellen,
 	className,
 	...props
 }: LesekarteProps) {
@@ -82,6 +78,7 @@ function Lesekarte({
 	const bodyId = React.useId()
 	const saetzeId = React.useId()
 	const count = lesegang.length
+	const titles = lesegang.map((blickpunkt) => blickpunkt.title)
 	const isIntroduction = current === undefined
 	const title = isIntroduction
 		? t('schaubild.lesegang.einleitung.titel')
@@ -112,6 +109,16 @@ function Lesekarte({
 
 	function handleSaetze() {
 		setIsSaetzeOpen((open) => !open)
+	}
+
+	// The reader goes there for the word, so the text that has it is open.
+	function handleFundstelle(nummer: number) {
+		const isInLesehilfe = lesegang[nummer - 1].lesehilfe.some(
+			({ keys }) => fundstellen && keys?.includes(fundstellen.beschriftung.key),
+		)
+		setIsOpen(true)
+		if (!isInLesehilfe) setIsSaetzeOpen(true)
+		fundstellen?.onBlickpunktSelect(nummer)
 	}
 
 	return (
@@ -199,10 +206,23 @@ function Lesekarte({
 				</div>
 				{isOpen && (
 					<BlickpunktLeiste
-						titles={lesegang.map((blickpunkt) => blickpunkt.title)}
+						titles={titles}
 						current={current}
 						visited={visited}
 						onBlickpunktChange={handleChange}
+					/>
+				)}
+			</div>
+			{/* Always there, so that a screen reader hears what a choice on the stage brought. Folded, the
+			    card has it too. */}
+			<div aria-live="polite" className="shrink-0 noscript:hidden">
+				{fundstellen && (
+					<Fundstellen
+						{...fundstellen}
+						titles={titles}
+						current={current}
+						onBlickpunktSelect={handleFundstelle}
+						className="max-h-36 overflow-y-auto overscroll-contain border-b px-4 py-2 text-sm"
 					/>
 				)}
 			</div>
@@ -223,11 +243,14 @@ function Lesekarte({
 				>
 					<h3 className={HEADING_CLASS}>{t('schaubild.lesegang.einleitung.titel')}</h3>
 					<p className="text-base">{t('schaubild.lesegang.einleitung')}</p>
+					{bezug && <p className="text-base">{t('schaubild.beschriftung.hinweis')}</p>}
 				</div>
 				<ol aria-label={t('schaubild.lesegang')} className="noscript:mt-6 noscript:space-y-6">
 					{lesegang.map(({ title: titel, lesehilfe, saetze, stelle }, index) => {
 						const nummer = index + 1
 						const isCurrent = nummer === current
+						// Only the one in view has buttons in its text: the others are out of sight.
+						const ownBezug = isCurrent ? bezug : undefined
 						return (
 							<li
 								key={nummer}
@@ -238,7 +261,9 @@ function Lesekarte({
 								<h3 className={HEADING_CLASS}>{titel}</h3>
 								<div className="flex flex-col gap-1">
 									<MonoLabel tone="muted">{t('schaubild.lesegang.lesehilfe')}</MonoLabel>
-									<p className="text-base">{lesehilfe}</p>
+									<p className="text-base">
+										<LeseText stuecke={lesehilfe} bezug={ownBezug} />
+									</p>
 								</div>
 								{(!isCurrent || isSaetzeOpen) && (
 									<div className="flex flex-col gap-1">
@@ -249,7 +274,9 @@ function Lesekarte({
 										>
 											{saetze.map((absatz, position) => (
 												// eslint-disable-next-line restrictions/array-index-key -- a paragraph has no ID and never moves
-												<p key={position}>{withLuecken(absatz)}</p>
+												<p key={position}>
+													<LeseText stuecke={absatz} bezug={ownBezug} />
+												</p>
 											))}
 										</blockquote>
 									</div>

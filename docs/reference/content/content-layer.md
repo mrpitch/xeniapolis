@@ -219,6 +219,14 @@ An embedded slide is one thing: a selector sees its frame (`"kind": "folie"`, or
 
 `schaubild.lesegang` has the result: titles and Lesehilfen, the sentences by paragraph (`saetze`), their place in the Werk (`stelle`), the IDs of the nodes in `drawn` and `emphasised`, and `framed` and `mark` as places on the sheet. The eleven Blickpunkte of Abbildung 5-3 in `src/lib/content/__fixtures__/lesegang-abbildung-5-3/` are the worked example.
 
+**The words of the texts that stand as labels in the picture are found, never written in the file** (issue #371, `tieLesegang` in `src/lib/schaubild/beschriftung.ts`), in the Lesehilfe and the sentences:
+
+- A label answers to its whole text and to its first line, both also without a leading single letter ("W Weg-Ziel-Markierung"), without a last punctuation mark and with the hyphen at a line break closed ("Auf- Bruch" is "Auf-Bruch", "Beteiligungs- potenzial" is "Beteiligungspotenzial").
+- Every word may have another German ending; one with fewer than six letters only gains one. Upper and lower case count, and so do whole words: "Narrative" is not in "Narrative-Karte". Of two labels at one place the longer one is taken.
+- A number is only tied to a numbered circle (kind `marke`), and only in a list in brackets: "(13, 15, 17)", "(3-4, 7)", "(horizontal; 3-4, 7)", but not "(Abschnitt 3)".
+- Names with fewer than four letters and digits and the general words in `src/lib/schaubild/stop-words.ts`, one list for the whole site, tie nothing. A longer label with such a word in it does.
+- The labels of an embedded slide are left out.
+
 **The place of a Blickpunkt is its first sentence** (issue #372, `stelle.ts`). `stelle.url` is the address of the nearest H2 or H3 above it plus a text fragment of the `suchworte`, the words of the `opening`, `#der-platz:~:text=Unten%20links%20beginnt`, which the browser scrolls to and marks. A browser takes the first place on the page that has the words, so an `opening` that stands earlier in the text, or in any heading (the tree beside the text lists them all), gets more words of its sentence. The titles of the Teile are not compared. It finds no words across a line break, a footnote number or a gap, so they end there. If the words left don't single out the sentence, the address has no text fragment and leads to the heading, and so does one to a translated Teil. Such a link needs a plain `<a>` (`SatzLink`), because `next/link` doesn't load the page.
 
 One module draws a node in both drawings, `src/components/schaubild/scene-node.tsx`; the looks of the Kartei drawing are in the [Kartei design system](../design/kartei-design-system.md#page-of-a-schaubild). It knows the outlines in `shape-path.ts` and shows any other form as a faint dashed box, so the owner sees in the Draft what is missing. An `href` in a text is underlined but not yet a link.

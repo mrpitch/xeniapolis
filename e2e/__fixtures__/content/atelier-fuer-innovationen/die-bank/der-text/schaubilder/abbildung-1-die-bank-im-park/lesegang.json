@@ -1,7 +1,7 @@
 [
 	{
 		"title": "Der Weg vor der Bank",
-		"lesehilfe": "Die gelbe Bahn quert das ganze Bild.",
+		"lesehilfe": "Die gelbe Bahn quert das ganze Bild. Unter ihr stehen die Kreise (1, 2). Das Beet und die Zukunft kommen später.",
 		"opening": "Vor der Bank liegt",
 		"drawn": [{ "kind": ["bahn", "marke", "akzent"] }, { "label": "Die Bank" }],
 		"emphasised": [{ "kind": "bahn" }],
@@ -16,7 +16,7 @@
 	},
 	{
 		"title": "Das Beet",
-		"lesehilfe": "Unten links liegt ein grünes Feld.",
+		"lesehilfe": "Unten links liegt ein grünes Feld. Zum Wasser ist es weit.",
 		"opening": "Unten links beginnt",
 		"framed": [{ "label": "Das Beet" }]
 	}

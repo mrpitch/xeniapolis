@@ -1,5 +1,7 @@
 import type { SceneNode } from '@/lib/content'
 
+import { labelKey } from './label-key'
+
 // What a node of a scene is in the Kartei drawing (ADR-0009, issue #361). The author tells
 // kinds of shapes apart by their colour; each kind keeps a look of its own (kartei-look.ts).
 type KarteiKind =
@@ -40,25 +42,25 @@ const HALTE = new Set([
 	'satori',
 	'4hypothesen',
 	'agora',
-	'grosserbasar',
+	'großerbasar',
 	'kursvitafutur20',
 ])
 
 // The size from which a pale form is an area, in square pixels of its own slide.
 const MIN_FELD_AREA = 6000
 
-// The words of a form on one line, '' for one that has only blanks.
-function wordsOf({ text }: ShapeNode): string {
-	const lines = text?.paragraphs.map(({ runs }) => runs.map((run) => run.text).join('')) ?? []
-	return lines.join(' ').replace(/\s+/g, ' ').trim()
+// The lines of a form that have words, as the author broke them.
+function linesOf({ text }: ShapeNode): string[] {
+	const paragraphs = text?.paragraphs.map(({ runs }) => runs.map((run) => run.text).join('')) ?? []
+	return paragraphs
+		.flatMap((paragraph) => paragraph.split('\n'))
+		.map((line) => line.replace(/\s+/g, ' ').trim())
+		.filter((line) => line !== '')
 }
 
-// The words without what a line break, a hyphen or a space changes in them.
-function toKey(words: string): string {
-	return words
-		.toLowerCase()
-		.replace(/ß/g, 'ss')
-		.replace(/[^a-z0-9]+/g, '')
+// The words of a form on one line, '' for one that has only blanks.
+function wordsOf(node: ShapeNode): string {
+	return linesOf(node).join(' ')
 }
 
 // Hue in degrees, saturation and lightness from 0 to 1.
@@ -82,7 +84,7 @@ function shapeKind(node: ShapeNode): KarteiKind {
 	const { shape, fill, rotation, width, height, scale } = node
 	const words = wordsOf(node)
 	if (shape === 'frame') return 'rahmen'
-	if (HALTE.has(toKey(words))) return 'halt'
+	if (HALTE.has(labelKey(words))) return 'halt'
 	if (shape === 'ellipse' && /^(\d{1,2}|[A-L])$/.test(words)) return 'marke'
 	if (!fill) return 'linie'
 
@@ -150,4 +152,4 @@ function isOfKind(node: SceneNode, kind: KarteiKind): boolean {
 	return karteiKind(node) === kind || (kind === 'folie' && node.parent !== undefined)
 }
 
-export { isOfKind, KARTEI_KINDS, type KarteiKind, karteiKind, kindsIn, wordsOf }
+export { isOfKind, KARTEI_KINDS, type KarteiKind, karteiKind, kindsIn, linesOf, wordsOf }
