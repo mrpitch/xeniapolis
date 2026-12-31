@@ -29,11 +29,12 @@ function Fundstelle({ nummer, titel, isCurrent, onSelect }: FundstelleProps) {
 
 	return (
 		<Button
-			variant="outline"
+			// Not `outline`: in the dark Darstellung its own border wins over that of the current one.
+			variant="ghost"
 			size="sm"
 			aria-current={isCurrent ? 'step' : undefined}
 			onClick={handleClick}
-			className="h-auto min-h-11 max-w-full py-1 text-left whitespace-normal aria-[current=step]:border-primary lg:min-h-7"
+			className="h-auto min-h-11 max-w-full border-border bg-background py-1 text-left whitespace-normal aria-[current=step]:border-primary lg:min-h-7"
 		>
 			{t('schaubild.lesegang.blickpunktTitel', { n: nummer, titel })}
 		</Button>

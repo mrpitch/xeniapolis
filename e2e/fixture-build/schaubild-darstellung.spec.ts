@@ -4,7 +4,8 @@ import { contrastRatio, toSrgb } from '../contrast'
 import { runAxe } from '../run-axe'
 
 // A Schaubild in the dark Darstellung (issue #375). The first sheet has a node of every kind of the
-// Kartei drawing, each with the kind as its ID, and `worte`, a `linie` that is only words; the second has a Lesegang.
+// Kartei drawing, each with the kind as its ID, and `worte`, a `linie` that is only words; the
+// second has a Lesegang.
 const SCHAUBILDER = '/atelier-fuer-innovationen/die-bank/schaubilder'
 const ZEICHEN = `${SCHAUBILDER}/abbildung-2-die-zeichen`
 const LESEGANG = `${SCHAUBILDER}/abbildung-1-die-bank-im-park`
@@ -18,8 +19,9 @@ const MIN_LINE_CONTRAST = 3
 // How far apart two colours are at least that tell kinds apart, of 441 from black to white.
 const MIN_DISTANCE = 30
 
-// The plain boxes that only their colours tell apart. Not `halt`, which has the colours of `begriff`
-// and a face of its own, nor `folie`, an empty card like a `feld`.
+// The plain boxes that only their colours tell apart. Left out are the kinds that share the colours of
+// one of them: `halt`, `marke` and `zaehler` those of `begriff`, `kuerzel` those of `dunkel`, `folie`
+// those of `feld`. Form, typeface, size or line width tells these apart.
 const BOXES = [
 	'bahn',
 	'querung',
@@ -194,6 +196,28 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			await has('[data-slot="blickpunkt-marken"] > span', 'background-color', primary)
 			await has('[data-slot="blickpunkt-naechster"] > span', 'background-color', card)
 			await has('[data-slot="blickpunkt-naechster"] > span', 'border-top-color', primary)
+		})
+
+		test('a chosen label, its word and its place in the list are Petrol', async ({ page }) => {
+			await open(page, `${LESEGANG}#blickpunkt-1`)
+			await expectDarstellung(page, colorScheme)
+			await page
+				.locator('[data-slot="lesekarte"] [data-slot="wort"]')
+				.getByText('Das Beet', { exact: true })
+				.click()
+			const primary = await token(page, 'primary')
+			await expect(page.locator('[data-slot="beschriftung-licht"]').first()).toHaveCSS(
+				'border-top-color',
+				primary,
+			)
+			await expect(page.locator('[data-slot="wort"][aria-pressed="true"]')).toHaveCSS(
+				'background-color',
+				primary,
+			)
+			await expect(page.locator('[data-slot="fundstellen"] button[aria-current="step"]')).toHaveCSS(
+				'border-top-color',
+				primary,
+			)
 		})
 
 		test('every kind has a sign of its own in the legend', async ({ page }) => {
