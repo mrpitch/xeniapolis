@@ -108,7 +108,6 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			const nodes = await nodeColours(page)
 			const withWords = nodes.filter(({ words }) => words)
 			expect(withWords.map(({ id }) => id)).toEqual([
-				'bahn',
 				'querung',
 				'halt',
 				'marke',

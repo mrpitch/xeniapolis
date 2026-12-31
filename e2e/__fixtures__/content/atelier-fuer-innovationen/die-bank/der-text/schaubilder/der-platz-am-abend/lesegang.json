@@ -5,7 +5,7 @@
 			"title": "Die Laterne",
 			"lesehilfe": "Oben links steht ein grünes Feld.",
 			"opening": "Am Rand steht",
-			"drawn": [{ "label": ["Die Laterne", "Der Pfad"] }, { "kind": "folie" }],
+			"drawn": [{ "label": "Die Laterne" }, { "kind": ["bahn", "folie"] }],
 			"emphasised": [{ "label": "Die Laterne" }]
 		},
 		{

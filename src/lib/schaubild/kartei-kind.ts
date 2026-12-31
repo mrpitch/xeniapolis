@@ -5,7 +5,7 @@ import { labelKey } from './label-key'
 // What a node of a scene is in the Kartei drawing (ADR-0009, issue #361). The author tells
 // kinds of shapes apart by their colour; each kind keeps a look of its own (kartei-look.ts).
 type KarteiKind =
-	// The yellow roads: along the grid, and slanted across it.
+	// The yellow roads: along the grid, where they have no words, and slanted across it.
 	| 'bahn'
 	| 'querung'
 	// A stop on the way.
@@ -91,7 +91,8 @@ function shapeKind(node: ShapeNode): KarteiKind {
 
 	const { hue, saturation, lightness } = toHsl(fill)
 	if (hue >= 40 && hue <= 70 && saturation > 0.6 && lightness < 0.8) {
-		return Math.abs(rotation % 90) > 1 ? 'querung' : 'bahn'
+		if (Math.abs(rotation % 90) > 1) return 'querung'
+		return words ? 'begriff' : 'bahn'
 	}
 	const isPale = lightness > 0.8
 	if (isPale && width * height > MIN_FELD_AREA * scale * scale) return 'feld'

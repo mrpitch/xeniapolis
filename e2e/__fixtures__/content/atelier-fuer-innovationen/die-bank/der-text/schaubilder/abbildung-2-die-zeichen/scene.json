@@ -3,7 +3,7 @@
 	"height": 640,
 	"background": "#fff8dc",
 	"nodes": [
-		{"kind":"shape","id":"bahn","x":40,"y":40,"width":340,"height":60,"shape":"rect","fill":"#ffd700","text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"Bahnlinie","size":16,"color":"#123456"}]}]}},
+		{"kind": "shape", "id": "bahn", "x": 40, "y": 40, "width": 340, "height": 60, "shape": "rect", "fill": "#ffd700"},
 		{"kind":"shape","id":"querung","x":440,"y":60,"width":340,"height":50,"shape":"rect","fill":"#ffd700","rotation":350,"text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"Schräge","size":16,"color":"#123456"}]}]}},
 		{"kind":"shape","id":"halt","x":860,"y":40,"width":160,"height":70,"shape":"rect","fill":"#5b9bd5","line":"#000000","text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"Satori","size":20,"color":"#123456"}]}]}},
 		{"kind":"shape","id":"marke","x":1100,"y":40,"width":70,"height":70,"shape":"ellipse","fill":"#ffffff","line":"#000000","lineWidth":3,"text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"7","size":16,"color":"#123456"}]}]}},

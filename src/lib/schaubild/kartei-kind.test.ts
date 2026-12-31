@@ -52,6 +52,7 @@ describe('karteiKind', () => {
 		['a white counter', { shape: 'roundRect', fill: '#ffffff' }, 'A 1', 'zaehler'],
 		['a magenta arrow', { shape: 'bentArrow', fill: '#e64ad3' }, undefined, 'pfeil'],
 		['a blue arrow without words', { shape: 'leftArrow', fill: '#5b9bd5' }, ' ', 'pfeil'],
+		['a yellow box with a term', { shape: 'roundRect', fill: '#ffc000' }, 'Vision', 'begriff'],
 		['a loud box with a term', { shape: 'roundRect', fill: '#ff3300' }, 'Klima', 'begriff'],
 		['a hollow frame', { shape: 'frame', fill: '#00cc99' }, undefined, 'rahmen'],
 		['words without a ground', { shape: 'rect' }, 'Alles fließt', 'text'],
