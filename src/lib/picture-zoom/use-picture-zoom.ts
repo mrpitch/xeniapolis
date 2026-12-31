@@ -66,7 +66,9 @@ interface PictureZoomOptions {
 // The area and what lies on it, read from the page together.
 interface Measured {
 	readonly frame: PictureFrame
-	readonly coversOf?: CoversOf
+	// What lies on it at the target, and in any other view.
+	readonly coversAtTarget?: CoversOf
+	readonly coversElsewhere?: CoversOf
 	readonly windowHeight: number
 }
 
@@ -130,7 +132,11 @@ export function usePictureZoom({
 	const [lastTarget, setLastTarget] = React.useState(target)
 
 	// Where the view is once no glide is under way.
-	function restIn({ frame, coversOf }: Measured, by: typeof moved, to: typeof target): PictureView {
+	function restIn(
+		{ frame, coversAtTarget: coversOf }: Measured,
+		by: typeof moved,
+		to: typeof target,
+	): PictureView {
 		if (by?.view) return movePicture(by.view, {}, frame)
 		if (!by && to) return framePart(to.framed, frame, { coversOf, room: targetRoom })
 		return { scale: frame.fitted, x: 0, y: 0 }
@@ -211,7 +217,8 @@ export function usePictureZoom({
 					coverRef?.current?.getBoundingClientRect(),
 				),
 			},
-			coversOf: readCovers?.(true),
+			coversAtTarget: readCovers?.(true),
+			coversElsewhere: readCovers?.(false),
 			windowHeight: window.innerHeight,
 		}
 	}
@@ -317,7 +324,7 @@ export function usePictureZoom({
 		setMeasured(current)
 		setGlide(undefined)
 		const view = restIn(current, moved, target)
-		const next = showPart(view, part, readable, current.frame, readCovers?.(false))
+		const next = showPart(view, part, readable, current.frame, current.coversElsewhere)
 		setMoved({ view: isFittedView(next, current.frame) ? undefined : next })
 	}
 
@@ -377,6 +384,7 @@ export function usePictureZoom({
 	const steadyScale = rest && Math.min(rest.scale, glide?.from.scale ?? rest.scale)
 	const isWhole = !frame || !rest || isWholeView(rest, frame)
 	const visible = frame && seen && visiblePart(seen, frame)
+	const coversOf = isAtTarget ? measured?.coversAtTarget : measured?.coversElsewhere
 	const wholeScale = measured && restIn(measured, undefined, target && {}).scale
 	return {
 		areaRef,
@@ -400,8 +408,8 @@ export function usePictureZoom({
 		isLargest: frame !== undefined && rest !== undefined && rest.scale >= frame.largest,
 		// What the reader sees, at every step of a glide.
 		visible,
-		// What lies on the area at a target, in pixels of the screen.
-		covers: (visible && measured?.coversOf?.(visible, isWhole)) ?? [],
+		// What lies on the area now, in pixels of the screen.
+		covers: (visible && coversOf?.(visible, isWhole)) ?? [],
 		visibleScale: seen?.scale,
 		steadyScale,
 		isCloseUp:

@@ -162,6 +162,33 @@ test('the next Blickpunkt is marked on the picture and leads there', async ({ pa
 	await expect(next(page)).toHaveCount(0)
 })
 
+test('the next number waits clear of the plan once the reader moves the sheet in a narrow window', async ({
+	page,
+}) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' })
+	await page.setViewportSize({ width: 390, height: 844 })
+	await open(page, '#blickpunkt-1')
+	await stage(page).focus()
+	for (let step = 0; step < 7; step++) await page.keyboard.press('+')
+	// To the top left corner of the sheet: the mark is now to the right, level with the plan.
+	for (let step = 0; step < 30; step++) {
+		await page.keyboard.press('Shift+ArrowLeft')
+		await page.keyboard.press('Shift+ArrowUp')
+	}
+	await expect(drawing(page)).toHaveAttribute('viewBox', /^0 /)
+	await expect(page.locator('[data-slot="blatt-plan"]')).toBeVisible()
+	const [number, plan, area] = await boxes(
+		page,
+		'[data-slot="blickpunkt-naechster"]',
+		'[data-slot="blatt-plan"] > div',
+		'[data-slot="buehne"]',
+	)
+	expect(area.right - number.right).toBeLessThan(10)
+	expect(number.bottom <= plan.top || number.top >= plan.bottom).toBe(true)
+	await next(page).click()
+	await expect(page).toHaveURL(/#blickpunkt-2$/)
+})
+
 test('the view glides to the next Blickpunkt', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'no-preference' })
 	await open(page, '#blickpunkt-1')
