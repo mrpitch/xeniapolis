@@ -1,8 +1,8 @@
 import { cn } from 'cn'
-import Link from 'next/link'
 import type * as React from 'react'
 
 import { placeTags } from '@/components/schaubild/place-tags'
+import { SchaubildLink } from '@/components/schaubild/schaubild-link'
 import { Icon } from '@/components/ui/icons'
 import { t } from '@/lib/dictionary'
 import { type Box, boxOnArea } from '@/lib/picture-zoom'
@@ -64,7 +64,7 @@ function MiniaturMarken({
 						className="absolute has-focus-visible:z-10"
 						style={{ left: place.x, top: place.y }}
 					>
-						<Link
+						<SchaubildLink
 							href={url}
 							draggable={false}
 							aria-label={t('schaubild.marke', { n: nummer, titel: title })}
@@ -73,7 +73,7 @@ function MiniaturMarken({
 						>
 							{nummer}
 							<Icon iconName="arrowRight" className="size-3.5" />
-						</Link>
+						</SchaubildLink>
 					</li>
 				)
 			})}

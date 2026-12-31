@@ -3,18 +3,20 @@
 import { cn } from 'cn'
 import * as React from 'react'
 
+import { BeschriftungMarken } from '@/components/schaubild/beschriftung-marken'
 import { BlattPlan } from '@/components/schaubild/blatt-plan'
 import { BlickpunktMarken } from '@/components/schaubild/blickpunkt-marken'
 import type { Look } from '@/components/schaubild/kartei-look'
 import { Legende } from '@/components/schaubild/legende'
-import { type LesegangBlickpunkt, Lesekarte } from '@/components/schaubild/lesekarte'
+import { LesegangSwitch } from '@/components/schaubild/lesegang-switch'
+import { Lesekarte, type LesekarteLesegang } from '@/components/schaubild/lesekarte'
 import { LookSwitch } from '@/components/schaubild/look-switch'
 import type { Miniatur } from '@/components/schaubild/miniatur-marken'
 import { MiniaturMarken } from '@/components/schaubild/miniatur-marken'
 import { FRAME_ROOM, placeBlickpunkte } from '@/components/schaubild/place-blickpunkte'
 import { planBox } from '@/components/schaubild/plan-corner'
 import { comfortableScale, largestScale } from '@/components/schaubild/type-size'
-import { useBlickpunkt } from '@/components/schaubild/use-blickpunkt'
+import { useLesegangAddress } from '@/components/schaubild/use-lesegang-address'
 import { stepOf, useStepKeys } from '@/components/schaubild/use-step-keys'
 import { VerweisKarte } from '@/components/schaubild/verweis-karte'
 import { type Verwandtes, VerweisListe } from '@/components/schaubild/verweis-liste'
@@ -24,9 +26,10 @@ import { Button } from '@/components/ui/button'
 import { ZoomLeiste } from '@/components/ui/zoom-leiste'
 import type { Scene, SceneNode } from '@/lib/content'
 import { t } from '@/lib/dictionary'
+import { useIsWide } from '@/lib/hooks/use-is-wide'
 import { useLocationHash } from '@/lib/hooks/use-location-hash'
 import { type Box, boxOnArea, overlaps, usePictureZoom } from '@/lib/picture-zoom'
-import type { KarteiKind } from '@/lib/schaubild'
+import type { GenannteBeschriftung, KarteiKind } from '@/lib/schaubild'
 import { verweisAnchor } from '@/lib/utils/verweis-anchor'
 
 interface SchaubildBuehneProps {
@@ -46,9 +49,11 @@ interface SchaubildBuehneProps {
 	miniaturen?: readonly Miniatur[]
 	// The other Schaubilder that share a label with this one.
 	verwandte?: readonly Verwandtes[]
-	// Its Blickpunkte in their order. Made once by the page: the view stays on the framed part
+	// Its Lesegang, if it has one. Made once by the page: the view stays on the framed part
 	// for as long as the Blickpunkt is the same object.
-	lesegang?: readonly LesegangBlickpunkt[]
+	lesegang?: LesekarteLesegang
+	// The labels of the picture its text names.
+	beschriftungen?: readonly GenannteBeschriftung[]
 	// What stands next to the stage.
 	beside?: React.ReactNode
 }
@@ -89,6 +94,12 @@ function boxOnStage(card: HTMLElement | null, stage: HTMLElement | null): Box[] 
 // The Lesekarte leads through the Lesegang, if there is one, and moves the view to what each
 // Blickpunkt frames (issue #368), clear of the card. There a frame carries the number of the
 // Blickpunkt, the rest of the drawing steps back, and the next one is marked (issue #369).
+// The words of the card and the labels in the picture light each other, and a chosen label comes
+// into view (issue #371).
+// "Frei" takes the Lesegang away until the reader comes back to the Blickpunkt they left (issue #370)
+// or chooses a label it names.
+// In a window below `lg` the card is a sheet along the bottom edge with the stage above it, and the
+// legend and the plan, which is always there then, stand in the rows of controls, so that nothing lies on the picture (issue #374).
 function SchaubildBuehne({
 	scene,
 	still,
@@ -98,17 +109,34 @@ function SchaubildBuehne({
 	kinds,
 	miniaturen = [],
 	verwandte = [],
-	lesegang = [],
+	lesegang,
+	beschriftungen = [],
 	beside,
 }: SchaubildBuehneProps) {
 	// The Kartei drawing first (ADR-0009).
 	const [look, handleLookChange] = React.useState<Look>('kartei')
 	// The signs are those of the Kartei drawing, so the original has no legend and no kind stands out in it.
 	const hasLegende = look === 'kartei'
-	const hasLesegang = lesegang.length > 0
-	const [nummer, setNummer] = useBlickpunkt(lesegang.length)
-	const blickpunkt = nummer === undefined ? undefined : lesegang[nummer - 1]
-	const nextBlickpunkt = nummer === undefined ? undefined : lesegang.at(nummer)
+	const [isLegendeOpen, setIsLegendeOpen] = React.useState(false)
+	const isWide = useIsWide()
+	const blickpunkte = lesegang?.blickpunkte ?? []
+	const hasLesegang = lesegang !== undefined
+	const [{ nummer, key: chosenKey }, setPlace] = useLesegangAddress(
+		blickpunkte.length,
+		beschriftungen.map(({ key }) => key),
+	)
+	const chosen = beschriftungen.find(({ key }) => key === chosenKey)
+	// The one picked on the stage: a label can stand on the sheet twice.
+	const [chosenNodeId, setChosenNodeId] = React.useState<string>()
+	// The address keeps the Blickpunkt left for "Frei"; one that names another leads on from there,
+	// and so does a chosen label: the Lesekarte says where the text names it.
+	const [freiFrom, setFreiFrom] = React.useState<{ nummer?: number }>()
+	if (freiFrom && (freiFrom.nummer !== nummer || chosen)) setFreiFrom(undefined)
+	const isFrei = freiFrom !== undefined
+	const isLed = hasLesegang && !isFrei
+	const isAtBlickpunkt = isLed && nummer !== undefined
+	const blickpunkt = isAtBlickpunkt ? blickpunkte[nummer - 1] : undefined
+	const nextBlickpunkt = isAtBlickpunkt ? blickpunkte.at(nummer) : undefined
 	// A sign is picked for the Blickpunkt in view: at the next one, that one's nodes stand out.
 	const [pick, setPick] = React.useState<{ kind?: KarteiKind; nummer?: number }>()
 	if (pick && pick.nummer !== nummer) setPick(undefined)
@@ -116,18 +144,22 @@ function SchaubildBuehne({
 	const [visited, setVisited] = React.useState<ReadonlySet<number>>(new Set())
 	// However the reader got there: by a button, a key or the address.
 	if (nummer !== undefined && !visited.has(nummer)) setVisited(new Set([...visited, nummer]))
+	// What the pointer or the focus is on, in the card or in the picture. At another Blickpunkt it
+	// is gone, for the word may have left with its text.
+	const [pointed, setPointed] = React.useState<{
+		keys: readonly string[]
+		nummer?: number
+	}>()
+	if (pointed && pointed.nummer !== nummer) setPointed(undefined)
 	const karteRef = React.useRef<HTMLElement>(null)
 	const legendeRef = React.useRef<HTMLDivElement>(null)
 	const planRef = React.useRef<HTMLDivElement>(null)
 
 	// What lies on the stage and hides the sheet there.
-	function readCovers(isAtBlickpunkt: boolean) {
+	function readCovers() {
 		const stage = areaRef.current
-		const karte = boxOnStage(karteRef.current, stage)
-		const cards = [...boxOnStage(legendeRef.current, stage), ...karte]
-		// With the card below the stage, the plan waits until the reader moves the sheet.
-		const hasPlan = !isAtBlickpunkt || karte.length > 0
-		const plan = hasPlan ? boxOnStage(planRef.current, stage) : []
+		const cards = [legendeRef, karteRef].flatMap((ref) => boxOnStage(ref.current, stage))
+		const plan = boxOnStage(planRef.current, stage)
 		const area = { width: stage?.clientWidth ?? 0, height: stage?.clientHeight ?? 0 }
 		// With the whole sheet in view there is no plan.
 		return (part: Box, isWholeSheet: boolean) =>
@@ -141,7 +173,7 @@ function SchaubildBuehne({
 		readCovers,
 		targetRoom: FRAME_ROOM,
 	})
-	const { areaRef, areaProps, show, isFitted, isWhole, isAtTarget, visible } = pictureZoom
+	const { areaRef, areaProps, show, isFitted, isWhole, visible } = pictureZoom
 	const { steadyScale, visibleScale: scale } = pictureZoom
 	// The sheet follows the hand at once, the labels as soon as there is time for them. On
 	// Abbildung 5-3 in the dev build, a frame of the zoom takes 17ms so and 67ms without.
@@ -168,12 +200,15 @@ function SchaubildBuehne({
 		key: arrivedAt?.key,
 	}
 	const selected = verweise.find(({ key }) => key === selectedKey)
-	const selectedBoxes = selected
-		? scene.nodes.filter(({ id }) => selected.nodeIds.includes(id)).map(boundsOf)
-		: []
+	// A Verweis and a label of the Lesegang are never picked together: the address has one of them.
+	const pickedNodeIds = chosen?.nodeIds ?? selected?.nodeIds ?? []
+	const pickedBoxes = scene.nodes.filter(({ id }) => pickedNodeIds.includes(id)).map(boundsOf)
 
-	const showSelected = React.useEffectEvent(() => {
-		const nodeId = current?.nodeId ?? selected?.nodeIds[0]
+	const showPicked = React.useEffectEvent(() => {
+		// The address can have changed to another label since.
+		const ownNodeId = chosen?.nodeIds.find((id) => id === chosenNodeId)
+		const pickedNodeId = chosen ? ownNodeId : current?.nodeId
+		const nodeId = pickedNodeId ?? pickedNodeIds.at(0)
 		const node = scene.nodes.find(({ id }) => id === nodeId)
 		if (node) show(boundsOf(node), comfortableScale(node, look))
 	})
@@ -181,8 +216,8 @@ function SchaubildBuehne({
 	// The address can name a label before the stage has a size to show it in.
 	const isMeasured = scale !== undefined
 	React.useEffect(() => {
-		if (isMeasured && selectedKey !== undefined) showSelected()
-	}, [isMeasured, selectedKey])
+		if (isMeasured) showPicked()
+	}, [isMeasured, selectedKey, chosenKey])
 
 	const places =
 		blickpunkt &&
@@ -192,11 +227,34 @@ function SchaubildBuehne({
 	const numbers = places ? [...places.current, ...(places.next ? [places.next] : [])] : []
 	// A picked sign or label is what the reader looks for now, on the whole drawing.
 	const pickedKind = hasLegende ? kind : undefined
-	const shown = pickedKind || selected ? undefined : blickpunkt
+	const shown = pickedKind || selected || chosen ? undefined : blickpunkt
 	const drawnIds = shown?.drawn && new Set(shown.drawn)
+
+	// What the reader points at, and the chosen label beside it. The same array until one of them
+	// changes: the whole drawing gets it.
+	const pointedKeys = pointed?.keys
+	// eslint-disable-next-line restrictions/memoization-syntax -- measured on Abbildung 5-3 in the dev build with a chosen label: a step of the arrow keys takes 7ms with it, 10ms without
+	const lit = React.useMemo(() => {
+		const keys = [...(pointedKeys ?? []), ...(chosenKey === undefined ? [] : [chosenKey])]
+		if (keys.length === 0) return undefined
+		return beschriftungen.filter(({ key }) => keys.includes(key)).flatMap(({ nodeIds }) => nodeIds)
+	}, [beschriftungen, chosenKey, pointedKeys])
+	// What the card marks: a picked Verweis has its word there too, also after a tap.
+	const markedKeys = [
+		...(pointedKeys ?? []),
+		...beschriftungen
+			.filter(({ nodeIds }) => nodeIds.some((id) => selected?.nodeIds.includes(id)))
+			.map(({ key }) => key),
+	]
+	const verweisNodeIds = new Set(isVerweiseOn ? verweise.flatMap(({ nodeIds }) => nodeIds) : [])
 
 	function isDrawn({ id }: { id: string }) {
 		return !drawnIds || drawnIds.has(id)
+	}
+
+	// An outlined Verweis is a button of its own on the same place.
+	function isChoosable(node: SceneNode) {
+		return isDrawn(node) && !verweisNodeIds.has(node.id)
 	}
 
 	function handleKindChange(next: KarteiKind | undefined) {
@@ -209,20 +267,69 @@ function SchaubildBuehne({
 
 	// Picked again, a label is released.
 	function handleVerweisSelect(key: string, nodeId?: string) {
-		setChoice({ hash, isVerweiseOn: true, ...(key !== selectedKey && { key, nodeId }) })
+		if (chosen) setPlace({ nummer })
+		setChoice({
+			hash: window.location.hash,
+			isVerweiseOn: true,
+			...(key !== selectedKey && { key, nodeId }),
+		})
+	}
+
+	// Returns what ends it, unless the reader points at something else by then.
+	function handlePoint(keys: readonly string[]) {
+		const next = { keys, nummer }
+		setPointed(next)
+		return () => setPointed((now) => (now === next ? undefined : now))
+	}
+
+	function handleNodePoint(nodeId: string) {
+		const beschriftung = beschriftungen.find(({ nodeIds }) => nodeIds.includes(nodeId))
+		return beschriftung && handlePoint([beschriftung.key])
+	}
+
+	// The address has the label beside the Blickpunkt. The view leaves a picked Verweis for it; the
+	// outlines stay as they are.
+	function choose(key: string | undefined, nodeId?: string) {
+		setPlace({ nummer, key })
+		setChosenNodeId(nodeId)
+		setChoice({ hash: window.location.hash, isVerweiseOn })
+	}
+
+	// Chosen again, a label is released.
+	function handleBeschriftungSelect(keys: readonly string[], nodeId?: string) {
+		const isChosen = chosenKey !== undefined && keys.includes(chosenKey)
+		choose(isChosen ? undefined : keys[0], nodeId)
+	}
+
+	function handleBeschriftungRelease() {
+		choose(undefined)
+		// The button is gone, and the focus with it.
+		areaRef.current?.focus({ preventScroll: true })
+	}
+
+	// The picture leaves a picked Verweis for the Blickpunkt or for "Frei"; the outlines stay as they are.
+	function releaseVerweis() {
+		setChoice({ hash: window.location.hash, isVerweiseOn })
+	}
+
+	function handleFreiChange(next: boolean) {
+		if (chosen) setPlace({ nummer })
+		setFreiFrom(next ? { nummer } : undefined)
+		setPick(undefined)
+		releaseVerweis()
+		pictureZoom.showTarget()
 	}
 
 	function handleBlickpunktChange(next: number | undefined) {
-		setNummer(next)
-		// The view leaves a picked label for the Blickpunkt; the outlines stay as they are.
-		setChoice({ hash: window.location.hash, isVerweiseOn })
+		setPlace({ nummer: next })
+		releaseVerweis()
 		// The current one can be picked again, to come back to it from another part of the sheet.
 		pictureZoom.showTarget()
 	}
 
 	function handleStep(step: -1 | 1) {
 		const next = (nummer ?? 0) + step
-		if (next >= 0 && next <= lesegang.length) handleBlickpunktChange(next || undefined)
+		if (next >= 0 && next <= blickpunkte.length) handleBlickpunktChange(next || undefined)
 	}
 
 	function handleNext() {
@@ -230,21 +337,36 @@ function SchaubildBuehne({
 		// The mark is gone after the last one, and the focus with it.
 		areaRef.current?.focus({ preventScroll: true })
 	}
-	useStepKeys(hasLesegang ? handleStep : undefined)
+
+	function handleFundstelle(next: number) {
+		handleBlickpunktChange(next)
+		areaRef.current?.focus({ preventScroll: true })
+	}
+	useStepKeys(isLed ? handleStep : undefined)
 
 	function handleKeyDown(event: React.KeyboardEvent) {
 		// These step through the Lesegang; with Shift they move the sheet.
-		if (hasLesegang && stepOf(event) !== undefined) return
+		if (isLed && stepOf(event) !== undefined) return
 		pictureZoom.handleKeyDown(event)
 	}
 
+	// On the stage in a wide window, among the controls in a narrow one.
+	const legende = {
+		kinds,
+		kind,
+		onKindChange: handleKindChange,
+		isOpen: isLegendeOpen,
+		onOpenChange: setIsLegendeOpen,
+	}
+	const plan = visible && { still, imageBase, look, visible, framed: blickpunkt?.framed }
+
 	return (
 		<>
-			<div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-5 py-3 md:px-6">
+			<div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 px-5 py-2 md:px-6 lg:gap-y-3 lg:py-3">
 				{children}
 				<div
 					data-pagefind-ignore=""
-					className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm noscript:hidden"
+					className="flex max-w-full flex-wrap items-center gap-1.5 text-sm md:gap-x-3 lg:gap-x-6 lg:gap-y-3 noscript:hidden"
 				>
 					{verweise.length > 0 && (
 						<Button
@@ -252,23 +374,30 @@ function SchaubildBuehne({
 							size="lg"
 							aria-pressed={isVerweiseOn}
 							onClick={handleVerweiseToggle}
-							className="h-11 aria-pressed:border-foreground lg:h-9"
+							// Beside the zoom buttons in a narrow window: the switches fill the first line.
+							className="order-1 h-11 px-2 aria-pressed:border-foreground lg:order-none lg:h-9 lg:px-2.5"
 						>
 							{t('schaubild.verweise', { n: verweise.length })}
 						</Button>
 					)}
+					{hasLesegang && <LesegangSwitch isFrei={isFrei} onFreiChange={handleFreiChange} />}
 					<LookSwitch look={look} onLookChange={handleLookChange} />
+					{!isWide && hasLegende && (
+						// The exported page doesn't know the window yet; a wide one has the legend on the stage.
+						<Legende {...legende} layout="zeile" className="lg:hidden" />
+					)}
 					<ZoomLeiste pictureZoom={pictureZoom} hasFit onKeyDown={handleKeyDown} />
+					{!isWide && plan && <BlattPlan {...plan} layout="zeile" className="order-2" />}
 				</div>
 			</div>
 			<div className="flex min-h-0 flex-1 flex-col lg:flex-row">
 				<div className="relative isolate flex min-w-0 flex-1 flex-col">
-					<div className="relative flex min-h-48 flex-1">
+					<div className="relative flex min-h-48 flex-1 basis-48 lg:basis-0">
 						<div
 							ref={areaRef}
 							data-slot="buehne"
 							role="group"
-							aria-label={t(hasLesegang ? 'schaubild.buehne.lesegang' : 'schaubild.buehne')}
+							aria-label={t(isLed ? 'schaubild.buehne.lesegang' : 'schaubild.buehne')}
 							className={cn(
 								'relative min-w-0 flex-1 touch-none overflow-hidden outline-none select-none',
 								// The focus ring lies over the sheet, which would cover one of the stage itself.
@@ -288,23 +417,39 @@ function SchaubildBuehne({
 								emphasis={pickedKind ?? shown?.emphasised}
 								drawn={shown?.drawn}
 								isCloseUp={shown !== undefined && pictureZoom.isCloseUp}
+								lit={lit}
 								{...(visible && {
 									viewBox: `${visible.x} ${visible.y} ${visible.width} ${visible.height}`,
 								})}
 								data-pagefind-ignore=""
 								className="absolute inset-0"
 							/>
+							{beschriftungen.length > 0 && visible && scale !== undefined && (
+								<BeschriftungMarken
+									nodes={scene.nodes}
+									beschriftungen={beschriftungen}
+									chosen={chosenKey}
+									lit={new Set(lit)}
+									isActive={isChoosable}
+									onPoint={handlePoint}
+									onSelect={handleBeschriftungSelect}
+									visible={visible}
+									scale={scale}
+									covers={pictureZoom.covers}
+								/>
+							)}
 							{isVerweiseOn && visible && scale !== undefined && (
 								<VerweisMarken
 									nodes={scene.nodes.filter(isDrawn)}
 									verweise={verweise}
 									selected={selectedKey}
 									onSelect={handleVerweisSelect}
+									onPoint={handleNodePoint}
 									visible={visible}
 									scale={scale}
 								/>
 							)}
-							{nummer !== undefined && places && (
+							{isAtBlickpunkt && places && (
 								<BlickpunktMarken
 									nummer={nummer}
 									places={places}
@@ -318,51 +463,42 @@ function SchaubildBuehne({
 									visible={visible}
 									scale={scale}
 									keepClear={[
-										...selectedBoxes.map((box) => boxOnArea(box, visible, scale)),
+										...pickedBoxes.map((box) => boxOnArea(box, visible, scale)),
 										...numbers,
 									]}
 								/>
 							)}
-							{visible && (
+							{isWide && plan && (
 								<BlattPlan
-									still={still}
-									imageBase={imageBase}
-									look={look}
-									visible={visible}
-									framed={blickpunkt?.framed}
+									{...plan}
 									cardRef={planRef}
 									// Drawn before the first zoom, which would wait for it otherwise. Invisible, not
 									// hidden: its words are measured to fit their forms.
-									className={cn(
-										isWhole && 'invisible',
-										// On a narrow stage it would hide what the Blickpunkt has just brought into view.
-										!isWhole && isAtTarget && 'invisible lg:visible',
-									)}
+									className={cn(isWhole && 'invisible')}
 								/>
 							)}
 						</div>
 						{/* Beside the zoom area, not in it: there the wheel, a drag and the arrow keys move the sheet. */}
-						<Legende
-							kinds={kinds}
-							kind={kind}
-							onKindChange={handleKindChange}
-							cardRef={legendeRef}
-							// Still mounted, so that it is as open as before when the Kartei drawing is back.
-							className={cn(
-								!hasLegende && 'hidden',
+						{isWide && hasLegende && (
+							<Legende
+								{...legende}
+								cardRef={legendeRef}
 								// Open, it ends above the highest Lesekarte.
-								hasLesegang && 'lg:bottom-2/3',
-							)}
-						/>
+								className={cn(isLed && 'bottom-2/3')}
+							/>
+						)}
 					</div>
-					{hasLesegang && (
+					{lesegang && (
 						// Below the stage in a narrow window. In a wide one it lies over its bottom left corner
 						// and ends before the middle, as the legend does: the right half belongs to the plan.
 						<div
+							// Still mounted, so that it is as the reader left it when they come back from "Frei".
+							hidden={isFrei}
 							className={cn(
-								'flex max-h-1/2 min-h-0 border-t lg:pointer-events-none lg:absolute lg:inset-y-2 lg:right-1/2 lg:left-2 lg:max-h-none lg:items-end lg:border-t-0 lg:pr-2',
-								// A narrow window has no room for both cards and the stage.
-								isVerweiseOn && 'hidden lg:flex',
+								// A narrow window has no room for both cards and the stage. This one says where the
+								// chosen label is named.
+								isVerweiseOn && !chosen ? 'hidden' : 'contents',
+								'lg:pointer-events-none lg:absolute lg:inset-y-2 lg:right-1/2 lg:left-2 lg:flex lg:items-end lg:pr-2',
 							)}
 						>
 							<Lesekarte
@@ -372,13 +508,30 @@ function SchaubildBuehne({
 								visited={visited}
 								onBlickpunktChange={handleBlickpunktChange}
 								onStep={handleStep}
-								className="w-full lg:pointer-events-auto lg:max-h-3/5 lg:max-w-152 lg:rounded-lg lg:border"
+								{...(beschriftungen.length > 0 && {
+									bezug: {
+										pointed: markedKeys,
+										chosen: chosenKey,
+										onPoint: handlePoint,
+										onSelect: handleBeschriftungSelect,
+									},
+								})}
+								fundstellen={
+									chosen && {
+										beschriftung: chosen,
+										onBlickpunktSelect: handleFundstelle,
+										onRelease: handleBeschriftungRelease,
+									}
+								}
+								// Below the stage its height doesn't follow its text, or the picture would move with every
+								// step. The band of a chosen label needs room beside the text. Folded it is one line.
+								className="min-h-0 flex-1 basis-44 border-t data-folded:flex-none not-data-folded:data-fundstellen:min-h-60 lg:pointer-events-auto lg:max-h-3/5 lg:w-full lg:max-w-152 lg:flex-initial lg:rounded-lg lg:border lg:not-data-folded:data-fundstellen:min-h-0 noscript:flex-none"
 							/>
 						</div>
 					)}
 				</div>
 				{isVerweiseOn && (
-					<VerweisKarte>
+					<VerweisKarte className={cn(chosen && 'hidden lg:block')}>
 						<VerweisListe
 							verwandte={verwandte}
 							selected={selected}

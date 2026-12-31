@@ -3,26 +3,37 @@ import * as React from 'react'
 
 import { BlickpunktLeiste } from '@/components/schaubild/blickpunkt-leiste'
 import { BlickpunktNummer } from '@/components/schaubild/blickpunkt-nummer'
-import { Luecke } from '@/components/teil/luecke'
+import { Fundstellen, type FundstellenProps } from '@/components/schaubild/fundstellen'
+import { LeseText, type WortBezug } from '@/components/schaubild/lese-text'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import { MonoLabel } from '@/components/ui/mono-label'
 import { SatzLink } from '@/components/werk/satz-link'
 import type { Blickpunkt } from '@/lib/content'
 import { t } from '@/lib/dictionary'
-import { GAP_MARK } from '@/lib/schaubild'
+import type { Tied } from '@/lib/schaubild'
 
 // What the page of a Schaubild gets of a Blickpunkt.
-type LesegangBlickpunkt = Omit<Blickpunkt, 'suchworte'>
+type LesegangBlickpunkt = Tied<Omit<Blickpunkt, 'suchworte'>>
+
+// How to read this picture, and its Blickpunkte. The card adds how a Lesegang works.
+interface LesekarteLesegang {
+	introduction: string
+	blickpunkte: readonly LesegangBlickpunkt[]
+}
 
 interface LesekarteProps extends React.ComponentProps<'section'> {
-	lesegang: readonly LesegangBlickpunkt[]
+	lesegang: LesekarteLesegang
 	// The Blickpunkt in view, from 1; undefined for the introduction.
 	current: number | undefined
 	visited: ReadonlySet<number>
 	onBlickpunktChange: (nummer: number | undefined) => void
 	// To the next one or back to the one before, which is the introduction before the first.
 	onStep: (step: -1 | 1) => void
+	// What its words do to the labels in the picture; undefined if it names none.
+	bezug?: WortBezug
+	// The chosen label. The card says at which Blickpunkte the text names it.
+	fundstellen?: Pick<FundstellenProps, 'beschriftung' | 'onBlickpunktSelect' | 'onRelease'>
 }
 
 // The introduction or a Blickpunkt. Only the current one is to be seen; a screen reader has
@@ -31,17 +42,6 @@ const PART_CLASS =
 	'flex flex-col gap-3 not-aria-[current=step]:sr-only not-aria-[current=step]:noscript:not-sr-only'
 
 const HEADING_CLASS = 'font-heading text-2xl text-foreground'
-
-// A paragraph of the Werk with the short mark of a Teil at each gap, also at one on a line of its own.
-function withLuecken(absatz: string): React.ReactNode {
-	return absatz.split(GAP_MARK).map((text, index) => (
-		// eslint-disable-next-line restrictions/array-index-key -- a piece has no ID and never moves
-		<React.Fragment key={index}>
-			{index > 0 && <Luecke />}
-			{text}
-		</React.Fragment>
-	))
-}
 
 // The way to the sentence of the Werk a Blickpunkt opens with (issue #372). The title of a
 // section can be longer than the card is wide.
@@ -65,11 +65,13 @@ function ImWerk({
 // introduction and a list of Blickpunkte, and leads through it. Where it lies is up to the
 // stage. Folded it is one line with the title and the way on (issue #369).
 function Lesekarte({
-	lesegang,
+	lesegang: { introduction, blickpunkte },
 	current,
 	visited,
 	onBlickpunktChange: handleChange,
 	onStep,
+	bezug,
+	fundstellen,
 	className,
 	...props
 }: LesekarteProps) {
@@ -77,25 +79,48 @@ function Lesekarte({
 	// Stays as the reader left it from one Blickpunkt to the next.
 	const [isSaetzeOpen, setIsSaetzeOpen] = React.useState(false)
 	const bodyRef = React.useRef<HTMLDivElement>(null)
+	const scrollerRef = React.useRef<HTMLDivElement>(null)
 	const saetzeRef = React.useRef<HTMLQuoteElement>(null)
 	const headingId = React.useId()
 	const bodyId = React.useId()
 	const saetzeId = React.useId()
-	const count = lesegang.length
+	const count = blickpunkte.length
+	const titles = blickpunkte.map((blickpunkt) => blickpunkt.title)
 	const isIntroduction = current === undefined
 	const title = isIntroduction
 		? t('schaubild.lesegang.einleitung.titel')
-		: lesegang[current - 1].title
+		: blickpunkte[current - 1].title
+
+	// From `lg` the text scrolls, below it the text together with the row under it.
+	function scrollBody(top: number) {
+		for (const { current: box } of [bodyRef, scrollerRef]) if (box) box.scrollTop = top
+	}
+
+	const scrollToChosen = React.useEffectEvent(() => {
+		const body = bodyRef.current
+		const frame = scrollerRef.current?.getBoundingClientRect()
+		const word = body?.querySelector('[data-slot="wort"][aria-pressed="true"]')
+		if (!body || !frame || !word) return
+		const box = word.getBoundingClientRect()
+		const isInView = box.top >= frame.top && box.bottom <= frame.bottom
+		if (isInView) return
+		const top = box.top - body.getBoundingClientRect().top + body.scrollTop
+		scrollBody(top - (frame.height - box.height) / 2)
+	})
 
 	React.useLayoutEffect(() => {
-		if (bodyRef.current) bodyRef.current.scrollTop = 0
+		scrollBody(0)
 	}, [current])
+
+	// Chosen in the picture, the word can stand below the edge of a low card, or in a folded one.
+	const chosenKey = bezug?.chosen
+	React.useLayoutEffect(() => {
+		if (isOpen && chosenKey !== undefined) scrollToChosen()
+	}, [chosenKey, isOpen])
 
 	// In a low card the sentences would open below its edge.
 	React.useLayoutEffect(() => {
-		if (isSaetzeOpen && bodyRef.current && saetzeRef.current) {
-			bodyRef.current.scrollTop = saetzeRef.current.offsetTop
-		}
+		if (isSaetzeOpen && saetzeRef.current) scrollBody(saetzeRef.current.offsetTop)
 	}, [isSaetzeOpen])
 
 	function handleBack() {
@@ -114,12 +139,24 @@ function Lesekarte({
 		setIsSaetzeOpen((open) => !open)
 	}
 
+	// The reader goes there for the word, so the text that has it is open.
+	function handleFundstelle(nummer: number) {
+		const isInLesehilfe = blickpunkte[nummer - 1].lesehilfe.some(
+			({ keys }) => fundstellen && keys?.includes(fundstellen.beschriftung.key),
+		)
+		setIsOpen(true)
+		if (!isInLesehilfe) setIsSaetzeOpen(true)
+		fundstellen?.onBlickpunktSelect(nummer)
+	}
+
 	return (
 		<section
 			data-slot="lesekarte"
 			data-pagefind-ignore=""
+			data-folded={!isOpen || undefined}
+			data-fundstellen={fundstellen ? '' : undefined}
 			aria-labelledby={headingId}
-			className={cn('flex flex-col bg-card text-card-foreground', className)}
+			className={cn('group/lesekarte flex flex-col bg-card text-card-foreground', className)}
 			{...props}
 		>
 			<h2 id={headingId} className="sr-only">
@@ -199,92 +236,120 @@ function Lesekarte({
 				</div>
 				{isOpen && (
 					<BlickpunktLeiste
-						titles={lesegang.map((blickpunkt) => blickpunkt.title)}
+						titles={titles}
 						current={current}
 						visited={visited}
 						onBlickpunktChange={handleChange}
+						// A low card has no room for both, and the buttons of the band lead on as well.
+						className="group-data-fundstellen/lesekarte:hidden lg:group-data-fundstellen/lesekarte:flex"
+					/>
+				)}
+			</div>
+			{/* Always there, so that a screen reader hears what a choice on the stage brought. Folded, the
+			    card has it too. */}
+			<div aria-live="polite" className="shrink-0 noscript:hidden">
+				{fundstellen && (
+					<Fundstellen
+						{...fundstellen}
+						titles={titles}
+						current={current}
+						onBlickpunktSelect={handleFundstelle}
+						className="max-h-36 overflow-y-auto overscroll-contain border-b px-4 py-1 text-sm lg:py-2"
 					/>
 				)}
 			</div>
 			<div
-				ref={bodyRef}
-				id={bodyId}
-				hidden={!isOpen}
-				// The keys scroll a long text only once it has the focus.
-				role="group"
-				aria-label={t('schaubild.lesegang.text')}
-				tabIndex={0}
-				className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3 outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset"
+				ref={scrollerRef}
+				className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain lg:overflow-visible"
 			>
 				<div
-					data-slot="lesegang-einleitung"
-					aria-current={isIntroduction ? 'step' : undefined}
-					className={PART_CLASS}
+					ref={bodyRef}
+					id={bodyId}
+					hidden={!isOpen}
+					// The keys scroll a long text only once it has the focus.
+					role="group"
+					aria-label={t('schaubild.lesegang.text')}
+					tabIndex={0}
+					className="relative shrink-0 px-4 py-3 outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset lg:min-h-0 lg:flex-1 lg:shrink lg:overflow-y-auto lg:overscroll-contain"
 				>
-					<h3 className={HEADING_CLASS}>{t('schaubild.lesegang.einleitung.titel')}</h3>
-					<p className="text-base">{t('schaubild.lesegang.einleitung')}</p>
-				</div>
-				<ol aria-label={t('schaubild.lesegang')} className="noscript:mt-6 noscript:space-y-6">
-					{lesegang.map(({ title: titel, lesehilfe, saetze, stelle }, index) => {
-						const nummer = index + 1
-						const isCurrent = nummer === current
-						return (
-							<li
-								key={nummer}
-								data-slot="blickpunkt"
-								aria-current={isCurrent ? 'step' : undefined}
-								className={PART_CLASS}
-							>
-								<h3 className={HEADING_CLASS}>{titel}</h3>
-								<div className="flex flex-col gap-1">
-									<MonoLabel tone="muted">{t('schaubild.lesegang.lesehilfe')}</MonoLabel>
-									<p className="text-base">{lesehilfe}</p>
-								</div>
-								{(!isCurrent || isSaetzeOpen) && (
-									<div className="flex flex-col gap-1">
-										<MonoLabel tone="muted">{t('schaubild.lesegang.wortlaut')}</MonoLabel>
-										<blockquote
-											{...(isCurrent && { ref: saetzeRef, id: saetzeId })}
-											className="flex max-w-152 flex-col gap-3 font-serif text-lg"
-										>
-											{saetze.map((absatz, position) => (
-												// eslint-disable-next-line restrictions/array-index-key -- a paragraph has no ID and never moves
-												<p key={position}>{withLuecken(absatz)}</p>
-											))}
-										</blockquote>
-									</div>
-								)}
-								{/* With JavaScript the link stands below the text, for the current one only. */}
-								<ImWerk stelle={stelle} className="hidden noscript:inline-flex" />
-							</li>
-						)
-					})}
-				</ol>
-			</div>
-			{/* Below the text and not in it: the card grows upwards, so this stays under the pointer,
-			    and it keeps the focus from one Blickpunkt to the next. */}
-			{isOpen && !isIntroduction && (
-				<div className="flex flex-wrap items-center justify-between gap-x-4 border-t px-2 py-1 noscript:hidden">
-					<Button
-						variant="ghost"
-						size="lg"
-						className="group/saetze h-11 lg:h-9"
-						aria-expanded={isSaetzeOpen}
-						aria-controls={isSaetzeOpen ? saetzeId : undefined}
-						onClick={handleSaetze}
+					<div
+						data-slot="lesegang-einleitung"
+						aria-current={isIntroduction ? 'step' : undefined}
+						className={PART_CLASS}
 					>
-						{t('schaubild.lesegang.saetze')}
-						<Icon
-							iconName="chevronDown"
-							data-icon="inline-end"
-							className="rotate-180 group-aria-expanded/saetze:rotate-0"
-						/>
-					</Button>
-					<ImWerk stelle={lesegang[current - 1].stelle} className="px-2.5" />
+						<h3 className={HEADING_CLASS}>{t('schaubild.lesegang.einleitung.titel')}</h3>
+						<p className="text-base">{introduction}</p>
+						<p className="text-base">{t('schaubild.lesegang.einleitung')}</p>
+						{bezug && <p className="text-base">{t('schaubild.beschriftung.hinweis')}</p>}
+					</div>
+					<ol aria-label={t('schaubild.lesegang')} className="noscript:mt-6 noscript:space-y-6">
+						{blickpunkte.map(({ title: titel, lesehilfe, saetze, stelle }, index) => {
+							const nummer = index + 1
+							const isCurrent = nummer === current
+							// Only the one in view has buttons in its text: the others are out of sight.
+							const ownBezug = isCurrent ? bezug : undefined
+							return (
+								<li
+									key={nummer}
+									data-slot="blickpunkt"
+									aria-current={isCurrent ? 'step' : undefined}
+									className={PART_CLASS}
+								>
+									<h3 className={HEADING_CLASS}>{titel}</h3>
+									<div className="flex flex-col gap-1">
+										<MonoLabel tone="muted">{t('schaubild.lesegang.lesehilfe')}</MonoLabel>
+										<p className="text-base">
+											<LeseText stuecke={lesehilfe} bezug={ownBezug} />
+										</p>
+									</div>
+									{(!isCurrent || isSaetzeOpen) && (
+										<div className="flex flex-col gap-1">
+											<MonoLabel tone="muted">{t('schaubild.lesegang.wortlaut')}</MonoLabel>
+											<blockquote
+												{...(isCurrent && { ref: saetzeRef, id: saetzeId })}
+												className="flex max-w-152 flex-col gap-3 font-serif text-lg"
+											>
+												{saetze.map((absatz, position) => (
+													// eslint-disable-next-line restrictions/array-index-key -- a paragraph has no ID and never moves
+													<p key={position}>
+														<LeseText stuecke={absatz} bezug={ownBezug} />
+													</p>
+												))}
+											</blockquote>
+										</div>
+									)}
+									{/* With JavaScript the link stands below the text, for the current one only. */}
+									<ImWerk stelle={stelle} className="hidden noscript:inline-flex" />
+								</li>
+							)
+						})}
+					</ol>
 				</div>
-			)}
+				{/* Below the text and not in it: from `lg` the card grows upwards, so this stays under the
+				    pointer, and it keeps the focus from one Blickpunkt to the next. */}
+				{isOpen && !isIntroduction && (
+					<div className="flex flex-wrap items-center justify-between gap-x-4 border-t px-2 py-1 noscript:hidden">
+						<Button
+							variant="ghost"
+							size="lg"
+							className="group/saetze h-11 lg:h-9"
+							aria-expanded={isSaetzeOpen}
+							aria-controls={isSaetzeOpen ? saetzeId : undefined}
+							onClick={handleSaetze}
+						>
+							{t('schaubild.lesegang.saetze')}
+							<Icon
+								iconName="chevronDown"
+								data-icon="inline-end"
+								className="rotate-180 group-aria-expanded/saetze:rotate-0"
+							/>
+						</Button>
+						<ImWerk stelle={blickpunkte[current - 1].stelle} className="px-2.5" />
+					</div>
+				)}
+			</div>
 		</section>
 	)
 }
 
-export { type LesegangBlickpunkt, Lesekarte }
+export { Lesekarte, type LesekarteLesegang }

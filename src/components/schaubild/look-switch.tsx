@@ -1,37 +1,33 @@
-import { cn } from 'cn'
 import type * as React from 'react'
 
 import type { Look } from '@/components/schaubild/kartei-look'
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { ZweiwegeSchalter } from '@/components/schaubild/zweiwege-schalter'
 import { t } from '@/lib/dictionary'
 
 interface LookSwitchProps extends Omit<
-	React.ComponentProps<typeof ToggleGroup<Look>>,
-	'value' | 'onValueChange'
+	React.ComponentProps<typeof ZweiwegeSchalter<Look>>,
+	'value' | 'onValueChange' | 'options'
 > {
 	look: Look
 	onLookChange: (look: Look) => void
 }
 
-// Changes between the two drawings of a Schaubild (ADR-0009, issue #361).
-function LookSwitch({ look, onLookChange, className, ...props }: LookSwitchProps) {
-	// A second press on the current one would leave none.
-	function handleValueChange([next]: Look[]) {
-		if (next) onLookChange(next)
-	}
+const OPTIONS = [
+	{ value: 'kartei', label: t('schaubild.look.kartei') },
+	{ value: 'original', label: t('schaubild.look.original') },
+] as const
 
+// Changes between the two drawings of a Schaubild (ADR-0009, issue #361).
+function LookSwitch({ look, onLookChange: handleLookChange, ...props }: LookSwitchProps) {
 	return (
-		<ToggleGroup
+		<ZweiwegeSchalter
 			data-slot="look-switch"
 			aria-label={t('schaubild.look')}
-			value={[look]}
-			onValueChange={handleValueChange}
-			className={cn('h-11 lg:h-9', className)}
+			value={look}
+			onValueChange={handleLookChange}
+			options={OPTIONS}
 			{...props}
-		>
-			<ToggleGroupItem value="kartei">{t('schaubild.look.kartei')}</ToggleGroupItem>
-			<ToggleGroupItem value="original">{t('schaubild.look.original')}</ToggleGroupItem>
-		</ToggleGroup>
+		/>
 	)
 }
 

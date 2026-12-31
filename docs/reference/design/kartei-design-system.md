@@ -5,7 +5,7 @@ description: The decisions of the Kartei style that neither Figma nor the token 
 tags:
   [design, design-system, design-tokens, kartei, figma, colors, typography, layout, illustrations]
 status: stable
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 authoritative: true
 ---
 
@@ -140,6 +140,7 @@ Every screen on the Figma pages 1–7 is drawn at 1440, 1024, 768 and 390px, wit
 | Sitemap-Liste                     | 1 column        | 2 columns                         | 3 columns                | 3 columns     | `md`, `lg`       |
 | Landingpage / Panorama            | stacked         | side by side                      | side by side             | side by side  | `md`             |
 | Leseseite of a Teil               | 1 column, Sheet | 1 column, Sheet                   | Inhalts-Leiste + text    | the same      | `lg`             |
+| Page of a Schaubild               | card below      | card below                        | card on the stage        | the same      | `lg`             |
 
 The Ortsleiste and the Bild-Hero switch at `xl` because their desktop rows don't fit 1024: long neighbour names ("Besuch in der Umgebung →") clip beside the breadcrumb, and the hero's text column would be too narrow for its title (issue #110). The Rundgang-Eintrag route wraps onto a second row when its column is narrower than the route. The Stationsnavigation's Mobile variant drops the stop illustrations from its two buttons; at 390 they don't fit beside each other.
 
@@ -234,19 +235,20 @@ The border of an input or a select is Feldlinie at full strength. It keeps the 3
 
 Icons are Hugeicons in both Figma and code ([Icon registry](../components/icon-registry.md)). In the app file, every `IconPlaceholder` and `Lucide Icon` instance on the Components page, the numbered pages 1–7, Flow, Redesign Updates and Redesign Spike is a `HugeIcon` instance from the kit library, so no Lucide icon is left there. Figma names are the Hugeicons names in kebab-case:
 
-| Registry key   | Hugeicons (code)   | Figma component                   |
-| -------------- | ------------------ | --------------------------------- |
-| `arrowRight`   | `ArrowRight02Icon` | `HugeIcon / arrow-right-02`       |
-| `arrowExpand`  | `ArrowExpandIcon`  | `HugeIcon / arrow-expand`         |
-| `arrowUp`      | `ArrowUp02Icon`    | `HugeIcon / arrow-up-02`          |
-| `chevronDown`  | `ArrowDown01Icon`  | `HugeIcon / arrow-down-01-round`  |
-| `chevronLeft`  | `ArrowLeft01Icon`  | `HugeIcon / arrow-left-01-round`  |
-| `chevronRight` | `ArrowRight01Icon` | `HugeIcon / arrow-right-01-round` |
-| `menu`         | `Menu01Icon`       | `HugeIcon / menu-01`              |
-| `menuLeft`     | `Menu02Icon`       | `HugeIcon / menu-02`              |
-| `minusSign`    | `MinusSignIcon`    | `HugeIcon / minus-sign`           |
-| `plusSign`     | `PlusSignIcon`     | `HugeIcon / plus-sign`            |
-| `x`            | `Cancel01Icon`     | `HugeIcon / cancel-01`            |
+| Registry key   | Hugeicons (code)    | Figma component                   |
+| -------------- | ------------------- | --------------------------------- |
+| `arrowRight`   | `ArrowRight02Icon`  | `HugeIcon / arrow-right-02`       |
+| `arrowExpand`  | `ArrowExpandIcon`   | `HugeIcon / arrow-expand`         |
+| `arrowShrink`  | `ArrowShrink02Icon` | not in Figma                      |
+| `arrowUp`      | `ArrowUp02Icon`     | `HugeIcon / arrow-up-02`          |
+| `chevronDown`  | `ArrowDown01Icon`   | `HugeIcon / arrow-down-01-round`  |
+| `chevronLeft`  | `ArrowLeft01Icon`   | `HugeIcon / arrow-left-01-round`  |
+| `chevronRight` | `ArrowRight01Icon`  | `HugeIcon / arrow-right-01-round` |
+| `menu`         | `Menu01Icon`        | `HugeIcon / menu-01`              |
+| `menuLeft`     | `Menu02Icon`        | `HugeIcon / menu-02`              |
+| `minusSign`    | `MinusSignIcon`     | `HugeIcon / minus-sign`           |
+| `plusSign`     | `PlusSignIcon`      | `HugeIcon / plus-sign`            |
+| `x`            | `Cancel01Icon`      | `HugeIcon / cancel-01`            |
 
 Differences to the code:
 
@@ -310,32 +312,43 @@ The Kartei drawing is a picture, not interface, so the Petrol Rule, the Mist Rul
 - Schibsted Grotesk and DM Mono run wider than Calibri, so they are set smaller than the author's type (`kartei-look.ts`). The words of an arrow keep to its shaft (`shape-path.ts`). Words that still don't fit the outline of their form get smaller in steps, and blank lines the author typed go before the words get much smaller (`fit-words.ts`). This needs JavaScript.
 - In the dev build a Draft has "Abbildung daneben zeigen": the image of its Abbildung beside the stage, with zoom buttons of its own, for the check before the release. A Schaubild without an Abbildung has no such view.
 
-A legend (issue #362, `legende.tsx`) lies over the top left corner of the stage and explains the signs of the Kartei drawing:
+Below `lg` the page is arranged for a phone (issue #374). There is no design for it; the parts are those of the wide page:
+
+- The card is a sheet along the bottom edge, and the stage above it has nothing of the page's controls on it. The two share the height that the controls leave, whatever the text of the card, so the picture keeps its size from one Blickpunkt to the next. The stage is never lower than 192px, and the open card never lower than 176px, or 240px with a chosen label; where that is too much for the window the page scrolls. Folded, the card is one line and the stage gets the rest. The card of the Verweise takes the same place.
+- At 390px the controls are two lines: the switches with the legend, then the zoom buttons, "Verweise (N)" and the plan. A narrower window wraps them into more. Below `md` "Einpassen" is an icon and the percentage is for a screen reader only.
+- "Legende" opens a line of signs below the controls that scrolls sideways. With a sign picked the button is filled; only its accessible name has the sign.
+- The plan is as high as a button and always there, also with the whole sheet in view.
+- The strip of the Lesegang is one line that scrolls sideways to the current Blickpunkt. While a label is chosen, the band with its Blickpunkte takes the place of the strip. The row with "Sätze des Werks" scrolls with the text.
+- A tab of a group is 240px wide, and folded its title takes one line.
+- A tap does what the pointer does elsewhere, at every width: on a word it lights the label and brings it into view, on a label it marks the word and scrolls the card to it, on an outlined Verweis it says where that leads and marks its word. A second tap ends it. A finger that touches a word or a label lights nothing before the tap (`use-pointing.ts`), and it drags the sheet from 10px on, a mouse from 4px.
+- A label that a tap brought into view stays there when the stage changes its size, until the reader moves the sheet.
+
+A legend (issue #362, `legende.tsx`) lies over the top left corner of a wide stage and explains the signs of the Kartei drawing:
 
 - It lists the kinds that occur in the scene, each with its sign (`kartei-zeichen.tsx`, drawn with the look of the kind, so the exemptions of the drawing hold for the signs too) and its name (`schaubild.zeichen.*` in the dictionary). A new kind needs a sign, a name and a place in the order (`kartei-kind.ts`).
 - Picking a sign fades every node of another kind to 15 %. Picking it again releases it, and so does a step in the Lesegang. A miniature comes forward with everything that lies on it. The tags of the miniatures never fade, and one with the keyboard focus stands above the legend.
-- It starts folded, because open it hides a part of the sheet. Folded, its button names the picked sign: "Legende: Halt". It ends 8px before the middle of the stage, so the middle of the fitted sheet stays free at every width; a list longer than the stage scrolls.
+- It starts folded, because open it hides a part of the sheet. Folded, its button names the picked sign: "Legende: Halt". It ends 8px before the middle of the stage, so the middle of the fitted sheet stays free; a list longer than the stage scrolls.
 - It stands beside the zoom area in the DOM, not in it: in the area, the wheel and the arrow keys would move the sheet.
 - The original drawing has no legend, because the signs show the colours of the Kartei. A pick doesn't fade it, and is back with the Kartei drawing. Without JavaScript there is no legend.
 
-A plan of the whole sheet (issue #363, `blatt-plan.tsx`) lies in the bottom right corner of the stage while the reader is zoomed in:
+A plan of the whole sheet (issue #363, `blatt-plan.tsx`) lies in the bottom right corner of a wide stage while the reader is zoomed in:
 
 - A Graphit frame marks the part in view and follows every zoom and move. At a deep zoom the frame stays 10px large, so it can still be seen.
 - With the whole sheet in view the plan is gone, because it would show the same picture again.
 - The sheet stops at its edge, so once its own bottom right corner is in view the plan moves to the top right corner of the stage. Otherwise it would hide that corner at every zoom.
 - Only a label or a Blickpunkt the reader is led to takes the sheet past its edge, see below.
-- It is smaller in a narrow window. It ends 8px after the middle of the stage and the legend 8px before it, so the two never meet.
+- It ends 8px after the middle of the stage and the legend 8px before it, so the two never meet.
 - It is a still picture from the same module as the stage, in the look the switch has picked, without what is too small to see on it (`still-scene.ts`). A pick in the legend doesn't change it.
 - It lies in the zoom area, so the wheel and a drag work there as on the rest of the stage. A tag below it takes no click. A screen reader passes over it.
 
 The Lesekarte (issue #368, `lesekarte.tsx`) leads through the Lesegang, on a page whose Schaubild has one:
 
-- From `lg` it lies over the bottom left corner of the stage, at most 608px wide and three fifths of the stage high. Like the legend it ends before the middle, so it never meets the plan, and the open legend ends above it. In a narrower window it stands below the stage and takes at most half of the height they share.
+- From `lg` it lies over the bottom left corner of the stage, at most 608px wide and three fifths of the stage high. Like the legend it ends before the middle, so it never meets the plan, and the open legend ends above it. In a narrower window it stands below the stage.
 - It opens with the introduction. Each Blickpunkt has its title, the Lesehilfe in Schibsted Grotesk under the label "Lesehilfe dieser Website", and behind "Sätze des Werks" the author's sentences in Literata, at most 608px wide also where the card is wider, with each gap marked "[Lücke im Manuskript]". Open sentences stay open at the next Blickpunkt.
 - Beside "Sätze des Werks" a link, "Im Werk: „…“" with the title of the section, leads to the sentence the Blickpunkt opens with (issue #372). The Teil marks its opening words in Petrolschleier, where the browser supports text fragments; any other stays at the section.
 - The strip has the introduction and one numbered button per Blickpunkt: the current one Petrol, a visited one Petrolschleier.
 - The left and the right arrow key step wherever the focus is, so with Shift they move the sheet. A control that uses these keys itself, a field and an open dialog keep them.
-- A Blickpunkt shows the part it frames, or the whole sheet, clear of the card, the legend and the plan: beside the card or above it, whichever shows it larger (`framePart` in `move-picture.ts`). The whole sheet gets smaller for that than "Eingepasst", which the introduction has. The view is framed anew when the card changes its size. Below `lg` the plan waits until the reader moves the sheet, or it would hide the framed part. The current one, picked again, leads back to its part.
+- A Blickpunkt shows the part it frames, or the whole sheet, clear of the card, the legend and the plan: beside the card or above it, whichever shows it larger (`framePart` in `move-picture.ts`). The whole sheet gets smaller for that than "Eingepasst", which the introduction has. The view is framed anew when the card changes its size. The current one, picked again, leads back to its part.
 - The view glides there in 450ms, and stops for a wheel, a drag or a key. With reduced motion it cuts, as it does on arrival by an address and in a window of another size.
 - The address has the Blickpunkt: `#blickpunkt-3`. It adds no entry to the history.
 - A chevron folds the card down to one line with the number, the title and the way on.
@@ -349,12 +362,30 @@ On the drawing, a Blickpunkt (issue #369, `blickpunkt-marken.tsx`) shows what th
 - A sign picked in the legend or a picked Verweis goes before the Blickpunkt: the whole drawing is there for it until the next step. The frame stays.
 - The plan has the framed part filled with Petrol at 40 %.
 
+The words of the card and the labels in the picture belong together (issue #371):
+
+- A word of the current Blickpunkt that stands as a label in the picture is Petrol with a dotted line below it, in the Lesehilfe and in the sentences. What counts as the same word is in the [content layer](../content/content-layer.md#the-lesegang). The introduction explains the line, if the Lesegang has such a word.
+- Under the pointer or with the focus, a word lights its label (`beschriftung-marken.tsx`): a 4px Petrol line with a ring in the page colour and a Petrol tint, on every node that carries it. A lit label has its words at every zoom, and it is neither faded nor hidden. The other way round, a label under the pointer fills its word in the card with Petrol.
+- A chosen word moves the view to its label, as a picked Verweis does: at 12px or more and covered by nothing. A label that stands on the sheet twice comes into view at its first place. Until the next step or until it is chosen again the label stays lit, and the whole drawing is there for it.
+- A label that the Lesegang names can be chosen in the picture too. Its button can't be seen until the pointer or the focus is on it, measures at least 24px, and is missing where a card leaves less than that of it. While the Verweise are outlined, a label that is one of them belongs to its outline, which marks the word too.
+- For a chosen label, a band below the head of the card says at which Blickpunkte the text names it (`fundstellen.tsx`), with a button to each and "Auswahl aufheben". It is there on a folded card too. A button leads to the Blickpunkt, unfolds the card and opens the sentences if the Lesehilfe doesn't have the word.
+- The address has the label beside the Blickpunkt: `#blickpunkt-3&beschriftung-agora`, or alone at the introduction. It adds no entry to the history.
+- Below `lg` a chosen label puts the card of the Lesegang in the place of the Verweise until it is released. A label and a Verweis are never picked together.
+
+A switch before the drawings, "Lesegang" and "Frei" (issue #370, `lesegang-switch.tsx`), lets the reader explore on their own, on a page whose Schaubild has a Lesegang:
+
+- "Frei" fits the whole sheet and takes the frame, the numbers, the fading and the Lesekarte away. The left and the right arrow key move the sheet then, as on a Schaubild without a Lesegang. The legend, the Verweise and the tags stay.
+- "Lesegang" leads back to the Blickpunkt the reader left. The address keeps it in "Frei", so a reload opens the Lesegang there, and an address that names another Blickpunkt ends "Frei".
+- The labels that the Lesegang names can be chosen in "Frei" too. A chosen one ends it, by a click or by the address, because the Lesekarte says where the text names it.
+- The switch releases a sign picked in the legend, a picked Verweis and a chosen label.
+
 The line of a group (issue #366, `gruppen-leiste.tsx`) stands above the way back, on a page whose Schaubild belongs to one:
 
 - One tab per Schaubild with its number, its title and how it relates to the one in view: "liegt in diesem Schaubild", "enthält dieses Schaubild", "liegt im selben Schaubild", and how many labels both share: "3 Verweise". The current one is filled with Petrol and says "Sie sind hier". A line too long for the window scrolls sideways and starts at the current tab.
-- "Bilder" unfolds the line into a strip with a still picture above each title. A tab is 176 to 240px wide. Folded, a title takes two lines at most.
+- "Bilder" unfolds the line into a strip with a still picture above each title. From `lg` a tab is 176 to 240px wide, and folded, a title takes two lines at most.
 - On the drawing, each miniature that is a Schaubild of its own has a Petrol tag with its number and an arrow, 48 × 28px at every zoom, above the corner of the miniature. Tags that would cover each other stand one below the other, and they step past the picked Verweis where there is room (`place-tags.ts`). They need JavaScript; the tabs don't.
 - A Schaubild without an Abbildung leads back to the Schaubild it lies in, not to the Werk.
+- A link to another Schaubild of the Werk takes along where the reader leaves the Lesegang (issue #370, `schaubild-link.tsx`): `?von=der-plan&von-blickpunkt=3`. There, the tab of the Schaubild of origin and the way back to it lead to that Blickpunkt. A Schaubild without a Blickpunkt in view hands the origin on to the next one. The line has no link back of its own.
 
 The Verweise (issue #367) are the labels that stand on another Schaubild too:
 
@@ -362,8 +393,8 @@ The Verweise (issue #367) are the labels that stand on another Schaubild too:
 - An outline (`verweis-marken.tsx`) is a 2px Petrol line with a 2px ring in the page colour, because it can lie on a Petrol road. The picked label has a 4px line and a Petrol tint, on every node that carries it. The outlines are buttons of at least 24px over the drawing, in both drawings. A press picks a label, a second one releases it, and a drag that starts on one moves the sheet.
 - A picked label comes into view at 12px or more, or as large as the whole label fits, unless the stage already shows it so. One picked on the stage stays the one in view, even if the sheet has it twice.
 - It arrives covered by nothing. It keeps 8px from the legend, the plan and the card of a Lesegang (`showPart` in `move-picture.ts`), and the tags of the miniatures step past it. For a label in a corner of the sheet, the sheet moves past its edge, by no more than that takes, and can stay there until the whole sheet is in view again. A label that fits nowhere at 12px gets smaller. Only an open legend on a very low stage can leave no room at all, and then the label comes to the middle.
-- Their card, the part of the Lesekarte for the Verweise (`verweis-karte.tsx`), stands to the right of the stage, 320px wide, and below `lg` under it, at most 256px high. It never covers the sheet, and a long list scrolls in it. Its head says where the picked label stands as well and stays in sight; each link arrives on the other Schaubild at that label. Below it are the related Schaubilder with the shared labels, which are buttons too; the picked one is filled with Petrol, like its outline.
-- Where there is a Lesegang, its card stays on the stage beside this one; below `lg` it gives way to this one until the switch is off. A step to a Blickpunkt releases the picked label and keeps the outlines.
+- Their card, the part of the Lesekarte for the Verweise (`verweis-karte.tsx`), stands to the right of the stage, 320px wide, and below `lg` under it. It never covers the sheet, and a long list scrolls in it. Its head says where the picked label stands as well and stays in sight; each link arrives on the other Schaubild at that label. Below it are the related Schaubilder with the shared labels, which are buttons too; the picked one is filled with Petrol, like its outline.
+- Where there is a Lesegang, its card stays on the stage beside this one; below `lg` it gives way to this one until the switch is off or a label of the Lesegang is chosen. A step to a Blickpunkt releases the picked label and keeps the outlines.
 
 ### Overview of the Schaubilder of a Werk
 

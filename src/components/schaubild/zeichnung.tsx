@@ -25,6 +25,9 @@ interface BlattProps {
 	drawn?: readonly string[]
 	// What steps back stands without its words.
 	isCloseUp?: boolean
+	// The IDs of nodes that are seen with their words, whatever the rest says. The same array on every
+	// step of a drag.
+	lit?: readonly string[]
 }
 
 interface ZeichnungProps extends Omit<React.ComponentProps<'svg'>, 'scale'>, BlattProps {
@@ -47,10 +50,12 @@ const Blatt = React.memo(function Blatt({
 	emphasis,
 	drawn,
 	isCloseUp = false,
+	lit,
 }: BlattProps) {
 	const { width, height, background, nodes } = scene
 	const drawnIds = drawn && new Set(drawn)
 	const emphasised = typeof emphasis === 'object' ? new Set(emphasis) : emphasis
+	const litIds = new Set(lit)
 	const sheetRef = React.useRef<SVGSVGElement>(null)
 
 	// While the original stood here, a face can have arrived, so the switch fits all words.
@@ -58,10 +63,10 @@ const Blatt = React.memo(function Blatt({
 		if (sheetRef.current && look === 'kartei') fitWords(sheetRef.current, { again: true })
 	}, [scene, look])
 
-	// Labels come and go with the scale, so every step can bring new ones to fit.
+	// Labels come and go with the scale and with the light, so every step can bring new ones to fit.
 	React.useLayoutEffect(() => {
 		if (sheetRef.current && look === 'kartei') fitWords(sheetRef.current)
-	}, [look, scale])
+	}, [look, scale, lit])
 
 	// A face that arrives late has other widths than the one that stood in for it.
 	React.useEffect(() => {
@@ -82,8 +87,9 @@ const Blatt = React.memo(function Blatt({
 				{...(look === 'kartei' ? { className: 'fill-background' } : { fill: background })}
 			/>
 			{nodes.map((node) => {
-				const isFaded = emphasised !== undefined && !isEmphasised(node, emphasised)
-				const isReadable = scale === undefined || isLabelReadable(node, scale, look)
+				const isLit = litIds.has(node.id)
+				const isFaded = !isLit && emphasised !== undefined && !isEmphasised(node, emphasised)
+				const isReadable = isLit || scale === undefined || isLabelReadable(node, scale, look)
 				return (
 					<SceneNode
 						key={node.id}
@@ -92,7 +98,7 @@ const Blatt = React.memo(function Blatt({
 						imageBase={imageBase}
 						hasLabel={isReadable && !(isCloseUp && isFaded)}
 						isFaded={isFaded}
-						isHidden={drawnIds !== undefined && !drawnIds.has(node.id)}
+						isHidden={!isLit && drawnIds !== undefined && !drawnIds.has(node.id)}
 					/>
 				)
 			})}
@@ -114,6 +120,7 @@ function Zeichnung({
 	emphasis,
 	drawn,
 	isCloseUp,
+	lit,
 	className,
 	...props
 }: ZeichnungProps) {
@@ -133,6 +140,7 @@ function Zeichnung({
 				emphasis={emphasis}
 				drawn={drawn}
 				isCloseUp={isCloseUp}
+				lit={lit}
 			/>
 		</svg>
 	)

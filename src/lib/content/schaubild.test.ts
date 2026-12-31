@@ -248,13 +248,15 @@ describe('Schaubild (issue #359)', () => {
 			const german = fs.readFileSync(path.join(VALID, TEIL, 'index.mdx'), 'utf8')
 			const files = {
 				[`${TEIL}/index.mdx`]: `${german}\nAm Ende steht ein Satz.\n`,
-				[`${TEIL}/schaubilder/${slug}/lesegang.json`]: JSON.stringify([
-					{ title: 'Eins', lesehilfe: 'Hier.', opening: 'Am Ende' },
-				]),
+				[`${TEIL}/schaubilder/${slug}/lesegang.json`]: JSON.stringify({
+					introduction: 'So.',
+					blickpunkte: [{ title: 'Eins', lesehilfe: 'Hier.', opening: 'Am Ende' }],
+				}),
 			}
 			function urlIn(more: Record<string, string>, locale?: string) {
 				const graph = buildContentGraph(changed({ ...files, ...more }), { locales: ['xx'] })
-				return graph.getSchaubild(`${TEIL}/schaubilder/${slug}`, locale)?.lesegang?.[0].stelle.url
+				return graph.getSchaubild(`${TEIL}/schaubilder/${slug}`, locale)?.lesegang?.blickpunkte[0]
+					.stelle.url
 			}
 			const translation = german.split('---\n')[2].replace('## Das Ende', '## The end')
 
@@ -545,7 +547,7 @@ describe('Schaubild (issue #359)', () => {
 		],
 		[
 			'a Lesegang without a scene',
-			{ [`${TEIL}/schaubilder/leer/lesegang.json`]: '[]' },
+			{ [`${TEIL}/schaubilder/leer/lesegang.json`]: '{}' },
 			`${TEIL}/schaubilder/leer/lesegang.json`,
 			'(lesegang)',
 			/scene\.json/,
@@ -553,12 +555,13 @@ describe('Schaubild (issue #359)', () => {
 		[
 			'a Lesegang of a Draft that opens with words the Teil does not have',
 			{
-				[`${ENTWURF}/lesegang.json`]: JSON.stringify([
-					{ title: 'Eins', lesehilfe: 'Hier.', opening: 'Kein solcher Satz' },
-				]),
+				[`${ENTWURF}/lesegang.json`]: JSON.stringify({
+					introduction: 'So.',
+					blickpunkte: [{ title: 'Eins', lesehilfe: 'Hier.', opening: 'Kein solcher Satz' }],
+				}),
 			},
 			`${ENTWURF}/lesegang.json`,
-			'0.opening',
+			'blickpunkte.0.opening',
 			/open no sentence/,
 		],
 		[

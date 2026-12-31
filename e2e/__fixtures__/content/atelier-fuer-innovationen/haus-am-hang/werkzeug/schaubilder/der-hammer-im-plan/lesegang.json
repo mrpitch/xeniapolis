@@ -1,8 +1,11 @@
-[
-	{
-		"title": "Der Stiel",
-		"lesehilfe": "Oben in der Mitte liegt der Stiel.",
-		"opening": "Ein Hammer",
-		"framed": [{ "label": "Der Stiel" }]
-	}
-]
+{
+	"introduction": "Das Bild zeigt den Hammer neben dem Haus. Lesen Sie es von oben nach unten.",
+	"blickpunkte": [
+		{
+			"title": "Der Stiel",
+			"lesehilfe": "Oben in der Mitte liegt der Stiel. Der Stiel gehört zum Hammer. Das Haus steht links davon.",
+			"opening": "Ein Hammer",
+			"framed": [{ "label": "Der Stiel" }]
+		}
+	]
+}

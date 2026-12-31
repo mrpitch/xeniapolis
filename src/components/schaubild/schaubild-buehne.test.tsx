@@ -50,6 +50,34 @@ describe('SchaubildBuehne', () => {
 		expect(html).not.toContain('>Verweise (')
 	})
 
+	it('starts in the Lesegang and has a switch to "Frei" only where there is one', () => {
+		const blickpunkt = {
+			title: 'Das Haus',
+			lesehilfe: [{ text: 'Oben links steht das Haus.' }],
+			saetze: [[{ text: 'Das Haus steht oben.' }]],
+			stelle: { url: '/werk/teil#das-haus' },
+		}
+		const [led, plain] = [{ introduction: 'Lesen Sie.', blickpunkte: [blickpunkt] }, undefined].map(
+			(lesegang) =>
+				renderToStaticMarkup(
+					<SchaubildBuehne
+						scene={scene}
+						still={scene}
+						imageBase="/content/plan"
+						label="Ein Plan"
+						kinds={['linie']}
+						lesegang={lesegang}
+					>
+						<h1>Der Plan</h1>
+					</SchaubildBuehne>,
+				),
+		)
+
+		expect(led).toMatch(/<button[^>]*aria-pressed="true"[^>]*>Lesegang</)
+		expect(led).toMatch(/<button[^>]*aria-pressed="false"[^>]*>Frei</)
+		expect(plain).not.toContain('data-slot="lesegang-switch"')
+	})
+
 	it('has a switch for the Verweise that starts off', () => {
 		const verweis = { key: 'kleingedrucktes', text: 'Kleingedrucktes', nodeIds: ['haus'] }
 		const html = renderToStaticMarkup(

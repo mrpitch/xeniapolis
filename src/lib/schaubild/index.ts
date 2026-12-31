@@ -1,3 +1,4 @@
+export { type GenannteBeschriftung, type TextStueck, type Tied, tieLesegang } from './beschriftung'
 export { GAP_MARK } from './gap-mark'
 export {
 	isOfKind,
@@ -7,3 +8,4 @@ export {
 	kindsIn,
 	wordsOf,
 } from './kartei-kind'
+export { labelKey } from './label-key'

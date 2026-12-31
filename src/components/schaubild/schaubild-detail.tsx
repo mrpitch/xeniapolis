@@ -1,15 +1,15 @@
 import { cn } from 'cn'
-import Link from 'next/link'
 import type * as React from 'react'
 
 import { AbbildungVergleich } from '@/components/schaubild/abbildung-vergleich'
 import { GruppenLeiste } from '@/components/schaubild/gruppen-leiste'
 import { SchaubildBuehne } from '@/components/schaubild/schaubild-buehne'
+import { SchaubildLink } from '@/components/schaubild/schaubild-link'
 import { planWidth, stillScene, STRIP_WIDTH } from '@/components/schaubild/still-scene'
 import type { GruppenEintrag, Schaubild } from '@/lib/content'
 import { contentAssetUrl, contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
-import { kindsIn } from '@/lib/schaubild'
+import { kindsIn, tieLesegang } from '@/lib/schaubild'
 
 interface SchaubildDetailProps extends React.ComponentProps<'div'> {
 	schaubild: Schaubild
@@ -54,6 +54,13 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 	const back = wayBack(schaubild, gruppeId ? graph.getSchaubild(gruppeId, locale) : undefined)
 	// For the check before the release (ADR-0009): a release has neither the Draft nor this view.
 	const hasVergleich = process.env.NODE_ENV === 'development' && draft
+	// The words that find a sentence in the Werk are in its address already.
+	const tied =
+		lesegang &&
+		tieLesegang(
+			lesegang.blickpunkte.map(({ suchworte: _, ...blickpunkt }) => blickpunkt),
+			scene.nodes,
+		)
 	return (
 		<div
 			// Zoom, drawing and the place of the line start anew on the next Schaubild.
@@ -87,8 +94,10 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 					title: item.title,
 					verweise,
 				}))}
-				// The words that find a sentence in the Werk are in its address already.
-				lesegang={lesegang?.map(({ suchworte: _, ...blickpunkt }) => blickpunkt)}
+				lesegang={
+					lesegang && tied && { introduction: lesegang.introduction, blickpunkte: tied.lesegang }
+				}
+				beschriftungen={tied?.beschriftungen}
 				beside={
 					hasVergleich &&
 					abbildung && <AbbildungVergleich src={abbildung.bildUrl} alt={description} />
@@ -96,15 +105,16 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 			>
 				<div className="flex flex-col items-start gap-1">
 					{back && (
-						<Link
+						<SchaubildLink
 							href={back.url}
+							isReturn
 							data-pagefind-ignore=""
 							className="text-sm text-primary underline underline-offset-4"
 						>
 							{back.label}
-						</Link>
+						</SchaubildLink>
 					)}
-					<h1 className="font-heading text-2xl text-foreground">{title}</h1>
+					<h1 className="font-heading text-xl text-foreground lg:text-2xl">{title}</h1>
 				</div>
 			</SchaubildBuehne>
 		</div>

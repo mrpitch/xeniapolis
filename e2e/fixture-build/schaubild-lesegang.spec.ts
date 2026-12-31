@@ -63,6 +63,7 @@ async function isFree(page: Page, node: string) {
 test('opens with the introduction and steps through by button', async ({ page }) => {
 	await open(page)
 	await expect(current(page).getByRole('heading')).toHaveText('So lesen Sie dieses Bild')
+	await expect(current(page)).toContainText('Folgen Sie zuerst der gelben Bahn.')
 	await button(page, 'Lesegang beginnen').click()
 	await expectAt(page, 1, 'Der Weg vor der Bank')
 	await button(page, 'Nächster Blickpunkt').click()
@@ -201,6 +202,8 @@ for (const [width, height] of [
 		expect(await isFree(page, 'beet')).toBe(true)
 	})
 
+	// In a narrow window neither is on the stage (schaubild-schmal.spec.ts).
+	if (width < 1024) continue
 	test(`the open legend and the plan stay clear of the card at ${width} × ${height}`, async ({
 		page,
 	}) => {
@@ -208,8 +211,6 @@ for (const [width, height] of [
 		await open(page, '#blickpunkt-3')
 		await button(page, 'Sätze des Werks').click()
 		await page.getByRole('button', { name: /^Legende/ }).click()
-		// On a narrow stage the plan comes once the reader moves the sheet.
-		if (width < 1024) await expect(page.locator('[data-slot="blatt-plan"]')).toBeHidden()
 		await page.getByRole('button', { name: 'Vergrößern', exact: true }).click()
 		await expect(page.locator('[data-slot="blatt-plan"]')).toBeVisible()
 		const [legend, plan, karte] = await page.evaluate(() =>

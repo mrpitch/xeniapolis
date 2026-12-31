@@ -26,7 +26,7 @@ describe('ZoomLeiste', () => {
 		const html = renderToStaticMarkup(<ZoomLeiste pictureZoom={enlarged} hasFit />)
 
 		expect(html).toMatch(/<output[^>]*>1\.235\u00a0%<\/output>/)
-		expect(html).toContain('>Einpassen</button>')
+		expect(html).toMatch(/<span[^>]*>Einpassen<\/span><\/button>/)
 	})
 
 	it('leads from a whole picture beside a card to one that fills the area, and no smaller', () => {
@@ -34,6 +34,6 @@ describe('ZoomLeiste', () => {
 		const html = renderToStaticMarkup(<ZoomLeiste pictureZoom={beside} hasFit />)
 
 		expect(html).toMatch(/<button[^>]*aria-disabled="true"[^>]*aria-label="Verkleinern"/)
-		expect(html).not.toMatch(/<button[^>]*aria-disabled="true"[^>]*>Einpassen/)
+		expect(html).not.toMatch(/<button[^>]*aria-disabled="true"[^>]*>(?:(?!<\/button>).)*Einpassen/)
 	})
 })

@@ -3,6 +3,7 @@ import type * as React from 'react'
 
 import { Button } from '@/components/ui/button'
 import { t } from '@/lib/dictionary'
+import { useCurrentInLine } from '@/lib/hooks/use-current-in-line'
 
 interface BlickpunktLeisteProps extends React.ComponentProps<'ol'> {
 	titles: readonly string[]
@@ -16,7 +17,8 @@ const BUTTON_CLASS =
 	'border-border text-xs aria-[current=step]:border-primary aria-[current=step]:bg-primary aria-[current=step]:text-primary-foreground lg:h-7'
 
 // The strip of a Lesegang (issue #368): the introduction and every Blickpunkt as a button
-// that leads there. The current one is Petrol, a visited one Petrolschleier.
+// that leads there. The current one is Petrol, a visited one Petrolschleier. Below `lg` it is one
+// line that scrolls sideways to the current one: a second line would come out of the text.
 function BlickpunktLeiste({
 	titles,
 	current,
@@ -25,18 +27,25 @@ function BlickpunktLeiste({
 	className,
 	...props
 }: BlickpunktLeisteProps) {
+	const listRef = useCurrentInLine<HTMLOListElement>(current)
+
 	function handleStart() {
 		handleChange(undefined)
 	}
 
 	return (
 		<ol
+			ref={listRef}
 			data-slot="blickpunkt-leiste"
 			aria-label={t('schaubild.lesegang.blickpunkte')}
-			className={cn('flex flex-wrap gap-1', className)}
+			className={cn(
+				// The padding leaves room for the focus rings.
+				'-mx-4 -my-1 flex gap-1 overflow-x-auto px-4 py-1 lg:m-0 lg:flex-wrap lg:overflow-visible lg:p-0',
+				className,
+			)}
 			{...props}
 		>
-			<li>
+			<li className="shrink-0">
 				<Button
 					variant="ghost"
 					className={BUTTON_CLASS}
@@ -53,7 +62,7 @@ function BlickpunktLeiste({
 					handleChange(nummer)
 				}
 				return (
-					<li key={nummer}>
+					<li key={nummer} className="shrink-0">
 						<Button
 							variant="ghost"
 							size="icon"
