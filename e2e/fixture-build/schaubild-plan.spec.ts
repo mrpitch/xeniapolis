@@ -174,7 +174,7 @@ for (const [width, height] of [
 		await zoomIn(page)
 		const legend = page.locator('[data-slot="legende"]')
 		await legend.getByRole('button', { name: /^Legende/ }).click()
-		await legend.getByRole('button', { name: 'Linie oder Text', exact: true }).click()
+		await legend.getByRole('button', { name: 'Blaue Form', exact: true }).click()
 		const [card, frame, area] = await page.evaluate(() =>
 			['[data-slot="legende"] > div', '[data-slot="blatt-plan"] > div', '[data-slot="buehne"]'].map(
 				(selector) => document.querySelector(selector)?.getBoundingClientRect().toJSON(),

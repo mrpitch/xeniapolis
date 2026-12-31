@@ -38,6 +38,10 @@ const HEADING: Face = { scale: 1, regular: 'font-heading', bold: 'font-heading' 
 const ON_CARD = { fill: 'fill-card', words: 'text-foreground', face: SANS }
 const ON_INK = { fill: 'fill-foreground', edge: 'stroke-card', words: 'text-background' }
 
+// Words without a ground can lie on any other node, dark or light, so they bring one along.
+const WORDS_WITH_HALO =
+	'text-foreground [text-shadow:0_0_2px_var(--background),0_0_2px_var(--background),0_0_3px_var(--background)]'
+
 const LOOKS: Record<KarteiKind, KarteiLook> = {
 	// The grid is Petrolschleier. What cuts across it is what the picture states, so that alone is
 	// Petrol. The colour rules of the interface don't bind the drawing (kartei-design-system.md).
@@ -79,13 +83,8 @@ const LOOKS: Record<KarteiKind, KarteiLook> = {
 		words: 'text-foreground',
 		face: SANS,
 	},
-	// The words can lie on any other node, dark or light, so they bring a ground along.
-	linie: {
-		line: 'stroke-foreground',
-		words:
-			'text-foreground [text-shadow:0_0_2px_var(--background),0_0_2px_var(--background),0_0_3px_var(--background)]',
-		face: SANS,
-	},
+	linie: { line: 'stroke-foreground', words: WORDS_WITH_HALO, face: SANS },
+	text: { words: WORDS_WITH_HALO, face: SANS },
 	dunkel: { ...ON_INK, face: SANS },
 	// Not the line of `etikett`: in the dark Darstellung the two fills are almost the same.
 	form: {

@@ -11,8 +11,8 @@ interface KarteiZeichenProps extends React.ComponentProps<'svg'> {
 }
 
 interface Form {
-	// The outline, in a box of 32 × 20.
-	path: string
+	// The outline, in a box of 32 × 20. Without it, the kind has words alone.
+	path?: string
 	// Lines on it that tell it from another form with the same look.
 	detail?: string
 	words?: string
@@ -30,6 +30,7 @@ const FORMS: Record<KarteiKind, Form> = {
 	},
 	pfeil: { path: 'M4,7H18V3L28,10L18,17V13H4Z' },
 	linie: { path: 'M3,16L29,4' },
+	text: { words: t('schaubild.zeichen.muster.text') },
 	feld: { path: 'M2,2H30V18H2Z' },
 	rahmen: { path: 'M3,2H29V18H3ZM7,6V14H25V6Z' },
 	begriff: { path: 'M4,4H28V16H4Z', detail: 'M9,10H23' },
@@ -57,7 +58,9 @@ function KarteiZeichen({ kind, className, ...props }: KarteiZeichenProps) {
 			{...props}
 		>
 			<rect width={32} height={20} className="fill-background" />
-			<path d={path} fillRule="evenodd" strokeWidth={lineWidth} className={cn(fill, line)} />
+			{path && (
+				<path d={path} fillRule="evenodd" strokeWidth={lineWidth} className={cn(fill, line)} />
+			)}
 			{detail && <path d={detail} className="fill-none stroke-muted-foreground" />}
 			{words && (
 				<text

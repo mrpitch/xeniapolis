@@ -4,7 +4,7 @@ import { contrastRatio, toSrgb } from '../contrast'
 import { runAxe } from '../run-axe'
 
 // A Schaubild in the dark Darstellung (issue #375). The first sheet has a node of every kind of the
-// Kartei drawing, each with the kind as its ID, and `worte`, a `linie` that is only words; the
+// Kartei drawing, each with the kind as its ID, and `worte`, a `text`; the
 // second has a Lesegang.
 const SCHAUBILDER = '/atelier-fuer-innovationen/die-bank/schaubilder'
 const ZEICHEN = `${SCHAUBILDER}/abbildung-2-die-zeichen`
@@ -225,12 +225,12 @@ for (const colorScheme of ['light', 'dark'] as const) {
 			await expectDarstellung(page, colorScheme)
 			await unfoldLegend(page)
 			const signs = legend(page).locator('[data-slot="kartei-zeichen"]')
-			await expect(signs).toHaveCount(17)
+			await expect(signs).toHaveCount(18)
 			const pictures = new Set<string>()
 			for (const sign of await signs.all()) {
 				pictures.add((await sign.screenshot()).toString('base64'))
 			}
-			expect(pictures.size).toBe(17)
+			expect(pictures.size).toBe(18)
 		})
 
 		test('the outline of a Verweis has the colours of the Darstellung', async ({ page }) => {

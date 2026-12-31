@@ -26,8 +26,9 @@ type KarteiKind =
 	| 'begriff'
 	// A hollow frame around something.
 	| 'rahmen'
-	// Only a line or words, with no ground of its own.
+	// Only a line or an outline, with no ground of its own, and only words.
 	| 'linie'
+	| 'text'
 	| 'dunkel'
 	// Any other form.
 	| 'form'
@@ -86,7 +87,7 @@ function shapeKind(node: ShapeNode): KarteiKind {
 	if (shape === 'frame') return 'rahmen'
 	if (HALTE.has(labelKey(words))) return 'halt'
 	if (shape === 'ellipse' && /^(\d{1,2}|[A-L])$/.test(words)) return 'marke'
-	if (!fill) return 'linie'
+	if (!fill) return words && !node.line ? 'text' : 'linie'
 
 	const { hue, saturation, lightness } = toHsl(fill)
 	if (hue >= 40 && hue <= 70 && saturation > 0.6 && lightness < 0.8) {
@@ -127,6 +128,7 @@ const KARTEI_KINDS = Object.keys({
 	marke: true,
 	pfeil: true,
 	linie: true,
+	text: true,
 	feld: true,
 	rahmen: true,
 	begriff: true,

@@ -42,7 +42,7 @@ test('lists only the kinds that occur, each with its sign and name', async ({ pa
 	await expect(signs(page)).toHaveCount(0)
 	await unfold(page)
 	await expect(signs(page)).toHaveText([
-		'Linie oder Text',
+		'Linie',
 		'Feld',
 		'Begriff',
 		'Etikett',
@@ -96,7 +96,7 @@ test('works by the keyboard alone, and its arrow keys leave the sheet where it i
 	await toggle(page).focus()
 	await page.keyboard.press('Enter')
 	await page.keyboard.press('Tab')
-	await expect(sign(page, 'Linie oder Text')).toBeFocused()
+	await expect(sign(page, 'Linie')).toBeFocused()
 	await page.keyboard.press('ArrowDown')
 	await page.keyboard.press('ArrowDown')
 	await expect(sign(page, 'Begriff')).toBeFocused()
@@ -171,7 +171,7 @@ for (const [width, height] of [
 		await open(page)
 		await unfold(page)
 		// The longest name in the head, too.
-		await sign(page, 'Linie oder Text').click()
+		await sign(page, 'Blaue Form').click()
 		const { card, stage, middle, isLastReachable } = await page.evaluate(() => {
 			function boxOf(selector: string) {
 				const box = document.querySelector(selector)?.getBoundingClientRect()

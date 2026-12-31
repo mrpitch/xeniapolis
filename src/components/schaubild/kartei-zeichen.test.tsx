@@ -16,6 +16,12 @@ describe('KarteiZeichen', () => {
 		expect(renderToStaticMarkup(<KarteiZeichen kind="bahn" />)).not.toContain('<text')
 	})
 
+	it('shows a kind that is only words without a form', () => {
+		const html = renderToStaticMarkup(<KarteiZeichen kind="text" />)
+		expect(html).toMatch(/<text[^>]*>Abc</)
+		expect(html).not.toContain('<path')
+	})
+
 	it('is hidden from a screen reader, which gets the name beside it', () => {
 		expect(renderToStaticMarkup(<KarteiZeichen kind="marke" />)).toContain('aria-hidden="true"')
 	})

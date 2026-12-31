@@ -290,25 +290,26 @@ Not drawn in Figma (issues #359 and #360, `src/components/schaubild/`). An Abbil
 
 The Kartei drawing is a picture, not interface, so the Petrol Rule, the Mist Rule and the Source Text Rule don't bind it: its colours tell the author's kinds of shapes apart, and its lettering keeps to the forms. Each node has a kind, taken from its own form, colour, size and words (`src/lib/schaubild/kartei-kind.ts`), and each kind has a look (`kartei-look.ts`):
 
-| Kind      | In the original                           | Look                                                     |
-| --------- | ----------------------------------------- | -------------------------------------------------------- |
-| `bahn`    | a yellow road along the grid              | Petrolschleier                                           |
-| `querung` | a yellow road slanted across the grid     | Petrol                                                   |
-| `halt`    | a stop on the way, by its name            | Karteikarte with a Graphit line, Instrument Serif        |
-| `feld`    | a large pale area                         | Karteikarte with a Haarlinie                             |
-| `etikett` | a small pale label                        | Karteikarte with a Bleigrau line                         |
-| `marke`   | a circle with a number or a letter        | Karteikarte with a Graphit line, DM Mono                 |
-| `akzent`  | a blue form                               | Schieferblau; white words, near-black in Dark            |
-| `kuerzel` | a green tag with a code of two characters | Graphit with light words, dark in Dark; DM Mono          |
-| `zaehler` | a white counter                           | Karteikarte with a thin Graphit line, DM Mono            |
-| `pfeil`   | an arrow without words                    | Bleigrau                                                 |
-| `begriff` | a box in a loud colour with a term        | Karteikarte with a strong Graphit line                   |
-| `rahmen`  | a hollow frame                            | Haarlinie with a Bleigrau line                           |
-| `linie`   | a connector, or words without a ground    | a Graphit line; the words have a halo of the page colour |
-| `dunkel`  | a black form                              | Graphit with light words, dark in Dark                   |
-| `form`    | any other form                            | Pappe with a Feldlinie                                   |
-| `folie`   | an embedded slide with a background       | Karteikarte with a Haarlinie                             |
-| `bild`    | a picture                                 | grey, darkened to 75 % in Dark                           |
+| Kind      | In the original                           | Look                                                 |
+| --------- | ----------------------------------------- | ---------------------------------------------------- |
+| `bahn`    | a yellow road along the grid              | Petrolschleier                                       |
+| `querung` | a yellow road slanted across the grid     | Petrol                                               |
+| `halt`    | a stop on the way, by its name            | Karteikarte with a Graphit line, Instrument Serif    |
+| `feld`    | a large pale area                         | Karteikarte with a Haarlinie                         |
+| `etikett` | a small pale label                        | Karteikarte with a Bleigrau line                     |
+| `marke`   | a circle with a number or a letter        | Karteikarte with a Graphit line, DM Mono             |
+| `akzent`  | a blue form                               | Schieferblau; white words, near-black in Dark        |
+| `kuerzel` | a green tag with a code of two characters | Graphit with light words, dark in Dark; DM Mono      |
+| `zaehler` | a white counter                           | Karteikarte with a thin Graphit line, DM Mono        |
+| `pfeil`   | an arrow without words                    | Bleigrau                                             |
+| `begriff` | a box in a loud colour with a term        | Karteikarte with a strong Graphit line               |
+| `rahmen`  | a hollow frame                            | Haarlinie with a Bleigrau line                       |
+| `linie`   | a connector, or an outline without a fill | a Graphit line; words have a halo of the page colour |
+| `text`    | words without a ground or an outline      | Graphit with a halo of the page colour               |
+| `dunkel`  | a black form                              | Graphit with light words, dark in Dark               |
+| `form`    | any other form                            | Pappe with a Feldlinie                               |
+| `folie`   | an embedded slide with a background       | Karteikarte with a Haarlinie                         |
+| `bild`    | a picture                                 | grey, darkened to 75 % in Dark                       |
 
 - A kind without a line of its own gets a Karteikarte line where the original has one, as wide as the author's, or a blue form on a blue ground would be gone.
 - Boxes of different kinds differ in fill or line in both Darstellungen. Three groups share their colours: `halt`, `begriff`, `marke` and `zaehler` differ in form, typeface or line width, `dunkel` and `kuerzel` in size and typeface, `feld` and `folie` only in line width. A frame always has its line, because in Dark Haarlinie and Petrolschleier are almost the same; so are Pappe and Karteikarte, so a `form` has another line than an `etikett`. `schaubild-darstellung.spec.ts` measures one box of each colouring and the contrast of the words on their own form, because axe can't see the ground of words on an SVG form.
