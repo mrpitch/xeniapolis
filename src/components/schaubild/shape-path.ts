@@ -59,6 +59,15 @@ function arrowHead(length: number, breadth: number): number {
 	return Math.min(length, breadth / 2)
 }
 
+// The shaft and the head of the arrow with a notch, whose values are the thickness of the one and
+// the length of the other. The notch is as steep as the head.
+function notchedArrow({ w, h, m, adjusts }: Box) {
+	const [shaft = 0.5, length = 0.5] = adjusts
+	const thickness = Math.min(shaft, 1)
+	const head = Math.min(w, m * length)
+	return { head, notch: head * thickness, top: (h * (1 - thickness)) / 2 }
+}
+
 function round(value: number): number {
 	return Math.round(value * 1000) / 1000
 }
@@ -118,14 +127,10 @@ const OUTLINES: Record<string, (box: Box) => string> = {
 		const a = Math.min(w, m * adjust)
 		return `M0,0H${w - a}L${w},${h / 2}L${w - a},${h}H0Z`
 	},
-	// The notch at its end is as steep as its head. Its values are the thickness of the shaft and
-	// the length of the head.
-	notchedRightArrow({ w, h, m, adjusts }) {
-		const [shaft = 0.5, head = 0.5] = adjusts
-		const a = Math.min(w, m * head)
-		const thickness = Math.min(shaft, 1)
-		const top = (h * (1 - thickness)) / 2
-		return `M0,${top}H${w - a}V0L${w},${h / 2}L${w - a},${h}V${h - top}H0L${a * thickness},${h / 2}Z`
+	notchedRightArrow(box) {
+		const { w, h } = box
+		const { head, notch, top } = notchedArrow(box)
+		return `M0,${top}H${w - head}V0L${w},${h / 2}L${w - head},${h}V${h - top}H0L${notch},${h / 2}Z`
 	},
 	diamond({ w, h }) {
 		return `M${w / 2},0L${w},${h / 2}L${w / 2},${h}L0,${h / 2}Z`
@@ -234,6 +239,10 @@ const WORD_INSETS: Record<string, (box: Box) => Insets> = {
 	},
 	// The shaft, and the head as far as it is as wide as the shaft.
 	rightArrow: ({ w, h }) => [0, h * 0.25, arrowHead(w, h) / 2, h * 0.25],
+	notchedRightArrow(box) {
+		const { head, notch, top } = notchedArrow(box)
+		return [notch, top, head - notch, top]
+	},
 	leftArrow: ({ w, h }) => [arrowHead(w, h) / 2, h * 0.25, 0, h * 0.25],
 	upArrow: ({ w, h }) => [w * 0.25, arrowHead(h, w) / 2, w * 0.25, 0],
 	downArrow: ({ w, h }) => [w * 0.25, 0, w * 0.25, arrowHead(h, w) / 2],

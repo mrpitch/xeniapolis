@@ -84,6 +84,8 @@ describe('shapePath', () => {
 		expect(wordInsets('leftArrow', 40, 16)).toEqual([4, 4, 0, 4])
 		expect(wordInsets('upArrow', 16, 40)).toEqual([4, 4, 4, 0])
 		expect(wordInsets('downArrow', 16, 40)).toEqual([4, 0, 4, 4])
+		expect(wordInsets('notchedRightArrow', 40, 16, [0.5, 0.5])).toEqual([4, 4, 4, 4])
+		expect(wordInsets('notchedRightArrow', 40, 16, [1, 0.5])).toEqual([8, 0, 0, 0])
 	})
 
 	it('checks words against the outline, but not in a rectangle or a hollow frame', () => {
