@@ -1,29 +1,46 @@
 import { GAP_MARK } from '@/lib/schaubild'
 
 import type { BodyNode } from './body-tree'
-import { isFussnote, parseBody, textOf } from './body-tree'
+import { isFussnote, listNodes, parseBody, stringProp, textOf, toLine } from './body-tree'
+import type { TocEintrag } from './toc'
+import { extractOutline, isOutlineHeading } from './toc'
 
 // Components whose words are no running text: a caption, a cell, a formula.
 const WITHOUT_SENTENCES = new Set(['Abbildung', 'Bildraster', 'Matrix', 'Formel', 'table'])
 
-// A paragraph of a body, or the end of a section.
-type Block = { readonly text: string } | 'heading'
+// A paragraph of a body, a heading, which ends a section, or a component whose words are no
+// running text. `eintrag` is there for a heading with an anchor.
+interface Block {
+	readonly type: 'paragraph' | 'heading' | 'component'
+	readonly text: string
+	// The places in the text where the page breaks its words apart: a line break or the number of
+	// a footnote.
+	readonly breaks: readonly number[]
+	readonly eintrag?: TocEintrag
+}
+
+type Headings = ReadonlyMap<BodyNode, TocEintrag>
 
 interface Place {
 	readonly block: number
 	readonly offset: number
 }
 
+export interface Quote {
+	// Its paragraphs, or the parts of them that are its own.
+	readonly saetze: readonly string[]
+	// The words that find its first sentence on the page of the Teil: those of the opening, and
+	// more where they stand earlier in the text too. Without it no words find it.
+	readonly suchworte?: string
+	// The nearest H2 or H3 above it.
+	readonly ueberschrift?: TocEintrag
+}
+
 export type CutQuotes =
-	// For each opening its paragraphs, or the parts of them that are its own.
-	| { readonly quotes: readonly (readonly string[])[] }
+	// One for each opening.
+	| { readonly quotes: readonly Quote[] }
 	// The first opening that can't be used, and why.
 	| { readonly problem: { readonly index: number; readonly reason: string } }
-
-// A line break in the source is a space on the page. A no-break space stays what it is.
-function toLine(text: string): string {
-	return text.replace(/[ \t\r\n]+/g, ' ').trim()
-}
 
 // A node with a mark in the place of each `<Luecke />`, which has no words of its own.
 function withGapMarks(node: BodyNode): BodyNode {
@@ -31,14 +48,39 @@ function withGapMarks(node: BodyNode): BodyNode {
 	return node.children ? { ...node, children: node.children.map(withGapMarks) } : node
 }
 
-function blocksOf(node: BodyNode): Block[] {
+// Stands for a break while its place is looked up; a private character of Unicode.
+const BREAK_MARK = '\uE000'
+
+function withBreakMarks(node: BodyNode): BodyNode {
+	if (isFussnote(node)) return { type: 'text', value: BREAK_MARK }
+	// As in `textOf`, a line break is a space.
+	if (node.type === 'break' || node.name === 'br') return { type: 'text', value: `${BREAK_MARK} ` }
+	return node.children ? { ...node, children: node.children.map(withBreakMarks) } : node
+}
+
+// How much of the paragraph's text stands before each break.
+function breaksOf(paragraph: BodyNode): number[] {
+	const pieces = textOf(withBreakMarks(paragraph)).split(BREAK_MARK)
+	return pieces.slice(1).map((_piece, index) => toLine(pieces.slice(0, index + 1).join('')).length)
+}
+
+function blocksOf(node: BodyNode, headings: Headings): Block[] {
 	const { type, name, children = [] } = node
-	if (name === 'Luecke') return [{ text: GAP_MARK }]
-	if (type === 'heading' || /^h[1-6]$/.test(name ?? '')) return ['heading']
-	if (WITHOUT_SENTENCES.has(name ?? '') || isFussnote(node)) return []
-	if (type !== 'paragraph') return children.flatMap(blocksOf)
-	const text = toLine(textOf(withGapMarks(node)))
-	return text === '' ? [] : [{ text }]
+	if (name === 'Luecke') return [{ type: 'paragraph', text: GAP_MARK, breaks: [] }]
+	if (type === 'heading' || /^h[1-6]$/.test(name ?? '')) {
+		return [
+			{ type: 'heading', text: toLine(textOf(node)), breaks: [], eintrag: headings.get(node) },
+		]
+	}
+	if (isFussnote(node)) return []
+	if (WITHOUT_SENTENCES.has(name ?? '')) {
+		const captions = listNodes(node).map((item) => stringProp(item, 'unterschrift') ?? '')
+		return [{ type: 'component', text: toLine([textOf(node), ...captions].join(' ')), breaks: [] }]
+	}
+	if (type !== 'paragraph') return children.flatMap((child) => blocksOf(child, headings))
+	const marked = withGapMarks(node)
+	const text = toLine(textOf(marked))
+	return text === '' ? [] : [{ type: 'paragraph', text, breaks: breaksOf(marked) }]
 }
 
 // The start of a paragraph or the end of a sentence, with the gaps that follow it.
@@ -54,9 +96,8 @@ function sentenceStarts(text: string): number[] {
 }
 
 function placesOf(blocks: readonly Block[], opening: string): Place[] {
-	return blocks.flatMap((item, block) => {
-		if (item === 'heading') return []
-		const { text } = item
+	return blocks.flatMap(({ type, text }, block) => {
+		if (type !== 'paragraph') return []
 		return sentenceStarts(text)
 			.filter(
 				(offset) =>
@@ -73,13 +114,47 @@ function isAfter(a: Place, b: Place): boolean {
 }
 
 function textBetween(blocks: readonly Block[], from: Place, to: Place): string[] {
-	return blocks.flatMap((item, block) => {
-		if (item === 'heading' || block < from.block || block > to.block) return []
-		const text = item.text
+	return blocks.flatMap(({ type, text }, block) => {
+		if (type !== 'paragraph' || block < from.block || block > to.block) return []
+		const part = text
 			.slice(block === from.block ? from.offset : 0, block === to.block ? to.offset : undefined)
 			.trim()
-		return text === '' ? [] : [text]
+		return part === '' ? [] : [part]
 	})
+}
+
+// The words that find a sentence on the page, or nothing if no words do. A browser takes the
+// first place that has them, in the middle of a sentence too and in capitals or not, so an
+// opening that stands earlier takes as many more words as it needs. The tree of the Teil has
+// every heading before the text, the later ones too. It finds no words across a
+// break or a gap, so they end there.
+function suchworteOf(
+	blocks: readonly Block[],
+	{ block, offset }: Place,
+	opening: string,
+): string | undefined {
+	const { text, breaks } = blocks[block]
+	const earlier = [
+		...blocks
+			.filter(({ type }, index) => index < block || type === 'heading')
+			.map((item) => item.text),
+		text.slice(0, offset),
+	]
+		.join('\n')
+		.toLowerCase()
+	const [words] = text
+		.slice(
+			offset,
+			breaks.find((end) => end > offset),
+		)
+		.trim()
+		.split(GAP_MARK)
+	const longer = [...words.matchAll(/\S+/g)]
+		.map((word) => words.slice(0, word.index + word[0].length))
+		.filter(({ length }) => length > opening.length)
+	return [words.slice(0, opening.length), ...longer].find(
+		(item) => !earlier.includes(item.toLowerCase()),
+	)
 }
 
 // The sentences of a body, word for word, cut at the given openings (issue #368): each quote
@@ -87,7 +162,14 @@ function textBetween(blocks: readonly Block[], from: Place, to: Place): string[]
 // its section. A gap of the manuscript is a GAP_MARK in it. `file` is the file holding the
 // body.
 export function cutQuotes(file: string, body: string, openings: readonly string[]): CutQuotes {
-	const blocks = blocksOf(parseBody(file, body))
+	const tree = parseBody(file, body)
+	const outline = extractOutline(file, body)
+	const headings: Headings = new Map(
+		listNodes(tree)
+			.filter(isOutlineHeading)
+			.map((node, index) => [node, outline[index]]),
+	)
+	const blocks = blocksOf(tree, headings)
 	const starts: Place[] = []
 	for (const [index, opening] of openings.entries()) {
 		const places = placesOf(blocks, toLine(opening))
@@ -106,10 +188,16 @@ export function cutQuotes(file: string, body: string, openings: readonly string[
 		starts.push(places[0])
 	}
 
-	const quotes = starts.map((start, index) => {
-		const sectionEnd = blocks.findIndex((item, block) => item === 'heading' && block > start.block)
+	const quotes = starts.map((start, index): Quote => {
+		const sectionEnd = blocks.findIndex(
+			({ type }, block) => type === 'heading' && block > start.block,
+		)
 		const end = sectionEnd === -1 ? blocks.length : sectionEnd
-		return textBetween(blocks, start, starts[index + 1] ?? { block: end, offset: 0 })
+		return {
+			saetze: textBetween(blocks, start, starts[index + 1] ?? { block: end, offset: 0 }),
+			suchworte: suchworteOf(blocks, start, toLine(openings[index])),
+			ueberschrift: blocks.slice(0, start.block).findLast(({ eintrag }) => eintrag)?.eintrag,
+		}
 	})
 	return { quotes }
 }

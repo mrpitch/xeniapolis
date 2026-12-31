@@ -6,8 +6,18 @@ import { GAP_MARK } from '@/lib/schaubild'
 import { Lesekarte } from './lesekarte'
 
 const lesegang = [
-	{ title: 'Der Weg', lesehilfe: 'Eine gelbe Bahn.', saetze: ['Hier liegt ein Weg.', 'Er führt.'] },
-	{ title: 'Das Beet', lesehilfe: 'Ein grünes Feld.', saetze: ['Unten beginnt das Beet.'] },
+	{
+		title: 'Der Weg',
+		lesehilfe: 'Eine gelbe Bahn.',
+		saetze: ['Hier liegt ein Weg.', 'Er führt.'],
+		stelle: { url: '/teil#:~:text=Hier%20liegt' },
+	},
+	{
+		title: 'Das Beet',
+		lesehilfe: 'Ein grünes Feld.',
+		saetze: ['Unten beginnt das Beet.'],
+		stelle: { title: 'Der Platz', url: '/teil#der-platz:~:text=Unten%20beginnt' },
+	},
 ]
 
 function handleChange() {}
@@ -67,6 +77,20 @@ describe('Lesekarte (issue #368)', () => {
 		expect(html.match(/\[Lücke im Manuskript\]/g)).toHaveLength(3)
 		expect(html).toMatch(/<p>Satz und <span data-slot="luecke".*<\/span> hier\.<\/p>/)
 		expect(html).not.toContain(GAP_MARK)
+	})
+
+	it.each([
+		[1, '/teil#:~:text=Hier%20liegt', 'Im Werk lesen'],
+		[2, '/teil#der-platz:~:text=Unten%20beginnt', 'Im Werk: „Der Platz“'],
+	])('leads from Blickpunkt %i to its sentence in the Werk', (nummer, url, label) => {
+		const footer = render(nummer).split('</ol>').at(-1)
+
+		expect(footer).toContain(`href="${url}"`)
+		expect(footer).toContain(`>${label}<svg`)
+	})
+
+	it('has no link to the Werk at the introduction', () => {
+		expect(render().split('</ol>').at(-1)).not.toContain('<a ')
 	})
 
 	it('marks the current and the visited Blickpunkte in the strip', () => {

@@ -251,6 +251,54 @@ test('folds away and keeps the way through the Lesegang', async ({ page }) => {
 	await expect(page).toHaveURL(`${SCHAUBILD}#blickpunkt-2`)
 })
 
+// What the browser paints at the top edge of some words: their background, above the letters.
+async function backgroundOf(page: Page, words: string) {
+	const box = await page.locator('main').evaluate((main, text) => {
+		const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT)
+		while (walker.nextNode()) {
+			const node = walker.currentNode
+			const start = node.textContent?.indexOf(text) ?? -1
+			if (start === -1) continue
+			const range = document.createRange()
+			range.setStart(node, start)
+			range.setEnd(node, start + text.length)
+			const { x, y } = range.getBoundingClientRect()
+			return { x, y }
+		}
+		throw new Error(`no "${text}"`)
+	}, words)
+	const clip = { x: Math.ceil(box.x) + 1, y: Math.ceil(box.y) + 1, width: 6, height: 1 }
+	return (await page.screenshot({ clip })).toString('base64')
+}
+
+for (const colorScheme of ['light', 'dark'] as const) {
+	test(`leads to the sentence in the Werk, which the Teil marks, ${colorScheme}`, async ({
+		page,
+	}) => {
+		await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+		await page.setViewportSize({ width: 1024, height: 400 })
+		await open(page, '#blickpunkt-3')
+		const link = card(page).getByRole('link', { name: 'Im Werk: „Der Platz“' })
+		await expect(link).toHaveAttribute(
+			'href',
+			/\/der-text#der-platz:~:text=Unten%20links%20beginnt$/,
+		)
+		await link.click()
+		await expect(page).toHaveURL(/\/der-text#der-platz$/)
+		await expect(page.getByText('Unten links beginnt das Beet.')).toBeInViewport()
+		await expect
+			.poll(async () => {
+				const marked = await backgroundOf(page, 'Unten links')
+				return marked === (await backgroundOf(page, 'Dort wächst'))
+			})
+			.toBe(false)
+		expect(await runAxe(page, 'html')).toEqual([])
+
+		await page.goBack()
+		await expectAt(page, 3, 'Das Beet')
+	})
+}
+
 test('reads as headings and a list for a screen reader, with every Blickpunkt', async ({
 	page,
 }) => {
@@ -280,6 +328,7 @@ test.describe('without JavaScript', () => {
 			expect((await title.boundingBox())?.height).toBeGreaterThan(10)
 		}
 		await expect(card(page).getByRole('button')).toHaveCount(0)
+		await expect(card(page).getByRole('link', { name: 'Im Werk: „Der Platz“' })).toHaveCount(3)
 	})
 })
 

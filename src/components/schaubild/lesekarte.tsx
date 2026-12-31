@@ -6,12 +6,13 @@ import { Luecke } from '@/components/teil/luecke'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import { MonoLabel } from '@/components/ui/mono-label'
+import { SatzLink } from '@/components/werk/satz-link'
 import type { Blickpunkt } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { GAP_MARK } from '@/lib/schaubild'
 
 // What the page of a Schaubild gets of a Blickpunkt.
-type LesegangBlickpunkt = Pick<Blickpunkt, 'title' | 'lesehilfe' | 'saetze' | 'framed'>
+type LesegangBlickpunkt = Pick<Blickpunkt, 'title' | 'lesehilfe' | 'saetze' | 'stelle' | 'framed'>
 
 interface LesekarteProps extends React.ComponentProps<'section'> {
 	lesegang: readonly LesegangBlickpunkt[]
@@ -39,6 +40,24 @@ function withLuecken(absatz: string): React.ReactNode {
 			{text}
 		</React.Fragment>
 	))
+}
+
+// The way to the sentence of the Werk a Blickpunkt opens with (issue #372). The title of a
+// section can be longer than the card is wide.
+function ImWerk({
+	stelle: { title, url },
+	className,
+}: Pick<LesegangBlickpunkt, 'stelle'> & { className?: string }) {
+	return (
+		<SatzLink
+			href={url}
+			className={cn('h-auto min-h-11 shrink text-left whitespace-normal lg:min-h-9', className)}
+		>
+			{title === undefined
+				? t('schaubild.lesegang.imWerkOhneTitel')
+				: t('schaubild.lesegang.imWerk', { titel: title })}
+		</SatzLink>
+	)
 }
 
 // The Lesekarte (issue #368): it holds the Lesegang as ordinary text, a heading, the
@@ -188,7 +207,7 @@ function Lesekarte({
 					<p className="text-base">{t('schaubild.lesegang.einleitung')}</p>
 				</div>
 				<ol aria-label={t('schaubild.lesegang')} className="noscript:mt-6 noscript:space-y-6">
-					{lesegang.map(({ title, lesehilfe, saetze }, index) => {
+					{lesegang.map(({ title, lesehilfe, saetze, stelle }, index) => {
 						const nummer = index + 1
 						const isCurrent = nummer === current
 						return (
@@ -217,6 +236,8 @@ function Lesekarte({
 										</blockquote>
 									</div>
 								)}
+								{/* With JavaScript the link stands below the text, for the current one only. */}
+								<ImWerk stelle={stelle} className="hidden noscript:inline-flex" />
 							</li>
 						)
 					})}
@@ -225,7 +246,7 @@ function Lesekarte({
 			{/* Below the text and not in it: the card grows upwards, so this stays under the pointer,
 			    and it keeps the focus from one Blickpunkt to the next. */}
 			{isOpen && !isIntroduction && (
-				<div className="border-t px-2 py-1 noscript:hidden">
+				<div className="flex flex-wrap items-center justify-between gap-x-4 border-t px-2 py-1 noscript:hidden">
 					<Button
 						variant="ghost"
 						size="lg"
@@ -241,6 +262,7 @@ function Lesekarte({
 							className="rotate-180 group-aria-expanded/saetze:rotate-0"
 						/>
 					</Button>
+					<ImWerk stelle={lesegang[current - 1].stelle} className="px-2.5" />
 				</div>
 			)}
 		</section>

@@ -12,7 +12,8 @@ import { resolveLesegang } from './lesegang'
 import type { Loaded, LoadedGroup, LoadedScene, LoadedSchaubilder } from './loader'
 import { parentId, teilIdOfSchaubild } from './locations'
 import { assertNotDraft } from './references'
-import type { Schaubild, SchaubildStelle, Teil, Visibility } from './types'
+import { stelleOf } from './stelle'
+import type { Schaubild, Teil, Visibility } from './types'
 import { ownSlug, pathUrl, schaubildUrl } from './urls'
 
 // What a scene gets its texts from: its own Abbildung, or the `group` of the Schaubild it lies in.
@@ -20,15 +21,6 @@ import { ownSlug, pathUrl, schaubildUrl } from './urls'
 interface Origin {
 	readonly abbildung: Abbildung
 	readonly group?: { readonly id: string; readonly title: string; readonly description: string }
-}
-
-// The place of an Abbildung below this heading, or in the Teil itself without one.
-export function stelleOf(
-	teilUrl: string,
-	heading?: { id: string; title: string },
-): SchaubildStelle {
-	if (!heading) return { url: teilUrl }
-	return { title: heading.title, anchor: heading.id, url: `${teilUrl}#${heading.id}` }
 }
 
 // The texts and the Abbildung of every scene of one Teil, by the scene's ID.
@@ -245,7 +237,7 @@ export function resolveSchaubilder(
 					}),
 					stelle: group ? undefined : stelleOf(teilUrl, abbildung.ueberschrift),
 					scene,
-					lesegang: lesegang && resolveLesegang(lesegang, scene, teil),
+					lesegang: lesegang && resolveLesegang(lesegang, scene, { ...teil, url: teilUrl }),
 				}
 			})
 			function positionOf({ id, gruppeId }: Schaubild): number {

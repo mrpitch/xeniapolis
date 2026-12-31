@@ -29,6 +29,16 @@ Umbruch. *Es wird angestrebt, dass er endet.*
 Nach dem Ende. Doppelt gesagt. Doppelt gesagt.
 `
 
+function quotesOf(body: string, openings: string[]) {
+	const cut = cutQuotes('teil/index.mdx', body, openings)
+	if ('problem' in cut) throw new Error(cut.problem.reason)
+	return cut.quotes
+}
+
+function saetzeOf(body: string, openings: string[]) {
+	return quotesOf(body, openings).map(({ saetze }) => saetze)
+}
+
 describe('cutQuotes (issue #368)', () => {
 	it.each<[name: string, openings: string[], quotes: string[][]]>([
 		[
@@ -70,7 +80,7 @@ describe('cutQuotes (issue #368)', () => {
 		],
 		['has nothing without an opening', [], []],
 	])('%s', (_name, openings, quotes) => {
-		expect(cutQuotes('teil/index.mdx', BODY, openings)).toEqual({ quotes })
+		expect(saetzeOf(BODY, openings)).toEqual(quotes)
 	})
 
 	it.each<[name: string, body: string, openings: string[], quotes: string[][]]>([
@@ -111,7 +121,78 @@ describe('cutQuotes (issue #368)', () => {
 			[['Erster Satz.', GAP_MARK]],
 		],
 	])('marks a gap of the manuscript %s', (_name, body, openings, quotes) => {
-		expect(cutQuotes('teil/index.mdx', body, openings)).toEqual({ quotes })
+		expect(saetzeOf(body, openings)).toEqual(quotes)
+	})
+
+	it('names the nearest heading with an anchor above each opening', () => {
+		const body = 'Davor.\n\n## Eins\n\nDarin.\n\n### Eins\n\n#### Tiefer\n\nDarunter. Am Ende.'
+
+		expect(
+			quotesOf(body, ['Davor', 'Darin', 'Darunter', 'Am']).map(({ ueberschrift }) => [
+				ueberschrift?.id,
+				ueberschrift?.title,
+			]),
+		).toEqual([
+			[undefined, undefined],
+			['eins', 'Eins'],
+			['eins-2', 'Eins'],
+			['eins-2', 'Eins'],
+		])
+	})
+
+	it.each<[name: string, body: string, opening: string, words?: string]>([
+		['the words of the opening', 'Hier ist er. Der Weg endet.', 'Der  Weg', 'Der Weg'],
+		[
+			'more words after a sentence that has them in its middle',
+			'Dort liegt der Weg im Park. Der Weg im Wald endet.',
+			'Der Weg',
+			'Der Weg im Wald',
+		],
+		[
+			'more words after a heading that has them',
+			'## Der Weg\n\nDer Weg endet.',
+			'Der Weg',
+			'Der Weg endet.',
+		],
+		['no more words for a later place', 'Der Weg endet. Dort liegt der Weg.', 'Der Weg', 'Der Weg'],
+		[
+			'the words before a line break, which the page has no space for',
+			'Der große<br />Weg im Wald endet.',
+			'Der große Weg',
+			'Der große',
+		],
+		[
+			'the words before the number of a footnote',
+			'Hier. Der *große<Fussnote>Eine Fußnote.</Fussnote>* Weg endet.',
+			'Der große Weg',
+			'Der große',
+		],
+		[
+			'the words between two of several footnotes',
+			'Eins<Fussnote>x</Fussnote>, zwei<Fussnote>x</Fussnote>, acht.<Fussnote>x</Fussnote> Der Weg<Fussnote>x</Fussnote>, lang.',
+			'Der Weg, lang',
+			'Der Weg',
+		],
+		[
+			'more words than a later heading, which the tree of the Teil has before the text',
+			'Der Weg endet.\n\n## Der Weg',
+			'Der Weg',
+			'Der Weg endet.',
+		],
+		[
+			'more words than a caption and a table above it',
+			'<Abbildung unterschrift="Der Weg im Park">\n![Bild](./b.svg)\n</Abbildung>\n\n<Matrix>\n<tr><td>Der Weg endet</td></tr>\n</Matrix>\n\nDer Weg endet hier.',
+			'Der Weg',
+			'Der Weg endet hier.',
+		],
+		[
+			'nothing where a gap follows words that stand earlier',
+			'Dort liegt der Weg. Der Weg <Luecke /> endet.',
+			'Der Weg',
+			undefined,
+		],
+	])('finds the sentence on the page by %s', (_name, body, opening, words) => {
+		expect(quotesOf(body, [opening])[0].suchworte).toBe(words)
 	})
 
 	it('takes no opening from the middle of a sentence with a gap', () => {

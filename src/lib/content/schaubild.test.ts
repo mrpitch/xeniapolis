@@ -242,6 +242,30 @@ describe('Schaubild (issue #359)', () => {
 		})
 	})
 
+	it.each(['der-plan-2', 'innen'])(
+		'leads from a Blickpunkt of "%s" to its sentence, and to the section of a translated Teil',
+		(slug) => {
+			const german = fs.readFileSync(path.join(VALID, TEIL, 'index.mdx'), 'utf8')
+			const files = {
+				[`${TEIL}/index.mdx`]: `${german}\nAm Ende steht ein Satz.\n`,
+				[`${TEIL}/schaubilder/${slug}/lesegang.json`]: JSON.stringify([
+					{ title: 'Eins', lesehilfe: 'Hier.', opening: 'Am Ende' },
+				]),
+			}
+			function urlIn(more: Record<string, string>, locale?: string) {
+				const graph = buildContentGraph(changed({ ...files, ...more }), { locales: ['xx'] })
+				return graph.getSchaubild(`${TEIL}/schaubilder/${slug}`, locale)?.lesegang?.[0].stelle.url
+			}
+			const translation = german.split('---\n')[2].replace('## Das Ende', '## The end')
+
+			expect(urlIn({})).toBe(`/${TEIL}#das-ende:~:text=Am%20Ende`)
+			expect(urlIn({}, 'xx')).toBe(`/xx/${TEIL}#das-ende:~:text=Am%20Ende`)
+			expect(
+				urlIn({ [`${TEIL}/index.xx.mdx`]: `---\ntitle: A part\n---\n${translation}` }, 'xx'),
+			).toBe(`/xx/${TEIL}#the-end`)
+		},
+	)
+
 	it('can be linked to by its address from a text', () => {
 		function einstieg(slug: string) {
 			const link = `[Plan](/${WERK}/schaubilder/${slug})`

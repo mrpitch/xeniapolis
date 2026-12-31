@@ -78,10 +78,11 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 				kinds={kindsIn(scene.nodes)}
 				miniaturen={miniaturenOf(schaubild, gruppe)}
 				// The nodes of a Blickpunkt stay out of the page data until the stage draws by them.
-				lesegang={lesegang?.map(({ title: titel, lesehilfe, saetze, framed }) => ({
+				lesegang={lesegang?.map(({ title: titel, lesehilfe, saetze, stelle, framed }) => ({
 					title: titel,
 					lesehilfe,
 					saetze,
+					stelle,
 					framed,
 				}))}
 				beside={

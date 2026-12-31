@@ -432,7 +432,8 @@ export interface ViertelVerweis {
 }
 
 // The place in the Werk a Schaubild belongs to: the nearest H2 or H3 above its
-// Abbildung, or the Teil itself when there is none.
+// Abbildung, or the Teil itself when there is none. That of a Blickpunkt is a sentence: the
+// heading is the nearest above it, and `url` ends in a text fragment if there are words that find it (stelle.ts).
 export interface SchaubildStelle {
 	readonly title?: string
 	// The ID of that heading.
@@ -450,7 +451,8 @@ export interface SheetBox {
 
 // One part of a Schaubild that its Lesegang leads to (issue #368, lesegang.ts). `title` and
 // `lesehilfe` are written for the site; `saetze` are the author's sentences, word for word,
-// one entry per paragraph, with a GAP_MARK where the manuscript has a gap. The others say what
+// one entry per paragraph, with a GAP_MARK where the manuscript has a gap; `suchworte` are the words
+// that find the first of them on the page of its Teil (without it, none do), and `stelle` leads there. The others say what
 // the drawing does: the IDs of the nodes that are drawn (without it, all) and that stand out
 // (without it, none steps back), the part the view frames (without it, the whole sheet) and
 // where the mark sits.
@@ -458,6 +460,8 @@ export interface Blickpunkt {
 	readonly title: string
 	readonly lesehilfe: string
 	readonly saetze: readonly string[]
+	readonly suchworte?: string
+	readonly stelle: SchaubildStelle
 	readonly drawn?: readonly string[]
 	readonly emphasised?: readonly string[]
 	readonly framed?: SheetBox

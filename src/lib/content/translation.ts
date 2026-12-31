@@ -1,12 +1,14 @@
 import type { Translation } from './loader'
-import { stelleOf } from './schaubild'
+import { teilIdOfSchaubild } from './locations'
 import { resolveSchaubildUebersichten } from './schaubild-uebersicht'
+import { stelleOf } from './stelle'
 import { measureTeilText } from './teil-text'
 import type {
 	Abschnitt,
 	BaseDocument,
 	ContentSet,
 	Kapitel,
+	SchaubildStelle,
 	Teil,
 	Thema,
 	Viertel,
@@ -288,18 +290,30 @@ export function localizeSet(
 	const teilById = new Map(teil.map((item) => [item.id, item]))
 	const germanOutlines = new Map(set.teil.map(({ id, outline }) => [id, outline]))
 	const schaubild = set.schaubild.map((document) => {
-		const { teilId, werkId, stelle } = document
+		const { werkId, stelle, lesegang } = document
 		const url = schaubildUrl(werkUrls.get(werkId) ?? '', document.id)
-		if (teilId === undefined || !stelle) return { ...document, url }
+		// The Teil its folder lies in: a Schaubild without an Abbildung has no `teilId`, but its
+		// Lesegang reads that Teil too.
+		const teilId = teilIdOfSchaubild(document.id) ?? ''
 		const { url: urlOfTeil = '', outline = [] } = teilById.get(teilId) ?? {}
 		// A translated heading has another anchor, so the section is the one at the same
 		// position; index -1 has none.
-		const section =
-			outline[germanOutlines.get(teilId)?.findIndex(({ id }) => id === stelle.anchor) ?? -1]
+		function sectionOf({ anchor }: SchaubildStelle) {
+			return outline[germanOutlines.get(teilId)?.findIndex(({ id }) => id === anchor) ?? -1]
+		}
 		return {
 			...document,
 			url,
-			stelle: stelleOf(urlOfTeil, section),
+			stelle: stelle && stelleOf(urlOfTeil, sectionOf(stelle)),
+			lesegang: lesegang?.map((blickpunkt) => ({
+				...blickpunkt,
+				stelle: stelleOf(
+					urlOfTeil,
+					sectionOf(blickpunkt.stelle),
+					// A translated Teil doesn't have the German words.
+					translations.has(teilId) ? undefined : blickpunkt.suchworte,
+				),
+			})),
 		}
 	})
 
