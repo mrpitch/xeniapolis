@@ -18,6 +18,8 @@ A test file sits next to the code it tests, named `<file>.test.ts` (`.test.tsx` 
 
 **Exception: `cdk/`.** The CDK subproject is its own package and uses Jest, not Vitest. Its tests live in `cdk/test/` (the layout of the sibling project ms-kanzlei), and one file covers both stacks through the synthesized CloudFormation template. `url-function.test.ts` runs the CloudFront Function against a table of requests and expected answers. Root Vitest excludes `cdk/**`; run them with `pnpm test` inside `cdk/`.
 
+**Exception: the checked-in Lesegänge.** `lesegang-abbildung-<number>.test.ts` in `src/lib/content/` and `frame-abbildung-5-3.test.ts` in `src/lib/picture-zoom/` test real content and carry the number of its Abbildung, not the name of a source file. They share `real-schaubild.ts`. A change to such a Lesegang or its scene can mean a change to its test.
+
 ## Fixture content directories
 
 A test that exercises the content graph calls `buildContentGraph` on a real, small content directory on disk rather than mocking the file system — the graph's own contract is "able to load any content directory" ([Content layer](../content/content-layer.md)), so a fixture directory exercises exactly that contract.
