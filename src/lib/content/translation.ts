@@ -305,15 +305,18 @@ export function localizeSet(
 			...document,
 			url,
 			stelle: stelle && stelleOf(urlOfTeil, sectionOf(stelle)),
-			lesegang: lesegang?.map((blickpunkt) => ({
-				...blickpunkt,
-				stelle: stelleOf(
-					urlOfTeil,
-					sectionOf(blickpunkt.stelle),
-					// A translated Teil doesn't have the German words.
-					translations.has(teilId) ? undefined : blickpunkt.suchworte,
-				),
-			})),
+			lesegang: lesegang && {
+				...lesegang,
+				blickpunkte: lesegang.blickpunkte.map((blickpunkt) => ({
+					...blickpunkt,
+					stelle: stelleOf(
+						urlOfTeil,
+						sectionOf(blickpunkt.stelle),
+						// A translated Teil doesn't have the German words.
+						translations.has(teilId) ? undefined : blickpunkt.suchworte,
+					),
+				})),
+			},
 		}
 	})
 

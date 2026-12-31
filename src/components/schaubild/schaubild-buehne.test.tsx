@@ -57,19 +57,20 @@ describe('SchaubildBuehne', () => {
 			saetze: [[{ text: 'Das Haus steht oben.' }]],
 			stelle: { url: '/werk/teil#das-haus' },
 		}
-		const [led, plain] = [[blickpunkt], []].map((lesegang) =>
-			renderToStaticMarkup(
-				<SchaubildBuehne
-					scene={scene}
-					still={scene}
-					imageBase="/content/plan"
-					label="Ein Plan"
-					kinds={['linie']}
-					lesegang={lesegang}
-				>
-					<h1>Der Plan</h1>
-				</SchaubildBuehne>,
-			),
+		const [led, plain] = [{ introduction: 'Lesen Sie.', blickpunkte: [blickpunkt] }, undefined].map(
+			(lesegang) =>
+				renderToStaticMarkup(
+					<SchaubildBuehne
+						scene={scene}
+						still={scene}
+						imageBase="/content/plan"
+						label="Ein Plan"
+						kinds={['linie']}
+						lesegang={lesegang}
+					>
+						<h1>Der Plan</h1>
+					</SchaubildBuehne>,
+				),
 		)
 
 		expect(led).toMatch(/<button[^>]*aria-pressed="true"[^>]*>Lesegang</)

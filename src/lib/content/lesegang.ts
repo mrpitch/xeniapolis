@@ -7,11 +7,11 @@ import type { LoadedLesegang } from './loader'
 import { cutQuotes } from './quotes'
 import type { Scene, SceneNode } from './scene'
 import { stelleOf } from './stelle'
-import type { Blickpunkt, SheetBox } from './types'
+import type { Blickpunkt, Lesegang, SheetBox } from './types'
 
-// The contract of a Lesegang (issue #368, content-layer.md, "The Lesegang"): the Blickpunkte
-// of one Schaubild in the order of the text. What a Blickpunkt shows is written as selectors,
-// data that the build checks against the scene.
+// The contract of a Lesegang (issue #368, content-layer.md, "The Lesegang"): how to read
+// one Schaubild, and its Blickpunkte in the order of the text. What a Blickpunkt shows is
+// written as selectors, data that the build checks against the scene.
 
 const textSchema = z.string().trim().min(1)
 
@@ -51,27 +51,29 @@ const selectorSchema = z
 
 const selectionSchema = z.array(selectorSchema).min(1).optional()
 
-export const lesegangSchema = z
-	.array(
-		z.strictObject({
-			title: textSchema,
-			// Written for the site, never the author's text.
-			lesehilfe: textSchema,
-			// The first words of the sentence of the Werk it starts at.
-			opening: textSchema,
-			// What is drawn at all; everything without it.
-			drawn: selectionSchema,
-			// What stands out; without it nothing steps back.
-			emphasised: selectionSchema,
-			// What the view frames; the whole sheet without it.
-			framed: selectionSchema,
-			// What its mark sits at, the top left corner; what is framed without it.
-			mark: selectionSchema,
-		}),
-	)
-	.min(1)
+const blickpunktSchema = z.strictObject({
+	title: textSchema,
+	// Written for the site, never the author's text.
+	lesehilfe: textSchema,
+	// The first words of the sentence of the Werk it starts at.
+	opening: textSchema,
+	// What is drawn at all; everything without it.
+	drawn: selectionSchema,
+	// What stands out; without it nothing steps back.
+	emphasised: selectionSchema,
+	// What the view frames; the whole sheet without it.
+	framed: selectionSchema,
+	// What its mark sits at, the top left corner; what is framed without it.
+	mark: selectionSchema,
+})
 
-export type Lesegang = z.infer<typeof lesegangSchema>
+export const lesegangSchema = z.strictObject({
+	// How to read this picture, written for the site too.
+	introduction: textSchema,
+	blickpunkte: z.array(blickpunktSchema).min(1),
+})
+
+export type LesegangData = z.infer<typeof lesegangSchema>
 type Selector = z.infer<typeof selectorSchema>
 
 interface Criteria {
@@ -186,10 +188,10 @@ function boxAround(nodes: readonly SceneNode[], sheet: Scene): SheetBox {
 // Checks a Lesegang against its scene and the text it reads, and gives each Blickpunkt its
 // sentences, their place in the Werk and the nodes its selectors name. `text` is the Teil the Schaubild lies in.
 export function resolveLesegang(
-	{ file, blickpunkte }: Pick<LoadedLesegang, 'file' | 'blickpunkte'>,
+	{ file, introduction, blickpunkte }: Omit<LoadedLesegang, 'id'>,
 	scene: Scene,
 	text: { readonly file: string; readonly body: string; readonly url: string },
-): Blickpunkt[] {
+): Lesegang {
 	const cut = cutQuotes(
 		text.file,
 		text.body,
@@ -197,15 +199,23 @@ export function resolveLesegang(
 	)
 	if ('problem' in cut) {
 		const { index, reason } = cut.problem
-		throw new ContentValidationError(file, `${index}.opening`, `${reason} (in ${text.file})`)
+		throw new ContentValidationError(
+			file,
+			`blickpunkte.${index}.opening`,
+			`${reason} (in ${text.file})`,
+		)
 	}
 
-	return blickpunkte.map((blickpunkt, index): Blickpunkt => {
+	const resolved = blickpunkte.map((blickpunkt, index): Blickpunkt => {
 		for (const field of SELECTIONS) {
 			blickpunkt[field]?.forEach((selector, position) => {
 				const problem = selectorProblem(scene.nodes, selector)
 				if (problem) {
-					throw new ContentValidationError(file, `${index}.${field}.${position}`, problem)
+					throw new ContentValidationError(
+						file,
+						`blickpunkte.${index}.${field}.${position}`,
+						problem,
+					)
 				}
 			})
 		}
@@ -230,4 +240,5 @@ export function resolveLesegang(
 			mark: markBox && { x: markBox.x, y: markBox.y },
 		}
 	})
+	return { introduction, blickpunkte: resolved }
 }

@@ -1,19 +1,16 @@
 import { describe, expect, it } from 'vitest'
 
+import { buildContentGraph, REAL_CONTENT_DIR } from '@/lib/content'
+
 import { type Box, boxOnArea, overlaps } from './box'
 import { fittedScale, framePart, visiblePart } from './move-picture'
 
-const sheet = { width: 1280, height: 720 }
-
-// What its Blickpunkte frame (lesegang-abbildung-5-3.test.ts): the whole sheet at seven of the
-// eleven, and these parts at the others.
-const FRAMED = [
-	undefined,
-	{ x: 763, y: 7, width: 517, height: 282 },
-	{ x: 171, y: 432, width: 223, height: 160 },
-	{ x: 586, y: 412, width: 114, height: 116 },
-	{ x: 555, y: 574, width: 167, height: 76 },
-]
+const schaubild = buildContentGraph(REAL_CONTENT_DIR, { development: true }).schaubilder.find(
+	({ id }) => id.endsWith('/abbildung-5-3-zukunfts-querung-suche-und-neu-orientierung'),
+)
+const sheet = { width: schaubild?.scene.width ?? 0, height: schaubild?.scene.height ?? 0 }
+// The whole sheet where a Blickpunkt frames nothing.
+const FRAMED = (schaubild?.lesegang?.blickpunkte ?? []).map(({ framed }) => framed)
 
 // The room for the frame and its number (place-blickpunkte.ts).
 const room = { side: 8, top: 36 }
@@ -52,6 +49,7 @@ describe('a Blickpunkt of Abbildung 5-3 (issue #369)', () => {
 	it.each(STAGES)('has its framed part in view, clear of the card, at %s', (_size, area, cards) => {
 		const frame = { picture: sheet, area, fitted: fittedScale(sheet, area), largest: 100 }
 
+		expect(FRAMED).not.toHaveLength(0)
 		for (const framed of FRAMED) {
 			const view = framePart(framed, frame, { coversOf: () => cards, room })
 			const part = framed ?? { x: 0, y: 0, ...sheet }

@@ -58,7 +58,7 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 	const tied =
 		lesegang &&
 		tieLesegang(
-			lesegang.map(({ suchworte: _, ...blickpunkt }) => blickpunkt),
+			lesegang.blickpunkte.map(({ suchworte: _, ...blickpunkt }) => blickpunkt),
 			scene.nodes,
 		)
 	return (
@@ -94,7 +94,9 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 					title: item.title,
 					verweise,
 				}))}
-				lesegang={tied?.lesegang}
+				lesegang={
+					lesegang && tied && { introduction: lesegang.introduction, blickpunkte: tied.lesegang }
+				}
 				beschriftungen={tied?.beschriftungen}
 				beside={
 					hasVergleich &&
