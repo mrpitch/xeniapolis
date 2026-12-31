@@ -265,15 +265,16 @@ function SchaubildBuehne({
 		})
 	}
 
-	function handlePoint(keys: readonly string[] | undefined) {
-		setPointed(keys && { keys, nummer })
+	// Returns what ends it, unless the reader points at something else by then.
+	function handlePoint(keys: readonly string[]) {
+		const next = { keys, nummer }
+		setPointed(next)
+		return () => setPointed((now) => (now === next ? undefined : now))
 	}
 
-	function handleNodePoint(nodeId: string | undefined) {
-		const beschriftung = beschriftungen.find(
-			({ nodeIds }) => nodeId !== undefined && nodeIds.includes(nodeId),
-		)
-		handlePoint(beschriftung && [beschriftung.key])
+	function handleNodePoint(nodeId: string) {
+		const beschriftung = beschriftungen.find(({ nodeIds }) => nodeIds.includes(nodeId))
+		return beschriftung && handlePoint([beschriftung.key])
 	}
 
 	// The address has the label beside the Blickpunkt. The view leaves a picked Verweis for it; the

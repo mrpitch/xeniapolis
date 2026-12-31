@@ -4,6 +4,7 @@ import type * as React from 'react'
 import { type OutlinePlace, placeOutline } from '@/components/schaubild/place-outline'
 import type { SceneNode } from '@/lib/content'
 import { t } from '@/lib/dictionary'
+import { usePointing } from '@/lib/hooks/use-pointing'
 import type { Box, Size } from '@/lib/picture-zoom'
 import type { GenannteBeschriftung } from '@/lib/schaubild'
 
@@ -16,8 +17,8 @@ interface BeschriftungMarkenProps extends Omit<React.ComponentProps<'div'>, 'onS
 	lit: ReadonlySet<string>
 	// Whether the label of a node can be chosen here.
 	isActive: (node: SceneNode) => boolean
-	// The label under the pointer or with the focus, by its keys; undefined once it is left.
-	onPoint: (keys: readonly string[] | undefined) => void
+	// The label under the pointer or with the focus, by its keys; returns what ends it.
+	onPoint: (keys: readonly string[]) => () => void
 	onSelect: (keys: readonly string[], nodeId: string) => void
 	// The part of the sheet the stage shows, and its scale (usePictureZoom).
 	visible: Box
@@ -63,13 +64,7 @@ function Marke({
 	onPoint,
 	onSelect,
 }: MarkeProps) {
-	function handleEnter() {
-		onPoint([key])
-	}
-
-	function handleLeave() {
-		onPoint(undefined)
-	}
+	const pointing = usePointing(() => onPoint([key]))
 
 	function handleClick() {
 		onSelect([key], nodeId)
@@ -80,10 +75,7 @@ function Marke({
 			type="button"
 			aria-pressed={isChosen}
 			aria-label={t('schaubild.beschriftung.marke', { text })}
-			onPointerEnter={handleEnter}
-			onPointerLeave={handleLeave}
-			onFocus={handleEnter}
-			onBlur={handleLeave}
+			{...pointing}
 			onClick={handleClick}
 			className="pointer-events-auto absolute min-h-6 min-w-6 -translate-1/2 cursor-pointer rounded-xs outline-none focus-visible:ring-4 focus-visible:ring-ring"
 			style={size}

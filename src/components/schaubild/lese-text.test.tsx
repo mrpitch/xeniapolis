@@ -15,7 +15,7 @@ const stuecke = [
 function handleNothing() {}
 
 function render(pointed: string[], chosen?: string) {
-	const bezug = { pointed, chosen, onPoint: handleNothing, onSelect: handleNothing }
+	const bezug = { pointed, chosen, onPoint: () => handleNothing, onSelect: handleNothing }
 	return renderToStaticMarkup(<LeseText stuecke={stuecke} bezug={bezug} />)
 }
 

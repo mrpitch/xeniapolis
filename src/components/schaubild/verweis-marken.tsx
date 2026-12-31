@@ -4,6 +4,7 @@ import type * as React from 'react'
 import { placeOutline } from '@/components/schaubild/place-outline'
 import type { SceneNode, SchaubildVerweis } from '@/lib/content'
 import { t } from '@/lib/dictionary'
+import { usePointing } from '@/lib/hooks/use-pointing'
 import type { Box, Size } from '@/lib/picture-zoom'
 
 interface VerweisMarkenProps extends Omit<React.ComponentProps<'ul'>, 'onSelect'> {
@@ -12,8 +13,8 @@ interface VerweisMarkenProps extends Omit<React.ComponentProps<'ul'>, 'onSelect'
 	// The key of the picked one.
 	selected?: string
 	onSelect: (key: string, nodeId: string) => void
-	// The node whose outline is under the pointer or has the focus; undefined once it is left.
-	onPoint?: (nodeId: string | undefined) => void
+	// The node whose outline is under the pointer or has the focus; returns what ends it.
+	onPoint?: (nodeId: string) => (() => void) | undefined
 	// The part of the sheet the stage shows, and its scale (usePictureZoom).
 	visible: Box
 	scale: number
@@ -24,7 +25,7 @@ interface MarkeProps extends Size {
 	nodeId: string
 	isSelected: boolean
 	onSelect: (key: string, nodeId: string) => void
-	onPoint?: (nodeId: string | undefined) => void
+	onPoint: VerweisMarkenProps['onPoint']
 }
 
 function Marke({
@@ -36,16 +37,10 @@ function Marke({
 	width,
 	height,
 }: MarkeProps) {
+	const pointing = usePointing(() => onPoint?.(nodeId))
+
 	function handleClick() {
 		onSelect(key, nodeId)
-	}
-
-	function handleEnter() {
-		onPoint?.(nodeId)
-	}
-
-	function handleLeave() {
-		onPoint?.(undefined)
 	}
 
 	return (
@@ -54,10 +49,7 @@ function Marke({
 			aria-pressed={isSelected}
 			aria-label={t('schaubild.verweis.marke', { text })}
 			title={text}
-			onPointerEnter={handleEnter}
-			onPointerLeave={handleLeave}
-			onFocus={handleEnter}
-			onBlur={handleLeave}
+			{...pointing}
 			onClick={handleClick}
 			className="group/verweis pointer-events-auto absolute flex min-h-6 min-w-6 -translate-1/2 cursor-pointer items-center justify-center outline-none"
 		>

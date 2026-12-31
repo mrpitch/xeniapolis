@@ -117,7 +117,7 @@ describe('Lesekarte (issue #368)', () => {
 					visited={new Set()}
 					onBlickpunktChange={handleChange}
 					onStep={handleChange}
-					bezug={{ pointed: [], chosen, onPoint: handleChange, onSelect: handleChange }}
+					bezug={{ pointed: [], chosen, onPoint: () => handleChange, onSelect: handleChange }}
 					fundstellen={
 						chosen === undefined
 							? undefined

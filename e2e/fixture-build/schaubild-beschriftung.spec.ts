@@ -150,6 +150,37 @@ test('a label under the pointer marks its word in the card', async ({ page }) =>
 	await expect(word(page, 'Wasser')).not.toHaveAttribute('data-pointed')
 })
 
+// Zooms with the key until the button has left the stage; it is gone then, without a blur or a leave.
+async function zoomPast(page: Page, button: ReturnType<typeof label>) {
+	await expect(async () => {
+		await page.keyboard.press('+')
+		await expect(button).toHaveCount(0, { timeout: 100 })
+	}).toPass()
+}
+
+test('a label that leaves the stage with the focus takes the mark from its word', async ({
+	page,
+}) => {
+	await open(page, '#blickpunkt-3')
+	await fit(page)
+	await label(page, 'Wasser').focus()
+	await expect(word(page, 'Wasser')).toHaveAttribute('data-pointed', 'true')
+	await zoomPast(page, label(page, 'Wasser'))
+	await expect(word(page, 'Wasser')).not.toHaveAttribute('data-pointed')
+	await expectLit(page, [])
+})
+
+test('an outlined Verweis that leaves the stage takes the mark from its word', async ({ page }) => {
+	await open(page, '#blickpunkt-1', HAMMER)
+	await page.getByRole('button', { name: /^Verweise \(/ }).click()
+	await fit(page)
+	const verweis = stage(page).getByRole('button', { name: 'Verweis: Das Haus' })
+	await verweis.focus()
+	await expect(word(page, 'Das Haus')).toHaveAttribute('data-pointed', 'true')
+	await zoomPast(page, verweis)
+	await expect(word(page, 'Das Haus')).not.toHaveAttribute('data-pointed')
+})
+
 test('a label chosen in the picture names its Blickpunkte and leads there', async ({ page }) => {
 	await open(page)
 	await label(page, 'Wasser').click()

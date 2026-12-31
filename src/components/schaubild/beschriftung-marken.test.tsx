@@ -29,6 +29,10 @@ const beschriftungen = ['beet', 'brunnen', 'fern'].map((id) => ({
 
 function handleNothing() {}
 
+function handlePoint() {
+	return handleNothing
+}
+
 it('has a button on each named label in view, and light on the lit ones (issue #371)', () => {
 	const html = renderToStaticMarkup(
 		<BeschriftungMarken
@@ -37,7 +41,7 @@ it('has a button on each named label in view, and light on the lit ones (issue #
 			chosen="beet"
 			lit={new Set(['beet', 'brunnen'])}
 			isActive={({ id }) => id !== 'brunnen'}
-			onPoint={handleNothing}
+			onPoint={handlePoint}
 			onSelect={handleNothing}
 			visible={{ x: 0, y: 0, width: 500, height: 250 }}
 			scale={2}
@@ -61,7 +65,7 @@ it.each([
 			beschriftungen={beschriftungen}
 			lit={new Set()}
 			isActive={() => true}
-			onPoint={handleNothing}
+			onPoint={handlePoint}
 			onSelect={handleNothing}
 			visible={{ x: 0, y: 0, width: 500, height: 250 }}
 			scale={2}

@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import { Luecke } from '@/components/teil/luecke'
+import { usePointing } from '@/lib/hooks/use-pointing'
 import { GAP_MARK, type TextStueck } from '@/lib/schaubild'
 
 // What the words of the card and the labels in the picture do to each other (issue #371).
@@ -9,8 +10,8 @@ interface WortBezug {
 	readonly pointed: readonly string[]
 	// The key of the chosen one.
 	readonly chosen?: string
-	// The word under the pointer or with the focus, by its keys; undefined once it is left.
-	readonly onPoint: (keys: readonly string[] | undefined) => void
+	// The word under the pointer or with the focus, by its keys; returns what ends it.
+	readonly onPoint: (keys: readonly string[]) => () => void
 	readonly onSelect: (keys: readonly string[]) => void
 }
 
@@ -22,14 +23,7 @@ interface WortProps {
 
 function Wort({ keys, bezug: { pointed, chosen, onPoint, onSelect }, children }: WortProps) {
 	const isPointed = keys.some((key) => pointed.includes(key))
-
-	function handleEnter() {
-		onPoint(keys)
-	}
-
-	function handleLeave() {
-		onPoint(undefined)
-	}
+	const pointing = usePointing(() => onPoint(keys))
 
 	function handleClick() {
 		onSelect(keys)
@@ -41,10 +35,7 @@ function Wort({ keys, bezug: { pointed, chosen, onPoint, onSelect }, children }:
 			data-slot="wort"
 			data-pointed={isPointed || undefined}
 			aria-pressed={chosen !== undefined && keys.includes(chosen)}
-			onPointerEnter={handleEnter}
-			onPointerLeave={handleLeave}
-			onFocus={handleEnter}
-			onBlur={handleLeave}
+			{...pointing}
 			onClick={handleClick}
 			className="inline cursor-pointer rounded-xs text-left text-primary underline decoration-dotted underline-offset-4 outline-none select-text focus-visible:ring-3 focus-visible:ring-ring aria-pressed:bg-primary aria-pressed:text-primary-foreground data-pointed:bg-primary data-pointed:text-primary-foreground"
 		>
