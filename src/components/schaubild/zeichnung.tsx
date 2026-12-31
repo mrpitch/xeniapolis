@@ -7,7 +7,7 @@ import type { Scene } from '@/lib/content'
 import { isOfKind, type KarteiKind } from '@/lib/schaubild'
 
 import { fitWords } from './fit-words'
-import type { Look } from './kartei-look'
+import { type Look, wordsOnInk } from './kartei-look'
 import { SceneNode } from './scene-node'
 import { isLabelReadable } from './type-size'
 
@@ -56,6 +56,7 @@ const Blatt = React.memo(function Blatt({
 	const drawnIds = drawn && new Set(drawn)
 	const emphasised = typeof emphasis === 'object' ? new Set(emphasis) : emphasis
 	const litIds = new Set(lit)
+	const onInk = wordsOnInk(nodes)
 	const sheetRef = React.useRef<SVGSVGElement>(null)
 
 	// While the original stood here, a face can have arrived, so the switch fits all words.
@@ -98,6 +99,7 @@ const Blatt = React.memo(function Blatt({
 						imageBase={imageBase}
 						hasLabel={isReadable && !(isCloseUp && isFaded)}
 						isFaded={isFaded}
+						isOnInk={onInk.has(node.id)}
 						isHidden={!isLit && drawnIds !== undefined && !drawnIds.has(node.id)}
 					/>
 				)

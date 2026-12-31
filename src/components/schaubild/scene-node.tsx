@@ -19,6 +19,8 @@ interface SceneNodeProps {
 	// It steps back behind the kind the reader picked in the legend or behind what a Blickpunkt
 	// speaks of.
 	isFaded?: boolean
+	// Its words have no ground of their own and lie on a black form (wordsOnInk).
+	isOnInk?: boolean
 	// It is not to be seen yet at this Blickpunkt.
 	isHidden?: boolean
 }
@@ -141,12 +143,13 @@ const SceneNode = React.memo(function SceneNode({
 	imageBase,
 	hasLabel = true,
 	isFaded = false,
+	isOnInk = false,
 	isHidden = false,
 }: SceneNodeProps) {
 	const { x, y, rotation, flipH, flipV, scale } = node
 	const width = node.width / scale
 	const height = node.height / scale
-	const kartei = look === 'kartei' ? karteiLook(node) : undefined
+	const kartei = look === 'kartei' ? karteiLook(node, isOnInk) : undefined
 	const [left, top, right, bottom] =
 		node.kind === 'shape' ? wordInsets(node.shape, width, height, node.adjust) : [0, 0, 0, 0]
 	const place = [

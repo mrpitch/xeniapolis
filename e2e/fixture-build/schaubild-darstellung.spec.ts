@@ -4,7 +4,7 @@ import { contrastRatio, toSrgb } from '../contrast'
 import { runAxe } from '../run-axe'
 
 // A Schaubild in the dark Darstellung (issue #375). The first sheet has a node of every kind of the
-// Kartei drawing, each with the kind as its ID, and `worte`, a `text`; the
+// Kartei drawing, each with the kind as its ID, and `worte`, a `text`, and `omega`, another one that lies on the black form; the
 // second has a Lesegang.
 const SCHAUBILDER = '/atelier-fuer-innovationen/die-bank/schaubilder'
 const ZEICHEN = `${SCHAUBILDER}/abbildung-2-die-zeichen`
@@ -121,10 +121,13 @@ for (const colorScheme of ['light', 'dark'] as const) {
 				'zaehler',
 				'akzent',
 				'dunkel',
+				'omega',
 				'form',
 			])
+			const black = nodes.find(({ id }) => id === 'dunkel')?.fill ?? ''
 			for (const { id, fill, words } of withWords) {
-				const ground = fill === 'none' ? sheet : fill
+				const below = id === 'omega' ? black : sheet
+				const ground = fill === 'none' ? below : fill
 				expect(await contrast(page, words ?? '', ground), id).toBeGreaterThanOrEqual(
 					MIN_WORD_CONTRAST,
 				)

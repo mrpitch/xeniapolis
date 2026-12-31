@@ -42,6 +42,10 @@ const ON_INK = { fill: 'fill-foreground', edge: 'stroke-card', words: 'text-back
 const WORDS_WITH_HALO =
 	'text-foreground [text-shadow:0_0_2px_var(--background),0_0_2px_var(--background),0_0_3px_var(--background)]'
 
+// The same for words on a black form. The halo keeps them readable while a Blickpunkt hides the form.
+const WORDS_ON_INK =
+	'text-background [text-shadow:0_0_2px_var(--foreground),0_0_2px_var(--foreground),0_0_3px_var(--foreground)]'
+
 const LOOKS: Record<KarteiKind, KarteiLook> = {
 	// The grid is Petrolschleier. What cuts across it is what the picture states, so that alone is
 	// Petrol. The colour rules of the interface don't bind the drawing (kartei-design-system.md).
@@ -98,8 +102,36 @@ const LOOKS: Record<KarteiKind, KarteiLook> = {
 	bild: { words: 'text-foreground', face: SANS },
 }
 
-function karteiLook(node: SceneNode): KarteiLook {
-	return LOOKS[karteiKind(node)]
+function karteiLook(node: SceneNode, isOnInk = false): KarteiLook {
+	const look = LOOKS[karteiKind(node)]
+	return isOnInk ? { ...look, words: WORDS_ON_INK } : look
 }
 
-export { type KarteiLook, karteiLook, type Look, LOOKS }
+// Whether a node hides what lies below it.
+function isGround(node: SceneNode): boolean {
+	if (node.kind === 'shape') return node.fill !== undefined && node.shape !== 'frame'
+	return node.kind === 'image' || (node.kind === 'frame' && node.background !== undefined)
+}
+
+// The IDs of the nodes without a ground whose words lie on a black form. In the colour of other
+// words they would be gone there: "Ω" on "Zu Beteiligende".
+function wordsOnInk(nodes: readonly SceneNode[]): Set<string> {
+	const onInk = nodes.filter((node, index) => {
+		if (node.kind !== 'shape' || node.fill || !node.text) return false
+		const [x, y] = [node.x + node.width / 2, node.y + node.height / 2]
+		const ground = nodes
+			.slice(0, index)
+			.findLast(
+				(other) =>
+					isGround(other) &&
+					x >= other.x &&
+					x <= other.x + other.width &&
+					y >= other.y &&
+					y <= other.y + other.height,
+			)
+		return ground !== undefined && karteiKind(ground) === 'dunkel'
+	})
+	return new Set(onInk.map(({ id }) => id))
+}
+
+export { type KarteiLook, karteiLook, type Look, LOOKS, wordsOnInk }
