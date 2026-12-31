@@ -52,7 +52,10 @@ function ImWerk({
 	return (
 		<SatzLink
 			href={url}
-			className={cn('h-auto min-h-11 shrink text-left whitespace-normal lg:min-h-9', className)}
+			className={cn(
+				'h-auto min-h-11 shrink text-left whitespace-normal md:h-auto lg:min-h-9',
+				className,
+			)}
 		>
 			{title === undefined
 				? t('schaubild.lesegang.imWerkOhneTitel')

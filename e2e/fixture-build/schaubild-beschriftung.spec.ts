@@ -306,6 +306,18 @@ test('"Frei" releases a chosen label, and one chosen there leads back to the Les
 	await expect.poll(() => isFree(page, 'wasser')).toBe(true)
 })
 
+test('the link to the Werk grows with a long title of its section', async ({ page }) => {
+	await open(page, '#blickpunkt-1')
+	const link = card(page).locator('[data-slot="satz-link"]').last()
+	await link.evaluate((item) => item.prepend('Ein langer Titel eines Abschnitts '.repeat(12)))
+	for (const width of [390, 800, 1440]) {
+		await page.setViewportSize({ width, height: 900 })
+		await expect(link).toBeVisible()
+		const isWhole = () => link.evaluate((item) => item.scrollHeight <= item.clientHeight)
+		await expect.poll(isWhole, `${width}px`).toBe(true)
+	}
+})
+
 for (const theme of ['light', 'dark'] as const) {
 	test(`has no accessibility violations, ${theme}`, async ({ page }) => {
 		await page.emulateMedia({ colorScheme: theme })
