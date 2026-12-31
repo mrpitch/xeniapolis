@@ -239,9 +239,10 @@ const WORD_INSETS: Record<string, (box: Box) => Insets> = {
 	},
 	// The shaft, and the head as far as it is as wide as the shaft.
 	rightArrow: ({ w, h }) => [0, h * 0.25, arrowHead(w, h) / 2, h * 0.25],
+	// The slope of the head meets the edge of the shaft as far from the tip as the notch is deep.
 	notchedRightArrow(box) {
-		const { head, notch, top } = notchedArrow(box)
-		return [notch, top, head - notch, top]
+		const { notch, top } = notchedArrow(box)
+		return [notch, top, notch, top]
 	},
 	leftArrow: ({ w, h }) => [arrowHead(w, h) / 2, h * 0.25, 0, h * 0.25],
 	upArrow: ({ w, h }) => [w * 0.25, arrowHead(h, w) / 2, w * 0.25, 0],
