@@ -39,8 +39,8 @@ const ON_CARD = { fill: 'fill-card', words: 'text-foreground', face: SANS }
 const ON_INK = { fill: 'fill-foreground', edge: 'stroke-card', words: 'text-background' }
 
 const LOOKS: Record<KarteiKind, KarteiLook> = {
-	// The grid is the guided way (the Mist Rule). What cuts across it is what the picture
-	// states, so that alone is Petrol.
+	// The grid is Petrolschleier. What cuts across it is what the picture states, so that alone is
+	// Petrol. The colour rules of the interface don't bind the drawing (kartei-design-system.md).
 	bahn: {
 		fill: 'fill-secondary',
 		edge: 'stroke-card',
