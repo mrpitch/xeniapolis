@@ -1,0 +1,500 @@
+{
+	"introduction": "Hier liegen zwei Ebenen übereinander: ein Gerüst aus waagrechten und senkrechten Bahnen und, schräg darüber, die fünf Bahnen der Zukunfts-Querung. Der Blick geht dabei von unten links nach oben rechts, zur Ziel-Arena. Die Kreise mit Zahlen helfen beim Suchen: Steht im Text eine Zahl in Klammern, ist meist ein solcher Kreis gemeint. Die vielen kleinen Beschriftungen können Sie zuerst übergehen. Der Lesegang beginnt mit dem Gerüst und zeigt das ganze Bild erst am Ende.",
+	"blickpunkte": [
+		{
+			"title": "Das Grundgerüst",
+			"lesehilfe": "Zuerst steht nur das Gerüst da. Oben liegt das Feld Kontextwissen, unten das Feld Gestaltungwissen. Am linken Rand stehen die Gedächtnisse, am rechten die Systeme. Dazwischen kreuzen sich waagrechte und senkrechte Bahnen. Die schrägen Bahnen der Querung fehlen hier noch.",
+			"opening": "Die „immerwährende Anstrengung“",
+			"drawn": [
+				{
+					"kind": ["bahn", "feld", "akzent"]
+				},
+				{
+					"kind": "rahmen",
+					"without": {
+						"region": {
+							"x": 1064,
+							"y": 350,
+							"width": 14,
+							"height": 12
+						}
+					}
+				},
+				{
+					"kind": "marke",
+					"label": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "L"]
+				},
+				{
+					"label": ["Kontextwissen", "Gestaltungwissen"]
+				}
+			],
+			"mark": [
+				{
+					"label": "Kontextwissen"
+				}
+			]
+		},
+		{
+			"title": "Fünf AnBahnungen und die Ziel-Arena",
+			"lesehilfe": "Fünf schräge Bahnen sind dazugekommen, die AnBahnungen. Auf der obersten liegt der Halt Auf-Bruch, auf der untersten der Kurs VitaFutur 2,0. In der Mitte stehen SATORI, die 4 Hypo-Thesen und die AGORA untereinander. Der kräftige Rahmen oben rechts umschließt die Ziel-Arena.",
+			"opening": "Das Aggregat besteht aus",
+			"drawn": [
+				{
+					"kind": ["bahn", "querung", "halt", "feld", "akzent", "marke"]
+				},
+				{
+					"kind": "rahmen",
+					"without": {
+						"region": {
+							"x": 1064,
+							"y": 350,
+							"width": 14,
+							"height": 12
+						}
+					}
+				},
+				{
+					"label": ["Kontextwissen", "Gestaltungwissen"]
+				},
+				{
+					"region": {
+						"x": 860,
+						"y": -20,
+						"width": 440,
+						"height": 265
+					}
+				}
+			],
+			"emphasised": [
+				{
+					"kind": ["querung", "halt"]
+				},
+				{
+					"region": {
+						"x": 860,
+						"y": -20,
+						"width": 440,
+						"height": 265
+					}
+				}
+			],
+			"mark": [
+				{
+					"label": "SATORI"
+				}
+			]
+		},
+		{
+			"title": "Die Überlagerung",
+			"lesehilfe": "Jetzt tritt das Gerüst nach vorn, und die schrägen Bahnen treten zurück. Suchen Sie noch einmal Kontextwissen und Gestaltungwissen, Gedächtnisse und Systeme: Alle stehen, wo sie vorher standen. Die Querung liegt darüber und verschiebt nichts.",
+			"opening": "Die Zukunfts-Querung überlagert",
+			"drawn": [
+				{
+					"kind": ["bahn", "querung", "halt", "feld", "akzent", "marke"]
+				},
+				{
+					"kind": "rahmen",
+					"without": {
+						"region": {
+							"x": 1064,
+							"y": 350,
+							"width": 14,
+							"height": 12
+						}
+					}
+				},
+				{
+					"label": ["Kontextwissen", "Gestaltungwissen"]
+				},
+				{
+					"region": {
+						"x": 860,
+						"y": -20,
+						"width": 440,
+						"height": 265
+					}
+				}
+			],
+			"emphasised": [
+				{
+					"kind": ["bahn", "feld", "akzent"]
+				},
+				{
+					"kind": "rahmen",
+					"without": {
+						"region": {
+							"x": 1064,
+							"y": 350,
+							"width": 14,
+							"height": 12
+						}
+					}
+				},
+				{
+					"kind": "marke",
+					"label": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "L"]
+				},
+				{
+					"label": ["Kontextwissen", "Gestaltungwissen"]
+				}
+			],
+			"mark": [
+				{
+					"label": "Gestaltungwissen"
+				}
+			]
+		},
+		{
+			"title": "Meinungs- und Wirkungs-Bahnen",
+			"lesehilfe": "Folgen Sie den waagrechten Bahnen von unten nach oben. Ganz unten liegt die Bahn mit der Zahl (4), darüber die mit der (3). Weiter oben folgen der Reihe nach (9, 11, 7, 6). Einen Kreis mit der Zahl 10 gibt es im Bild nicht.",
+			"opening": "Die AnBahnungen (diagonal) sind mit",
+			"drawn": [
+				{
+					"kind": ["bahn", "querung", "halt", "feld", "akzent", "marke"]
+				},
+				{
+					"kind": "rahmen",
+					"without": {
+						"region": {
+							"x": 1064,
+							"y": 350,
+							"width": 14,
+							"height": 12
+						}
+					}
+				},
+				{
+					"label": ["Kontextwissen", "Gestaltungwissen"]
+				},
+				{
+					"region": {
+						"x": 860,
+						"y": -20,
+						"width": 440,
+						"height": 265
+					}
+				}
+			],
+			"emphasised": [
+				{
+					"kind": "marke",
+					"label": ["3", "4", "9", "11", "7", "6"]
+				},
+				{
+					"kind": "bahn",
+					"region": {
+						"x": 600,
+						"y": 90,
+						"width": 80,
+						"height": 540
+					},
+					"without": {
+						"region": {
+							"x": 600,
+							"y": 340,
+							"width": 80,
+							"height": 30
+						}
+					}
+				},
+				{
+					"kind": "feld",
+					"region": {
+						"x": 600,
+						"y": 160,
+						"width": 80,
+						"height": 12
+					}
+				}
+			],
+			"mark": [
+				{
+					"kind": "marke",
+					"label": ["3"]
+				}
+			]
+		},
+		{
+			"title": "Die Wirkungs-Schleifen",
+			"lesehilfe": "Suchen Sie die senkrechten Bahnen: rechts außen bei der Zahl (13), weiter links bei der (15) und in der Mitte, unter dem Großen Basar, bei der (17). Es sind jeweils zwei, dicht nebeneinander.",
+			"opening": "Sie kreuzen die vertikalen",
+			"drawn": [
+				{
+					"kind": ["bahn", "querung", "halt", "feld", "akzent", "marke"]
+				},
+				{
+					"kind": "rahmen",
+					"without": {
+						"region": {
+							"x": 1064,
+							"y": 350,
+							"width": 14,
+							"height": 12
+						}
+					}
+				},
+				{
+					"label": ["Kontextwissen", "Gestaltungwissen"]
+				},
+				{
+					"region": {
+						"x": 860,
+						"y": -20,
+						"width": 440,
+						"height": 265
+					}
+				}
+			],
+			"emphasised": [
+				{
+					"kind": "marke",
+					"label": ["13", "15", "17"]
+				},
+				{
+					"kind": "bahn",
+					"region": {
+						"x": 600,
+						"y": 340,
+						"width": 80,
+						"height": 30
+					}
+				},
+				{
+					"kind": "bahn",
+					"region": {
+						"x": 900,
+						"y": 325,
+						"width": 50,
+						"height": 25
+					}
+				},
+				{
+					"kind": "bahn",
+					"region": {
+						"x": 1185,
+						"y": 325,
+						"width": 45,
+						"height": 40
+					}
+				}
+			],
+			"mark": [
+				{
+					"kind": "marke",
+					"label": ["13"]
+				}
+			]
+		},
+		{
+			"title": "Das Ziel der Bahnen",
+			"lesehilfe": "Der Ausschnitt zeigt die Ziel-Arena. In ihr liegen die oberen Enden der schrägen Bahnen. Oben stehen Planetarische Vision und Planetarische Solidarität. Darunter finden Sie Grand Design, HyPoFutur und einen neuen Gesellschafts-Vertrag. Am unteren Rand des Rahmens steht groß das Wort Zukunft.",
+			"opening": "Die AnBahnungen reichen von",
+			"drawn": [
+				{
+					"kind": ["bahn", "querung", "halt", "feld", "akzent", "marke"]
+				},
+				{
+					"kind": "rahmen",
+					"without": {
+						"region": {
+							"x": 1064,
+							"y": 350,
+							"width": 14,
+							"height": 12
+						}
+					}
+				},
+				{
+					"label": ["Kontextwissen", "Gestaltungwissen"]
+				},
+				{
+					"region": {
+						"x": 860,
+						"y": -20,
+						"width": 440,
+						"height": 265
+					}
+				}
+			],
+			"emphasised": [
+				{
+					"kind": "querung"
+				},
+				{
+					"region": {
+						"x": 860,
+						"y": -20,
+						"width": 440,
+						"height": 265
+					}
+				}
+			],
+			"framed": [
+				{
+					"region": {
+						"x": 860,
+						"y": -20,
+						"width": 440,
+						"height": 265
+					}
+				}
+			]
+		},
+		{
+			"title": "Richtungen und Kreuzungspunkte",
+			"lesehilfe": "Kleine Pfeile liegen auf den Bahnen. Über der Zahl (15) weisen sie links nach oben, rechts nach unten. Kreuzungspunkte finden Sie, wo zwei Bahnen sich schneiden. Die großen Pfeile heißen Back-Casting.",
+			"opening": "Für alle Bahnen sind",
+			"drawn": [
+				{
+					"kind": ["bahn", "querung", "halt", "feld", "akzent", "marke"]
+				},
+				{
+					"kind": "rahmen",
+					"without": {
+						"region": {
+							"x": 1064,
+							"y": 350,
+							"width": 14,
+							"height": 12
+						}
+					}
+				},
+				{
+					"label": ["Kontextwissen", "Gestaltungwissen"]
+				},
+				{
+					"region": {
+						"x": 860,
+						"y": -20,
+						"width": 440,
+						"height": 265
+					}
+				},
+				{
+					"kind": "pfeil"
+				},
+				{
+					"label": "Back-Casting"
+				}
+			],
+			"emphasised": [
+				{
+					"kind": "pfeil"
+				},
+				{
+					"label": "Back-Casting"
+				},
+				{
+					"kind": "marke",
+					"without": {
+						"label": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "L"]
+					}
+				}
+			],
+			"mark": [
+				{
+					"kind": "pfeil"
+				},
+				{
+					"label": "Back-Casting"
+				}
+			]
+		},
+		{
+			"title": "Die unendliche Schleife",
+			"lesehilfe": "Unten links trägt jede der fünf schrägen Bahnen ihre Zahl. Achten Sie auf die Breite und auf die Pfeile: Auf den breiteren Bahnen (22, 20, 18) zeigen sie nach rechts oben, auf den schmaleren (21, 19) nach links unten. So wechselt die Richtung von Bahn zu Bahn.",
+			"opening": "Im Auf (22, 20, 18)",
+			"drawn": [
+				{
+					"kind": ["bahn", "querung", "halt", "feld", "akzent", "marke"]
+				},
+				{
+					"kind": "rahmen",
+					"without": {
+						"region": {
+							"x": 1064,
+							"y": 350,
+							"width": 14,
+							"height": 12
+						}
+					}
+				},
+				{
+					"label": ["Kontextwissen", "Gestaltungwissen"]
+				},
+				{
+					"region": {
+						"x": 860,
+						"y": -20,
+						"width": 440,
+						"height": 265
+					}
+				},
+				{
+					"kind": "pfeil"
+				},
+				{
+					"label": "Back-Casting"
+				}
+			],
+			"emphasised": [
+				{
+					"kind": "marke",
+					"label": ["22", "20", "18", "19", "21"]
+				},
+				{
+					"kind": "querung"
+				}
+			],
+			"framed": [
+				{
+					"kind": "marke",
+					"label": ["22", "20", "18", "19", "21"]
+				}
+			]
+		},
+		{
+			"title": "Der Richtungswechsel",
+			"lesehilfe": "In der Mitte des Bildes liegt die AGORA. In ihrem Feld steht oben das Wort Narrative und unten die Frage „Weiter-so?“. Am rechten Rand läuft „Anders-als!“ senkrecht nach oben. Gleich unter der AGORA folgt der Große Basar.",
+			"opening": "Das Aggregat Zukunftsquerung forciert",
+			"emphasised": [
+				{
+					"label": ["AGORA", "Narrative", "Weiter-so?", "Anders-als!", "Großer Basar"]
+				}
+			],
+			"framed": [
+				{
+					"label": ["AGORA", "Narrative", "Weiter-so?", "Anders-als!", "Großer Basar"]
+				}
+			]
+		},
+		{
+			"title": "Die Zu Beteiligenden",
+			"lesehilfe": "Das dunkle Feld liegt unten in der Mitte, auf der untersten waagrechten Bahn. Es zählt auf, wer gemeint ist, von Eliten und Experten bis zu Ensembles und Begleitenden. An seinen Seiten stehen die Zeichen U und Ω. Die Sätze zu diesem Blickpunkt erklären sie nicht.",
+			"opening": "Die Zu Beteiligenden sind",
+			"emphasised": [
+				{
+					"label": [
+						"Zu Beteiligende Eliten, Experten Avantgarde Pioniere Bürgerinnen und Bürger, Ensembles, Begleitende",
+						"U",
+						"Ω"
+					]
+				}
+			],
+			"framed": [
+				{
+					"label": [
+						"Zu Beteiligende Eliten, Experten Avantgarde Pioniere Bürgerinnen und Bürger, Ensembles, Begleitende",
+						"U",
+						"Ω"
+					]
+				}
+			]
+		},
+		{
+			"title": "Das ganze Bild",
+			"lesehilfe": "Jetzt ist alles zu sehen, auch die vielen kleinen Beschriftungen an den Bahnen. Vergrößern Sie das Bild, um sie zu lesen. An vielen Stellen liegt eine Miniatur, ein kleines Bild im Bild. Trägt sie eine Nummer, öffnet die Nummer ein eigenes Schaubild. Folgen Sie zum Schluss noch einmal den fünf schrägen Bahnen von unten links bis zur Ziel-Arena.",
+			"opening": "Es wird angestrebt"
+		}
+	]
+}

@@ -22,7 +22,7 @@ import {
 	WERK_SLUG_FIELD,
 } from './errors'
 import { splitDocument } from './frontmatter'
-import type { Lesegang } from './lesegang'
+import type { LesegangData } from './lesegang'
 import { lesegangSchema } from './lesegang'
 import {
 	areaFolderOutsideStrang,
@@ -419,10 +419,9 @@ export interface LoadedGroup {
 	readonly entries: Group
 }
 
-export interface LoadedLesegang {
+export interface LoadedLesegang extends Readonly<LesegangData> {
 	readonly id: string
 	readonly file: string
-	readonly blickpunkte: Lesegang
 }
 
 // Every file of the Schaubilder, as resolveSchaubilder takes them.
@@ -501,7 +500,7 @@ export function loadSchaubilder(contentDir: string): LoadedSchaubilder {
 			LESEGANG_FILE_NAME,
 			LESEGANG_FIELD,
 			lesegangSchema,
-		).map(({ data, ...lesegang }) => ({ ...lesegang, blickpunkte: data })),
+		).map(({ data, ...lesegang }) => ({ ...lesegang, ...data })),
 	}
 }
 

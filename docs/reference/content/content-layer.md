@@ -176,19 +176,24 @@ The `adjust` values are a list in PowerPoint's order, each one divided by 100000
 
 ### The Lesegang
 
-A `lesegang.json` beside the scene is the Lesegang of the Schaubild (glossary, issue #368): a list of its Blickpunkte in the order of the text. The schema is `lesegangSchema` in `src/lib/content/lesegang.ts`, and it is strict too.
+A `lesegang.json` beside the scene is the Lesegang of the Schaubild (glossary, issue #368): how to read this picture, and its Blickpunkte in the order of the text. The schema is `lesegangSchema` in `src/lib/content/lesegang.ts`, and it is strict too.
 
 ```json
-[
-	{
-		"title": "Das Ziel der Bahnen",
-		"lesehilfe": "Oben rechts liegt die Ziel-Arena, in der die AnBahnungen ankommen.",
-		"opening": "Die AnBahnungen reichen von",
-		"emphasised": [{ "kind": "querung" }, { "label": "Ziele" }],
-		"framed": [{ "region": { "x": 860, "y": 0, "width": 420, "height": 245 } }]
-	}
-]
+{
+	"introduction": "Lesen Sie das Bild von unten links nach oben rechts.",
+	"blickpunkte": [
+		{
+			"title": "Das Ziel der Bahnen",
+			"lesehilfe": "Oben rechts liegt die Ziel-Arena, in der die AnBahnungen ankommen.",
+			"opening": "Die AnBahnungen reichen von",
+			"emphasised": [{ "kind": "querung" }, { "label": "Ziele" }],
+			"framed": [{ "region": { "x": 860, "y": 0, "width": 420, "height": 245 } }]
+		}
+	]
+}
 ```
+
+The `introduction` says how to read this one picture: what it is made of and where to begin. It is written for the site, like the Lesehilfen. How the Lesegang works is the same everywhere, so the card adds that itself (`schaubild.lesegang.einleitung` in the dictionary). A Blickpunkt has these keys:
 
 | Key          | Meaning                                                                                       |
 | ------------ | --------------------------------------------------------------------------------------------- |
@@ -215,9 +220,9 @@ An embedded slide is one thing: a selector sees its frame (`"kind": "folie"`, or
 
 **The sentences are never written in the file.** `cutQuotes` (`quotes.ts`) cuts them from the German body of the Teil the folder lies in: from the sentence an `opening` starts to the next opening, the last one to the end of its section. Headings, pictures, tables, formulas and footnotes are left out. A `<Luecke />` stays in as `GAP_MARK` (`src/lib/schaubild/gap-mark.ts`), and the card shows it as the short mark "[Lücke im Manuskript]", also where it stands on a line of its own. An `opening` can follow a gap at the start of a paragraph or after a whole sentence, not one inside a sentence.
 
-**These fail**, naming the file and the key, such as `3.framed.0` (Blickpunkte and selectors count from 0): an `opening` that starts no sentence of the Teil, starts several, or comes before the one of the last Blickpunkt; a selector that selects nothing, or one label or kind of its list that does; a `lesegang.json` without a scene beside it (`(lesegang)`).
+**These fail**, naming the file and the key, such as `blickpunkte.3.framed.0` (Blickpunkte and selectors count from 0): an `opening` that starts no sentence of the Teil, starts several, or comes before the one of the last Blickpunkt; a selector that selects nothing, or one label or kind of its list that does; a `lesegang.json` without a scene beside it (`(lesegang)`).
 
-`schaubild.lesegang` has the result: titles and Lesehilfen, the sentences by paragraph (`saetze`), their place in the Werk (`stelle`), the IDs of the nodes in `drawn` and `emphasised`, and `framed` and `mark` as places on the sheet. The eleven Blickpunkte of Abbildung 5-3 in `src/lib/content/__fixtures__/lesegang-abbildung-5-3/` are the worked example.
+`schaubild.lesegang` has the result: the `introduction` and the `blickpunkte` with titles and Lesehilfen, the sentences by paragraph (`saetze`), their place in the Werk (`stelle`), the IDs of the nodes in `drawn` and `emphasised`, and `framed` and `mark` as places on the sheet. The `lesegang.json` of Abbildung 5-3 with its eleven Blickpunkte is the worked example.
 
 **The words of the texts that stand as labels in the picture are found, never written in the file** (issue #371, `tieLesegang` in `src/lib/schaubild/beschriftung.ts`), in the Lesehilfe and the sentences:
 

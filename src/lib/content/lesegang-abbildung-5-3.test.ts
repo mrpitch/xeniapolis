@@ -1,91 +1,84 @@
 import fs from 'node:fs'
-import os from 'node:os'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
-import { afterAll, describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import { buildContentGraph } from './graph'
+import { REAL_CONTENT_DIR } from './index'
 
-// The proof of the selectors (issue #368): the eleven Blickpunkte the prototype had for
-// Abbildung 5-3 as functions, written as data, against the real scene and the passage of the Werk.
-const FIXTURES = fileURLToPath(new URL('./__fixtures__', import.meta.url))
-const LESEGANG = path.join(FIXTURES, 'lesegang-abbildung-5-3')
-const SLUG = 'abbildung-5-3-zukunfts-querung-suche-und-neu-orientierung'
-const SCENE = path.resolve(
-	'src/content/atelier-fuer-innovationen/vitafutur/im-uebergang-zur-post-industriellen-gesellschaft/schaubilder',
-	SLUG,
-)
-const TEIL = 'atelier-fuer-innovationen/ein-werk/ein-teil'
+// The Lesegang of Abbildung 5-3 as it is checked in (issue #376): eleven Blickpunkte whose
+// selectors pick from the real scene, and whose sentences come from the real Teil.
+const TEIL = 'atelier-fuer-innovationen/vitafutur/im-uebergang-zur-post-industriellen-gesellschaft'
+const ID = `${TEIL}/schaubilder/abbildung-5-3-zukunfts-querung-suche-und-neu-orientierung`
 
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lesegang-'))
+const schaubild = buildContentGraph(REAL_CONTENT_DIR, { development: true }).getSchaubild(ID)
+const blickpunkte = schaubild?.lesegang?.blickpunkte ?? []
+const nodeById = new Map(schaubild?.scene.nodes.map((node) => [node.id, node]))
 
-afterAll(() => fs.rmSync(root, { recursive: true, force: true }))
-
-function buildLesegang() {
-	const teil = path.join(root, TEIL)
-	const schaubild = path.join(teil, 'schaubilder', SLUG)
-	fs.cpSync(path.join(FIXTURES, 'schaubild-valid'), root, { recursive: true })
-	fs.rmSync(path.join(teil, 'schaubilder'), { recursive: true })
-	fs.cpSync(SCENE, schaubild, { recursive: true })
-	// It names Schaubilder of the real Werk.
-	fs.rmSync(path.join(schaubild, 'group.json'))
-	fs.copyFileSync(path.join(LESEGANG, 'index.mdx'), path.join(teil, 'index.mdx'))
-	fs.copyFileSync(path.join(LESEGANG, 'lesegang.json'), path.join(schaubild, 'lesegang.json'))
-	const graph = buildContentGraph(root, { development: true })
-	return graph.getSchaubild(`${TEIL}/schaubilder/${SLUG}`)?.lesegang ?? []
+// The tracks among these nodes that run straight, by the way they run.
+function tracks(ids: readonly string[] = []) {
+	const nodes = ids.flatMap((id) => nodeById.get(id) ?? [])
+	const long = nodes.filter(({ width, height }) => Math.max(width, height) > 300)
+	return {
+		diagonal: long.filter(({ rotation }) => rotation % 90 !== 0).length,
+		horizontal: long.filter(
+			({ rotation, width, height }) =>
+				rotation % 90 === 0 && (rotation % 180 === 0 ? width > height : height > width),
+		).length,
+		vertical: long.filter(
+			({ rotation, width, height }) =>
+				rotation % 90 === 0 && (rotation % 180 === 0 ? height > width : width > height),
+		).length,
+	}
 }
 
 describe('The Lesegang of Abbildung 5-3', () => {
-	const lesegang = buildLesegang()
-
-	it('passes the content check and selects the nodes the prototype showed', () => {
+	it('is a Draft that no release has', () => {
+		expect(schaubild?.draft).toBe(true)
 		expect(
-			lesegang.map(({ title, drawn, emphasised, framed, mark }) => [
-				title,
+			buildContentGraph(REAL_CONTENT_DIR, { development: false }).getSchaubild(ID),
+		).toBeUndefined()
+	})
+
+	it('builds the picture up and frames a part of it at four Blickpunkte', () => {
+		expect(
+			blickpunkte.map(({ drawn, emphasised, framed }) => [
 				drawn?.length,
 				emphasised?.length,
 				framed !== undefined,
-				mark !== undefined,
 			]),
 		).toEqual([
-			['Das Grundgerüst', 76, undefined, false, true],
-			['Fünf AnBahnungen und die Ziel-Arena', 531, 435, false, true],
-			['Die Überlagerung', 531, 76, false, true],
-			['Meinungs- und Wirkungs-Bahnen', 531, 37, false, true],
-			['Die Wirkungs-Schleifen', 531, 8, false, true],
-			['Das Ziel der Bahnen', 531, 428, true, true],
-			['Richtungen und Kreuzungspunkte', 578, 96, false, true],
-			['Die unendliche Schleife', 578, 10, true, true],
-			['Der Richtungswechsel', undefined, 6, true, true],
-			['Die Zu Beteiligenden', undefined, 3, true, true],
-			['Das ganze Bild', undefined, undefined, false, false],
+			[76, undefined, false],
+			[531, 435, false],
+			[531, 76, false],
+			[531, 15, false],
+			[531, 9, false],
+			[531, 428, true],
+			[578, 96, false],
+			[578, 10, true],
+			[undefined, 6, true],
+			[undefined, 3, true],
+			[undefined, undefined, false],
 		])
 	})
 
-	// The stage test of issue #369 takes these boxes (frame-abbildung-5-3.test.ts).
-	it('frames these parts of the sheet', () => {
-		expect(lesegang.flatMap(({ framed }) => framed ?? [])).toEqual([
-			{ x: 763, y: 7, width: 517, height: 282 },
-			{ x: 171, y: 432, width: 223, height: 160 },
-			{ x: 586, y: 412, width: 114, height: 116 },
-			{ x: 555, y: 574, width: 167, height: 76 },
-		])
+	it('brings forward the tracks that the sentence speaks of', () => {
+		expect(tracks(blickpunkte[3].emphasised)).toEqual({ diagonal: 0, horizontal: 6, vertical: 0 })
+		expect(tracks(blickpunkte[4].emphasised)).toEqual({ diagonal: 0, horizontal: 0, vertical: 6 })
 	})
 
 	it('quotes the passage once, word for word, from the first opening to the end of its section', () => {
 		const passage = fs
-			.readFileSync(path.join(LESEGANG, 'index.mdx'), 'utf8')
-			.split('\n## ')[1]
+			.readFileSync(path.join(REAL_CONTENT_DIR, TEIL, 'index.mdx'), 'utf8')
+			.split('\nDie „immerwährende Anstrengung“')[1]
+			.split('\n## ')[0]
 			.split('\n')
-			.slice(1)
 			.filter((line) => line !== '' && !/^[<!]/.test(line))
 			.map((line) => line.replaceAll('*', ''))
 			.join(' ')
 
-		expect(lesegang.flatMap(({ saetze }) => saetze).join(' ')).toBe(passage)
-		expect(lesegang[2].saetze).toEqual([
-			'Die Zukunfts-Querung überlagert das Grundgerüst zur Repräsentation der Gesellschaft im Wandel als Ganzes (Abschnitt 3).',
-		])
+		expect(blickpunkte.flatMap(({ saetze }) => saetze).join(' ')).toBe(
+			`Die „immerwährende Anstrengung“${passage}`,
+		)
 	})
 })
