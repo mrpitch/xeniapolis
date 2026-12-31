@@ -5,8 +5,8 @@ import type { Schaubild, SchaubildVerweis, VerwandtesSchaubild } from './types'
 
 const MIN_KEY_LENGTH = 5
 
-// The author signs slides with this name, so it connects nothing.
-const SIGNATURE = 'helmvolk'
+// The author signs slides with these names, so they connect nothing.
+const SIGNATURE = /^(?:helmvolk|(?:dr)?helmutvolkmann)$/
 
 const DATE_WORD =
 	/^(?:jan(?:uar)?|feb(?:ruar)?|märz?|mrz|apr(?:il)?|mai|juni?|juli?|aug(?:ust)?|sept?(?:ember)?|okt(?:ober)?|nov(?:ember)?|dez(?:ember)?|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)$/
@@ -25,16 +25,16 @@ function isNumber(words: string): boolean {
 	return /\d/.test(words) && !/\p{L}{3}/u.test(words)
 }
 
-// "12. September 2020": numbers and the names of months and days, nothing else.
+// "12. September 2020" and "April": numbers and the names of months and days, nothing else.
 function isDate(words: string): boolean {
 	const parts = words.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
-	return /\d/.test(words) && parts.every((part) => /^\d+$/.test(part) || DATE_WORD.test(part))
+	return parts.every((part) => /^\d+$/.test(part) || DATE_WORD.test(part))
 }
 
 function isTerm(words: string, key: string): boolean {
 	return (
 		key.length >= MIN_KEY_LENGTH &&
-		key !== SIGNATURE &&
+		!SIGNATURE.test(key) &&
 		!isNumber(words) &&
 		!isDate(words) &&
 		!ADDRESSES.some((address) => address.test(words))

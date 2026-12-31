@@ -87,7 +87,11 @@ describe('verwandteOf', () => {
 		['a street', 'Beispielstr. 12'],
 		['a square', 'Marktplatz 5'],
 		['a town', '12345 Musterstadt'],
+		['a month', 'April'],
+		['a day', 'Donnerstag'],
 		['the signature of the author', 'helmvolk'],
+		['the name of the author', 'Helmut Volkmann'],
+		['the name of the author with the title', 'Dr. Helmut Volkmann'],
 		['nothing but blanks', '      '],
 	])('leaves out %s', (_, a, b = a) => {
 		expect(sharedTexts([a], [b])).toEqual([])
