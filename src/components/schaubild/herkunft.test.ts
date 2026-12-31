@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { returnAddress, withHerkunft } from './herkunft'
+import { originIn, returnAddress, withHerkunft } from './herkunft'
 
 const PLAN = '/werk/schaubilder/plan'
 const HAMMER = '/werk/schaubilder/hammer'
@@ -73,5 +73,23 @@ describe('returnAddress', () => {
 		for (const query of ['?von=plan', '?von-blickpunkt=3', '?von=plan&von-blickpunkt=x']) {
 			expect(returnAddress(PLAN, `${HAMMER}${query}`)).toBe(PLAN)
 		}
+	})
+})
+
+describe('originIn', () => {
+	const ziele = [{ url: PLAN, title: 'Der Plan', count: 3 }]
+
+	it('finds the Schaubild and the Blickpunkt the reader came from', () => {
+		expect(originIn(ziele, `${HAMMER}?von=plan&von-blickpunkt=3#verweis-haus`)).toEqual({
+			...ziele[0],
+			nummer: 3,
+		})
+	})
+
+	it('finds none for a reader who came another way or a Blickpunkt that is not there', () => {
+		for (const query of ['', '?von=stift&von-blickpunkt=1', '?von=plan&von-blickpunkt=4']) {
+			expect(originIn(ziele, `${HAMMER}${query}`)).toBeUndefined()
+		}
+		expect(originIn(ziele, '')).toBeUndefined()
 	})
 })

@@ -387,7 +387,7 @@ The line of a group (issue #366, `gruppen-leiste.tsx`) stands above the way back
 - "Bilder" unfolds the line into a strip with a still picture above each title. From `lg` a tab is 176 to 240px wide, and folded, a title takes two lines at most.
 - On the drawing, each miniature that is a Schaubild of its own has a Petrol tag with its number and an arrow, 48 × 28px at every zoom, above the corner of the miniature. A tag that would cover another one or the picked Verweis moves down past it, or up where there is no room below; with no room either way it stays and covers it (`place-tags.ts`). They need JavaScript; the tabs don't.
 - A Schaubild without an Abbildung leads back to the Schaubild it lies in, not to the Werk.
-- A link to another Schaubild of the Werk takes along where the reader leaves the Lesegang (issue #370, `schaubild-link.tsx`): `?von=der-plan&von-blickpunkt=3`. There, the tab of the Schaubild of origin and the way back to it lead to that Blickpunkt. A Schaubild without a Blickpunkt in view hands the origin on to the next one. The line has no link back of its own.
+- A link to another Schaubild of the Werk takes along where the reader leaves the Lesegang (issue #370, `schaubild-link.tsx`): `?von=der-plan&von-blickpunkt=3`. There, the tab of the Schaubild of origin, the way back to it and its link in the list of the Verweise lead to that Blickpunkt. A Schaubild of origin without a tab here gets a link of its own below the way back (`herkunft-link.tsx`): "Zurück zu Blickpunkt 3 in „…“". A Schaubild without a Blickpunkt in view hands the origin on to the next one, and the link names it, so the reader sees where it leads.
 
 The Verweise (issue #367) are the labels that stand on another Schaubild too:
 

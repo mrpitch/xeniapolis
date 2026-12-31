@@ -3,6 +3,7 @@ import type * as React from 'react'
 
 import { AbbildungVergleich } from '@/components/schaubild/abbildung-vergleich'
 import { GruppenLeiste } from '@/components/schaubild/gruppen-leiste'
+import { HerkunftLink } from '@/components/schaubild/herkunft-link'
 import { SchaubildBuehne } from '@/components/schaubild/schaubild-buehne'
 import { SchaubildLink } from '@/components/schaubild/schaubild-link'
 import { planWidth, stillScene, STRIP_WIDTH } from '@/components/schaubild/still-scene'
@@ -15,6 +16,8 @@ interface SchaubildDetailProps extends React.ComponentProps<'div'> {
 	schaubild: Schaubild
 	locale?: string
 }
+
+const BACK_CLASS = 'text-sm text-primary underline underline-offset-4'
 
 // The way out of a Schaubild: to its place in the Werk, or, without an Abbildung, to the
 // Schaubild it lies in (issue #366).
@@ -44,10 +47,18 @@ function miniaturenOf({ scene }: Schaubild, gruppe: readonly GruppenEintrag[]) {
 // the drawing on a stage that takes the rest of the window (SiteShell, `buehne`). In a
 // window too low for it the page scrolls instead of losing the picture.
 function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDetailProps) {
-	const { id, title, description, draft, abbildung, gruppeId, scene, lesegang } = schaubild
+	const { id, werkId, title, description, draft, abbildung, gruppeId, scene, lesegang } = schaubild
 	const graph = contentGraph()
 	const gruppe = graph.getSchaubildGruppe(id, locale)
 	const verwandte = graph.getVerwandteSchaubilder(id, locale)
+	const withTab = new Set([id, ...gruppe.map(({ schaubild: item }) => item.id)])
+	const herkunftZiele = graph
+		.getSchaubilderByWerk(werkId)
+		.filter((item) => item.lesegang && !withTab.has(item.id))
+		.map((item) => {
+			const { url, title: titel } = graph.getSchaubild(item.id, locale) ?? item
+			return { url, title: titel, count: item.lesegang?.blickpunkte.length ?? 0 }
+		})
 	const verweiseCountById = new Map(
 		verwandte.map(({ schaubild: item, verweise }) => [item.id, verweise.length]),
 	)
@@ -105,15 +116,11 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 			>
 				<div className="flex flex-col items-start gap-1">
 					{back && (
-						<SchaubildLink
-							href={back.url}
-							isReturn
-							data-pagefind-ignore=""
-							className="text-sm text-primary underline underline-offset-4"
-						>
+						<SchaubildLink href={back.url} isReturn data-pagefind-ignore="" className={BACK_CLASS}>
 							{back.label}
 						</SchaubildLink>
 					)}
+					<HerkunftLink ziele={herkunftZiele} data-pagefind-ignore="" className={BACK_CLASS} />
 					<h1 className="font-heading text-xl text-foreground lg:text-2xl">{title}</h1>
 				</div>
 			</SchaubildBuehne>

@@ -470,6 +470,7 @@ export const de = {
 	'schaubild.zumAbschnitt': 'Zurück zum Abschnitt „{titel}“',
 	'schaubild.zumTeil': 'Zurück zum Teil',
 	'schaubild.zumSchaubild': 'Zurück zum Schaubild: {titel}',
+	'schaubild.zumBlickpunkt': 'Zurück zu Blickpunkt {n} in „{titel}“',
 	'schaubild.gruppe': 'Zusammengehörige Schaubilder',
 	'schaubild.gruppe.bilder': 'Bilder',
 	'schaubild.lage.aktuell': 'Sie sind hier',

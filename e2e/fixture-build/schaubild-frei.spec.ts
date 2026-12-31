@@ -154,6 +154,37 @@ test('the Blickpunkt left for "Frei" is the one to come back to', async ({ page 
 	await expect(blickpunkt(page)).toHaveText('Der Kiosk')
 })
 
+test('the list of the Verweise leads back to the Blickpunkt too', async ({ page }) => {
+	await open(
+		page,
+		`${HAUS_SCHAUBILDER}/abbildung-1-der-gro-e-plan?von=der-hammer-im-plan&von-blickpunkt=1`,
+	)
+	await page.getByRole('button', { name: /^Verweise \(/ }).click()
+	const list = page.getByRole('region', { name: 'Verwandte Schaubilder' })
+	await list.getByRole('link', { name: 'Der Hammer im Plan' }).click()
+	await expect(page).toHaveURL(`${HAUS_SCHAUBILDER}/der-hammer-im-plan#blickpunkt-1`)
+	await expect(blickpunkt(page)).toHaveText('Der Stiel')
+})
+
+test('an origin without a tab has a way back of its own', async ({ page }) => {
+	const back = page.getByRole('link', { name: /^Zurück zu Blickpunkt/ })
+	const bank = `${SCHAUBILDER}/abbildung-1-die-bank-im-park`
+	await open(page, `${NACHT}?von=abbildung-1-die-bank-im-park&von-blickpunkt=2`)
+	await expect(back).toHaveText(/^Zurück zu Blickpunkt 2 in „.*Die Bank im Park“$/)
+	await back.click()
+	await expect(page).toHaveURL(`${bank}#blickpunkt-2`)
+	await expect(blickpunkt(page)).toHaveText('Der Brunnen')
+
+	// The tab leads back to this one, and that Blickpunkt is not there.
+	for (const origin of [
+		'der-platz-am-abend&von-blickpunkt=1',
+		'abbildung-1-die-bank-im-park&von-blickpunkt=99',
+	]) {
+		await open(page, `${NACHT}?von=${origin}`)
+		await expect(back).toHaveCount(0)
+	}
+})
+
 test('a step on the next Schaubild keeps the origin in the address', async ({ page }) => {
 	const origin = '?von=abbildung-1-der-gro-e-plan&von-blickpunkt=2'
 	await open(page, `${HAUS_SCHAUBILDER}/der-hammer-im-plan${origin}`)

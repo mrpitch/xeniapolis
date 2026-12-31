@@ -11,6 +11,18 @@ interface Herkunft {
 const SLUG_KEY = 'von'
 const NUMMER_KEY = 'von-blickpunkt'
 
+// A Schaubild a way back can lead to: one with a Lesegang.
+interface HerkunftZiel {
+	readonly url: string
+	readonly title: string
+	// How many Blickpunkte it has.
+	readonly count: number
+}
+
+function wholeAddress({ pathname, search, hash }: Location): string {
+	return pathname + search + hash
+}
+
 // The path of the Schaubilder of a Werk, and the slug of one of them.
 function splitPath(path: string) {
 	const end = path.lastIndexOf('/')
@@ -57,4 +69,12 @@ function returnAddress(url: string, here: string): string {
 	return withHerkunft(isOrigin ? `${url}#${blickpunktAnchor(herkunft.nummer)}` : url, here)
 }
 
-export { returnAddress, withHerkunft }
+// The one of these Schaubilder the reader came from, with the Blickpunkt they left there.
+function originIn(ziele: readonly HerkunftZiel[], here: string) {
+	const herkunft = herkunftOf(parse(here))
+	const ziel = ziele.find(({ url }) => splitPath(url).slug === herkunft?.slug)
+	if (!herkunft || !ziel || herkunft.nummer < 1 || herkunft.nummer > ziel.count) return undefined
+	return { ...ziel, nummer: herkunft.nummer }
+}
+
+export { type HerkunftZiel, originIn, returnAddress, wholeAddress, withHerkunft }

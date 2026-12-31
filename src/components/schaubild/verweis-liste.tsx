@@ -49,7 +49,8 @@ function Beschriftung({ verweis: { key, text }, isSelected, onSelect }: Beschrif
 
 // What its card (verweis-karte.tsx) says about the Verweise of a Schaubild (issue #367): where the picked label
 // stands as well, then every related Schaubild with the labels both have. A link from the picked
-// label arrives at that label, a link from the list at the whole sheet.
+// label arrives at that label, a link from the list at the whole sheet, or at the Blickpunkt the
+// reader left there.
 function VerweisListe({
 	verwandte,
 	selected,
@@ -90,7 +91,7 @@ function VerweisListe({
 				<ul className="flex flex-col gap-5">
 					{verwandte.map(({ url, title, verweise }) => (
 						<li key={url} className="flex flex-col gap-2">
-							<SchaubildLink href={url} className={LINK}>
+							<SchaubildLink href={url} isReturn className={LINK}>
 								{title}
 							</SchaubildLink>
 							<ul className="flex flex-wrap gap-1.5">

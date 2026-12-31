@@ -3,17 +3,13 @@
 import Link from 'next/link'
 import type * as React from 'react'
 
-import { returnAddress, withHerkunft } from '@/components/schaubild/herkunft'
+import { returnAddress, wholeAddress, withHerkunft } from '@/components/schaubild/herkunft'
 import { useAddress } from '@/lib/hooks/use-address'
 
 interface SchaubildLinkProps extends React.ComponentProps<typeof Link> {
 	href: string
 	// Leads back to the Blickpunkt the reader left, if they came from there.
 	isReturn?: boolean
-}
-
-function wholeAddress({ pathname, search, hash }: Location): string {
-	return pathname + search + hash
 }
 
 // A link from one Schaubild to another. It takes along where the reader left the Lesegang
