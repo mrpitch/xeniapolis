@@ -81,7 +81,7 @@ describe('The Lesegang of Abbildung 5-3', () => {
 			[531, 15, false],
 			[531, 9, false],
 			[531, 428, true],
-			[578, 96, false],
+			[578, 129, false],
 			[578, 24, true],
 			[undefined, 6, true],
 			[undefined, 3, true],
