@@ -2,16 +2,14 @@ import { describe, expect, it } from 'vitest'
 
 import { wordsOf } from '@/lib/schaubild'
 
-import { buildContentGraph } from './graph'
-import { REAL_CONTENT_DIR } from './index'
+import { realSchaubild } from './real-schaubild'
 
 // The Lesegang of Abbildung 3-10 as it is checked in (issue #377): its selectors pick from the
 // real scene, and its sentences come from the real Teil.
 const ID =
 	'atelier-fuer-innovationen/vitafutur/konstrukt-und-kalkuel/schaubilder/abbildung-3-10-umkehr-des-denkens-zwei-haltungen-im-vergleich'
 
-const schaubild = buildContentGraph(REAL_CONTENT_DIR, { development: true }).getSchaubild(ID)
-const blickpunkte = schaubild?.lesegang?.blickpunkte ?? []
+const { schaubild, blickpunkte, released } = realSchaubild(ID)
 
 // The single letters among these nodes, read down the left half of the sheet and the right one.
 function lettersOf(ids: readonly string[] = []) {
@@ -29,9 +27,7 @@ function lettersOf(ids: readonly string[] = []) {
 describe('The Lesegang of Abbildung 3-10', () => {
 	it('is a Draft that no release has', () => {
 		expect(schaubild?.draft).toBe(true)
-		expect(
-			buildContentGraph(REAL_CONTENT_DIR, { development: false }).getSchaubild(ID),
-		).toBeUndefined()
+		expect(released).toBeUndefined()
 	})
 
 	it('frames the columns and the middle, each column with its letters in the order the Lesehilfe names', () => {

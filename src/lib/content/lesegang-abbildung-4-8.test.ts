@@ -2,16 +2,14 @@ import { describe, expect, it } from 'vitest'
 
 import { wordsOf } from '@/lib/schaubild'
 
-import { buildContentGraph } from './graph'
-import { REAL_CONTENT_DIR } from './index'
+import { realSchaubild } from './real-schaubild'
 
 // The Lesegang of Abbildung 4-8 as it is checked in (issue #378): nine Blickpunkte whose
 // selectors pick from the real scene, and whose sentences come from the real Teil.
 const ID =
 	'atelier-fuer-innovationen/vitafutur/weichenstellungen-zum-kurswechsel/schaubilder/abbildung-4-8-eine-hypothetische-zukunft-gd-hf'
 
-const schaubild = buildContentGraph(REAL_CONTENT_DIR, { development: true }).getSchaubild(ID)
-const blickpunkte = schaubild?.lesegang?.blickpunkte ?? []
+const { schaubild, blickpunkte, released } = realSchaubild(ID)
 
 // The labels among these nodes of the scene.
 function labels(ids: readonly string[] = []): string[] {
@@ -23,9 +21,7 @@ function labels(ids: readonly string[] = []): string[] {
 describe('The Lesegang of Abbildung 4-8', () => {
 	it('is a Draft that no release has', () => {
 		expect(schaubild?.draft).toBe(true)
-		expect(
-			buildContentGraph(REAL_CONTENT_DIR, { development: false }).getSchaubild(ID),
-		).toBeUndefined()
+		expect(released).toBeUndefined()
 	})
 
 	it('says how to read the picture and has a title and a Lesehilfe at each Blickpunkt', () => {
