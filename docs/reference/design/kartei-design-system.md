@@ -282,7 +282,9 @@ Not drawn in Figma (issues #359 and #360, `src/components/schaubild/`). An Abbil
 - The zoom buttons are those of the Vollbild (`src/components/ui/zoom-leiste.tsx`) with a third one, "Einpassen", because the way back to the whole sheet can be many steps long. They stand in the row of the title: laid over the stage, they would hide a corner of the sheet for good.
 - The percentages are of the slide's own size. The range ends where the smallest label is 12px large, at 400 % or more.
 - A label whose largest words would be under 6.5px on the screen is left out until the reader zooms in; its shape stays (`src/components/schaubild/type-size.ts`). Without JavaScript every label is drawn and there are no buttons.
-- In a window too low for a stage of 192px the page scrolls.
+- In a window too low for a stage of 192px the page scrolls. Below `lg` it also does where the stage and the open card need more height than there is, see below.
+- A tap does what the pointer does elsewhere: on a word it lights the label and brings it into view, on a label it marks the word and scrolls the card to it, on an outlined Verweis it says where that leads and marks its word. A second tap ends it. A finger that touches a word or a label lights nothing before the tap (`use-pointing.ts`), and it drags the sheet from 10px on, a mouse from 4px.
+- A label that a tap brought into view stays there when the stage changes its size, until the reader moves the sheet.
 - A switch beside the zoom buttons, "Kartei" and "Original", changes between the two drawings of [ADR-0009](../../adr/adr-0009-schaubild-redrawn-in-kartei-look.md) (issue #361). Kartei comes first. Without JavaScript it is the only one.
 - The original shows the author's colours and typefaces in the light and the dark Darstellung alike. The Kartei drawing follows the Darstellung through the tokens alone (issue #375). Only a picture needs more: a filter darkens it in Dark, or its white ground would glare.
 
@@ -315,14 +317,12 @@ The Kartei drawing is a picture, not interface, so the Petrol Rule, the Mist Rul
 
 Below `lg` the page is arranged for a phone (issue #374). There is no design for it; the parts are those of the wide page:
 
-- The card is a sheet along the bottom edge, and the stage above it has nothing of the page's controls on it. The two share the height that the controls leave, whatever the text of the card, so the picture keeps its size from one Blickpunkt to the next. The stage is never lower than 192px, and the open card never lower than 176px, or 240px with a chosen label; where that is too much for the window the page scrolls. Folded, the card is one line and the stage gets the rest. The card of the Verweise takes the same place.
+- The card lies along the bottom edge, and the stage above it has nothing of the page's controls on it. The two share the height that the controls leave, whatever the text of the card, so the picture keeps its size from one Blickpunkt to the next. The stage is never lower than 192px, and the open card never lower than 176px, or 240px with a chosen label; where that is too much for the window the page scrolls. Folded, the card is one line and the stage gets the rest. The card of the Verweise takes the same place.
 - At 390px the controls are two lines: the switches with the legend, then the zoom buttons, "Verweise (N)" and the plan. A narrower window wraps them into more. Below `md` "Einpassen" is an icon and the percentage is for a screen reader only.
 - "Legende" opens a line of signs below the controls that scrolls sideways. With a sign picked the button is filled; only its accessible name has the sign.
 - The plan is as high as a button and always there, also with the whole sheet in view.
 - The strip of the Lesegang is one line that scrolls sideways to the current Blickpunkt. While a label is chosen, the band with its Blickpunkte takes the place of the strip. The row with "Sätze des Werks" scrolls with the text.
 - A tab of a group is 240px wide, and folded its title takes one line.
-- A tap does what the pointer does elsewhere, at every width: on a word it lights the label and brings it into view, on a label it marks the word and scrolls the card to it, on an outlined Verweis it says where that leads and marks its word. A second tap ends it. A finger that touches a word or a label lights nothing before the tap (`use-pointing.ts`), and it drags the sheet from 10px on, a mouse from 4px.
-- A label that a tap brought into view stays there when the stage changes its size, until the reader moves the sheet.
 
 A legend (issue #362, `legende.tsx`) lies over the top left corner of a wide stage and explains the signs of the Kartei drawing:
 
