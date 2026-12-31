@@ -135,6 +135,7 @@ A Schaubild (glossary, [ADR-0009](../../adr/adr-0009-schaubild-redrawn-in-kartei
 <teil>/schaubilder/<slug>/scene.json   the scene
 <teil>/schaubilder/<slug>/*.webp       its pictures
 <teil>/schaubilder/<slug>/group.json   optional: names the Schaubilder that lie in it
+<teil>/schaubilder/<slug>/lesegang.json   optional: leads through it, see The Lesegang
 ```
 
 - **The slug ties it to its Abbildung.** It is the caption as an anchor, by the rule for headings: "Abbildung 1 Der große Plan" is `abbildung-1-der-gro-e-plan`. Changing the caption means renaming the folder; until then the build fails.
@@ -170,6 +171,51 @@ Every node has an `id` that is unique in the scene, a `kind` and its box on the 
 A `text` has an `anchor` (`top`, `middle`, `bottom`), `paragraphs` of `{ align, runs }`, and optional `nowrap` and `insets` (left, top, right, bottom). A run is `{ text }` with optional `size` (18), `bold`, `italic`, `color` (black), `font` and `href`.
 
 The `adjust` values are a list in PowerPoint's order, each one divided by 100000. A form the author drew by hand is a `custom` shape. It needs a `path`, and no other shape has one: the outline as the `d` of an SVG path with absolute commands, in the node's box before `scale` and flip (`width / scale` by `height / scale`).
+
+### The Lesegang
+
+A `lesegang.json` beside the scene is the Lesegang of the Schaubild (glossary, issue #368): a list of its Blickpunkte in the order of the text. The schema is `lesegangSchema` in `src/lib/content/lesegang.ts`, and it is strict too.
+
+```json
+[
+	{
+		"title": "Das Ziel der Bahnen",
+		"lesehilfe": "Oben rechts liegt die Ziel-Arena, in der die AnBahnungen ankommen.",
+		"opening": "Die AnBahnungen reichen von",
+		"emphasised": [{ "kind": "querung" }, { "label": "Ziele" }],
+		"framed": [{ "region": { "x": 860, "y": 0, "width": 420, "height": 245 } }]
+	}
+]
+```
+
+| Key          | Meaning                                                                                       |
+| ------------ | --------------------------------------------------------------------------------------------- |
+| `title`      | its heading, written for the site                                                             |
+| `lesehilfe`  | what to see there, written for the site and never the author's text                           |
+| `opening`    | the first words of the sentence of the Werk it starts at                                      |
+| `drawn`      | optional selection: what is drawn; without it, everything                                     |
+| `emphasised` | optional selection: what stands out while the rest steps back; without it, nothing steps back |
+| `framed`     | optional selection: what the view frames; without it, the whole sheet                         |
+| `mark`       | optional selection: its mark sits at the top left corner of this; without it, of `framed`     |
+
+The stage uses `framed` only so far; the other selections are checked and resolved (issue #369).
+
+A selection is a list of selectors and picks what any of them picks. A selector picks the nodes that meet all of its keys:
+
+| Key       | Picks                                                                                           |
+| --------- | ----------------------------------------------------------------------------------------------- |
+| `label`   | a node with this label, or with one of a list: all its words, a line break written as a space   |
+| `kind`    | a node of this kind, or of one of a list (`KarteiKind` in `src/lib/schaubild/kartei-kind.ts`)   |
+| `region`  | a node whose middle lies in this part of the sheet: `x`, `y`, `width`, `height` in its pixels   |
+| `without` | leaves out of these the ones that meet its own `label`, `kind` and `region`; never stands alone |
+
+An embedded slide is one thing: a selector sees its frame (`"kind": "folie"`, or a region) and never a single node on it, and what lies on the slide comes with the frame.
+
+**The sentences are never written in the file.** `cutQuotes` (`quotes.ts`) cuts them from the German body of the Teil the folder lies in: from the sentence an `opening` starts to the next opening, the last one to the end of its section. Headings, pictures, tables, formulas and footnotes are left out.
+
+**These fail**, naming the file and the key, such as `3.framed.0` (Blickpunkte and selectors count from 0): an `opening` that starts no sentence of the Teil, starts several, or comes before the one of the last Blickpunkt; a selector that selects nothing, or one label or kind of its list that does; a `lesegang.json` without a scene beside it (`(lesegang)`).
+
+`schaubild.lesegang` has the result: titles and Lesehilfen, the sentences by paragraph (`saetze`), the IDs of the nodes in `drawn` and `emphasised`, and `framed` and `mark` as places on the sheet. The eleven Blickpunkte of Abbildung 5-3 in `src/lib/content/__fixtures__/lesegang-abbildung-5-3/` are the worked example.
 
 One module draws a node in both drawings, `src/components/schaubild/scene-node.tsx`; the looks of the Kartei drawing are in the [Kartei design system](../design/kartei-design-system.md#page-of-a-schaubild). It knows the outlines in `shape-path.ts` and shows any other form as a faint dashed box, so the owner sees in the Draft what is missing. An `href` in a text is underlined but not yet a link.
 

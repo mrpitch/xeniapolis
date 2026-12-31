@@ -20,6 +20,8 @@ interface PictureFrame {
 	// The scale that shows the whole picture; it never gets smaller.
 	readonly fitted: number
 	readonly largest: number
+	// How wide something lies over the left of the area. The picture can be moved out from under it.
+	readonly covered?: number
 }
 
 type ScaleRange = Pick<PictureFrame, 'fitted' | 'largest'>
@@ -63,17 +65,39 @@ function nextScale(
 function movePicture(
 	view: PictureView,
 	{ scale = view.scale, at = { x: 0, y: 0 }, by = { x: 0, y: 0 } }: PictureMove,
-	{ picture, area, fitted, largest }: PictureFrame,
+	{ picture, area, fitted, largest, covered = 0 }: PictureFrame,
 ): PictureView {
 	const newScale = clamp(scale, fitted, largest)
 	const factor = newScale / view.scale
-	const maxX = Math.max(0, (picture.width * newScale - area.width) / 2)
+	const overX = (picture.width * newScale - area.width) / 2
+	const maxX = Math.max(0, overX)
 	const maxY = Math.max(0, (picture.height * newScale - area.height) / 2)
 	return {
 		scale: newScale,
-		x: clamp(at.x - (at.x - view.x) * factor + by.x, -maxX, maxX),
+		x: clamp(at.x - (at.x - view.x) * factor + by.x, -maxX, Math.max(0, overX + covered)),
 		y: clamp(at.y - (at.y - view.y) * factor + by.y, -maxY, maxY),
 	}
+}
+
+// The space around a part in view, as a share of the part on each side.
+const PART_MARGIN = 0.1
+
+// The picture with a part of it as large as it fits into the area, beside what covers the
+// left of it. Near an edge of the picture the part can't always be in the middle. A part that
+// only fits with the whole picture shows that.
+function framePart(part: Point & Size, frame: PictureFrame): PictureView {
+	const { picture, area, fitted, largest, covered = 0 } = frame
+	// A single line has no height.
+	const size = {
+		width: Math.max(1, part.width) * (1 + 2 * PART_MARGIN),
+		height: Math.max(1, part.height) * (1 + 2 * PART_MARGIN),
+	}
+	const free = { width: area.width - covered, height: area.height }
+	const scale = clamp(fittedScale(size, free), fitted, largest)
+	if (scale === fitted) return { scale, x: 0, y: 0 }
+	const x = covered / 2 - (part.x + part.width / 2 - picture.width / 2) * scale
+	const y = -(part.y + part.height / 2 - picture.height / 2) * scale
+	return movePicture({ scale, x, y }, {}, frame)
 }
 
 // The part of the picture that the area shows, in pixels of the picture. It reaches over
@@ -89,6 +113,7 @@ function visiblePart({ scale, x, y }: PictureView, { picture, area }: PictureFra
 
 export {
 	fittedScale,
+	framePart,
 	movePicture,
 	nextScale,
 	type PictureFrame,

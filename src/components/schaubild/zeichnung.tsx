@@ -4,9 +4,9 @@ import { cn } from 'cn'
 import * as React from 'react'
 
 import type { Scene } from '@/lib/content'
+import { isOfKind, type KarteiKind } from '@/lib/schaubild'
 
 import { fitWords } from './fit-words'
-import { isOfKind, type KarteiKind } from './kartei-kind'
 import type { Look } from './kartei-look'
 import { SceneNode } from './scene-node'
 import { isLabelReadable } from './type-size'

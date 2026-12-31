@@ -440,6 +440,29 @@ export interface SchaubildStelle {
 	readonly url: string
 }
 
+// A part of a sheet, in its pixels.
+export interface SheetBox {
+	readonly x: number
+	readonly y: number
+	readonly width: number
+	readonly height: number
+}
+
+// One part of a Schaubild that its Lesegang leads to (issue #368, lesegang.ts). `title` and `lesehilfe` are written for
+// the site; `saetze` are the author's sentences, word for word, one entry per paragraph. The
+// others say what the drawing does: the IDs of the nodes that are drawn (without it, all) and
+// that stand out (without it, none steps back), the part the view frames (without it, the
+// whole sheet) and where the mark sits.
+export interface Blickpunkt {
+	readonly title: string
+	readonly lesehilfe: string
+	readonly saetze: readonly string[]
+	readonly drawn?: readonly string[]
+	readonly emphasised?: readonly string[]
+	readonly framed?: SheetBox
+	readonly mark?: Pick<SheetBox, 'x' | 'y'>
+}
+
 // A diagram of a Werk on a page of its own (issue #359, schaubild.ts). `title` and
 // `description` are the caption of its Abbildung and what its picture shows; a
 // Schaubild without an Abbildung has them from the group of the one it lies in,
@@ -458,6 +481,8 @@ export interface Schaubild extends PageDocument {
 	readonly enthaelt: readonly string[]
 	readonly stelle?: SchaubildStelle
 	readonly scene: Scene
+	// Its Blickpunkte in the order of the text; without a Lesegang there are none.
+	readonly lesegang?: readonly Blickpunkt[]
 }
 
 // How a Schaubild of a group relates to the one in view: it is that one, lies in it, contains it,

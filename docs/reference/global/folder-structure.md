@@ -112,6 +112,7 @@ A hook built on modules of one feature stays in that feature's folder, because `
 | `content/`       | The content layer of epic #23: loader, frontmatter schemas per content type, the content graph                                                                   |
 | `reading-place/` | Where the reader jumped from on a page, kept in the history entry for Back (issue #319), and the jumps to a chapter or a footnote that the router would not make |
 | `picture-zoom/`  | Zooming and moving a picture at full screen or the drawing of a Schaubild: the arithmetic, and the hook with keys, wheel and pointers (issues #317, #360)        |
+| `schaubild/`     | What a node of a Schaubild is in the Kartei drawing: its kind and its words, for the drawing and for the selectors of a Lesegang (issues #361, #368)             |
 | `dictionary/`    | The German UI dictionary (issue #26): lookup by key, interpolation                                                                                               |
 
 A domain folder has an `index.ts` as its public API. Consumers import from `@/lib/<domain>`, never from a file inside it. One exception: `next.config.ts` imports `src/lib/content/content-dir.ts` directly, because the entry imports `server-only`. Lint enforces this for every folder in `src/lib/` except the type-based `utils/`, `styles/` and `hooks/`, static and dynamic imports alike (`restrictions/lib-domain-deep-imports`, `restrictions/lib-domain-deep-dynamic-imports`).

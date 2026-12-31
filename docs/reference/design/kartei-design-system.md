@@ -42,24 +42,24 @@ The system is the shadcn/ui kit in its "Kartei" style mode, with Light and Dark 
 
 The Kartei names are the vocabulary of the rules below. Each names one token; its value is in Figma and `variables-kartei.css`, light in `:root`, dark in `.dark`.
 
-| Kartei name    | Token                  | Role                                                                                                                                                   |
-| -------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Archivstein    | `background`           | page background, header and footer                                                                                                                     |
-| Karteikarte    | `card`, `popover`      | cards and raised surfaces, a half-step lighter than the page                                                                                           |
-| Graphit        | `foreground`           | headings, body text, the wordmark, illustration line art                                                                                               |
-| Bleigrau       | `muted-foreground`     | secondary text, captions, meta lines, the wordmark subtitle                                                                                            |
-| Pappe          | `muted`                | the active nav item, the Rundgang illustration stage, the Weg-Leiste, open progress segments, the chosen drawing of a Schaubild, disabled fills        |
-| Haarlinie      | `border`               | every border, divider and grid line                                                                                                                    |
-| Feldlinie      | `input`                | input borders                                                                                                                                          |
-| Petrol         | `primary`, `ring`      | primary buttons, the Zentrum tile, completed progress, links, focus rings                                                                              |
-| Petrolschleier | `secondary`            | illustration discs, the Stadtrundgänge band, the "Gangart wechseln" box, the current station stop, the open Strang switcher, badges, secondary buttons |
-| Tiefpetrol     | `secondary-foreground` | text and icons on Petrolschleier                                                                                                                       |
-| Koralle        | `signal`               | the "Sie sind hier" mark and the current place on a map or bar, nothing else                                                                           |
-| Korallenhauch  | `accent`               | menu and list highlights                                                                                                                               |
-| Koralle dunkel | `accent-foreground`    | text on Korallenhauch                                                                                                                                  |
-| Siegellack     | `destructive`          | errors and destructive actions only                                                                                                                    |
-| Schieferblau   | `chart-4`              | illustrations and the Kartei drawing of a Schaubild, never UI                                                                                          |
-| Viertel-Reiter | `viertel-<slug>`       | one index-tab tint per Viertel. Reserved: no screen uses them yet                                                                                      |
+| Kartei name    | Token                  | Role                                                                                                                                                                         |
+| -------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Archivstein    | `background`           | page background, header and footer                                                                                                                                           |
+| Karteikarte    | `card`, `popover`      | cards and raised surfaces, a half-step lighter than the page                                                                                                                 |
+| Graphit        | `foreground`           | headings, body text, the wordmark, illustration line art                                                                                                                     |
+| Bleigrau       | `muted-foreground`     | secondary text, captions, meta lines, the wordmark subtitle                                                                                                                  |
+| Pappe          | `muted`                | the active nav item, the Rundgang illustration stage, the Weg-Leiste, open progress segments, the chosen drawing of a Schaubild, disabled fills                              |
+| Haarlinie      | `border`               | every border, divider and grid line                                                                                                                                          |
+| Feldlinie      | `input`                | input borders                                                                                                                                                                |
+| Petrol         | `primary`, `ring`      | primary buttons, the Zentrum tile, completed progress, the current Blickpunkt, links, focus rings                                                                            |
+| Petrolschleier | `secondary`            | illustration discs, the Stadtrundgänge band, the "Gangart wechseln" box, the current station stop, a visited Blickpunkt, the open Strang switcher, badges, secondary buttons |
+| Tiefpetrol     | `secondary-foreground` | text and icons on Petrolschleier                                                                                                                                             |
+| Koralle        | `signal`               | the "Sie sind hier" mark and the current place on a map or bar, nothing else                                                                                                 |
+| Korallenhauch  | `accent`               | menu and list highlights                                                                                                                                                     |
+| Koralle dunkel | `accent-foreground`    | text on Korallenhauch                                                                                                                                                        |
+| Siegellack     | `destructive`          | errors and destructive actions only                                                                                                                                          |
+| Schieferblau   | `chart-4`              | illustrations and the Kartei drawing of a Schaubild, never UI                                                                                                                |
+| Viertel-Reiter | `viertel-<slug>`       | one index-tab tint per Viertel. Reserved: no screen uses them yet                                                                                                            |
 
 The eight `viertel-*` slugs: `annaeherung`, `maerkte`, `kontexte`, `inszenierung`, `zukunft`, `wertschoepfung`, `potenziale`, `fuehrung`.
 
@@ -71,9 +71,9 @@ Every drawing is built from seven colours, which the export maps to theme tokens
 
 ### Colour rules
 
-**The Petrol Rule.** Petrol marks what moves the visitor forward and the centre of the city: primary buttons ("Rundgang starten", "Kapitel 3 lesen"), the Zentrum, the current place on the Mini-Stadtplan (a Petrol Plan-Feld with white text), completed progress, links and focus. It's never a section background.
+**The Petrol Rule.** Petrol marks what moves the visitor forward and the centre of the city: primary buttons ("Rundgang starten", "Kapitel 3 lesen"), the Zentrum, the current place on the Mini-Stadtplan (a Petrol Plan-Feld with white text), the current Blickpunkt, completed progress, links and focus. It's never a section background.
 
-**The Mist Rule.** Petrolschleier marks the guided way: illustration discs, the Stadtrundgänge band, the "Gangart wechseln" box, the current station, the current chapter in the tree of the Leseseite, the footnote just jumped to, the open Strang switcher, secondary buttons and badges. It's never used as a decorative background outside those roles.
+**The Mist Rule.** Petrolschleier marks the guided way: illustration discs, the Stadtrundgänge band, the "Gangart wechseln" box, the current station, a visited Blickpunkt, the current chapter in the tree of the Leseseite, the footnote just jumped to, the open Strang switcher, secondary buttons and badges. It's never used as a decorative background outside those roles.
 
 **The Signal Rule.** Koralle appears once per view at most, and only as a mark for the current place. Never text, never a fill behind text, never a button: at 3.4:1 on Archivstein it fails text contrast.
 
@@ -275,7 +275,7 @@ Not drawn in Figma (issues #359 and #360, `src/components/schaubild/`). An Abbil
 
 - The page is exactly one viewport tall and doesn't scroll: Header, the line of its group if it has one, the way back, the title, then the stage. The way back leads to the section of the Werk. It has no Footer (`SiteShell`, `layout="buehne"`), and its content may be 1440px wide instead of 1280px.
 - The drawing is one SVG that fits the stage without a script. Its description is the `alt` of the Abbildung.
-- The wheel and a pinch zoom around the pointer, and a drag moves the sheet up to its edge. So does an arrow key once the stage or a zoom button has the focus; `+` and `-` zoom.
+- The wheel and a pinch zoom around the pointer, and a drag moves the sheet up to its edge. So does an arrow key once the stage or a zoom button has the focus (left and right only with Shift where there is a Lesegang); `+` and `-` zoom.
 - The zoom buttons are those of the Vollbild (`src/components/ui/zoom-leiste.tsx`) with a third one, "Einpassen", because the way back to the whole sheet can be many steps long. They stand in the row of the title: laid over the stage, they would hide a corner of the sheet for good.
 - The percentages are of the slide's own size. The range ends where the smallest label is 12px large, at 400 % or more.
 - A label whose largest words would be under 6.5px on the screen is left out until the reader zooms in; its shape stays (`src/components/schaubild/type-size.ts`). Without JavaScript every label is drawn and there are no buttons.
@@ -283,7 +283,7 @@ Not drawn in Figma (issues #359 and #360, `src/components/schaubild/`). An Abbil
 - A switch beside the zoom buttons, "Kartei" and "Original", changes between the two drawings of [ADR-0009](../../adr/adr-0009-schaubild-redrawn-in-kartei-look.md) (issue #361). Kartei comes first. Without JavaScript it is the only one.
 - The original shows the author's colours and typefaces in the light and the dark Darstellung alike. The Kartei drawing follows the Darstellung.
 
-The Kartei drawing is a picture, not interface, so the Petrol Rule, the Mist Rule and the Source Text Rule don't bind it: its colours tell the author's kinds of shapes apart, and its lettering keeps to the forms. Each node has a kind, taken from its own form, colour, size and words (`kartei-kind.ts`), and each kind has a look (`kartei-look.ts`):
+The Kartei drawing is a picture, not interface, so the Petrol Rule, the Mist Rule and the Source Text Rule don't bind it: its colours tell the author's kinds of shapes apart, and its lettering keeps to the forms. Each node has a kind, taken from its own form, colour, size and words (`src/lib/schaubild/kartei-kind.ts`), and each kind has a look (`kartei-look.ts`):
 
 | Kind      | In the original                           | Look                                                     |
 | --------- | ----------------------------------------- | -------------------------------------------------------- |
@@ -325,6 +325,17 @@ A plan of the whole sheet (issue #363, `blatt-plan.tsx`) lies in the bottom righ
 - It is smaller in a narrow window. It ends 8px after the middle of the stage and the legend 8px before it, so the two never meet.
 - It is a still picture from the same module as the stage, in the look the switch has picked, without what is too small to see on it (`still-scene.ts`). A pick in the legend doesn't change it.
 - It lies in the zoom area, so the wheel and a drag work there as on the rest of the stage. A tag below it takes no click. A screen reader passes over it.
+
+The Lesekarte (issue #368, `lesekarte.tsx`) leads through the Lesegang, on a page whose Schaubild has one:
+
+- From `lg` it lies over the bottom left corner of the stage, at most 608px wide and three fifths of the stage high. Like the legend it ends before the middle, so it never meets the plan, and the open legend ends above it. In a narrower window it stands below the stage and takes at most half of the height they share.
+- It opens with the introduction. Each Blickpunkt has its title, the Lesehilfe in Schibsted Grotesk under the label "Lesehilfe dieser Website", and behind "Sätze des Werks" the author's sentences in Literata. Open sentences stay open at the next Blickpunkt.
+- The strip has the introduction and one numbered button per Blickpunkt: the current one Petrol, a visited one Petrolschleier.
+- The left and the right arrow key step wherever the focus is, so with Shift they move the sheet. A control that uses these keys itself, a field and an open dialog keep them.
+- A Blickpunkt that frames a part shows it as large as it fits beside the card. The sheet can be moved out from under the card, so its left edge is never lost behind it. Any other shows the whole sheet. Below `lg` the plan waits until the reader moves the sheet, or it would hide the framed part. The current one, picked again, leads back to its part.
+- The address has the Blickpunkt: `#blickpunkt-3`. It adds no entry to the history.
+- A chevron folds the text away, so that the reader can see the corner below it.
+- All Blickpunkte with their sentences are in the page as headings and a list. Those not in view are there for a screen reader only; without JavaScript they all show, and the buttons don't.
 
 The line of a group (issue #366, `gruppen-leiste.tsx`) stands above the way back, on a page whose Schaubild belongs to one:
 

@@ -2,6 +2,7 @@ import * as React from 'react'
 
 import {
 	fittedScale,
+	framePart,
 	movePicture,
 	nextScale,
 	type PictureFrame,
@@ -31,6 +32,17 @@ interface PictureZoomOptions {
 	// `largest` scale, and it is all the area is for, so the plain wheel zooms it too. Without
 	// it the picture is the <img> in the area, never fitted larger than it is.
 	drawing?: Size & { readonly largest: number }
+	// What the reader is led to: its part of the picture is in view, or the whole picture if it
+	// has none, until the reader moves the picture. Another object leads there anew.
+	target?: { readonly framed?: Point & Size }
+	// What lies over the left side of the area, which hides a framed part under it.
+	coverRef?: React.RefObject<HTMLElement | null>
+}
+
+// How far something lies over the left side of the area: not at all if it stands beside or below it.
+function coveredWidth(area: DOMRect, cover: DOMRect | undefined): number {
+	if (!cover || cover.top >= area.bottom || cover.left >= area.right) return 0
+	return Math.max(0, cover.right - area.left)
 }
 
 const ARROWS: Record<string, Point> = {
@@ -57,25 +69,35 @@ function pointIn(area: HTMLElement, { clientX, clientY }: { clientX: number; cli
 // Zooms and moves the one picture in an area: by buttons, by keys, by the wheel, with one
 // pointer that drags and with two that pinch. The padding of the area is the space around the
 // whole picture; an enlarged one fills the area to its edges.
-export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
+export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions = {}) {
 	const areaRef = React.useRef<HTMLDivElement>(null)
 	const pointersRef = React.useRef(new Map<number, Point>())
 	const [frame, setFrame] = React.useState<PictureFrame>()
-	// Undefined until the reader enlarges the picture, and again once it shows whole. So a
-	// resize fits it to the new window.
-	const [zoomed, setZoomed] = React.useState<PictureView>()
+	// What the reader did since they were led to `target`. Without a `view` the picture shows
+	// whole, so a resize fits it to the new window.
+	const [moved, setMoved] = React.useState<{
+		readonly from: PictureZoomOptions['target']
+		readonly view?: PictureView
+	}>()
 
-	function viewIn(currentFrame: PictureFrame, current: PictureView | undefined): PictureView {
-		if (!current) return { scale: currentFrame.fitted, x: 0, y: 0 }
-		return movePicture(current, {}, currentFrame)
+	// Led on, by a button or by the address, the reader leaves the old view behind for good.
+	if (moved && moved.from !== target) setMoved(undefined)
+
+	// Whether the view is still the one the reader was led to.
+	const isAtTarget = target !== undefined && !moved
+
+	function viewIn(currentFrame: PictureFrame, current: typeof moved): PictureView {
+		if (current?.view) return movePicture(current.view, {}, currentFrame)
+		if (!current && target?.framed) return framePart(target.framed, currentFrame)
+		return { scale: currentFrame.fitted, x: 0, y: 0 }
 	}
 
 	function change(toMove: (view: PictureView) => PictureMove) {
 		if (!frame) return
-		setZoomed((current) => {
+		setMoved((current) => {
 			const view = viewIn(frame, current)
 			const next = movePicture(view, toMove(view), frame)
-			return next.scale > frame.fitted ? next : undefined
+			return { from: target, view: next.scale > frame.fitted ? next : undefined }
 		})
 	}
 
@@ -110,6 +132,10 @@ export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 			area: { width, height },
 			fitted: drawing ? whole : Math.min(1, whole),
 			largest: drawing ? Math.max(drawing.largest, whole) : MAX_PICTURE_SCALE,
+			covered: coveredWidth(
+				area.getBoundingClientRect(),
+				coverRef?.current?.getBoundingClientRect(),
+			),
 		})
 	})
 
@@ -143,7 +169,12 @@ export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 	}
 
 	function fit() {
-		setZoomed(undefined)
+		setMoved({ from: target })
+	}
+
+	// Back to the target, wherever the reader has moved the picture.
+	function showTarget() {
+		setMoved(undefined)
 	}
 
 	function handleKeyDown(event: React.KeyboardEvent) {
@@ -189,7 +220,7 @@ export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 		pointersRef.current.delete(event.pointerId)
 	}
 
-	const view = frame && viewIn(frame, zoomed)
+	const view = frame && viewIn(frame, moved)
 	return {
 		areaRef,
 		areaProps: {
@@ -201,6 +232,8 @@ export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 		handleKeyDown,
 		zoom,
 		fit,
+		showTarget,
+		isAtTarget,
 		scale: view?.scale,
 		isFitted: !frame || !view || view.scale <= frame.fitted,
 		isLargest: frame !== undefined && view !== undefined && view.scale >= frame.largest,

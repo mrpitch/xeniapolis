@@ -2,8 +2,8 @@ import { cn } from 'cn'
 import * as React from 'react'
 
 import type { SceneNode as SceneNodeData } from '@/lib/content'
+import { wordsOf } from '@/lib/schaubild'
 
-import { wordsOf } from './kartei-kind'
 import type { KarteiLook, Look } from './kartei-look'
 import { karteiLook } from './kartei-look'
 import { SceneText } from './scene-text'
