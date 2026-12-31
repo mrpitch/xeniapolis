@@ -2,8 +2,8 @@ import { cn } from 'cn'
 import type * as React from 'react'
 
 import { t } from '@/lib/dictionary'
+import type { KarteiKind } from '@/lib/schaubild'
 
-import type { KarteiKind } from './kartei-kind'
 import { LOOKS } from './kartei-look'
 
 interface KarteiZeichenProps extends React.ComponentProps<'svg'> {

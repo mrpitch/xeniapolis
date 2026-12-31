@@ -1,6 +1,5 @@
 import type { SceneNode } from '@/lib/content'
-
-import { type KarteiKind, karteiKind } from './kartei-kind'
+import { type KarteiKind, karteiKind } from '@/lib/schaubild'
 
 // The two drawings of a Schaubild (ADR-0009).
 type Look = 'kartei' | 'original'

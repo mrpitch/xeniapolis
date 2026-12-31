@@ -11,6 +11,7 @@ import {
 	ContentValidationError,
 	FRONTMATTER_FIELD,
 	GROUP_FIELD,
+	LESEGANG_FIELD,
 	MENU_FIELD,
 	META_FIELD,
 	PARENT_FIELD,
@@ -21,6 +22,8 @@ import {
 	WERK_SLUG_FIELD,
 } from './errors'
 import { splitDocument } from './frontmatter'
+import type { Lesegang } from './lesegang'
+import { lesegangSchema } from './lesegang'
 import {
 	areaFolderOutsideStrang,
 	deriveId,
@@ -398,6 +401,7 @@ export function loadMenus(contentDir: string): ReadonlyMap<string, RawMenu> {
 
 const SCENE_FILE_NAME = 'scene.json'
 const GROUP_FILE_NAME = 'group.json'
+const LESEGANG_FILE_NAME = 'lesegang.json'
 
 // A Schaubild as read from disk (issue #359): its folder is its ID, `images` are the
 // pictures of its scene as paths under the content directory.
@@ -413,6 +417,19 @@ export interface LoadedGroup {
 	readonly id: string
 	readonly file: string
 	readonly entries: Group
+}
+
+export interface LoadedLesegang {
+	readonly id: string
+	readonly file: string
+	readonly blickpunkte: Lesegang
+}
+
+// Every file of the Schaubilder, as resolveSchaubilder takes them.
+export interface LoadedSchaubilder {
+	readonly scenes: readonly LoadedScene[]
+	readonly groups: readonly LoadedGroup[]
+	readonly lesegaenge: readonly LoadedLesegang[]
 }
 
 // Every file of this name in the content directory, wherever it lies, so one in a
@@ -437,7 +454,7 @@ function readSchaubildFile<Schema extends z.ZodType>(
 
 // The scenes of all Schaubilder, each checked against the contract (scene.ts) and
 // for its pictures, which lie next to it.
-export function loadScenes(contentDir: string): LoadedScene[] {
+function loadScenes(contentDir: string): LoadedScene[] {
 	return listFilesNamed(contentDir, SCENE_FILE_NAME).map((file) => {
 		const id = folderIdOf(file)
 		const { draft, ...scene } = readSchaubildFile(contentDir, file, SCENE_FIELD, sceneSchema)
@@ -453,22 +470,39 @@ export function loadScenes(contentDir: string): LoadedScene[] {
 	})
 }
 
-// The groups of all Schaubilder: the ones without an Abbildung that lie in another.
-export function loadGroups(contentDir: string): LoadedGroup[] {
-	return listFilesNamed(contentDir, GROUP_FILE_NAME).map((file) => {
+// The files of this name that say more about a Schaubild, each next to its scene.
+function loadBesideScenes<Schema extends z.ZodType>(
+	contentDir: string,
+	name: string,
+	field: string,
+	schema: Schema,
+): { id: string; file: string; data: z.infer<Schema> }[] {
+	return listFilesNamed(contentDir, name).map((file) => {
 		if (!fs.existsSync(path.join(contentDir, path.dirname(file), SCENE_FILE_NAME))) {
 			throw new ContentValidationError(
 				file,
-				GROUP_FIELD,
+				field,
 				`belongs to no Schaubild: expected a ${SCENE_FILE_NAME} next to it`,
 			)
 		}
-		return {
-			id: folderIdOf(file),
-			file,
-			entries: readSchaubildFile(contentDir, file, GROUP_FIELD, groupSchema),
-		}
+		return { id: folderIdOf(file), file, data: readSchaubildFile(contentDir, file, field, schema) }
 	})
+}
+
+// The scenes of all Schaubilder with their groups (what lies in them) and their Lesegänge.
+export function loadSchaubilder(contentDir: string): LoadedSchaubilder {
+	return {
+		scenes: loadScenes(contentDir),
+		groups: loadBesideScenes(contentDir, GROUP_FILE_NAME, GROUP_FIELD, groupSchema).map(
+			({ data, ...group }) => ({ ...group, entries: data }),
+		),
+		lesegaenge: loadBesideScenes(
+			contentDir,
+			LESEGANG_FILE_NAME,
+			LESEGANG_FIELD,
+			lesegangSchema,
+		).map(({ data, ...lesegang }) => ({ ...lesegang, blickpunkte: data })),
+	}
 }
 
 // Every relative image a body references (issue #35) must actually sit next

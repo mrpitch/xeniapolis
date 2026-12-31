@@ -37,12 +37,11 @@ import { validateLandingpage } from './landingpage'
 import {
 	listLoaded,
 	loadDocuments,
-	loadGroups,
 	loadMenus,
 	loadMeta,
 	loadOptionalOrder,
 	loadOrder,
-	loadScenes,
+	loadSchaubilder,
 	loadSite,
 	loadTranslations,
 	validateAreaFolders,
@@ -558,10 +557,9 @@ export function buildContentGraph(
 		isVisible,
 	)
 	const teile = werke.flatMap((werk) => teileByWerk.get(werk.id) ?? [])
-	const scenes = loadScenes(contentDir)
+	const loadedSchaubilder = loadSchaubilder(contentDir)
 	const { schaubilder, addresses: schaubildAddresses } = resolveSchaubilder(
-		scenes,
-		loadGroups(contentDir),
+		loadedSchaubilder,
 		loaded.teil,
 		teile,
 		isVisible,
@@ -853,7 +851,7 @@ export function buildContentGraph(
 	}
 
 	const visibleSchaubildIds = new Set(schaubilder.map(({ id }) => id))
-	for (const { id, images } of scenes) {
+	for (const { id, images } of loadedSchaubilder.scenes) {
 		if (visibleSchaubildIds.has(id)) images.forEach((image) => bodyImages.add(image))
 	}
 

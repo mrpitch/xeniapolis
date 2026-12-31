@@ -1,0 +1,21 @@
+[
+	{
+		"title": "Der Weg vor der Bank",
+		"lesehilfe": "Die gelbe Bahn quert das ganze Bild.",
+		"opening": "Vor der Bank liegt",
+		"emphasised": [{ "kind": "bahn" }],
+		"mark": [{ "kind": "marke", "label": "1" }]
+	},
+	{
+		"title": "Der Brunnen",
+		"lesehilfe": "Oben rechts stehen zwei blaue Kreise.",
+		"opening": "Wer sitzt, sieht",
+		"framed": [{ "kind": "akzent", "region": { "x": 1000, "y": 0, "width": 280, "height": 240 } }]
+	},
+	{
+		"title": "Das Beet",
+		"lesehilfe": "Unten links liegt ein grünes Feld.",
+		"opening": "Unten links beginnt",
+		"framed": [{ "label": "Das Beet" }]
+	}
+]

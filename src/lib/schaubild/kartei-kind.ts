@@ -118,7 +118,7 @@ function karteiKind(node: SceneNode): KarteiKind {
 }
 
 // The order of the legend: the ways and the stops, then the forms, then what is no form.
-const KIND_ORDER = Object.keys({
+const KARTEI_KINDS = Object.keys({
 	bahn: true,
 	querung: true,
 	halt: true,
@@ -141,7 +141,7 @@ const KIND_ORDER = Object.keys({
 // The kinds that occur among these nodes.
 function kindsIn(nodes: readonly SceneNode[]): KarteiKind[] {
 	const occurring = new Set(nodes.map(karteiKind))
-	return KIND_ORDER.filter((kind) => occurring.has(kind))
+	return KARTEI_KINDS.filter((kind) => occurring.has(kind))
 }
 
 // Whether a node comes forward with a kind. An embedded slide is what lies on it, so its nodes
@@ -150,4 +150,4 @@ function isOfKind(node: SceneNode, kind: KarteiKind): boolean {
 	return karteiKind(node) === kind || (kind === 'folie' && node.parent !== undefined)
 }
 
-export { isOfKind, type KarteiKind, karteiKind, kindsIn, wordsOf }
+export { isOfKind, KARTEI_KINDS, type KarteiKind, karteiKind, kindsIn, wordsOf }
