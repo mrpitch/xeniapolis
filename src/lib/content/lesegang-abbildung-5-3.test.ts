@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest'
 
 import { karteiKind } from '@/lib/schaubild'
 
-import { buildContentGraph } from './graph'
 import { REAL_CONTENT_DIR } from './index'
+import { realSchaubild } from './real-schaubild'
 import type { SceneNode } from './scene'
 import type { SheetBox } from './types'
 
@@ -15,8 +15,7 @@ import type { SheetBox } from './types'
 const TEIL = 'atelier-fuer-innovationen/vitafutur/im-uebergang-zur-post-industriellen-gesellschaft'
 const ID = `${TEIL}/schaubilder/abbildung-5-3-zukunfts-querung-suche-und-neu-orientierung`
 
-const schaubild = buildContentGraph(REAL_CONTENT_DIR, { development: true }).getSchaubild(ID)
-const blickpunkte = schaubild?.lesegang?.blickpunkte ?? []
+const { schaubild, blickpunkte, released } = realSchaubild(ID)
 const nodeById = new Map(schaubild?.scene.nodes.map((node) => [node.id, node]))
 
 // The tracks among these nodes that run straight, by the way they run.
@@ -60,11 +59,9 @@ function isIn(node: SceneNode, box: SheetBox | undefined): boolean {
 }
 
 describe('The Lesegang of Abbildung 5-3', () => {
-	it('is a Draft that no release has', () => {
-		expect(schaubild?.draft).toBe(true)
-		expect(
-			buildContentGraph(REAL_CONTENT_DIR, { development: false }).getSchaubild(ID),
-		).toBeUndefined()
+	it('is released with all its Blickpunkte', () => {
+		expect(released?.draft).toBe(false)
+		expect(released?.lesegang?.blickpunkte).toHaveLength(11)
 	})
 
 	it('builds the picture up and frames a part of it at four Blickpunkte', () => {
@@ -81,7 +78,7 @@ describe('The Lesegang of Abbildung 5-3', () => {
 			[531, 15, false],
 			[531, 9, false],
 			[531, 428, true],
-			[578, 96, false],
+			[578, 129, false],
 			[578, 24, true],
 			[undefined, 6, true],
 			[undefined, 3, true],

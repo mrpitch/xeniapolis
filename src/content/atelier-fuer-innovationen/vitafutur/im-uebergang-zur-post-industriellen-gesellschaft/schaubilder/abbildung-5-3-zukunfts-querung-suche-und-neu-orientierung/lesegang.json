@@ -1,5 +1,5 @@
 {
-	"introduction": "Hier liegen zwei Ebenen übereinander: ein Gerüst aus waagrechten und senkrechten Bahnen und, schräg darüber, die fünf Bahnen der Zukunfts-Querung. Der Blick geht dabei von unten links nach oben rechts, zur Ziel-Arena. Die Kreise mit Zahlen helfen beim Suchen: Steht im Text eine Zahl in Klammern, ist meist ein solcher Kreis gemeint. Die vielen kleinen Beschriftungen können Sie zuerst übergehen. Der Lesegang beginnt mit dem Gerüst und zeigt das ganze Bild erst am Ende.",
+	"introduction": "Hier liegen zwei Ebenen übereinander: ein Gerüst aus waagrechten und senkrechten Bahnen und, schräg darüber, die fünf Bahnen der Zukunfts-Querung. Der Blick geht dabei von unten links nach oben rechts, zur Ziel-Arena. Die Kreise mit Zahlen helfen beim Suchen: Steht im Text eine Zahl in Klammern, ist meist ein solcher Kreis gemeint. Sind die Kreise leer, vergrößern Sie das Bild. Die vielen kleinen Beschriftungen können Sie zuerst übergehen. Der Lesegang beginnt mit dem Gerüst und nimmt die übrigen Teile nach und nach dazu.",
 	"blickpunkte": [
 		{
 			"title": "Das Grundgerüst",
@@ -287,7 +287,7 @@
 		},
 		{
 			"title": "Das Ziel der Bahnen",
-			"lesehilfe": "Der Ausschnitt zeigt die Ziel-Arena. In ihr liegen die oberen Enden der schrägen Bahnen. Oben stehen Planetarische Vision und Planetarische Solidarität. Darunter finden Sie Grand Design, HyPoFutur und einen neuen Gesellschafts-Vertrag. Am unteren Rand des Rahmens steht groß das Wort Zukunft.",
+			"lesehilfe": "Der Ausschnitt zeigt die Ziel-Arena. Oben stehen Planetarische Vision und Planetarische Solidarität. Darunter finden Sie Knowledge Cities und einen neuen Gesellschafts-Vertrag. Am unteren Rand des Rahmens steht groß das Wort Zukunft.",
 			"opening": "Die AnBahnungen reichen von",
 			"drawn": [
 				{
@@ -379,7 +379,7 @@
 			],
 			"emphasised": [
 				{
-					"kind": "pfeil"
+					"kind": ["bahn", "querung", "pfeil"]
 				},
 				{
 					"label": "Back-Casting"
@@ -531,7 +531,7 @@
 		},
 		{
 			"title": "Die Zu Beteiligenden",
-			"lesehilfe": "Das Feld „Zu Beteiligende“ liegt unten in der Mitte, auf der untersten waagrechten Bahn. Es zählt auf, wer gemeint ist, von Eliten und Experten bis zu Ensembles und Begleitenden. An seinen Seiten stehen die Zeichen U und Ω. Die Sätze zu diesem Blickpunkt erklären sie nicht.",
+			"lesehilfe": "Das Feld „Zu Beteiligende“ liegt unten in der Mitte, auf der untersten waagrechten Bahn. Es zählt auf, wer gemeint ist, von Eliten und Experten bis zu Ensembles und Begleitenden. Am linken Rand des Feldes steht das Zeichen U, rechts oben im Feld das Ω. Die Sätze zu diesem Blickpunkt erklären sie nicht.",
 			"opening": "Die Zu Beteiligenden sind",
 			"emphasised": [
 				{
