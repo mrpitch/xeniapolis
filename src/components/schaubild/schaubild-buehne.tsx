@@ -13,6 +13,7 @@ import { Lesekarte, type LesekarteLesegang } from '@/components/schaubild/leseka
 import { LookSwitch } from '@/components/schaubild/look-switch'
 import type { Miniatur } from '@/components/schaubild/miniatur-marken'
 import { MiniaturMarken } from '@/components/schaubild/miniatur-marken'
+import { nextKey } from '@/components/schaubild/next-key'
 import { FRAME_ROOM, placeBlickpunkte } from '@/components/schaubild/place-blickpunkte'
 import { planBox } from '@/components/schaubild/plan-corner'
 import { comfortableScale, largestScale } from '@/components/schaubild/type-size'
@@ -288,10 +289,10 @@ function SchaubildBuehne({
 		setHasOutlines(isVerweiseOn)
 	}
 
-	// Chosen again, a label is released.
+	// Chosen again, a label is released, or gives way to the next one of the same word.
 	function handleBeschriftungSelect(keys: readonly string[], nodeId?: string) {
-		const isChosen = chosenKey !== undefined && keys.includes(chosenKey)
-		choose(isChosen && !isOtherPlace(nodeId) ? undefined : keys[0], nodeId)
+		const isElsewhere = chosenKey === keys[0] && isOtherPlace(nodeId)
+		choose(isElsewhere ? chosenKey : nextKey(keys, chosenKey), nodeId)
 	}
 
 	function handleBeschriftungRelease() {
