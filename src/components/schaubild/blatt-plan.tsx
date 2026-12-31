@@ -1,3 +1,4 @@
+import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
 import type * as React from 'react'
 
@@ -8,7 +9,36 @@ import { Zeichnung } from '@/components/schaubild/zeichnung'
 import type { Scene } from '@/lib/content'
 import type { Box } from '@/lib/picture-zoom'
 
-interface BlattPlanProps extends React.ComponentProps<'div'> {
+// A card on the stage, or a small picture in a row of controls: one cva for each part that
+// differs between the two.
+const blattPlanVariants = cva('flex', {
+	variants: {
+		layout: {
+			karte:
+				'pointer-events-none absolute right-2 left-1/2 justify-end pl-2 data-[corner=bottom]:bottom-2 data-[corner=top]:top-2',
+			zeile: '',
+		},
+	},
+	defaultVariants: { layout: 'karte' },
+})
+
+const blattPlanCardVariants = cva('border bg-card', {
+	variants: {
+		layout: {
+			karte: 'pointer-events-auto max-w-full rounded-lg p-1',
+			zeile: 'flex h-11 items-center rounded-sm p-0.5',
+		},
+	},
+	defaultVariants: { layout: 'karte' },
+})
+
+const blattPlanSheetVariants = cva('relative', {
+	variants: { layout: { karte: 'max-w-full', zeile: '' } },
+	defaultVariants: { layout: 'karte' },
+})
+
+interface BlattPlanProps
+	extends React.ComponentProps<'div'>, VariantProps<typeof blattPlanVariants> {
 	// The scene without what the plan can't show (still-scene.ts). The same object on every
 	// step of a drag, or the plan is drawn anew each time.
 	still: Scene
@@ -21,6 +51,9 @@ interface BlattPlanProps extends React.ComponentProps<'div'> {
 	// The card itself, without the space around it.
 	cardRef?: React.Ref<HTMLDivElement>
 }
+
+// The most room for the sheet in a row of controls, in pixels: a slide of 16:9 fills it.
+const LINE_SIZE = { width: 68, height: 38 }
 
 function percent(part: number, whole: number): string {
 	return `${(part / whole) * 100}%`
@@ -38,13 +71,15 @@ function markSide(start: number, length: number, whole: number) {
 // the bottom right corner of the stage and ends at the middle, up to which the legend reaches,
 // so the two never meet. The sheet stops at its edge, so with its own bottom right corner in
 // view the plan moves to the top, or it would hide that corner at every zoom. It lies in the
-// zoom area: the wheel and a drag on it move the sheet, and a tag below it takes no click.
+// zoom area: the wheel and a drag on it move the sheet, and a tag below it takes no click. A narrow
+// stage has no room for it, so there it stands among the controls, as high as a button (issue #374).
 function BlattPlan({
 	still,
 	imageBase,
 	look,
 	visible,
 	framed,
+	layout,
 	cardRef,
 	className,
 	...props
@@ -59,16 +94,19 @@ function BlattPlan({
 			data-corner={planCorner(visible, still)}
 			aria-hidden="true"
 			data-pagefind-ignore=""
-			className={cn(
-				'pointer-events-none absolute right-2 left-1/2 flex justify-end pl-2 data-[corner=bottom]:bottom-2 data-[corner=top]:top-2',
-				className,
-			)}
+			className={cn(blattPlanVariants({ layout }), className)}
 			{...props}
 		>
-			<div ref={cardRef} className="pointer-events-auto max-w-full rounded-lg border bg-card p-1">
+			<div ref={cardRef} className={cn(blattPlanCardVariants({ layout }))}>
 				<div
-					className="relative max-w-full"
-					style={{ width: planWidth(still), aspectRatio: `${width} / ${height}` }}
+					className={cn(blattPlanSheetVariants({ layout }))}
+					style={{
+						width:
+							layout === 'zeile'
+								? Math.min(LINE_SIZE.width, (LINE_SIZE.height * width) / height)
+								: planWidth(still),
+						aspectRatio: `${width} / ${height}`,
+					}}
 				>
 					<Zeichnung scene={still} imageBase={imageBase} look={look} className="absolute inset-0" />
 					{framed && (
@@ -100,4 +138,4 @@ function BlattPlan({
 	)
 }
 
-export { BlattPlan }
+export { BlattPlan, blattPlanCardVariants, blattPlanSheetVariants, blattPlanVariants }

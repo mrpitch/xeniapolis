@@ -16,10 +16,10 @@ const FRAMED = (schaubild?.lesegang?.blickpunkte ?? []).map(({ framed }) => fram
 const room = { side: 8, top: 36 }
 const legend = { x: 8, y: 8, width: 99, height: 38 }
 
-// Stages as they are in the browser with the legend, the card and the plan on them. On the narrow one the
-// card stands below the stage. The last card holds the sentences of the Werk too.
+// Stages as they are in the browser with the legend, the card and the plan on them. On the narrow one
+// nothing lies on the stage (issue #374). The last card holds the sentences of the Werk too.
 const STAGES: [string, Box, Box[]][] = [
-	['390 × 844', { x: 0, y: 0, width: 390, height: 192 }, [{ ...legend, height: 46 }]],
+	['390 × 844', { x: 0, y: 0, width: 390, height: 192 }, []],
 	[
 		'1024 × 768',
 		{ x: 0, y: 0, width: 788, height: 453 },

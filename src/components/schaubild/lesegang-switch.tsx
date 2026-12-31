@@ -1,38 +1,38 @@
-import { cn } from 'cn'
 import type * as React from 'react'
 
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { ZweiwegeSchalter } from '@/components/schaubild/zweiwege-schalter'
 import { t } from '@/lib/dictionary'
 
 type Weg = 'lesegang' | 'frei'
 
 interface LesegangSwitchProps extends Omit<
-	React.ComponentProps<typeof ToggleGroup<Weg>>,
-	'value' | 'onValueChange'
+	React.ComponentProps<typeof ZweiwegeSchalter<Weg>>,
+	'value' | 'onValueChange' | 'options'
 > {
 	isFrei: boolean
 	onFreiChange: (isFrei: boolean) => void
 }
 
+const OPTIONS = [
+	{ value: 'lesegang', label: t('schaubild.weg.lesegang') },
+	{ value: 'frei', label: t('schaubild.weg.frei') },
+] as const
+
 // Changes between being led through a Schaubild and exploring it freely (issue #370).
-function LesegangSwitch({ isFrei, onFreiChange, className, ...props }: LesegangSwitchProps) {
-	// A second press on the current one would leave none.
-	function handleValueChange([next]: Weg[]) {
-		if (next) onFreiChange(next === 'frei')
+function LesegangSwitch({ isFrei, onFreiChange, ...props }: LesegangSwitchProps) {
+	function handleValueChange(weg: Weg) {
+		onFreiChange(weg === 'frei')
 	}
 
 	return (
-		<ToggleGroup
+		<ZweiwegeSchalter
 			data-slot="lesegang-switch"
 			aria-label={t('schaubild.weg')}
-			value={[isFrei ? 'frei' : 'lesegang']}
+			value={isFrei ? 'frei' : 'lesegang'}
 			onValueChange={handleValueChange}
-			className={cn('h-11 lg:h-9', className)}
+			options={OPTIONS}
 			{...props}
-		>
-			<ToggleGroupItem value="lesegang">{t('schaubild.weg.lesegang')}</ToggleGroupItem>
-			<ToggleGroupItem value="frei">{t('schaubild.weg.frei')}</ToggleGroupItem>
-		</ToggleGroup>
+		/>
 	)
 }
 
