@@ -1,10 +1,10 @@
 import { cn } from 'cn'
-import Link from 'next/link'
 import type * as React from 'react'
 
 import { AbbildungVergleich } from '@/components/schaubild/abbildung-vergleich'
 import { GruppenLeiste } from '@/components/schaubild/gruppen-leiste'
 import { SchaubildBuehne } from '@/components/schaubild/schaubild-buehne'
+import { SchaubildLink } from '@/components/schaubild/schaubild-link'
 import { planWidth, stillScene, STRIP_WIDTH } from '@/components/schaubild/still-scene'
 import type { GruppenEintrag, Schaubild } from '@/lib/content'
 import { contentAssetUrl, contentGraph } from '@/lib/content'
@@ -103,13 +103,14 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 			>
 				<div className="flex flex-col items-start gap-1">
 					{back && (
-						<Link
+						<SchaubildLink
 							href={back.url}
+							isReturn
 							data-pagefind-ignore=""
 							className="text-sm text-primary underline underline-offset-4"
 						>
 							{back.label}
-						</Link>
+						</SchaubildLink>
 					)}
 					<h1 className="font-heading text-2xl text-foreground">{title}</h1>
 				</div>

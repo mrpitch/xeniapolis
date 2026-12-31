@@ -239,6 +239,26 @@ test('beside the Verweise, a label still names its Blickpunkte in a narrow windo
 	await expect(page).toHaveURL(HAMMER)
 })
 
+test('"Frei" releases a chosen label, and one chosen there leads back to the Lesekarte', async ({
+	page,
+}) => {
+	const frei = page.getByRole('button', { name: 'Frei', exact: true })
+	await open(page, '#blickpunkt-3&beschriftung-wasser')
+	await expect(places(page)).toBeVisible()
+	await frei.click()
+	await expect(frei).toHaveAttribute('aria-pressed', 'true')
+	await expect(card(page)).toBeHidden()
+	await expect(page).toHaveURL(`${SCHAUBILD}#blickpunkt-3`)
+	await expectLit(page, [])
+	await expect(page.locator('[data-slot="zoomstufe"]')).toHaveText('Eingepasst')
+
+	await label(page, 'Wasser').click()
+	await expect(frei).toHaveAttribute('aria-pressed', 'false')
+	await expect(page).toHaveURL(`${SCHAUBILD}#blickpunkt-3&beschriftung-wasser`)
+	await expect(places(page)).toContainText('„Wasser“ kommt vor in:')
+	await expect.poll(() => isFree(page, 'wasser')).toBe(true)
+})
+
 for (const theme of ['light', 'dark'] as const) {
 	test(`has no accessibility violations, ${theme}`, async ({ page }) => {
 		await page.emulateMedia({ colorScheme: theme })

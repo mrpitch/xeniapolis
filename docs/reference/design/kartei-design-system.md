@@ -5,7 +5,7 @@ description: The decisions of the Kartei style that neither Figma nor the token 
 tags:
   [design, design-system, design-tokens, kartei, figma, colors, typography, layout, illustrations]
 status: stable
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 authoritative: true
 ---
 
@@ -358,12 +358,21 @@ The words of the card and the labels in the picture belong together (issue #371)
 - The address has the label beside the Blickpunkt: `#blickpunkt-3&beschriftung-agora`, or alone at the introduction. It adds no entry to the history.
 - Below `lg` a chosen label puts the card of the Lesegang in the place of the Verweise until it is released. A label and a Verweis are never picked together.
 
+A switch before the drawings, "Lesegang" and "Frei" (issue #370, `lesegang-switch.tsx`), lets the reader explore on their own, on a page whose Schaubild has a Lesegang:
+
+- "Frei" fits the whole sheet and takes the frame, the numbers, the fading and the Lesekarte away. The left and the right arrow key move the sheet then, as on a Schaubild without a Lesegang. The legend, the Verweise and the tags stay.
+- "Lesegang" leads back to the Blickpunkt the reader left. The address keeps it in "Frei", so a reload opens the Lesegang there, and an address that names another Blickpunkt ends "Frei".
+- The labels that the Lesegang names can be chosen in "Frei" too. A chosen one ends it, by a click or by the address, because the Lesekarte says where the text names it.
+- The switch releases a sign picked in the legend, a picked Verweis and a chosen label.
+- Below `md` the switches stand in one line that scrolls sideways, so a third one takes no height from the stage.
+
 The line of a group (issue #366, `gruppen-leiste.tsx`) stands above the way back, on a page whose Schaubild belongs to one:
 
 - One tab per Schaubild with its number, its title and how it relates to the one in view: "liegt in diesem Schaubild", "enthält dieses Schaubild", "liegt im selben Schaubild", and how many labels both share: "3 Verweise". The current one is filled with Petrol and says "Sie sind hier". A line too long for the window scrolls sideways and starts at the current tab.
 - "Bilder" unfolds the line into a strip with a still picture above each title. A tab is 176 to 240px wide. Folded, a title takes two lines at most.
 - On the drawing, each miniature that is a Schaubild of its own has a Petrol tag with its number and an arrow, 48 × 28px at every zoom, above the corner of the miniature. Tags that would cover each other stand one below the other, and they step past the picked Verweis where there is room (`place-tags.ts`). They need JavaScript; the tabs don't.
 - A Schaubild without an Abbildung leads back to the Schaubild it lies in, not to the Werk.
+- A link to another Schaubild of the Werk takes along where the reader leaves the Lesegang (issue #370, `schaubild-link.tsx`): `?von=der-plan&von-blickpunkt=3`. There, the tab of the Schaubild of origin and the way back to it lead to that Blickpunkt. A Schaubild without a Blickpunkt in view hands the origin on to the next one. The line has no link back of its own.
 
 The Verweise (issue #367) are the labels that stand on another Schaubild too:
 
