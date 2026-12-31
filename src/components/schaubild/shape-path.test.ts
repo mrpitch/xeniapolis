@@ -40,6 +40,12 @@ describe('shapePath', () => {
 		expect(shapePath('notchedRightArrow', 40, 10, [1, 0.8])).toBe('M0,0H32V0L40,5L32,10V10H0L8,5Z')
 	})
 
+	it('gives an arrow with two heads a shaft between them', () => {
+		expect(shapePath('upDownArrow', 10, 40, [0.5, 0.8])).toBe(
+			'M5,0L10,8H7.5V32H10L5,40L0,32H2.5V8H0Z',
+		)
+	})
+
 	it('gives a star ten points that reach the edges of its box', () => {
 		const points = [
 			...(shapePath('star10', 20, 10, [0.4, 1.05146]) ?? '').matchAll(/([\d.]+),([\d.]+)/g),
@@ -84,6 +90,7 @@ describe('shapePath', () => {
 		expect(wordInsets('leftArrow', 40, 16)).toEqual([4, 4, 0, 4])
 		expect(wordInsets('upArrow', 16, 40)).toEqual([4, 4, 4, 0])
 		expect(wordInsets('downArrow', 16, 40)).toEqual([4, 0, 4, 4])
+		expect(wordInsets('upDownArrow', 16, 40, [0.5, 0.5])).toEqual([4, 4, 4, 4])
 		expect(wordInsets('notchedRightArrow', 40, 16, [0.5, 0.5])).toEqual([4, 4, 4, 4])
 		expect(wordInsets('notchedRightArrow', 40, 16, [1, 0.5])).toEqual([8, 0, 8, 0])
 	})

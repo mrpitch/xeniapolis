@@ -68,6 +68,15 @@ function notchedArrow({ w, h, m, adjusts }: Box) {
 	return { head, notch: head * thickness, top: (h * (1 - thickness)) / 2 }
 }
 
+// The arrow that points up and down, with the same two values. Its heads take half its height at
+// the most.
+function doubleArrow({ w, h, m, adjusts }: Box) {
+	const [shaft = 0.5, length = 0.5] = adjusts
+	const thickness = Math.min(shaft, 1)
+	const head = Math.min(h / 2, m * length)
+	return { head, slope: head * thickness, side: (w * (1 - thickness)) / 2 }
+}
+
 function round(value: number): number {
 	return Math.round(value * 1000) / 1000
 }
@@ -126,6 +135,11 @@ const OUTLINES: Record<string, (box: Box) => string> = {
 	homePlate({ w, h, m, adjust = 0.5 }) {
 		const a = Math.min(w, m * adjust)
 		return `M0,0H${w - a}L${w},${h / 2}L${w - a},${h}H0Z`
+	},
+	upDownArrow(box) {
+		const { w, h } = box
+		const { head, side } = doubleArrow(box)
+		return `M${w / 2},0L${w},${head}H${w - side}V${h - head}H${w}L${w / 2},${h}L0,${h - head}H${side}V${head}H0Z`
 	},
 	notchedRightArrow(box) {
 		const { w, h } = box
@@ -239,6 +253,10 @@ const WORD_INSETS: Record<string, (box: Box) => Insets> = {
 	},
 	// The shaft, and the head as far as it is as wide as the shaft.
 	rightArrow: ({ w, h }) => [0, h * 0.25, arrowHead(w, h) / 2, h * 0.25],
+	upDownArrow(box) {
+		const { slope, side } = doubleArrow(box)
+		return [side, slope, side, slope]
+	},
 	// The slope of the head meets the edge of the shaft as far from the tip as the notch is deep.
 	notchedRightArrow(box) {
 		const { notch, top } = notchedArrow(box)
