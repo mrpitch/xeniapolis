@@ -18,14 +18,23 @@ interface BlattProps {
 	// How large the sheet stands on the screen, 1 being its own size. Labels too small to
 	// read at that size are left out; without it, every label is drawn.
 	scale?: number
-	// The kind of node that comes forward while the rest steps back.
-	emphasis?: KarteiKind
+	// What comes forward while the rest steps back: a kind of node, or nodes by their IDs.
+	emphasis?: KarteiKind | readonly string[]
+	// The IDs of the nodes that are to be seen; without it, all are. The others keep their place
+	// in the drawing.
+	drawn?: readonly string[]
+	// What steps back stands without its words.
+	isCloseUp?: boolean
 }
 
 interface ZeichnungProps extends Omit<React.ComponentProps<'svg'>, 'scale'>, BlattProps {
 	// What the drawing shows, for a reader who can't see it. Without one the drawing is
 	// decoration: its title stands beside it.
 	label?: string
+}
+
+function isEmphasised(node: Scene['nodes'][number], emphasis: KarteiKind | ReadonlySet<string>) {
+	return typeof emphasis === 'string' ? isOfKind(node, emphasis) : emphasis.has(node.id)
 }
 
 // The sheet with everything on it. Moving it changes nothing in here.
@@ -36,8 +45,12 @@ const Blatt = React.memo(function Blatt({
 	look = 'kartei',
 	scale,
 	emphasis,
+	drawn,
+	isCloseUp = false,
 }: BlattProps) {
 	const { width, height, background, nodes } = scene
+	const drawnIds = drawn && new Set(drawn)
+	const emphasised = typeof emphasis === 'object' ? new Set(emphasis) : emphasis
 	const sheetRef = React.useRef<SVGSVGElement>(null)
 
 	// While the original stood here, a face can have arrived, so the switch fits all words.
@@ -68,16 +81,21 @@ const Blatt = React.memo(function Blatt({
 				height={height}
 				{...(look === 'kartei' ? { className: 'fill-background' } : { fill: background })}
 			/>
-			{nodes.map((node) => (
-				<SceneNode
-					key={node.id}
-					node={node}
-					look={look}
-					imageBase={imageBase}
-					hasLabel={scale === undefined || isLabelReadable(node, scale, look)}
-					isFaded={emphasis !== undefined && !isOfKind(node, emphasis)}
-				/>
-			))}
+			{nodes.map((node) => {
+				const isFaded = emphasised !== undefined && !isEmphasised(node, emphasised)
+				const isReadable = scale === undefined || isLabelReadable(node, scale, look)
+				return (
+					<SceneNode
+						key={node.id}
+						node={node}
+						look={look}
+						imageBase={imageBase}
+						hasLabel={isReadable && !(isCloseUp && isFaded)}
+						isFaded={isFaded}
+						isHidden={drawnIds !== undefined && !drawnIds.has(node.id)}
+					/>
+				)
+			})}
 		</svg>
 	)
 })
@@ -94,6 +112,8 @@ function Zeichnung({
 	label,
 	scale,
 	emphasis,
+	drawn,
+	isCloseUp,
 	className,
 	...props
 }: ZeichnungProps) {
@@ -105,7 +125,15 @@ function Zeichnung({
 			className={cn('size-full', className)}
 			{...props}
 		>
-			<Blatt scene={scene} imageBase={imageBase} look={look} scale={scale} emphasis={emphasis} />
+			<Blatt
+				scene={scene}
+				imageBase={imageBase}
+				look={look}
+				scale={scale}
+				emphasis={emphasis}
+				drawn={drawn}
+				isCloseUp={isCloseUp}
+			/>
 		</svg>
 	)
 }

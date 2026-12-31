@@ -72,7 +72,7 @@ describe('the Kartei drawing', () => {
 	)
 })
 
-describe('a picked kind', () => {
+describe('what comes forward', () => {
 	const { nodes, ...sheet } = sceneSchema.parse({
 		width: 1280,
 		height: 720,
@@ -80,17 +80,46 @@ describe('a picked kind', () => {
 		nodes: [
 			{ kind: 'image', id: 'bild', x: 0, y: 0, width: 40, height: 20, src: 'netz.webp' },
 			{ kind: 'connector', id: 'weg', x: 0, y: 0, width: 40, height: 0, line: '#000000' },
+			{
+				kind: 'shape',
+				id: 'haus',
+				shape: 'rect',
+				x: 0,
+				y: 0,
+				width: 100,
+				height: 50,
+				fill: '#ffff00',
+				text: {
+					anchor: 'top',
+					paragraphs: [{ align: 'left', runs: [{ text: 'Das Haus', size: 18 }] }],
+				},
+			},
 		],
 	})
+	function draw(props: Partial<React.ComponentProps<typeof Zeichnung>>) {
+		return renderToStaticMarkup(<Zeichnung scene={{ ...sheet, nodes }} imageBase="" {...props} />)
+	}
 	function fadedIn(props: Partial<React.ComponentProps<typeof Zeichnung>>) {
-		const html = renderToStaticMarkup(
-			<Zeichnung scene={{ ...sheet, nodes }} imageBase="" {...props} />,
-		)
-		return [...html.matchAll(/data-node="([^"]+)"[^>]*class="opacity-/g)].map(([, id]) => id)
+		return [...draw(props).matchAll(/data-node="([^"]+)"[^>]*class="opacity-/g)].map(([, id]) => id)
 	}
 
-	it('stays as it is while every other node is faded', () => {
-		expect(fadedIn({ emphasis: 'linie' })).toEqual(['bild'])
+	it('is a picked kind, while every other node is faded', () => {
+		expect(fadedIn({ emphasis: 'linie' })).toEqual(['bild', 'haus'])
 		expect(fadedIn({})).toEqual([])
+	})
+
+	it('is what a Blickpunkt names, and in a close-up the rest loses its words', () => {
+		expect(fadedIn({ emphasis: ['weg'] })).toEqual(['bild', 'haus'])
+		expect(draw({ emphasis: ['weg'] })).toContain('Das Haus')
+		expect(draw({ emphasis: ['weg'], isCloseUp: true })).not.toContain('Das Haus')
+		expect(draw({ emphasis: ['haus'], isCloseUp: true })).toContain('Das Haus')
+	})
+
+	it('hides what a Blickpunkt does not draw yet, and keeps it in the drawing', () => {
+		const hidden = [
+			...draw({ drawn: ['weg'] }).matchAll(/data-node="([^"]+)"[^>]*class="invisible"/g),
+		].map(([, id]) => id)
+
+		expect(hidden).toEqual(['bild', 'haus'])
 	})
 })

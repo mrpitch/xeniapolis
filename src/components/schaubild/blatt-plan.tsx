@@ -16,6 +16,8 @@ interface BlattPlanProps extends React.ComponentProps<'div'> {
 	look: Look
 	// The part of the sheet the stage shows (usePictureZoom).
 	visible: Box
+	// The part of the sheet the current Blickpunkt frames, filled with Petrol.
+	framed?: Box
 	// The card itself, without the space around it.
 	cardRef?: React.Ref<HTMLDivElement>
 }
@@ -42,6 +44,7 @@ function BlattPlan({
 	imageBase,
 	look,
 	visible,
+	framed,
 	cardRef,
 	className,
 	...props
@@ -68,6 +71,18 @@ function BlattPlan({
 					style={{ width: planWidth(still), aspectRatio: `${width} / ${height}` }}
 				>
 					<Zeichnung scene={still} imageBase={imageBase} look={look} className="absolute inset-0" />
+					{framed && (
+						<span
+							data-slot="blatt-plan-blickpunkt"
+							className="absolute min-h-1 min-w-1 bg-primary/40"
+							style={{
+								left: percent(framed.x, width),
+								top: percent(framed.y, height),
+								width: percent(framed.width, width),
+								height: percent(framed.height, height),
+							}}
+						/>
+					)}
 					<span
 						data-slot="blatt-plan-ausschnitt"
 						// Placed by its middle, so that at a deep zoom its least size stays around the part.

@@ -21,6 +21,22 @@ describe('BlattPlan', () => {
 		)
 	})
 
+	it('fills the part the current Blickpunkt frames', () => {
+		const html = renderToStaticMarkup(
+			<BlattPlan
+				still={still}
+				imageBase="/content/plan"
+				look="kartei"
+				visible={{ x: 0, y: 0, width: 500, height: 250 }}
+				framed={{ x: 100, y: 50, width: 200, height: 100 }}
+			/>,
+		)
+
+		expect(html).toMatch(
+			/data-slot="blatt-plan-blickpunkt"[^>]*style="left:10%;top:10%;width:20%;height:20%"/,
+		)
+	})
+
 	it('ends the mark at the edge of the sheet where the stage shows more', () => {
 		expect(markStyle({ x: 250, y: -100, width: 500, height: 700 })).toBe(
 			'left:50%;top:50%;width:50%;height:100%',

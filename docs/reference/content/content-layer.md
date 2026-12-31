@@ -200,7 +200,7 @@ A `lesegang.json` beside the scene is the Lesegang of the Schaubild (glossary, i
 | `framed`     | optional selection: what the view frames; without it, the whole sheet                         |
 | `mark`       | optional selection: its mark sits at the top left corner of this; without it, of `framed`     |
 
-The stage uses `framed` only so far; the other selections are checked and resolved (issue #369).
+The stage hides what is not in `drawn` and keeps it in the drawing. What the stage does with the others is in the [Kartei design system](../design/kartei-design-system.md#page-of-a-schaubild) (issue #369).
 
 A selection is a list of selectors and picks what any of them picks. A selector picks the nodes that meet all of its keys:
 

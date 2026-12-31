@@ -89,6 +89,11 @@ describe('Lesekarte (issue #368)', () => {
 		expect(footer).toContain(`>${label}<svg`)
 	})
 
+	it('carries the number the frame on the picture has, and none at the introduction', () => {
+		expect(render(2)).toMatch(/data-slot="blickpunkt-nummer"[^>]*>2</)
+		expect(render()).not.toContain('data-slot="blickpunkt-nummer"')
+	})
+
 	it('has no link to the Werk at the introduction', () => {
 		expect(render().split('</ol>').at(-1)).not.toContain('<a ')
 	})

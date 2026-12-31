@@ -21,7 +21,8 @@ interface MiniaturMarkenProps extends React.ComponentProps<'ul'> {
 	// The part of the sheet the stage shows, and its scale (usePictureZoom).
 	visible: Box
 	scale: number
-	// Boxes on the sheet that no tag may cover, such as the label the reader has picked.
+	// Boxes on the stage, in pixels of the screen, that no tag may cover, such as the label the
+	// reader has picked.
 	keepClear?: readonly Box[]
 }
 
@@ -40,15 +41,11 @@ function MiniaturMarken({
 }: MiniaturMarkenProps) {
 	if (miniaturen.length === 0) return null
 
-	function onStage(box: Box): Box {
-		return boxOnArea(box, visible, scale)
-	}
-
 	const places = placeTags(
-		miniaturen.map(onStage),
+		miniaturen.map((miniatur) => boxOnArea(miniatur, visible, scale)),
 		{ width: visible.width * scale, height: visible.height * scale },
 		TAG_SIZE,
-		keepClear.map(onStage),
+		keepClear,
 	)
 	return (
 		<ul

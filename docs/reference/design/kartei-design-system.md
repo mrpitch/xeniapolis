@@ -312,17 +312,17 @@ The Kartei drawing is a picture, not interface, so the Petrol Rule, the Mist Rul
 A legend (issue #362, `legende.tsx`) lies over the top left corner of the stage and explains the signs of the Kartei drawing:
 
 - It lists the kinds that occur in the scene, each with its sign (`kartei-zeichen.tsx`, drawn with the look of the kind, so the exemptions of the drawing hold for the signs too) and its name (`schaubild.zeichen.*` in the dictionary). A new kind needs a sign, a name and a place in the order (`kartei-kind.ts`).
-- Picking a sign fades every node of another kind to 15 %. Picking it again releases it. A miniature comes forward with everything that lies on it. The tags of the miniatures never fade, and one with the keyboard focus stands above the legend.
+- Picking a sign fades every node of another kind to 15 %. Picking it again releases it, and so does a step in the Lesegang. A miniature comes forward with everything that lies on it. The tags of the miniatures never fade, and one with the keyboard focus stands above the legend.
 - It starts folded, because open it hides a part of the sheet. Folded, its button names the picked sign: "Legende: Halt". It ends 8px before the middle of the stage, so the middle of the fitted sheet stays free at every width; a list longer than the stage scrolls.
 - It stands beside the zoom area in the DOM, not in it: in the area, the wheel and the arrow keys would move the sheet.
-- The original drawing has no legend, because the signs show the colours of the Kartei. It shows every node at full strength, and the pick is back with the Kartei drawing. Without JavaScript there is no legend.
+- The original drawing has no legend, because the signs show the colours of the Kartei. A pick doesn't fade it, and is back with the Kartei drawing. Without JavaScript there is no legend.
 
 A plan of the whole sheet (issue #363, `blatt-plan.tsx`) lies in the bottom right corner of the stage while the reader is zoomed in:
 
 - A Graphit frame marks the part in view and follows every zoom and move. At a deep zoom the frame stays 10px large, so it can still be seen.
 - With the whole sheet in view the plan is gone, because it would show the same picture again.
 - The sheet stops at its edge, so once its own bottom right corner is in view the plan moves to the top right corner of the stage. Otherwise it would hide that corner at every zoom.
-- Only a label the reader is led to takes the sheet past its edge, see the Verweise below.
+- Only a label or a Blickpunkt the reader is led to takes the sheet past its edge, see below.
 - It is smaller in a narrow window. It ends 8px after the middle of the stage and the legend 8px before it, so the two never meet.
 - It is a still picture from the same module as the stage, in the look the switch has picked, without what is too small to see on it (`still-scene.ts`). A pick in the legend doesn't change it.
 - It lies in the zoom area, so the wheel and a drag work there as on the rest of the stage. A tag below it takes no click. A screen reader passes over it.
@@ -334,10 +334,19 @@ The Lesekarte (issue #368, `lesekarte.tsx`) leads through the Lesegang, on a pag
 - Beside "Sätze des Werks" a link, "Im Werk: „…“" with the title of the section, leads to the sentence the Blickpunkt opens with (issue #372). The Teil marks its opening words in Petrolschleier, where the browser supports text fragments; any other stays at the section.
 - The strip has the introduction and one numbered button per Blickpunkt: the current one Petrol, a visited one Petrolschleier.
 - The left and the right arrow key step wherever the focus is, so with Shift they move the sheet. A control that uses these keys itself, a field and an open dialog keep them.
-- A Blickpunkt that frames a part shows it as large as it fits beside the card. The sheet can be moved out from under the card, so its left edge is never lost behind it. Any other shows the whole sheet. Below `lg` the plan waits until the reader moves the sheet, or it would hide the framed part. The current one, picked again, leads back to its part.
+- A Blickpunkt shows the part it frames, or the whole sheet, clear of the card, the legend and the plan: beside the card or above it, whichever shows it larger (`framePart` in `move-picture.ts`). The whole sheet gets smaller for that than "Eingepasst", which the introduction has. The view is framed anew when the card changes its size. Below `lg` the plan waits until the reader moves the sheet, or it would hide the framed part. The current one, picked again, leads back to its part.
+- The view glides there in 450ms, and stops for a wheel, a drag or a key. With reduced motion it cuts, as it does on arrival by an address and in a window of another size.
 - The address has the Blickpunkt: `#blickpunkt-3`. It adds no entry to the history.
-- A chevron folds the text away, so that the reader can see the corner below it.
+- A chevron folds the card down to one line with the number, the title and the way on.
 - All Blickpunkte with their sentences are in the page as headings and a list. Those not in view are there for a screen reader only; without JavaScript they all show, and the buttons don't.
+
+On the drawing, a Blickpunkt (issue #369, `blickpunkt-marken.tsx`) shows what the card speaks of, in both drawings:
+
+- A 2px Petrol frame with a ring in the page colour surrounds the part 4px away from it, or the whole sheet. On its corner stands the number of the Blickpunkt, 28px in white on Petrol, and the card has the same one (`blickpunkt-nummer.tsx`). A Blickpunkt that frames the whole sheet has its number at its mark too.
+- The next Blickpunkt has its number at its mark, in Petrol on Karteikarte with a Petrol line. It is a button that leads there. While its mark is out of view, it waits at the edge of the stage on that side, clear of the cards.
+- What the Blickpunkt does not speak of fades to 15 %, like the other kinds for a pick in the legend. In a close-up, from 1.5 times the scale at which the whole sheet would fit beside the card, it has no words. What the Lesegang doesn't draw yet is hidden, with its tag and its outline.
+- A sign picked in the legend or a picked Verweis goes before the Blickpunkt: the whole drawing is there for it until the next step. The frame stays.
+- The plan has the framed part filled with Petrol at 40 %.
 
 The line of a group (issue #366, `gruppen-leiste.tsx`) stands above the way back, on a page whose Schaubild belongs to one:
 

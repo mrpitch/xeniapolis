@@ -32,7 +32,7 @@ describe('MiniaturMarken', () => {
 				miniaturen={[HAMMER]}
 				visible={SHEET}
 				scale={2}
-				keepClear={[{ x: 90, y: 80, width: 40, height: 15 }]}
+				keepClear={[{ x: 180, y: 160, width: 80, height: 30 }]}
 			/>,
 		)
 
