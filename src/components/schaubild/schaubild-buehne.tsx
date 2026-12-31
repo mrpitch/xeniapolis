@@ -202,14 +202,14 @@ function SchaubildBuehne({
 	const selected = verweise.find(({ key }) => key === selectedKey)
 	// A Verweis and a label of the Lesegang are never picked together: the address has one of them.
 	const pickedNodeIds = chosen?.nodeIds ?? selected?.nodeIds ?? []
+	// The one that is in view. The address can have changed to another label since the pick.
+	const shownNodeId =
+		pickedNodeIds.find((id) => id === (chosen ? chosenNodeId : current?.nodeId)) ??
+		pickedNodeIds.at(0)
 	const pickedBoxes = scene.nodes.filter(({ id }) => pickedNodeIds.includes(id)).map(boundsOf)
 
 	const showPicked = React.useEffectEvent(() => {
-		// The address can have changed to another label since.
-		const ownNodeId = chosen?.nodeIds.find((id) => id === chosenNodeId)
-		const pickedNodeId = chosen ? ownNodeId : current?.nodeId
-		const nodeId = pickedNodeId ?? pickedNodeIds.at(0)
-		const node = scene.nodes.find(({ id }) => id === nodeId)
+		const node = scene.nodes.find(({ id }) => id === shownNodeId)
 		if (node) show(boundsOf(node), comfortableScale(node, look))
 	})
 
@@ -217,7 +217,7 @@ function SchaubildBuehne({
 	const isMeasured = scale !== undefined
 	React.useEffect(() => {
 		if (isMeasured) showPicked()
-	}, [isMeasured, selectedKey, chosenKey])
+	}, [isMeasured, selectedKey, chosenKey, shownNodeId])
 
 	const places =
 		blickpunkt &&
@@ -265,13 +265,19 @@ function SchaubildBuehne({
 		setChoice({ hash, isVerweiseOn: !isVerweiseOn })
 	}
 
+	// The other place of a label that stands on the sheet twice: a pick there moves the view to it.
+	function isOtherPlace(nodeId: string | undefined) {
+		return nodeId !== undefined && nodeId !== shownNodeId
+	}
+
 	// Picked again, a label is released.
 	function handleVerweisSelect(key: string, nodeId?: string) {
+		const isReleased = key === selectedKey && !isOtherPlace(nodeId)
 		if (chosen) setPlace({ nummer })
 		setChoice({
 			hash: window.location.hash,
 			isVerweiseOn: true,
-			...(key !== selectedKey && { key, nodeId }),
+			...(!isReleased && { key, nodeId }),
 		})
 	}
 
@@ -298,7 +304,7 @@ function SchaubildBuehne({
 	// Chosen again, a label is released.
 	function handleBeschriftungSelect(keys: readonly string[], nodeId?: string) {
 		const isChosen = chosenKey !== undefined && keys.includes(chosenKey)
-		choose(isChosen ? undefined : keys[0], nodeId)
+		choose(isChosen && !isOtherPlace(nodeId) ? undefined : keys[0], nodeId)
 	}
 
 	function handleBeschriftungRelease() {

@@ -196,6 +196,24 @@ test('of a label that stands on the sheet twice, the clicked one comes into view
 	await expect(drawing(page).locator('[data-node="hang-dort"] path')).not.toBeInViewport()
 })
 
+test('with one of the two picked, the other one moves the view there, and only then is it released', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 })
+	await openVerweise(page, HAMMER)
+	const twins = mark(page, 'Am steilen Hang:')
+	await twins.nth(1).press('Enter')
+	await expect(drawing(page).locator('[data-node="hang-unten"] path')).toBeInViewport({ ratio: 1 })
+	await page.getByRole('button', { name: 'Einpassen', exact: true }).click()
+	await twins.nth(0).press('Enter')
+	await expect(targets(page)).toBeVisible()
+	await expect(drawing(page).locator('[data-node="hang-dort"] path')).toBeInViewport({ ratio: 1 })
+	await expect(drawing(page).locator('[data-node="hang-unten"] path')).not.toBeInViewport()
+
+	await twins.nth(0).press('Enter')
+	await expect(targets(page)).toHaveCount(0)
+})
+
 test('the related Schaubilder and their shared labels are there by the keyboard alone', async ({
 	page,
 }) => {
