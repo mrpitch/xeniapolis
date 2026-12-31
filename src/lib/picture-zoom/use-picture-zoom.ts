@@ -21,6 +21,7 @@ import {
 	viewBetween,
 	viewInArea,
 	visiblePart,
+	wheelFactor,
 } from './move-picture'
 
 // How far an arrow key moves the picture.
@@ -33,14 +34,6 @@ const MAX_PICTURE_SCALE = 4
 // A finger is less steady than a mouse.
 const DRAG_START = 4
 const TOUCH_DRAG_START = 10
-
-// How far the wheel turns until the scale has grown about 2.7 times: a turn of it comes in
-// larger numbers than a pinch.
-const PINCH_TRAVEL = 100
-const WHEEL_TRAVEL = 400
-
-// Firefox counts the turn of a mouse wheel in lines, three where others say 120px.
-const LINE_HEIGHT = 40
 
 // How much larger than the whole picture a close-up is, both framed for the reader's target.
 const CLOSE_UP = 1.5
@@ -190,11 +183,7 @@ export function usePictureZoom({
 		if (!area || !(event.ctrlKey || drawing)) return
 		event.preventDefault()
 		const at = pointIn(area, event)
-		const isInLines = event.deltaMode === WheelEvent.DOM_DELTA_LINE
-		const turn = isInLines ? event.deltaY * LINE_HEIGHT : event.deltaY
-		// A pinch never comes in lines: that is a mouse wheel turned with Ctrl held.
-		const isPinch = event.ctrlKey && !isInLines
-		const factor = Math.exp(-turn / (isPinch ? PINCH_TRAVEL : WHEEL_TRAVEL))
+		const factor = wheelFactor(event)
 		change(({ scale }) => ({ scale: scale * factor, at }))
 	})
 

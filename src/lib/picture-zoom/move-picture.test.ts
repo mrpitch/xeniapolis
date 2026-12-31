@@ -13,6 +13,7 @@ import {
 	viewBetween,
 	viewInArea,
 	visiblePart,
+	wheelFactor,
 } from './move-picture'
 
 const area = { width: 1000, height: 500 }
@@ -368,5 +369,27 @@ describe('visiblePart', () => {
 			width: 500,
 			height: 250,
 		})
+	})
+})
+
+describe('wheelFactor', () => {
+	const PIXEL = 0
+	const LINE = 1
+
+	it('takes a notch of a mouse wheel the same with and without Ctrl', () => {
+		for (const [deltaY, deltaMode] of [
+			[-120, PIXEL],
+			[-66, PIXEL],
+			[-3, LINE],
+		]) {
+			const notch = wheelFactor({ deltaY, deltaMode, ctrlKey: false })
+			expect(wheelFactor({ deltaY, deltaMode, ctrlKey: true })).toBe(notch)
+			expect(notch).toBeLessThan(1.4)
+		}
+	})
+
+	it('takes the small steps of a pinch as four times as much', () => {
+		const pinch = wheelFactor({ deltaY: -10, deltaMode: PIXEL, ctrlKey: true })
+		expect(pinch).toBeCloseTo(wheelFactor({ deltaY: -40, deltaMode: PIXEL, ctrlKey: false }))
 	})
 })

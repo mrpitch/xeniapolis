@@ -58,6 +58,33 @@ function nextScale(
 	return SCALES.findLast((step) => step <= scale / MIN_STEP && step >= fitted * MIN_STEP) ?? fitted
 }
 
+// How far the wheel turns until the scale has grown about 2.7 times: a turn of it comes in
+// larger numbers than a pinch.
+const PINCH_TRAVEL = 100
+const WHEEL_TRAVEL = 400
+
+// Firefox counts the turn of a mouse wheel in lines, three where others say 120px.
+const LINE_HEIGHT = 40
+const DELTA_LINE = 1
+
+// The least a notch of a mouse wheel turns in pixels, on a screen that enlarges the page. A pinch
+// comes in many small steps: one as large as this would double the picture at once.
+const NOTCH = 60
+
+// How many times as large a turn of the wheel makes the picture. A pinch on a touchpad arrives as a
+// wheel with Ctrl, and so does a mouse wheel turned while the reader holds Ctrl, in lines or in
+// whole notches.
+function wheelFactor({
+	deltaY,
+	deltaMode,
+	ctrlKey,
+}: Pick<WheelEvent, 'deltaY' | 'deltaMode' | 'ctrlKey'>): number {
+	const isInLines = deltaMode === DELTA_LINE
+	const turn = isInLines ? deltaY * LINE_HEIGHT : deltaY
+	const isPinch = ctrlKey && !isInLines && Math.abs(turn) < NOTCH
+	return Math.exp(-turn / (isPinch ? PINCH_TRAVEL : WHEEL_TRAVEL))
+}
+
 // How far a picture can move from the middle of the area until its edge is in view.
 function reachOf(scale: number, { picture, area }: PictureFrame): Point {
 	return {
@@ -430,4 +457,5 @@ export {
 	viewBetween,
 	viewInArea,
 	visiblePart,
+	wheelFactor,
 }

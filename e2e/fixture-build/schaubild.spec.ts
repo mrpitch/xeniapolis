@@ -128,6 +128,17 @@ test('takes a turn of the wheel in lines with Ctrl as a turn, not as a pinch', a
 	expect((await boxOf(sheet(page))).width / fitted.width).toBeCloseTo(1.35, 1)
 })
 
+test('takes a notch of a mouse wheel in pixels with Ctrl as a turn, not as a pinch', async ({
+	page,
+}) => {
+	await openStage(page)
+	const fitted = await boxOf(sheet(page))
+	// Chromium reports one notch so.
+	await stage(page).dispatchEvent('wheel', { deltaY: -120, ctrlKey: true })
+	await expect(zoomstufe(page)).toHaveText(/^\d+\u00a0%$/)
+	expect((await boxOf(sheet(page))).width / fitted.width).toBeCloseTo(1.35, 1)
+})
+
 test('keeps the sheet on the stage, however far it is dragged', async ({ page }) => {
 	await openStage(page)
 	await button(page, 'Vergrößern').click()
