@@ -327,6 +327,22 @@ test('a Blickpunkt that is not there leaves the address', async ({ page }) => {
 	await expect(places(page)).toBeVisible()
 })
 
+test('the word with the focus keeps its light when the pointer passes over another', async ({
+	page,
+}) => {
+	await open(page, '#blickpunkt-1')
+	await word(page, '2').focus()
+	await expectLit(page, ['zwei'])
+	await word(page, '1').hover()
+	await expectLit(page, ['eins', 'zwei'])
+	await word(page, '2').hover()
+	await expectLit(page, ['zwei'])
+	await page.mouse.move(700, 10)
+	await expectLit(page, ['zwei'])
+	await word(page, '2').blur()
+	await expectLit(page, [])
+})
+
 for (const theme of ['light', 'dark'] as const) {
 	test(`has no accessibility violations, ${theme}`, async ({ page }) => {
 		await page.emulateMedia({ colorScheme: theme })

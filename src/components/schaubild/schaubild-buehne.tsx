@@ -154,13 +154,12 @@ function SchaubildBuehne({
 	const [visited, setVisited] = React.useState<ReadonlySet<number>>(new Set())
 	// However the reader got there: by a button, a key or the address.
 	if (nummer !== undefined && !visited.has(nummer)) setVisited(new Set([...visited, nummer]))
-	// What the pointer or the focus is on, in the card or in the picture. At another Blickpunkt it
+	// What the pointer and the focus are on, in the card or in the picture. At another Blickpunkt it
 	// is gone, for the word may have left with its text.
-	const [pointed, setPointed] = React.useState<{
-		keys: readonly string[]
-		nummer?: number
-	}>()
-	if (pointed && pointed.nummer !== nummer) setPointed(undefined)
+	const [pointed, setPointed] = React.useState<
+		readonly { readonly keys: readonly string[]; readonly nummer?: number }[]
+	>([])
+	if (pointed.some((item) => item.nummer !== nummer)) setPointed([])
 	const karteRef = React.useRef<HTMLElement>(null)
 	const legendeRef = React.useRef<HTMLDivElement>(null)
 	const planRef = React.useRef<HTMLDivElement>(null)
@@ -220,16 +219,18 @@ function SchaubildBuehne({
 
 	// What the reader points at, and the chosen label beside it. The same array until one of them
 	// changes: the whole drawing gets it.
-	const pointedKeys = pointed?.keys
 	// eslint-disable-next-line restrictions/memoization-syntax -- measured on Abbildung 5-3 in the dev build with a chosen label: a step of the arrow keys takes 7ms with it, 10ms without
 	const lit = React.useMemo(() => {
-		const keys = [...(pointedKeys ?? []), ...(chosenKey === undefined ? [] : [chosenKey])]
+		const keys = [
+			...pointed.flatMap((item) => item.keys),
+			...(chosenKey === undefined ? [] : [chosenKey]),
+		]
 		if (keys.length === 0) return undefined
 		return beschriftungen.filter(({ key }) => keys.includes(key)).flatMap(({ nodeIds }) => nodeIds)
-	}, [beschriftungen, chosenKey, pointedKeys])
+	}, [beschriftungen, chosenKey, pointed])
 	// What the card marks: a picked Verweis has its word there too, also after a tap.
 	const markedKeys = [
-		...(pointedKeys ?? []),
+		...pointed.flatMap((item) => item.keys),
 		...beschriftungen
 			.filter(({ nodeIds }) => nodeIds.some((id) => selected?.nodeIds.includes(id)))
 			.map(({ key }) => key),
@@ -267,11 +268,11 @@ function SchaubildBuehne({
 		setHasOutlines(true)
 	}
 
-	// Returns what ends it, unless the reader points at something else by then.
+	// Returns what ends it.
 	function handlePoint(keys: readonly string[]) {
 		const next = { keys, nummer }
-		setPointed(next)
-		return () => setPointed((now) => (now === next ? undefined : now))
+		setPointed((now) => [...now, next])
+		return () => setPointed((now) => now.filter((item) => item !== next))
 	}
 
 	function handleNodePoint(nodeId: string) {
