@@ -468,6 +468,13 @@ export interface Blickpunkt {
 	readonly mark?: Pick<SheetBox, 'x' | 'y'>
 }
 
+// The guided reading of a Schaubild (glossary): how to read the picture, written for the site,
+// and its Blickpunkte in the order of the text.
+export interface Lesegang {
+	readonly introduction: string
+	readonly blickpunkte: readonly Blickpunkt[]
+}
+
 // A diagram of a Werk on a page of its own (issue #359, schaubild.ts). `title` and
 // `description` are the caption of its Abbildung and what its picture shows; a
 // Schaubild without an Abbildung has them from the group of the one it lies in,
@@ -486,8 +493,7 @@ export interface Schaubild extends PageDocument {
 	readonly enthaelt: readonly string[]
 	readonly stelle?: SchaubildStelle
 	readonly scene: Scene
-	// Its Blickpunkte in the order of the text; without a Lesegang there are none.
-	readonly lesegang?: readonly Blickpunkt[]
+	readonly lesegang?: Lesegang
 }
 
 // How a Schaubild of a group relates to the one in view: it is that one, lies in it, contains it,

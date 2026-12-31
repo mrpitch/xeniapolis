@@ -63,6 +63,7 @@ async function isFree(page: Page, node: string) {
 test('opens with the introduction and steps through by button', async ({ page }) => {
 	await open(page)
 	await expect(current(page).getByRole('heading')).toHaveText('So lesen Sie dieses Bild')
+	await expect(current(page)).toContainText('Folgen Sie zuerst der gelben Bahn.')
 	await button(page, 'Lesegang beginnen').click()
 	await expectAt(page, 1, 'Der Weg vor der Bank')
 	await button(page, 'Nächster Blickpunkt').click()

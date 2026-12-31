@@ -16,8 +16,14 @@ import type { Tied } from '@/lib/schaubild'
 // What the page of a Schaubild gets of a Blickpunkt.
 type LesegangBlickpunkt = Tied<Omit<Blickpunkt, 'suchworte'>>
 
+// How to read this picture, and its Blickpunkte. The card adds how a Lesegang works.
+interface LesekarteLesegang {
+	introduction: string
+	blickpunkte: readonly LesegangBlickpunkt[]
+}
+
 interface LesekarteProps extends React.ComponentProps<'section'> {
-	lesegang: readonly LesegangBlickpunkt[]
+	lesegang: LesekarteLesegang
 	// The Blickpunkt in view, from 1; undefined for the introduction.
 	current: number | undefined
 	visited: ReadonlySet<number>
@@ -59,7 +65,7 @@ function ImWerk({
 // introduction and a list of Blickpunkte, and leads through it. Where it lies is up to the
 // stage. Folded it is one line with the title and the way on (issue #369).
 function Lesekarte({
-	lesegang,
+	lesegang: { introduction, blickpunkte },
 	current,
 	visited,
 	onBlickpunktChange: handleChange,
@@ -78,12 +84,12 @@ function Lesekarte({
 	const headingId = React.useId()
 	const bodyId = React.useId()
 	const saetzeId = React.useId()
-	const count = lesegang.length
-	const titles = lesegang.map((blickpunkt) => blickpunkt.title)
+	const count = blickpunkte.length
+	const titles = blickpunkte.map((blickpunkt) => blickpunkt.title)
 	const isIntroduction = current === undefined
 	const title = isIntroduction
 		? t('schaubild.lesegang.einleitung.titel')
-		: lesegang[current - 1].title
+		: blickpunkte[current - 1].title
 
 	// From `lg` the text scrolls, below it the text together with the row under it.
 	function scrollBody(top: number) {
@@ -135,7 +141,7 @@ function Lesekarte({
 
 	// The reader goes there for the word, so the text that has it is open.
 	function handleFundstelle(nummer: number) {
-		const isInLesehilfe = lesegang[nummer - 1].lesehilfe.some(
+		const isInLesehilfe = blickpunkte[nummer - 1].lesehilfe.some(
 			({ keys }) => fundstellen && keys?.includes(fundstellen.beschriftung.key),
 		)
 		setIsOpen(true)
@@ -272,11 +278,12 @@ function Lesekarte({
 						className={PART_CLASS}
 					>
 						<h3 className={HEADING_CLASS}>{t('schaubild.lesegang.einleitung.titel')}</h3>
+						<p className="text-base">{introduction}</p>
 						<p className="text-base">{t('schaubild.lesegang.einleitung')}</p>
 						{bezug && <p className="text-base">{t('schaubild.beschriftung.hinweis')}</p>}
 					</div>
 					<ol aria-label={t('schaubild.lesegang')} className="noscript:mt-6 noscript:space-y-6">
-						{lesegang.map(({ title: titel, lesehilfe, saetze, stelle }, index) => {
+						{blickpunkte.map(({ title: titel, lesehilfe, saetze, stelle }, index) => {
 							const nummer = index + 1
 							const isCurrent = nummer === current
 							// Only the one in view has buttons in its text: the others are out of sight.
@@ -337,7 +344,7 @@ function Lesekarte({
 								className="rotate-180 group-aria-expanded/saetze:rotate-0"
 							/>
 						</Button>
-						<ImWerk stelle={lesegang[current - 1].stelle} className="px-2.5" />
+						<ImWerk stelle={blickpunkte[current - 1].stelle} className="px-2.5" />
 					</div>
 				)}
 			</div>
@@ -345,4 +352,4 @@ function Lesekarte({
 	)
 }
 
-export { type LesegangBlickpunkt, Lesekarte }
+export { Lesekarte, type LesekarteLesegang }

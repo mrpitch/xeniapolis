@@ -20,12 +20,14 @@ const lesegang = [
 	},
 ]
 
+const INTRODUCTION = 'Lesen Sie von links nach rechts.'
+
 function handleChange() {}
 
 function render(current?: number, visited: number[] = [], blickpunkte = lesegang) {
 	return renderToStaticMarkup(
 		<Lesekarte
-			lesegang={blickpunkte}
+			lesegang={{ introduction: INTRODUCTION, blickpunkte }}
 			current={current}
 			visited={new Set(visited)}
 			onBlickpunktChange={handleChange}
@@ -35,11 +37,13 @@ function render(current?: number, visited: number[] = [], blickpunkte = lesegang
 }
 
 describe('Lesekarte (issue #368)', () => {
-	it('opens with the introduction and the way into the Lesegang', () => {
+	it('opens with how to read this picture and the way into the Lesegang', () => {
 		const html = render()
 
 		expect(html).toMatch(/data-slot="lesegang-einleitung" aria-current="step"/)
-		expect(html).toContain('So lesen Sie dieses Bild')
+		expect(html).toMatch(
+			/So lesen Sie dieses Bild<\/h3><p[^>]*>Lesen Sie von links nach rechts\.<\/p>/,
+		)
 		expect(html).toContain('Lesegang beginnen')
 	})
 
@@ -112,7 +116,7 @@ describe('Lesekarte (issue #368)', () => {
 		function renderTied(current: number | undefined, chosen?: string) {
 			return renderToStaticMarkup(
 				<Lesekarte
-					lesegang={lesegang}
+					lesegang={{ introduction: INTRODUCTION, blickpunkte: lesegang }}
 					current={current}
 					visited={new Set()}
 					onBlickpunktChange={handleChange}

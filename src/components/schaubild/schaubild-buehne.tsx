@@ -9,7 +9,7 @@ import { BlickpunktMarken } from '@/components/schaubild/blickpunkt-marken'
 import type { Look } from '@/components/schaubild/kartei-look'
 import { Legende } from '@/components/schaubild/legende'
 import { LesegangSwitch } from '@/components/schaubild/lesegang-switch'
-import { type LesegangBlickpunkt, Lesekarte } from '@/components/schaubild/lesekarte'
+import { Lesekarte, type LesekarteLesegang } from '@/components/schaubild/lesekarte'
 import { LookSwitch } from '@/components/schaubild/look-switch'
 import type { Miniatur } from '@/components/schaubild/miniatur-marken'
 import { MiniaturMarken } from '@/components/schaubild/miniatur-marken'
@@ -49,9 +49,9 @@ interface SchaubildBuehneProps {
 	miniaturen?: readonly Miniatur[]
 	// The other Schaubilder that share a label with this one.
 	verwandte?: readonly Verwandtes[]
-	// Its Blickpunkte in their order. Made once by the page: the view stays on the framed part
+	// Its Lesegang, if it has one. Made once by the page: the view stays on the framed part
 	// for as long as the Blickpunkt is the same object.
-	lesegang?: readonly LesegangBlickpunkt[]
+	lesegang?: LesekarteLesegang
 	// The labels of the picture its text names.
 	beschriftungen?: readonly GenannteBeschriftung[]
 	// What stands next to the stage.
@@ -109,7 +109,7 @@ function SchaubildBuehne({
 	kinds,
 	miniaturen = [],
 	verwandte = [],
-	lesegang = [],
+	lesegang,
 	beschriftungen = [],
 	beside,
 }: SchaubildBuehneProps) {
@@ -119,9 +119,10 @@ function SchaubildBuehne({
 	const hasLegende = look === 'kartei'
 	const [isLegendeOpen, setIsLegendeOpen] = React.useState(false)
 	const isWide = useIsWide()
-	const hasLesegang = lesegang.length > 0
+	const blickpunkte = lesegang?.blickpunkte ?? []
+	const hasLesegang = lesegang !== undefined
 	const [{ nummer, key: chosenKey }, setPlace] = useLesegangAddress(
-		lesegang.length,
+		blickpunkte.length,
 		beschriftungen.map(({ key }) => key),
 	)
 	const chosen = beschriftungen.find(({ key }) => key === chosenKey)
@@ -134,8 +135,8 @@ function SchaubildBuehne({
 	const isFrei = freiFrom !== undefined
 	const isLed = hasLesegang && !isFrei
 	const isAtBlickpunkt = isLed && nummer !== undefined
-	const blickpunkt = isAtBlickpunkt ? lesegang[nummer - 1] : undefined
-	const nextBlickpunkt = isAtBlickpunkt ? lesegang.at(nummer) : undefined
+	const blickpunkt = isAtBlickpunkt ? blickpunkte[nummer - 1] : undefined
+	const nextBlickpunkt = isAtBlickpunkt ? blickpunkte.at(nummer) : undefined
 	// A sign is picked for the Blickpunkt in view: at the next one, that one's nodes stand out.
 	const [pick, setPick] = React.useState<{ kind?: KarteiKind; nummer?: number }>()
 	if (pick && pick.nummer !== nummer) setPick(undefined)
@@ -328,7 +329,7 @@ function SchaubildBuehne({
 
 	function handleStep(step: -1 | 1) {
 		const next = (nummer ?? 0) + step
-		if (next >= 0 && next <= lesegang.length) handleBlickpunktChange(next || undefined)
+		if (next >= 0 && next <= blickpunkte.length) handleBlickpunktChange(next || undefined)
 	}
 
 	function handleNext() {
@@ -487,7 +488,7 @@ function SchaubildBuehne({
 							/>
 						)}
 					</div>
-					{hasLesegang && (
+					{lesegang && (
 						// Below the stage in a narrow window. In a wide one it lies over its bottom left corner
 						// and ends before the middle, as the legend does: the right half belongs to the plan.
 						<div

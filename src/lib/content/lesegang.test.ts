@@ -51,13 +51,18 @@ const scene = sceneSchema.parse({
 })
 const BODY = 'Zuerst das eine. Dann das andere.\n\n## Ende\n'
 
+const INTRODUCTION = 'Lesen Sie von links nach rechts.'
+
 function blickpunkt(fields: object = {}) {
 	return { title: 'Der Anfang', lesehilfe: 'Schauen Sie hin.', opening: 'Zuerst das', ...fields }
 }
 
 function resolve(...blickpunkte: object[]) {
 	return resolveLesegang(
-		{ file: 'plan/lesegang.json', blickpunkte: lesegangSchema.parse(blickpunkte) },
+		{
+			file: 'plan/lesegang.json',
+			...lesegangSchema.parse({ introduction: INTRODUCTION, blickpunkte }),
+		},
 		scene,
 		{ file: 'teil/index.mdx', body: BODY, url: '/werk/teil' },
 	)
@@ -83,7 +88,12 @@ describe('selectNodes (issue #368)', () => {
 		['an embedded slide with what lies on it', [{ kind: 'folie' }], ['folie', 'innen']],
 		['nothing on an embedded slide by itself', [{ label: '2' }], ['zwei']],
 	])('selects %s', (_name, selection, ids) => {
-		const [{ drawn }] = lesegangSchema.parse([blickpunkt({ drawn: selection })])
+		const {
+			blickpunkte: [{ drawn }],
+		} = lesegangSchema.parse({
+			introduction: INTRODUCTION,
+			blickpunkte: [blickpunkt({ drawn: selection })],
+		})
 
 		expect(idsOf(selectNodes(scene.nodes, drawn ?? []))).toEqual(ids)
 	})
@@ -98,7 +108,7 @@ describe('selectNodes (issue #368)', () => {
 })
 
 describe('resolveLesegang', () => {
-	it('gives each Blickpunkt its sentences and what its selectors pick', () => {
+	it('keeps the introduction and gives each Blickpunkt its sentences and what its selectors pick', () => {
 		expect(
 			resolve(
 				blickpunkt({
@@ -108,70 +118,73 @@ describe('resolveLesegang', () => {
 				}),
 				blickpunkt({ title: 'Das Ende', opening: 'Dann das', mark: [{ label: 'Großer Basar' }] }),
 			),
-		).toEqual([
-			{
-				title: 'Der Anfang',
-				lesehilfe: 'Schauen Sie hin.',
-				saetze: ['Zuerst das eine.'],
-				suchworte: 'Zuerst das',
-				stelle: { url: '/werk/teil#:~:text=Zuerst%20das' },
-				drawn: ['eins', 'zwei', 'a'],
-				emphasised: ['eins'],
-				framed: { x: 10, y: 10, width: 145, height: 80 },
-				mark: { x: 10, y: 10 },
-			},
-			{
-				title: 'Das Ende',
-				lesehilfe: 'Schauen Sie hin.',
-				saetze: ['Dann das andere.'],
-				suchworte: 'Dann das',
-				stelle: { url: '/werk/teil#:~:text=Dann%20das' },
-				mark: { x: 100, y: 50 },
-			},
-		])
+		).toEqual({
+			introduction: INTRODUCTION,
+			blickpunkte: [
+				{
+					title: 'Der Anfang',
+					lesehilfe: 'Schauen Sie hin.',
+					saetze: ['Zuerst das eine.'],
+					suchworte: 'Zuerst das',
+					stelle: { url: '/werk/teil#:~:text=Zuerst%20das' },
+					drawn: ['eins', 'zwei', 'a'],
+					emphasised: ['eins'],
+					framed: { x: 10, y: 10, width: 145, height: 80 },
+					mark: { x: 10, y: 10 },
+				},
+				{
+					title: 'Das Ende',
+					lesehilfe: 'Schauen Sie hin.',
+					saetze: ['Dann das andere.'],
+					suchworte: 'Dann das',
+					stelle: { url: '/werk/teil#:~:text=Dann%20das' },
+					mark: { x: 100, y: 50 },
+				},
+			],
+		})
 	})
 
 	it.each<[name: string, blickpunkte: object[], field: string, reason: RegExp]>([
 		[
 			'opening words that are not in the Teil',
 			[blickpunkt(), blickpunkt({ opening: 'Nie das' })],
-			'1.opening',
+			'blickpunkte.1.opening',
 			/"Nie das" open no sentence.*teil\/index\.mdx/,
 		],
 		[
 			'a label that is not in the scene',
 			[blickpunkt({ emphasised: [{ kind: 'marke' }, { label: 'Basar' }] })],
-			'0.emphasised.1',
+			'blickpunkte.0.emphasised.1',
 			/label "Basar" selects nothing/,
 		],
 		[
 			'one label of a list',
 			[blickpunkt({ framed: [{ label: ['1', '9'] }] })],
-			'0.framed.0',
+			'blickpunkte.0.framed.0',
 			/label "9" selects nothing/,
 		],
 		[
 			'a kind that is not in the scene',
 			[blickpunkt({ drawn: [{ kind: 'pfeil' }] })],
-			'0.drawn.0',
+			'blickpunkte.0.drawn.0',
 			/kind "pfeil" selects nothing/,
 		],
 		[
 			'an empty region',
 			[blickpunkt({ mark: [{ region: { x: 0, y: 40, width: 5, height: 5 } }] })],
-			'0.mark.0',
+			'blickpunkte.0.mark.0',
 			/selects nothing/,
 		],
 		[
 			'a label left out that is not there',
 			[blickpunkt({ drawn: [{ kind: 'marke', without: { label: 'Z' } }] })],
-			'0.drawn.0',
+			'blickpunkte.0.drawn.0',
 			/label "Z" selects nothing/,
 		],
 		[
 			'a selector that leaves out all it names',
 			[blickpunkt({ drawn: [{ label: '1', without: { kind: 'marke' } }] })],
-			'0.drawn.0',
+			'blickpunkte.0.drawn.0',
 			/selects nothing/,
 		],
 	])('fails for %s', (_name, blickpunkte, field, reason) => {
@@ -201,6 +214,16 @@ describe('lesegangSchema', () => {
 		['an unknown kind', [blickpunkt({ drawn: [{ kind: 'strasse' }] })]],
 		['an unknown key', [blickpunkt({ sichtbar: [{ label: '1' }] })]],
 	])('rejects %s', (_name, blickpunkte) => {
-		expect(lesegangSchema.safeParse(blickpunkte).success).toBe(false)
+		expect(lesegangSchema.safeParse({ introduction: INTRODUCTION, blickpunkte }).success).toBe(
+			false,
+		)
+	})
+
+	it('rejects a Lesegang that does not say how to read the picture', () => {
+		const blickpunkte = [blickpunkt()]
+
+		expect(lesegangSchema.safeParse({ introduction: INTRODUCTION, blickpunkte }).success).toBe(true)
+		expect(lesegangSchema.safeParse({ blickpunkte }).success).toBe(false)
+		expect(lesegangSchema.safeParse({ introduction: ' ', blickpunkte }).success).toBe(false)
 	})
 })
