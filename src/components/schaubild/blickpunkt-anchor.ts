@@ -3,9 +3,11 @@ function blickpunktAnchor(nummer: number): string {
 	return `blickpunkt-${nummer}`
 }
 
-// The Blickpunkt that `location.hash` names; undefined for any other fragment.
+// The Blickpunkt that `location.hash` names, alone or beside a chosen label (issue #371);
+// undefined for any other fragment.
 function blickpunktOfHash(hash: string): number | undefined {
-	const digits = /^#blickpunkt-(\d+)$/.exec(hash)?.[1]
+	const parts = hash.slice(1).split('&')
+	const digits = parts.map((part) => /^blickpunkt-(\d+)$/.exec(part)?.[1]).find(Boolean)
 	return digits === undefined ? undefined : Number(digits)
 }
 

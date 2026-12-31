@@ -8,14 +8,14 @@ import { Lesekarte } from './lesekarte'
 const lesegang = [
 	{
 		title: 'Der Weg',
-		lesehilfe: 'Eine gelbe Bahn.',
-		saetze: ['Hier liegt ein Weg.', 'Er führt.'],
+		lesehilfe: [{ text: 'Eine gelbe ' }, { text: 'Bahn', keys: ['bahn'] }, { text: '.' }],
+		saetze: [[{ text: 'Hier liegt ein Weg.' }], [{ text: 'Er führt.' }]],
 		stelle: { url: '/teil#:~:text=Hier%20liegt' },
 	},
 	{
 		title: 'Das Beet',
-		lesehilfe: 'Ein grünes Feld.',
-		saetze: ['Unten beginnt das Beet.'],
+		lesehilfe: [{ text: 'Ein grünes Feld.' }],
+		saetze: [[{ text: 'Unten beginnt das Beet.' }]],
 		stelle: { title: 'Der Platz', url: '/teil#der-platz:~:text=Unten%20beginnt' },
 	},
 ]
@@ -55,8 +55,8 @@ describe('Lesekarte (issue #368)', () => {
 			['3', 'Das Beet'],
 		])
 		for (const { lesehilfe, saetze } of lesegang) {
-			expect(html).toContain(lesehilfe)
-			saetze.forEach((satz) => expect(html).toContain(`<p>${satz}</p>`))
+			expect(html).toContain(lesehilfe.map(({ text }) => text).join(''))
+			saetze.forEach(([{ text }]) => expect(html).toContain(`<p>${text}</p>`))
 		}
 	})
 
@@ -71,7 +71,7 @@ describe('Lesekarte (issue #368)', () => {
 	})
 
 	it('shows each gap of the manuscript with the short mark of a Teil', () => {
-		const saetze = [`Satz und ${GAP_MARK} hier.`, GAP_MARK, GAP_MARK]
+		const saetze = [`Satz und ${GAP_MARK} hier.`, GAP_MARK, GAP_MARK].map((text) => [{ text }])
 		const html = render(undefined, [], [{ ...lesegang[0], saetze }])
 
 		expect(html.match(/\[Lücke im Manuskript\]/g)).toHaveLength(3)
@@ -104,5 +104,43 @@ describe('Lesekarte (issue #368)', () => {
 		expect(html).toMatch(/aria-label="Blickpunkt 1, besucht: Der Weg"[^>]*data-visited/)
 		expect(html).toMatch(/aria-label="Blickpunkt 2, besucht: Das Beet"[^>]*aria-current="step"/)
 		expect(html).toContain('Blickpunkt 2 von 2: Das Beet')
+	})
+
+	describe('with words that stand as labels in the picture (issue #371)', () => {
+		const beschriftung = { key: 'bahn', text: 'Bahn', nodeIds: ['n1'], blickpunkte: [1, 2] }
+
+		function renderTied(current: number | undefined, chosen?: string) {
+			return renderToStaticMarkup(
+				<Lesekarte
+					lesegang={lesegang}
+					current={current}
+					visited={new Set()}
+					onBlickpunktChange={handleChange}
+					onStep={handleChange}
+					bezug={{ pointed: [], chosen, onPoint: () => handleChange, onSelect: handleChange }}
+					fundstellen={
+						chosen === undefined
+							? undefined
+							: { beschriftung, onBlickpunktSelect: handleChange, onRelease: handleChange }
+					}
+				/>,
+			)
+		}
+
+		it('has them as buttons only in the text in view', () => {
+			expect(renderTied(1)).toMatch(/<button[^>]*data-slot="wort"[^>]*>Bahn<\/button>/)
+			expect(renderTied(2)).not.toContain('data-slot="wort"')
+			expect(render(1)).not.toContain('data-slot="wort"')
+		})
+
+		it('explains them in the introduction only if there are any', () => {
+			expect(renderTied(undefined)).toContain('Unterstrichene Wörter stehen auch im Bild')
+			expect(render()).not.toContain('Unterstrichene Wörter')
+		})
+
+		it('names the Blickpunkte of the chosen label', () => {
+			expect(renderTied(1)).not.toContain('data-slot="fundstellen"')
+			expect(renderTied(1, 'bahn')).toContain('data-slot="fundstellen"')
+		})
 	})
 })

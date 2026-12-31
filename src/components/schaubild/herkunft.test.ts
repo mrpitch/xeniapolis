@@ -11,6 +11,13 @@ describe('withHerkunft', () => {
 		expect(withHerkunft(HAMMER, `${PLAN}#blickpunkt-3`)).toBe(`${HAMMER}?von=plan&von-blickpunkt=3`)
 	})
 
+	it('names the Blickpunkt beside a chosen label too', () => {
+		expect(withHerkunft(HAMMER, `${PLAN}#blickpunkt-3&beschriftung-haus`)).toBe(
+			`${HAMMER}?von=plan&von-blickpunkt=3`,
+		)
+		expect(withHerkunft(HAMMER, `${PLAN}#beschriftung-haus`)).toBe(HAMMER)
+	})
+
 	it('keeps the fragment of the link', () => {
 		expect(withHerkunft(`${HAMMER}#verweis-haus`, `${PLAN}#blickpunkt-3`)).toBe(
 			`${HAMMER}?von=plan&von-blickpunkt=3#verweis-haus`,

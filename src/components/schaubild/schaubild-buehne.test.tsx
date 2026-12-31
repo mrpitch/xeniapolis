@@ -53,8 +53,8 @@ describe('SchaubildBuehne', () => {
 	it('starts in the Lesegang and has a switch to "Frei" only where there is one', () => {
 		const blickpunkt = {
 			title: 'Das Haus',
-			lesehilfe: 'Oben links steht das Haus.',
-			saetze: ['Das Haus steht oben.'],
+			lesehilfe: [{ text: 'Oben links steht das Haus.' }],
+			saetze: [[{ text: 'Das Haus steht oben.' }]],
 			stelle: { url: '/werk/teil#das-haus' },
 		}
 		const [led, plain] = [[blickpunkt], []].map((lesegang) =>

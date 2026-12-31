@@ -348,11 +348,22 @@ On the drawing, a Blickpunkt (issue #369, `blickpunkt-marken.tsx`) shows what th
 - A sign picked in the legend or a picked Verweis goes before the Blickpunkt: the whole drawing is there for it until the next step. The frame stays.
 - The plan has the framed part filled with Petrol at 40 %.
 
+The words of the card and the labels in the picture belong together (issue #371):
+
+- A word of the current Blickpunkt that stands as a label in the picture is Petrol with a dotted line below it, in the Lesehilfe and in the sentences. What counts as the same word is in the [content layer](../content/content-layer.md#the-lesegang). The introduction explains the line, if the Lesegang has such a word.
+- Under the pointer or with the focus, a word lights its label (`beschriftung-marken.tsx`): a 4px Petrol line with a ring in the page colour and a Petrol tint, on every node that carries it. A lit label has its words at every zoom, and it is neither faded nor hidden. The other way round, a label under the pointer fills its word in the card with Petrol.
+- A chosen word moves the view to its label, as a picked Verweis does: at 12px or more and covered by nothing. A label that stands on the sheet twice comes into view at its first place. Until the next step or until it is chosen again the label stays lit, and the whole drawing is there for it.
+- A label that the Lesegang names can be chosen in the picture too. Its button can't be seen until the pointer or the focus is on it, measures at least 24px, and is missing where a card leaves less than that of it. While the Verweise are outlined, a label that is one of them belongs to its outline, which marks the word too.
+- For a chosen label, a band below the head of the card says at which Blickpunkte the text names it (`fundstellen.tsx`), with a button to each and "Auswahl aufheben". It is there on a folded card too. A button leads to the Blickpunkt, unfolds the card and opens the sentences if the Lesehilfe doesn't have the word.
+- The address has the label beside the Blickpunkt: `#blickpunkt-3&beschriftung-agora`, or alone at the introduction. It adds no entry to the history.
+- Below `lg` a chosen label puts the card of the Lesegang in the place of the Verweise until it is released. A label and a Verweis are never picked together.
+
 A switch before the drawings, "Lesegang" and "Frei" (issue #370, `lesegang-switch.tsx`), lets the reader explore on their own, on a page whose Schaubild has a Lesegang:
 
 - "Frei" fits the whole sheet and takes the frame, the numbers, the fading and the Lesekarte away. The left and the right arrow key move the sheet then, as on a Schaubild without a Lesegang. The legend, the Verweise and the tags stay.
 - "Lesegang" leads back to the Blickpunkt the reader left. The address keeps it in "Frei", so a reload opens the Lesegang there, and an address that names another Blickpunkt ends "Frei".
-- The switch releases a sign picked in the legend and a picked Verweis, both ways.
+- The labels that the Lesegang names can be chosen in "Frei" too. A chosen one ends it, by a click or by the address, because the Lesekarte says where the text names it.
+- The switch releases a sign picked in the legend, a picked Verweis and a chosen label.
 - Below `md` the switches stand in one line that scrolls sideways, so a third one takes no height from the stage.
 
 The line of a group (issue #366, `gruppen-leiste.tsx`) stands above the way back, on a page whose Schaubild belongs to one:
@@ -370,7 +381,7 @@ The Verweise (issue #367) are the labels that stand on another Schaubild too:
 - A picked label comes into view at 12px or more, or as large as the whole label fits, unless the stage already shows it so. One picked on the stage stays the one in view, even if the sheet has it twice.
 - It arrives covered by nothing. It keeps 8px from the legend, the plan and the card of a Lesegang (`showPart` in `move-picture.ts`), and the tags of the miniatures step past it. For a label in a corner of the sheet, the sheet moves past its edge, by no more than that takes, and can stay there until the whole sheet is in view again. A label that fits nowhere at 12px gets smaller. Only an open legend on a very low stage can leave no room at all, and then the label comes to the middle.
 - Their card, the part of the Lesekarte for the Verweise (`verweis-karte.tsx`), stands to the right of the stage, 320px wide, and below `lg` under it, at most 256px high. It never covers the sheet, and a long list scrolls in it. Its head says where the picked label stands as well and stays in sight; each link arrives on the other Schaubild at that label. Below it are the related Schaubilder with the shared labels, which are buttons too; the picked one is filled with Petrol, like its outline.
-- Where there is a Lesegang, its card stays on the stage beside this one; below `lg` it gives way to this one until the switch is off. A step to a Blickpunkt releases the picked label and keeps the outlines.
+- Where there is a Lesegang, its card stays on the stage beside this one; below `lg` it gives way to this one until the switch is off or a label of the Lesegang is chosen. A step to a Blickpunkt releases the picked label and keeps the outlines.
 
 ### Overview of the Schaubilder of a Werk
 

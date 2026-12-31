@@ -1,4 +1,4 @@
-import { wordsOf } from '@/lib/schaubild'
+import { labelKey, wordsOf } from '@/lib/schaubild'
 
 import type { SceneNode } from './scene'
 import type { Schaubild, SchaubildVerweis, VerwandtesSchaubild } from './types'
@@ -19,12 +19,6 @@ const ADDRESSES = [
 	// A postcode with its town.
 	/(?<!\d)\d{5}\s+\p{L}/u,
 ]
-
-// What is left of a label when case, blanks, hyphens and punctuation don't count. A slide breaks
-// "Welt-Sichten" where another one has room for "Weltsichten".
-function verweisKey(words: string): string {
-	return words.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
-}
 
 // "20200809 1444", "28v47" and "2050: CO2 = 0": digits and not one word of three letters.
 function isNumber(words: string): boolean {
@@ -54,7 +48,7 @@ function labelsOf(nodes: readonly SceneNode[]): Map<string, SchaubildVerweis> {
 	for (const node of nodes) {
 		if (node.kind !== 'shape' || node.parent !== undefined) continue
 		const text = wordsOf(node)
-		const key = verweisKey(text)
+		const key = labelKey(text)
 		if (!isTerm(text, key)) continue
 		const known = labels.get(key)
 		labels.set(key, {

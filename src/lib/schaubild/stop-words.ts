@@ -1,0 +1,36 @@
+// The one stop list of the site (issue #371): words too general to tie a sentence to one place
+// in a picture. A label that is no more than one of them, in any ending, is not tied; a longer
+// label with one of them in it is.
+export const STOP_WORDS = [
+	'Agierende',
+	'Annäherung',
+	'Begegnung',
+	'Emotionen',
+	'Führung',
+	'Gerechtigkeit',
+	'Impuls',
+	'Institutionen',
+	'Kommunen',
+	'Kontexte',
+	'Kriterien',
+	'Märkte',
+	'Medien',
+	'Menschen',
+	'Nachhaltigkeit',
+	'Nationen',
+	'Perspektiven',
+	'Potenziale',
+	'Regierungen',
+	'Regionen',
+	'Rollen',
+	'Unternehmen',
+	'Verantwortung',
+	'Wirkung',
+	'Wissen',
+	'Ziele',
+	'Zukunft',
+	// The first lines of labels that go on below.
+	'Auch ein',
+	'Unser',
+	'Wozu',
+]
