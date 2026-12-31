@@ -225,7 +225,7 @@ The words on one form of a Schaubild. The Lesekarte ties a word of its text to t
 _Avoid_: Label (in German copy)
 
 **Verweis (between Schaubilder)**
-A label that stands, letter for letter, on two Schaubilder and so connects them. It is found by comparing the letters and digits of the labels, never set by hand; case, blanks, hyphens and punctuation don't count, so "Welt-Sichten" and "Weltsichten" are one. Not a Viertel-Verweis, which is set by hand and leads from a Teil to a Viertel.
+A label that stands on two Schaubilder and so connects them. It is found by comparing the letters and digits of the labels, never set by hand; case, blanks, hyphens and punctuation don't count, so "Welt-Sichten" and "Weltsichten" are one. Not a Viertel-Verweis, which is set by hand and leads from a Teil to a Viertel.
 _Avoid_: Hinweis (a Viertel's link to one other document), cross-reference
 
 **Werkgeschichte**
