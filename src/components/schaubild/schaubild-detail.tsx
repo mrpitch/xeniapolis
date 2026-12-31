@@ -6,7 +6,7 @@ import { AbbildungVergleich } from '@/components/schaubild/abbildung-vergleich'
 import { GruppenLeiste } from '@/components/schaubild/gruppen-leiste'
 import { kindsIn } from '@/components/schaubild/kartei-kind'
 import { SchaubildBuehne } from '@/components/schaubild/schaubild-buehne'
-import { stillScene, STRIP_WIDTH } from '@/components/schaubild/still-scene'
+import { planWidth, stillScene, STRIP_WIDTH } from '@/components/schaubild/still-scene'
 import type { GruppenEintrag, Schaubild } from '@/lib/content'
 import { contentAssetUrl, contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
@@ -72,6 +72,7 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 			)}
 			<SchaubildBuehne
 				scene={scene}
+				still={stillScene(scene, planWidth(scene))}
 				imageBase={contentAssetUrl(id)}
 				label={description}
 				kinds={kindsIn(scene.nodes)}

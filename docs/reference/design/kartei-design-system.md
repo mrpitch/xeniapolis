@@ -317,6 +317,15 @@ A legend (issue #362, `legende.tsx`) lies over the top left corner of the stage 
 - It stands beside the zoom area in the DOM, not in it: in the area, the wheel and the arrow keys would move the sheet.
 - The original drawing has no legend, because the signs show the colours of the Kartei. It shows every node at full strength, and the pick is back with the Kartei drawing. Without JavaScript there is no legend.
 
+A plan of the whole sheet (issue #363, `blatt-plan.tsx`) lies in the bottom right corner of the stage while the reader is zoomed in:
+
+- A Graphit frame marks the part in view and follows every zoom and move. At a deep zoom the frame stays 10px large, so it can still be seen.
+- With the whole sheet in view the plan is gone, because it would show the same picture again.
+- The sheet stops at its edge, so once its own bottom right corner is in view the plan moves to the top right corner of the stage. Otherwise it would hide that corner at every zoom.
+- It is smaller in a narrow window. It ends 8px after the middle of the stage and the legend 8px before it, so the two never meet.
+- It is a still picture from the same module as the stage, in the look the switch has picked, without what is too small to see on it (`still-scene.ts`). A pick in the legend doesn't change it.
+- It lies in the zoom area, so the wheel and a drag work there as on the rest of the stage. A tag below it takes no click. A screen reader passes over it.
+
 The line of a group (issue #366, `gruppen-leiste.tsx`) stands above the way back, on a page whose Schaubild belongs to one:
 
 - One tab per Schaubild with its number, its title and how it relates to the one in view: "liegt in diesem Schaubild", "enthält dieses Schaubild", "liegt im selben Schaubild". The current one is filled with Petrol and says "Sie sind hier". A line too long for the window scrolls sideways and starts at the current tab.
