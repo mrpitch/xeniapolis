@@ -314,6 +314,26 @@ test('at 390px the controls take two lines', async ({ page }) => {
 	expect(new Set(lines).size).toBe(2)
 })
 
+for (const width of [390, 800, 1440]) {
+	test(`the keyboard takes the controls in the order they are shown, ${width}px`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width, height: 844 })
+		await open(page, HAMMER)
+		const controls = button(page, /^Verweise \(/)
+			.locator('xpath=..')
+			.getByRole('button')
+		const middles = await controls.evaluateAll((items) =>
+			items.map((item) => {
+				const { x, y, width: across, height } = item.getBoundingClientRect()
+				return { x: x + across / 2, y: Math.round(y + height / 2) }
+			}),
+		)
+		expect(middles.length).toBeGreaterThan(6)
+		expect(middles).toEqual(middles.toSorted((a, b) => a.y - b.y || a.x - b.x))
+	})
+}
+
 test('the strip of pictures unfolds, scrolls, and leads to another Schaubild', async ({ page }) => {
 	await open(page, HAMMER)
 	await button(page, 'Bilder').tap()

@@ -50,7 +50,8 @@ const legendeSignsVariants = cva('', {
 		layout: {
 			karte:
 				'min-h-0 w-full flex-col items-stretch overflow-y-auto overscroll-contain rounded-t-none border-0 border-t bg-card p-1',
-			zeile: 'order-3 h-11 w-full overflow-x-auto',
+			// Shown last, but after its button for the keyboard: that is what it unfolds.
+			zeile: 'order-1 h-11 w-full overflow-x-auto',
 		},
 	},
 	defaultVariants: { layout: 'karte' },

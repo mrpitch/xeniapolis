@@ -353,6 +353,17 @@ function SchaubildBuehne({
 		isOpen: isLegendeOpen,
 		onOpenChange: setIsLegendeOpen,
 	}
+	const verweiseSwitch = verweise.length > 0 && (
+		<Button
+			variant={isVerweiseOn ? 'secondary' : 'outline'}
+			size="lg"
+			aria-pressed={isVerweiseOn}
+			onClick={handleVerweiseToggle}
+			className="h-11 px-2 aria-pressed:border-foreground lg:order-first lg:h-9 lg:px-2.5"
+		>
+			{t('schaubild.verweise', { n: verweise.length })}
+		</Button>
+	)
 	const plan = visible && { still, imageBase, look, visible, framed: blickpunkt?.framed }
 
 	return (
@@ -363,18 +374,7 @@ function SchaubildBuehne({
 					data-pagefind-ignore=""
 					className="flex max-w-full flex-wrap items-center gap-1.5 text-sm md:gap-x-3 lg:gap-x-6 lg:gap-y-3 noscript:hidden"
 				>
-					{verweise.length > 0 && (
-						<Button
-							variant={isVerweiseOn ? 'secondary' : 'outline'}
-							size="lg"
-							aria-pressed={isVerweiseOn}
-							onClick={handleVerweiseToggle}
-							// Beside the zoom buttons in a narrow window: the switches fill the first line.
-							className="order-1 h-11 px-2 aria-pressed:border-foreground lg:order-none lg:h-9 lg:px-2.5"
-						>
-							{t('schaubild.verweise', { n: verweise.length })}
-						</Button>
-					)}
+					{isWide && verweiseSwitch}
 					{hasLesegang && <LesegangSwitch isFrei={isFrei} onFreiChange={handleFreiChange} />}
 					<LookSwitch look={look} onLookChange={handleLookChange} />
 					{!isWide && hasLegende && (
@@ -382,7 +382,9 @@ function SchaubildBuehne({
 						<Legende {...legende} layout="zeile" className="lg:hidden" />
 					)}
 					<ZoomLeiste pictureZoom={pictureZoom} hasFit onKeyDown={handleKeyDown} />
-					{!isWide && plan && <BlattPlan {...plan} layout="zeile" className="order-2" />}
+					{/* In a narrow window the switches fill the first line. The focus goes the way the eye does. */}
+					{!isWide && verweiseSwitch}
+					{!isWide && plan && <BlattPlan {...plan} layout="zeile" />}
 				</div>
 			</div>
 			<div className="flex min-h-0 flex-1 flex-col lg:flex-row">
