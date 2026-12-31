@@ -26,6 +26,19 @@ describe('MiniaturMarken', () => {
 		expect(html).toContain('href="/werk/schaubilder/hammer"')
 	})
 
+	it('moves the tag off a label that has to stay in sight', () => {
+		const html = renderToStaticMarkup(
+			<MiniaturMarken
+				miniaturen={[HAMMER]}
+				visible={SHEET}
+				scale={2}
+				keepClear={[{ x: 90, y: 80, width: 40, height: 15 }]}
+			/>,
+		)
+
+		expect(html).toContain('style="left:200px;top:190px"')
+	})
+
 	it('leaves out the tag of a miniature that is not in view, and an empty list', () => {
 		const visible = { x: 0, y: 0, width: 50, height: 50 }
 

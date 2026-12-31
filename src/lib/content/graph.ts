@@ -70,6 +70,7 @@ import { shortTitleOrTitle } from './presentation'
 import { orderRundgaenge, summarizeRundgang } from './rundgang'
 import { resolveSchaubilder } from './schaubild'
 import { resolveSchaubildUebersichten } from './schaubild-uebersicht'
+import { verwandteOf } from './schaubild-verweis'
 import { stationOrderSchema, teilOrderSchema } from './schemas'
 import type { SitemapGroup } from './sitemap'
 import { groupByStrang, listSitemap, SITEMAP_SEITE_ID } from './sitemap'
@@ -110,6 +111,7 @@ import type {
 	Teil,
 	Thema,
 	ThemenOrt,
+	VerwandtesSchaubild,
 	Viertel,
 	ViertelVerweis,
 	Werk,
@@ -409,6 +411,8 @@ export interface ContentGraph {
 	getSchaubild(id: string, locale?: string): Schaubild | undefined
 	// The Schaubilder of its group (issue #366), itself included; empty without a group.
 	getSchaubildGruppe(id: string, locale?: string): readonly GruppenEintrag[]
+	// The Schaubilder that share a label with this one (issue #367), each with those labels.
+	getVerwandteSchaubilder(id: string, locale?: string): readonly VerwandtesSchaubild[]
 	// The page that lists a Werk's Schaubilder (issue #373), one per Werk that has any:
 	// derived from them, never written as a file.
 	readonly schaubildUebersichten: readonly SchaubildUebersicht[]
@@ -1043,6 +1047,11 @@ export function buildContentGraph(
 			gruppeOf(id, schaubilder).flatMap((eintrag) => {
 				const schaubild = find('schaubild', eintrag.schaubild.id, locale)
 				return schaubild ? [{ ...eintrag, schaubild }] : []
+			}),
+		getVerwandteSchaubilder: (id, locale) =>
+			verwandteOf(id, schaubilder).flatMap((verwandtes) => {
+				const schaubild = find('schaubild', verwandtes.schaubild.id, locale)
+				return schaubild ? [{ ...verwandtes, schaubild }] : []
 			}),
 		schaubildUebersichten,
 		getSchaubildUebersicht: (id, locale) => find('schaubildUebersicht', id, locale),

@@ -497,6 +497,20 @@ export interface GruppenEintrag {
 	readonly schaubild: Schaubild
 }
 
+// A label of a Schaubild that stands on another one too (issue #367, schaubild-verweis.ts). `key` is
+// the same on both, `text` is the label as this one has it, and `nodeIds` are its nodes that carry it.
+export interface SchaubildVerweis {
+	readonly key: string
+	readonly text: string
+	readonly nodeIds: readonly string[]
+}
+
+// Another Schaubild with the labels it shares with the one in view.
+export interface VerwandtesSchaubild {
+	readonly schaubild: Schaubild
+	readonly verweise: readonly SchaubildVerweis[]
+}
+
 // The page that lists the Schaubilder of a Werk (issue #373, schaubild-uebersicht.ts).
 export interface SchaubildUebersicht extends PageDocument {
 	readonly werkId: string

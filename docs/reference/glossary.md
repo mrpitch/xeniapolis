@@ -221,7 +221,7 @@ The card on a Schaubild that holds what there is to read. In a Lesegang it shows
 _Avoid_: Karteikarte, sidebar, panel
 
 **Verweis (between Schaubilder)**
-A label that stands, letter for letter, on two Schaubilder and so connects them. It is found by comparing the labels, never set by hand. Not a Viertel-Verweis, which is set by hand and leads from a Teil to a Viertel.
+A label that stands, letter for letter, on two Schaubilder and so connects them. It is found by comparing the letters and digits of the labels, never set by hand; case, blanks, hyphens and punctuation don't count, so "Welt-Sichten" and "Weltsichten" are one. Not a Viertel-Verweis, which is set by hand and leads from a Teil to a Viertel.
 _Avoid_: Hinweis (a Viertel's link to one other document), cross-reference
 
 **Werkgeschichte**

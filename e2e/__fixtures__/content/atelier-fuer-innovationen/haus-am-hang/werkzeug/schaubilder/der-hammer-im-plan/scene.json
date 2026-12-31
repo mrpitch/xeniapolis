@@ -1,9 +1,13 @@
 {
 	"hash": "1111111111",
-	"width": 800,
+	"width": 1600,
 	"height": 600,
 	"background": "#ffffff",
 	"nodes": [
-		{ "kind": "shape", "id": "hammer", "x": 200, "y": 150, "width": 400, "height": 300, "shape": "ellipse", "fill": "#335577" }
+		{ "kind": "shape", "id": "hammer", "x": 200, "y": 150, "width": 400, "height": 300, "shape": "ellipse", "fill": "#335577" },
+		{ "kind": "shape", "id": "haus-dort", "x": 4, "y": 4, "width": 60, "height": 24, "shape": "rect", "fill": "#fbe5d6", "line": "#000000", "text": { "anchor": "middle", "paragraphs": [{ "align": "center", "runs": [{ "text": "Das Haus", "size": 5 }] }] } },
+		{ "kind": "shape", "id": "hang-dort", "x": 1456, "y": 556, "width": 140, "height": 40, "shape": "rect", "fill": "#fbe5d6", "line": "#000000", "text": { "anchor": "middle", "paragraphs": [{ "align": "center", "runs": [{ "text": "Am steilen Hang:", "size": 12 }] }] } },
+		{ "kind": "shape", "id": "hang-unten", "x": 20, "y": 540, "width": 140, "height": 40, "shape": "rect", "fill": "#fbe5d6", "line": "#000000", "text": { "anchor": "middle", "paragraphs": [{ "align": "center", "runs": [{ "text": "Am steilen Hang", "size": 12 }] }] } },
+		{ "kind": "shape", "id": "stiel", "x": 620, "y": 20, "width": 140, "height": 40, "shape": "rect", "fill": "#fbe5d6", "line": "#000000", "text": { "anchor": "middle", "paragraphs": [{ "align": "center", "runs": [{ "text": "Der Stiel", "size": 12 }] }] } }
 	]
 }

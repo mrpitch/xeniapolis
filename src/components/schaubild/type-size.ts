@@ -8,7 +8,8 @@ import { toPixels } from './to-pixels'
 // a grey smear that hides the structure of the sheet.
 const MIN_LABEL_SIZE = 6.5
 
-// How large the smallest label of a scene can get, in pixels.
+// How large a label is that the stage leads to, and how large the smallest one of a scene can
+// get, in pixels.
 const COMFORTABLE_LABEL_SIZE = 12
 
 // The least a sheet can be enlarged, however large its labels are.
@@ -33,6 +34,12 @@ function isLabelReadable(node: SceneNode, sheetScale: number, look: Look): boole
 	return size !== undefined && size * sheetScale >= MIN_LABEL_SIZE
 }
 
+// The scale of the sheet from which the label of a node is comfortable to read.
+function comfortableScale(node: SceneNode, look: Look): number {
+	const size = labelSize(node, look)
+	return size === undefined ? 0 : COMFORTABLE_LABEL_SIZE / size
+}
+
 // How far a sheet can be enlarged: until its smallest label is comfortable to read. An
 // embedded slide can hold another one, so that can be more than a thousand times its size. The type of the Kartei
 // drawing is the smaller one, and both drawings share this limit.
@@ -41,4 +48,4 @@ function largestScale(nodes: readonly SceneNode[]): number {
 	return Math.max(MIN_LARGEST_SCALE, COMFORTABLE_LABEL_SIZE / Math.min(...sizes))
 }
 
-export { isLabelReadable, labelSize, largestScale }
+export { comfortableScale, isLabelReadable, labelSize, largestScale }

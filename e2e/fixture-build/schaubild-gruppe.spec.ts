@@ -24,14 +24,17 @@ test('the line names every Schaubild of the group and marks the current one', as
 	await open(page, PLAN)
 	await expect(tabs(page)).toHaveText([
 		/^1Abbildung 1 Der große PlanSie sind hier$/,
-		/^2Der Hammer im Planliegt in diesem Schaubild$/,
+		/^2Der Hammer im Planliegt in diesem Schaubild · 2\u00a0Verweise$/,
 	])
 	await expect(tabs(page).nth(0)).toHaveAttribute('aria-current', 'page')
 	await expect(tabs(page).nth(1)).not.toHaveAttribute('aria-current')
 
 	await tabs(page).nth(1).click()
 	await expect(page).toHaveURL(HAMMER)
-	await expect(tabs(page)).toHaveText([/enthält dieses Schaubild$/, /Sie sind hier$/])
+	await expect(tabs(page)).toHaveText([
+		/enthält dieses Schaubild · 2\u00a0Verweise$/,
+		/Sie sind hier$/,
+	])
 	await expect(tabs(page).nth(1)).toHaveAttribute('aria-current', 'page')
 })
 

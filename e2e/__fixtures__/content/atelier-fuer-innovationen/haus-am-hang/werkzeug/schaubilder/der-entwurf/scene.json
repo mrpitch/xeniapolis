@@ -5,6 +5,8 @@
 	"height": 600,
 	"background": "#ffffff",
 	"nodes": [
-		{ "kind": "shape", "id": "entwurf", "x": 200, "y": 150, "width": 400, "height": 300, "shape": "ellipse", "fill": "#335577" }
+		{ "kind": "shape", "id": "entwurf", "x": 200, "y": 150, "width": 400, "height": 300, "shape": "ellipse", "fill": "#335577" },
+		{ "kind": "shape", "id": "haus-im-entwurf", "x": 20, "y": 20, "width": 160, "height": 50, "shape": "rect", "fill": "#fbe5d6", "line": "#000000", "text": { "anchor": "middle", "paragraphs": [{ "align": "center", "runs": [{ "text": "Das Haus", "size": 12 }] }] } },
+		{ "kind": "shape", "id": "keller-im-entwurf", "x": 620, "y": 20, "width": 160, "height": 50, "shape": "rect", "fill": "#fbe5d6", "line": "#000000", "text": { "anchor": "middle", "paragraphs": [{ "align": "center", "runs": [{ "text": "Der Keller", "size": 12 }] }] } }
 	]
 }

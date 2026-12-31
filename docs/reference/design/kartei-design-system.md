@@ -322,6 +322,7 @@ A plan of the whole sheet (issue #363, `blatt-plan.tsx`) lies in the bottom righ
 - A Graphit frame marks the part in view and follows every zoom and move. At a deep zoom the frame stays 10px large, so it can still be seen.
 - With the whole sheet in view the plan is gone, because it would show the same picture again.
 - The sheet stops at its edge, so once its own bottom right corner is in view the plan moves to the top right corner of the stage. Otherwise it would hide that corner at every zoom.
+- Only a label the reader is led to takes the sheet past its edge, see the Verweise below.
 - It is smaller in a narrow window. It ends 8px after the middle of the stage and the legend 8px before it, so the two never meet.
 - It is a still picture from the same module as the stage, in the look the switch has picked, without what is too small to see on it (`still-scene.ts`). A pick in the legend doesn't change it.
 - It lies in the zoom area, so the wheel and a drag work there as on the rest of the stage. A tag below it takes no click. A screen reader passes over it.
@@ -339,10 +340,19 @@ The Lesekarte (issue #368, `lesekarte.tsx`) leads through the Lesegang, on a pag
 
 The line of a group (issue #366, `gruppen-leiste.tsx`) stands above the way back, on a page whose Schaubild belongs to one:
 
-- One tab per Schaubild with its number, its title and how it relates to the one in view: "liegt in diesem Schaubild", "enthält dieses Schaubild", "liegt im selben Schaubild". The current one is filled with Petrol and says "Sie sind hier". A line too long for the window scrolls sideways and starts at the current tab.
+- One tab per Schaubild with its number, its title and how it relates to the one in view: "liegt in diesem Schaubild", "enthält dieses Schaubild", "liegt im selben Schaubild", and how many labels both share: "3 Verweise". The current one is filled with Petrol and says "Sie sind hier". A line too long for the window scrolls sideways and starts at the current tab.
 - "Bilder" unfolds the line into a strip with a still picture above each title. A tab is 176 to 240px wide. Folded, a title takes two lines at most.
-- On the drawing, each miniature that is a Schaubild of its own has a Petrol tag with its number and an arrow, 48 × 28px at every zoom, above the corner of the miniature. Tags that would cover each other stand one below the other (`place-tags.ts`). They need JavaScript; the tabs don't.
+- On the drawing, each miniature that is a Schaubild of its own has a Petrol tag with its number and an arrow, 48 × 28px at every zoom, above the corner of the miniature. Tags that would cover each other stand one below the other, and they step past the picked Verweis where there is room (`place-tags.ts`). They need JavaScript; the tabs don't.
 - A Schaubild without an Abbildung leads back to the Schaubild it lies in, not to the Werk.
+
+The Verweise (issue #367) are the labels that stand on another Schaubild too:
+
+- A switch before the drawings, "Verweise (N)", outlines them and opens their card. It starts off, and a Schaubild without a Verweis has none. It needs JavaScript; the counts in the tabs don't.
+- An outline (`verweis-marken.tsx`) is a 2px Petrol line with a 2px ring in the page colour, because it can lie on a Petrol road. The picked label has a 4px line and a Petrol tint, on every node that carries it. The outlines are buttons of at least 24px over the drawing, in both drawings. A press picks a label, a second one releases it, and a drag that starts on one moves the sheet.
+- A picked label comes into view at 12px or more, or as large as the whole label fits, unless the stage already shows it so. One picked on the stage stays the one in view, even if the sheet has it twice.
+- It arrives covered by nothing. It keeps 8px from the legend, the plan and the card of a Lesegang (`showPart` in `move-picture.ts`), and the tags of the miniatures step past it. For a label in a corner of the sheet, the sheet moves past its edge, by no more than that takes, and can stay there until the whole sheet is in view again. A label that fits nowhere at 12px gets smaller. Only an open legend on a very low stage can leave no room at all, and then the label comes to the middle.
+- Their card, the part of the Lesekarte for the Verweise (`verweis-karte.tsx`), stands to the right of the stage, 320px wide, and below `lg` under it, at most 256px high. It never covers the sheet, and a long list scrolls in it. Its head says where the picked label stands as well and stays in sight; each link arrives on the other Schaubild at that label. Below it are the related Schaubilder with the shared labels, which are buttons too; the picked one is filled with Petrol, like its outline.
+- Where there is a Lesegang, its card stays on the stage beside this one; below `lg` it gives way to this one until the switch is off. A step to a Blickpunkt releases the picked label and keeps the outlines.
 
 ### Overview of the Schaubilder of a Werk
 

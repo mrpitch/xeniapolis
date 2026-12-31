@@ -1,15 +1,17 @@
 import * as React from 'react'
 
+import type { Box, Point, Size } from './box'
 import {
+	type CoversOf,
 	fittedScale,
 	framePart,
+	isFittedView,
 	movePicture,
 	nextScale,
 	type PictureFrame,
 	type PictureMove,
 	type PictureView,
-	type Point,
-	type Size,
+	showPart,
 	visiblePart,
 } from './move-picture'
 
@@ -18,6 +20,9 @@ const KEY_STEP = 80
 
 // The largest scale of a picture; above it, it only gets blurred.
 const MAX_PICTURE_SCALE = 4
+
+// How far a pointer moves until it drags the picture. Less is a click on something that lies on it.
+const DRAG_START = 4
 
 // How far the wheel turns until the scale has grown about 2.7 times: a turn of it comes in
 // larger numbers than a pinch.
@@ -92,13 +97,16 @@ export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions
 		return { scale: currentFrame.fitted, x: 0, y: 0 }
 	}
 
-	function change(toMove: (view: PictureView) => PictureMove) {
+	function changeView(toView: (view: PictureView, currentFrame: PictureFrame) => PictureView) {
 		if (!frame) return
 		setMoved((current) => {
-			const view = viewIn(frame, current)
-			const next = movePicture(view, toMove(view), frame)
-			return { from: target, view: next.scale > frame.fitted ? next : undefined }
+			const next = toView(viewIn(frame, current), frame)
+			return { from: target, view: isFittedView(next, frame) ? undefined : next }
 		})
+	}
+
+	function change(toMove: (view: PictureView) => PictureMove) {
+		changeView((view, currentFrame) => movePicture(view, toMove(view), currentFrame))
 	}
 
 	const zoomByWheel = React.useEffectEvent((event: WheelEvent) => {
@@ -115,11 +123,11 @@ export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions
 		change(({ scale }) => ({ scale: scale * factor, at }))
 	})
 
-	const measure = React.useEffectEvent(() => {
+	function readFrame(): PictureFrame | undefined {
 		const area = areaRef.current
 		const image = area?.querySelector('img')
 		const picture = drawing ?? { width: image?.naturalWidth, height: image?.naturalHeight }
-		if (!area || !picture.width || !picture.height) return
+		if (!area || !picture.width || !picture.height) return undefined
 		const { paddingLeft, paddingRight, paddingTop, paddingBottom } = getComputedStyle(area)
 		const { clientWidth: width, clientHeight: height } = area
 		const size = { width: picture.width, height: picture.height }
@@ -127,7 +135,7 @@ export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions
 			width: width - Number.parseFloat(paddingLeft) - Number.parseFloat(paddingRight),
 			height: height - Number.parseFloat(paddingTop) - Number.parseFloat(paddingBottom),
 		})
-		setFrame({
+		return {
 			picture: size,
 			area: { width, height },
 			fitted: drawing ? whole : Math.min(1, whole),
@@ -136,7 +144,12 @@ export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions
 				area.getBoundingClientRect(),
 				coverRef?.current?.getBoundingClientRect(),
 			),
-		})
+		}
+	}
+
+	const measure = React.useEffectEvent(() => {
+		const current = readFrame()
+		if (current) setFrame(current)
 	})
 
 	React.useEffect(() => {
@@ -177,6 +190,17 @@ export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions
 		setMoved(undefined)
 	}
 
+	// Brings a part of the picture into view, clear of what lies on the area and enlarged to at
+	// least `readable` where it fits. What was opened with it can have resized the area just now, so
+	// that is measured anew.
+	function show(part: Box, readable: number, coversOf?: CoversOf) {
+		const current = readFrame()
+		if (!current) return
+		setFrame(current)
+		const next = showPart(viewIn(current, moved), part, readable, current, coversOf)
+		setMoved({ from: target, view: isFittedView(next, current) ? undefined : next })
+	}
+
 	function handleKeyDown(event: React.KeyboardEvent) {
 		// With one of these, the keys are the browser's own.
 		if (event.ctrlKey || event.metaKey || event.altKey) return
@@ -190,7 +214,6 @@ export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions
 
 	function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
 		if (event.button !== 0) return
-		event.currentTarget.setPointerCapture(event.pointerId)
 		pointersRef.current.set(event.pointerId, pointIn(event.currentTarget, event))
 	}
 
@@ -198,8 +221,18 @@ export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions
 		const pointers = pointersRef.current
 		const from = pointers.get(event.pointerId)
 		if (!from) return
+		// It was released outside the area before it dragged anything.
+		if (event.buttons === 0) {
+			pointers.delete(event.pointerId)
+			return
+		}
 		const to = pointIn(event.currentTarget, event)
 		const other = [...pointers].find(([id]) => id !== event.pointerId)?.[1]
+		// Taken any earlier, the pointer would never click what lies on the picture.
+		if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
+			if (!other && distance(to, from) < DRAG_START) return
+			event.currentTarget.setPointerCapture(event.pointerId)
+		}
 		pointers.set(event.pointerId, to)
 
 		if (!other) {
@@ -232,10 +265,11 @@ export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions
 		handleKeyDown,
 		zoom,
 		fit,
+		show,
 		showTarget,
 		isAtTarget,
 		scale: view?.scale,
-		isFitted: !frame || !view || view.scale <= frame.fitted,
+		isFitted: !frame || !view || isFittedView(view, frame),
 		isLargest: frame !== undefined && view !== undefined && view.scale >= frame.largest,
 		visible: frame && view && visiblePart(view, frame),
 		pictureStyle: frame &&

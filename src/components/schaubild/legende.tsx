@@ -16,13 +16,15 @@ interface LegendeProps extends React.ComponentProps<'div'> {
 	// The picked one.
 	kind?: KarteiKind
 	onKindChange: (kind: KarteiKind | undefined) => void
+	// The card itself, without the space around it.
+	cardRef?: React.Ref<HTMLDivElement>
 }
 
 // The legend on a Schaubild (issue #362): the signs that occur in it, each a button that brings
 // its kind of shape forward and, pressed again, releases it. It lies over the top left corner of
 // the stage and ends before the middle, where the middle of the fitted sheet is. It starts
 // folded, and folded it still names the picked sign.
-function Legende({ kinds, kind, onKindChange, className, ...props }: LegendeProps) {
+function Legende({ kinds, kind, onKindChange, cardRef, className, ...props }: LegendeProps) {
 	const [isOpen, setIsOpen] = React.useState(false)
 	const listId = React.useId()
 	if (kinds.length === 0) return null
@@ -45,7 +47,10 @@ function Legende({ kinds, kind, onKindChange, className, ...props }: LegendeProp
 			)}
 			{...props}
 		>
-			<div className="pointer-events-auto flex max-h-full max-w-full flex-col rounded-lg border bg-card text-card-foreground">
+			<div
+				ref={cardRef}
+				className="pointer-events-auto flex max-h-full max-w-full flex-col rounded-lg border bg-card text-card-foreground"
+			>
 				<Button
 					variant="ghost"
 					size="lg"

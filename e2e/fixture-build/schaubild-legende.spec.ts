@@ -54,7 +54,7 @@ test('lists only the kinds that occur, each with its sign and name', async ({ pa
 
 	await open(page, HAMMER)
 	await unfold(page)
-	await expect(signs(page)).toHaveText(['Blaue Form'])
+	await expect(signs(page)).toHaveText(['Etikett', 'Blaue Form'])
 })
 
 test('a picked sign brings its kind forward, and picked again releases it', async ({ page }) => {

@@ -47,5 +47,26 @@ describe('SchaubildBuehne', () => {
 		expect(html).toMatch(/<button[^>]*aria-pressed="false"[^>]*>Original</)
 		expect(html).toMatch(/<output[^>]*>Eingepasst<\/output>/)
 		expect(html).not.toMatch(/data-slot="buehne"[^>]*tabindex/)
+		expect(html).not.toContain('>Verweise (')
+	})
+
+	it('has a switch for the Verweise that starts off', () => {
+		const verweis = { key: 'kleingedrucktes', text: 'Kleingedrucktes', nodeIds: ['haus'] }
+		const html = renderToStaticMarkup(
+			<SchaubildBuehne
+				scene={scene}
+				still={scene}
+				imageBase="/content/plan"
+				label="Ein Plan"
+				kinds={['linie']}
+				verwandte={['a', 'b'].map((title) => ({ url: `/${title}`, title, verweise: [verweis] }))}
+			>
+				<h1>Der Plan</h1>
+			</SchaubildBuehne>,
+		)
+
+		expect(html).toMatch(/<button[^>]*aria-pressed="false"[^>]*>Verweise \(1\)</)
+		expect(html).not.toContain('data-slot="verweis-karte"')
+		expect(html).not.toContain('data-slot="verweis-marken"')
 	})
 })

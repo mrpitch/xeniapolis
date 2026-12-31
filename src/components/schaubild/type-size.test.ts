@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { type SceneNode, sceneSchema } from '@/lib/content'
 
-import { isLabelReadable, largestScale } from './type-size'
+import { comfortableScale, isLabelReadable, largestScale } from './type-size'
 
 // A label with runs of these sizes, in points: 3pt are 4px.
 function label(sizes: number[], scale = 1, text = 'Haus'): SceneNode {
@@ -48,6 +48,18 @@ describe('isLabelReadable', () => {
 	it('counts the smaller type of the Kartei drawing', () => {
 		expect(isLabelReadable(label([5]), 1, 'original')).toBe(true)
 		expect(isLabelReadable(label([5]), 1, 'kartei')).toBe(false)
+	})
+})
+
+describe('comfortableScale', () => {
+	it('is the scale at which the label of a node is 12px large', () => {
+		expect(comfortableScale(label([9]), 'original')).toBe(1)
+		expect(comfortableScale(label([9], 0.1), 'original')).toBeCloseTo(10)
+		expect(comfortableScale(label([9]), 'kartei')).toBeCloseTo(1 / 0.86)
+	})
+
+	it('asks for no scale without words', () => {
+		expect(comfortableScale(label([9], 1, ' '), 'original')).toBe(0)
 	})
 })
 
