@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
+import { GAP_MARK } from '@/lib/schaubild'
+
 import { cutQuotes } from './quotes'
 
 const BODY = `
@@ -69,6 +71,53 @@ describe('cutQuotes (issue #368)', () => {
 		['has nothing without an opening', [], []],
 	])('%s', (_name, openings, quotes) => {
 		expect(cutQuotes('teil/index.mdx', BODY, openings)).toEqual({ quotes })
+	})
+
+	it.each<[name: string, body: string, openings: string[], quotes: string[][]]>([
+		[
+			'inside a sentence',
+			'Erster Satz und <Luecke /> hier. Zweiter Satz.',
+			['Erster Satz', 'Zweiter'],
+			[[`Erster Satz und ${GAP_MARK} hier.`], ['Zweiter Satz.']],
+		],
+		[
+			'inside emphasis',
+			'Ein *Satz mit <Luecke />* Ende.',
+			['Ein Satz'],
+			[[`Ein Satz mit ${GAP_MARK} Ende.`]],
+		],
+		[
+			'on a line of its own',
+			'Erster Satz.\n\n<Luecke />\n\nZweiter Satz.',
+			['Erster'],
+			[['Erster Satz.', GAP_MARK, 'Zweiter Satz.']],
+		],
+		[
+			'before an opening, at the end of the quote before',
+			'Erster Satz.\n\n<Luecke /> Zweiter Satz.',
+			['Erster', 'Zweiter'],
+			[['Erster Satz.', GAP_MARK], ['Zweiter Satz.']],
+		],
+		[
+			'after a sentence, before an opening in the same paragraph',
+			'Erster Satz. <Luecke /> Zweiter Satz.',
+			['Erster', 'Zweiter'],
+			[[`Erster Satz. ${GAP_MARK}`], ['Zweiter Satz.']],
+		],
+		[
+			'at the end of the section',
+			'Erster Satz.\n\n<Luecke />\n\n## Danach\n\n<Luecke />',
+			['Erster'],
+			[['Erster Satz.', GAP_MARK]],
+		],
+	])('marks a gap of the manuscript %s', (_name, body, openings, quotes) => {
+		expect(cutQuotes('teil/index.mdx', body, openings)).toEqual({ quotes })
+	})
+
+	it('takes no opening from the middle of a sentence with a gap', () => {
+		expect(
+			cutQuotes('teil/index.mdx', 'Erster Satz und <Luecke /> hier weiter.', ['hier weiter']),
+		).toEqual({ problem: { index: 0, reason: expect.stringMatching(/open no sentence/) } })
 	})
 
 	it.each<[name: string, openings: string[], index: number, reason: RegExp]>([

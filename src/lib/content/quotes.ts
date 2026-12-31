@@ -1,3 +1,5 @@
+import { GAP_MARK } from '@/lib/schaubild'
+
 import type { BodyNode } from './body-tree'
 import { isFussnote, parseBody, textOf } from './body-tree'
 
@@ -23,22 +25,32 @@ function toLine(text: string): string {
 	return text.replace(/[ \t\r\n]+/g, ' ').trim()
 }
 
+// A node with a mark in the place of each `<Luecke />`, which has no words of its own.
+function withGapMarks(node: BodyNode): BodyNode {
+	if (node.name === 'Luecke') return { type: 'text', value: GAP_MARK }
+	return node.children ? { ...node, children: node.children.map(withGapMarks) } : node
+}
+
 function blocksOf(node: BodyNode): Block[] {
 	const { type, name, children = [] } = node
+	if (name === 'Luecke') return [{ text: GAP_MARK }]
 	if (type === 'heading' || /^h[1-6]$/.test(name ?? '')) return ['heading']
 	if (WITHOUT_SENTENCES.has(name ?? '') || isFussnote(node)) return []
 	if (type !== 'paragraph') return children.flatMap(blocksOf)
-	const text = toLine(textOf(node))
+	const text = toLine(textOf(withGapMarks(node)))
 	return text === '' ? [] : [{ text }]
 }
 
+// The start of a paragraph or the end of a sentence, with the gaps that follow it.
+const BEFORE_SENTENCE = new RegExp(
+	`(?:^|[.!?…]["“”»«‘’)\\]]*(?:\\s+|(?=${GAP_MARK})))(?:${GAP_MARK}\\s*)*`,
+	'g',
+)
+
 // Where a sentence can begin in a paragraph. An abbreviation gives a place too many, which
-// is no harm: the words that open a quote are picked by hand.
+// is no harm: the words that open a quote are picked by hand. A gap inside a sentence gives none.
 function sentenceStarts(text: string): number[] {
-	return [
-		0,
-		...[...text.matchAll(/[.!?…]["“”»«‘’)\]]*\s+/g)].map((end) => end.index + end[0].length),
-	]
+	return [...text.matchAll(BEFORE_SENTENCE)].map((before) => before.index + before[0].length)
 }
 
 function placesOf(blocks: readonly Block[], opening: string): Place[] {
@@ -72,7 +84,8 @@ function textBetween(blocks: readonly Block[], from: Place, to: Place): string[]
 
 // The sentences of a body, word for word, cut at the given openings (issue #368): each quote
 // reaches from the sentence its words open to the next opening, the last one to the end of
-// its section. `file` is the file holding the body.
+// its section. A gap of the manuscript is a GAP_MARK in it. `file` is the file holding the
+// body.
 export function cutQuotes(file: string, body: string, openings: readonly string[]): CutQuotes {
 	const blocks = blocksOf(parseBody(file, body))
 	const starts: Place[] = []

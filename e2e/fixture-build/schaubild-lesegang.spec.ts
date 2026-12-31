@@ -148,6 +148,18 @@ test('shows the Lesehilfe, and the sentences of the Werk on demand', async ({ pa
 	await expect(current(page).locator('blockquote')).toHaveCount(0)
 })
 
+test('keeps the sentences of the Werk in a column of 608px where the card is wider', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 900, height: 900 })
+	await open(page, '#blickpunkt-1')
+	await button(page, 'Sätze des Werks').click()
+	const quote = current(page).locator('blockquote')
+	await expect(quote).toBeVisible()
+	expect((await card(page).boundingBox())?.width).toBeGreaterThan(700)
+	expect((await quote.boundingBox())?.width).toBeLessThanOrEqual(608)
+})
+
 test('the address opens its Blickpunkt, and an unknown one the introduction', async ({ page }) => {
 	await open(page, '#blickpunkt-2')
 	await expectAt(page, 2, 'Der Brunnen')

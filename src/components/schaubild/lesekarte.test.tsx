@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
+import { GAP_MARK } from '@/lib/schaubild'
+
 import { Lesekarte } from './lesekarte'
 
 const lesegang = [
@@ -10,10 +12,10 @@ const lesegang = [
 
 function handleChange() {}
 
-function render(current?: number, visited: number[] = []) {
+function render(current?: number, visited: number[] = [], blickpunkte = lesegang) {
 	return renderToStaticMarkup(
 		<Lesekarte
-			lesegang={lesegang}
+			lesegang={blickpunkte}
 			current={current}
 			visited={new Set(visited)}
 			onBlickpunktChange={handleChange}
@@ -56,6 +58,15 @@ describe('Lesekarte (issue #368)', () => {
 		expect(current).toContain('Eine gelbe Bahn.')
 		expect(current).not.toContain('Hier liegt ein Weg.')
 		expect(html).toMatch(/aria-expanded="false"[^>]*>Sätze des Werks/)
+	})
+
+	it('shows each gap of the manuscript with the short mark of a Teil', () => {
+		const saetze = [`Satz und ${GAP_MARK} hier.`, GAP_MARK, GAP_MARK]
+		const html = render(undefined, [], [{ ...lesegang[0], saetze }])
+
+		expect(html.match(/\[Lücke im Manuskript\]/g)).toHaveLength(3)
+		expect(html).toMatch(/<p>Satz und <span data-slot="luecke".*<\/span> hier\.<\/p>/)
+		expect(html).not.toContain(GAP_MARK)
 	})
 
 	it('marks the current and the visited Blickpunkte in the strip', () => {

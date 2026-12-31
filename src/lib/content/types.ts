@@ -448,11 +448,12 @@ export interface SheetBox {
 	readonly height: number
 }
 
-// One part of a Schaubild that its Lesegang leads to (issue #368, lesegang.ts). `title` and `lesehilfe` are written for
-// the site; `saetze` are the author's sentences, word for word, one entry per paragraph. The
-// others say what the drawing does: the IDs of the nodes that are drawn (without it, all) and
-// that stand out (without it, none steps back), the part the view frames (without it, the
-// whole sheet) and where the mark sits.
+// One part of a Schaubild that its Lesegang leads to (issue #368, lesegang.ts). `title` and
+// `lesehilfe` are written for the site; `saetze` are the author's sentences, word for word,
+// one entry per paragraph, with a GAP_MARK where the manuscript has a gap. The others say what
+// the drawing does: the IDs of the nodes that are drawn (without it, all) and that stand out
+// (without it, none steps back), the part the view frames (without it, the whole sheet) and
+// where the mark sits.
 export interface Blickpunkt {
 	readonly title: string
 	readonly lesehilfe: string

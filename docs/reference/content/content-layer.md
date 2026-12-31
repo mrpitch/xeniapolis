@@ -211,7 +211,7 @@ A selection is a list of selectors and picks what any of them picks. A selector 
 
 An embedded slide is one thing: a selector sees its frame (`"kind": "folie"`, or a region) and never a single node on it, and what lies on the slide comes with the frame.
 
-**The sentences are never written in the file.** `cutQuotes` (`quotes.ts`) cuts them from the German body of the Teil the folder lies in: from the sentence an `opening` starts to the next opening, the last one to the end of its section. Headings, pictures, tables, formulas and footnotes are left out.
+**The sentences are never written in the file.** `cutQuotes` (`quotes.ts`) cuts them from the German body of the Teil the folder lies in: from the sentence an `opening` starts to the next opening, the last one to the end of its section. Headings, pictures, tables, formulas and footnotes are left out. A `<Luecke />` stays in as `GAP_MARK` (`src/lib/schaubild/gap-mark.ts`), and the card shows it as the short mark "[Lücke im Manuskript]", also where it stands on a line of its own. An `opening` can follow a gap at the start of a paragraph or after a whole sentence, not one inside a sentence.
 
 **These fail**, naming the file and the key, such as `3.framed.0` (Blickpunkte and selectors count from 0): an `opening` that starts no sentence of the Teil, starts several, or comes before the one of the last Blickpunkt; a selector that selects nothing, or one label or kind of its list that does; a `lesegang.json` without a scene beside it (`(lesegang)`).
 

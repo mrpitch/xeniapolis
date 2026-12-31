@@ -2,11 +2,13 @@ import { cn } from 'cn'
 import * as React from 'react'
 
 import { BlickpunktLeiste } from '@/components/schaubild/blickpunkt-leiste'
+import { Luecke } from '@/components/teil/luecke'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import { MonoLabel } from '@/components/ui/mono-label'
 import type { Blickpunkt } from '@/lib/content'
 import { t } from '@/lib/dictionary'
+import { GAP_MARK } from '@/lib/schaubild'
 
 // What the page of a Schaubild gets of a Blickpunkt.
 type LesegangBlickpunkt = Pick<Blickpunkt, 'title' | 'lesehilfe' | 'saetze' | 'framed'>
@@ -27,6 +29,17 @@ const PART_CLASS =
 	'flex flex-col gap-3 not-aria-[current=step]:sr-only not-aria-[current=step]:noscript:not-sr-only'
 
 const HEADING_CLASS = 'font-heading text-2xl text-foreground'
+
+// A paragraph of the Werk with the short mark of a Teil at each gap, also at one on a line of its own.
+function withLuecken(absatz: string): React.ReactNode {
+	return absatz.split(GAP_MARK).map((text, index) => (
+		// eslint-disable-next-line restrictions/array-index-key -- a piece has no ID and never moves
+		<React.Fragment key={index}>
+			{index > 0 && <Luecke />}
+			{text}
+		</React.Fragment>
+	))
+}
 
 // The Lesekarte (issue #368): it holds the Lesegang as ordinary text, a heading, the
 // introduction and a list of Blickpunkte, and leads through it. Where it lies is up to the
@@ -195,10 +208,11 @@ function Lesekarte({
 										<MonoLabel tone="muted">{t('schaubild.lesegang.wortlaut')}</MonoLabel>
 										<blockquote
 											{...(isCurrent && { ref: saetzeRef, id: saetzeId })}
-											className="flex flex-col gap-3 font-serif text-lg"
+											className="flex max-w-152 flex-col gap-3 font-serif text-lg"
 										>
-											{saetze.map((absatz) => (
-												<p key={absatz}>{absatz}</p>
+											{saetze.map((absatz, position) => (
+												// eslint-disable-next-line restrictions/array-index-key -- a paragraph has no ID and never moves
+												<p key={position}>{withLuecken(absatz)}</p>
 											))}
 										</blockquote>
 									</div>
