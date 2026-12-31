@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { sceneSchema } from '@/lib/content'
 
-import { stillScene } from './still-scene'
+import { planWidth, stillScene } from './still-scene'
 
 const BOX = { kind: 'shape', shape: 'rect', x: 0, y: 0, width: 200, height: 100, fill: '#ffffff' }
 
@@ -54,5 +54,12 @@ describe('stillScene', () => {
 		const [node] = still([{ ...BOX, id: 'haus', text: words(16) }])
 
 		expect(node).toMatchObject({ id: 'haus', text: undefined })
+	})
+})
+
+describe('planWidth', () => {
+	it('gives the longer side of every sheet the same length', () => {
+		expect(planWidth({ width: 1280, height: 720 })).toBe(160)
+		expect(planWidth({ width: 500, height: 1000 })).toBe(80)
 	})
 })

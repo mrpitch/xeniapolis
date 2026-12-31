@@ -3,6 +3,7 @@
 import { cn } from 'cn'
 import * as React from 'react'
 
+import { BlattPlan } from '@/components/schaubild/blatt-plan'
 import type { KarteiKind } from '@/components/schaubild/kartei-kind'
 import type { Look } from '@/components/schaubild/kartei-look'
 import { Legende } from '@/components/schaubild/legende'
@@ -18,6 +19,8 @@ import { usePictureZoom } from '@/lib/picture-zoom'
 
 interface SchaubildBuehneProps {
 	scene: Scene
+	// The same without what the plan can't show. Made once by the page, like `kinds`.
+	still: Scene
 	imageBase: string
 	// What the drawing shows, for a reader who can't see it.
 	label: string
@@ -38,9 +41,10 @@ interface SchaubildBuehneProps {
 // has measured the stage, and without JavaScript, the whole sheet stands there with every label.
 // A switch changes between the Kartei drawing and the original one (issue #361). A tag on each
 // miniature leads to its own page (issue #366). The legend brings one kind of shape forward
-// (issue #362).
+// (issue #362). While the reader is zoomed in, a plan shows which part is in view (issue #363).
 function SchaubildBuehne({
 	scene,
+	still,
 	imageBase,
 	label,
 	children,
@@ -105,6 +109,17 @@ function SchaubildBuehne({
 						/>
 						{visible && scale !== undefined && (
 							<MiniaturMarken miniaturen={miniaturen} visible={visible} scale={scale} />
+						)}
+						{visible && (
+							<BlattPlan
+								still={still}
+								imageBase={imageBase}
+								look={look}
+								visible={visible}
+								// Drawn before the first zoom, which would wait for it otherwise. Invisible, not
+								// hidden: its words are measured to fit their forms.
+								className={cn(isFitted && 'invisible')}
+							/>
 						)}
 					</div>
 					{/* Beside the zoom area, not in it: there the wheel, a drag and the arrow keys move the sheet. */}
