@@ -21,9 +21,11 @@ Drawing from shapes means choosing how they look. The site can use the author's 
 
 **The Kartei drawing is the default.** The owner decided this on 2026-12-30. A reader who opens a Schaubild sees the Kartei drawing first and can switch to the original.
 
-**The redrawing keeps every shape, text and position.** It adds, drops, moves and rewords nothing. The page may hide small lettering until the reader zooms in, or fade what a Blickpunkt does not speak of, but the drawing still contains it. Only the look changes: colours, line styles, fonts, and the size of the lettering where a font needs it to fit its shape. Where the author's colours tell kinds of shapes apart, the Kartei drawing gives each kind a look of its own.
+**The redrawing keeps every shape, text and position.** Apart from the two exceptions below, it adds, drops, moves and rewords nothing. The page may hide small lettering until the reader zooms in, or fade what a Blickpunkt does not speak of, but the drawing still contains it. Only the look changes: colours, line styles, fonts, and the size of the lettering where a font needs it to fit its shape. Where the author's colours tell kinds of shapes apart, the Kartei drawing gives each kind a look of its own.
 
 **One exception: what nobody can see in the original.** Some slides hold words in the colour of what lies under them, such as black on the black sheet. Others hold a shape that another one covers completely, such as the ellipse "Grand Design" in Abbildung 3-10 and 4-8. The Kartei drawing could show them, and that would add something the author left unseen. The owner decided on 2026-12-31 that such words and such a shape may be left out of the scene, and so of both drawings. A scene may also keep them. The owner approves each one in the check before release, and the commit names it (issue #380).
+
+**A second exception: blank lines in a crowded label.** The author pushed some words into place with blank lines. Where the words don't fit their form in the Kartei typefaces, the Kartei drawing drops these lines before it makes the words much smaller, so the words can move inside their form. No word is lost, and the original drawing keeps the lines. Issue #385 holds what is left to solve about such labels.
 
 **The image in the Teil stays the author's.** The Abbildung and its Vollbild are unchanged. The Schaubild is an addition to them, never a replacement.
 
