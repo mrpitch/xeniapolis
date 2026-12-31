@@ -150,10 +150,13 @@ function beschriftungsFinder(nodes: readonly SceneNode[]) {
 
 	function matchesIn(text: string): Match[] {
 		const matches: Match[] = []
+		function takenAt(start: number, end: number) {
+			return matches.findIndex((other) => start < other.end && end > other.start)
+		}
 		for (const { pattern, keys } of names) {
 			for (const { 0: found, index: start } of text.matchAll(pattern)) {
 				const end = start + found.length
-				const taken = matches.findIndex((other) => start < other.end && end > other.start)
+				const taken = takenAt(start, end)
 				if (taken === -1) {
 					matches.push({ start, end, keys })
 					continue
@@ -168,7 +171,11 @@ function beschriftungsFinder(nodes: readonly SceneNode[]) {
 		for (const list of text.matchAll(NUMBER_LIST)) {
 			for (const { 0: number, index } of list[0].matchAll(/\d+/g)) {
 				const start = list.index + index
-				if (numbers.has(number)) matches.push({ start, end: start + number.length, keys: [number] })
+				const end = start + number.length
+				// The label "Weg (3)" is one word, with its number.
+				if (numbers.has(number) && takenAt(start, end) === -1) {
+					matches.push({ start, end, keys: [number] })
+				}
 			}
 		}
 		return matches.toSorted((a, b) => a.start - b.start)

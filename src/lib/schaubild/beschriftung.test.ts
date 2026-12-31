@@ -198,6 +198,12 @@ describe('the numbered circles', () => {
 		expect(tiedIn(text, ...circles)).toEqual(numbers.map((number) => [number, [number]]))
 	})
 
+	it('are part of a label that has them in its own words', () => {
+		expect(tiedIn('Der Weg (3) endet', { lines: ['Weg (3)'], id: 'weg' }, ...circles)).toEqual([
+			['Weg (3)', ['weg']],
+		])
+	})
+
 	it.each<[string, Fields]>([
 		['the same number', { lines: ['13'], id: 'zahl' }],
 		['a measurement', { lines: ['13‘‘'], id: 'mass', fill: '#c00000' }],
