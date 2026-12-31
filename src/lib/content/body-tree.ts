@@ -90,6 +90,11 @@ export function textOf(node: BodyNode): string {
 	return node.name === 'td' || node.name === 'th' ? `${text}\n` : text
 }
 
+// A line break in the source is a space on the page. A no-break space stays what it is.
+export function toLine(text: string): string {
+	return text.replace(/[ \t\r\n]+/g, ' ').trim()
+}
+
 // Whether an `{expression}`, in the text or in a prop, writes a tag. The tree doesn't list such a tag, so
 // nothing that walks it can see one.
 export function hidesMarkup(node: BodyNode): boolean {

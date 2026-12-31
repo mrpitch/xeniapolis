@@ -59,7 +59,7 @@ function resolve(...blickpunkte: object[]) {
 	return resolveLesegang(
 		{ file: 'plan/lesegang.json', blickpunkte: lesegangSchema.parse(blickpunkte) },
 		scene,
-		{ file: 'teil/index.mdx', body: BODY },
+		{ file: 'teil/index.mdx', body: BODY, url: '/werk/teil' },
 	)
 }
 
@@ -113,6 +113,8 @@ describe('resolveLesegang', () => {
 				title: 'Der Anfang',
 				lesehilfe: 'Schauen Sie hin.',
 				saetze: ['Zuerst das eine.'],
+				suchworte: 'Zuerst das',
+				stelle: { url: '/werk/teil#:~:text=Zuerst%20das' },
 				drawn: ['eins', 'zwei', 'a'],
 				emphasised: ['eins'],
 				framed: { x: 10, y: 10, width: 145, height: 80 },
@@ -122,6 +124,8 @@ describe('resolveLesegang', () => {
 				title: 'Das Ende',
 				lesehilfe: 'Schauen Sie hin.',
 				saetze: ['Dann das andere.'],
+				suchworte: 'Dann das',
+				stelle: { url: '/werk/teil#:~:text=Dann%20das' },
 				mark: { x: 100, y: 50 },
 			},
 		])

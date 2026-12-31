@@ -6,6 +6,7 @@ import { ContentValidationError } from './errors'
 import type { LoadedLesegang } from './loader'
 import { cutQuotes } from './quotes'
 import type { Scene, SceneNode } from './scene'
+import { stelleOf } from './stelle'
 import type { Blickpunkt, SheetBox } from './types'
 
 // The contract of a Lesegang (issue #368, content-layer.md, "The Lesegang"): the Blickpunkte
@@ -183,11 +184,11 @@ function boxAround(nodes: readonly SceneNode[], sheet: Scene): SheetBox {
 }
 
 // Checks a Lesegang against its scene and the text it reads, and gives each Blickpunkt its
-// sentences and the nodes its selectors name. `text` is the Teil the Schaubild lies in.
+// sentences, their place in the Werk and the nodes its selectors name. `text` is the Teil the Schaubild lies in.
 export function resolveLesegang(
 	{ file, blickpunkte }: Pick<LoadedLesegang, 'file' | 'blickpunkte'>,
 	scene: Scene,
-	text: { readonly file: string; readonly body: string },
+	text: { readonly file: string; readonly body: string; readonly url: string },
 ): Blickpunkt[] {
 	const cut = cutQuotes(
 		text.file,
@@ -216,10 +217,13 @@ export function resolveLesegang(
 			return selection && boxAround(nodesOnSheet(selectNodes(scene.nodes, selection)), scene)
 		}
 		const markBox = boxOf(mark)
+		const { saetze, suchworte, ueberschrift } = cut.quotes[index]
 		return {
 			title,
 			lesehilfe,
-			saetze: cut.quotes[index],
+			saetze,
+			suchworte,
+			stelle: stelleOf(text.url, ueberschrift, suchworte),
 			drawn: idsOf(drawn),
 			emphasised: idsOf(emphasised),
 			framed: boxOf(framed),

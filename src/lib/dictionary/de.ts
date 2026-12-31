@@ -540,6 +540,8 @@ export const de = {
 	'schaubild.lesegang.lesehilfe': 'Lesehilfe dieser Website',
 	'schaubild.lesegang.wortlaut': 'Wortlaut des Werks',
 	'schaubild.lesegang.saetze': 'Sätze des Werks',
+	'schaubild.lesegang.imWerk': 'Im Werk: „{titel}“',
+	'schaubild.lesegang.imWerkOhneTitel': 'Im Werk lesen',
 	'zoom.vergroessern': 'Vergrößern',
 	'zoom.verkleinern': 'Verkleinern',
 	'zoom.einpassen': 'Einpassen',
