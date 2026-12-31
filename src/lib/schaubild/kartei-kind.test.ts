@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { sceneSchema } from '@/lib/content'
 
-import { isOfKind, karteiKind, kindsIn } from './kartei-kind'
+import { isOfKind, karteiKind, kindsIn, wordsOf } from './kartei-kind'
 
 const LARGE = { width: 200, height: 100 }
 
@@ -96,5 +96,45 @@ describe('the kinds of a scene', () => {
 		}
 		expect(idsOf('linie')).toEqual(['weg', 'weg-der-folie'])
 		expect(idsOf('folie')).toEqual(['folie', 'weg-der-folie'])
+	})
+})
+
+describe('wordsOf', () => {
+	function wordsIn(...paragraphs: string[][]) {
+		const [node] = sceneSchema.parse({
+			width: 10,
+			height: 10,
+			background: '#ffffff',
+			nodes: [
+				{
+					kind: 'shape',
+					id: 'a',
+					shape: 'rect',
+					x: 0,
+					y: 0,
+					width: 10,
+					height: 10,
+					...(paragraphs.length > 0 && {
+						text: {
+							anchor: 'top',
+							paragraphs: paragraphs.map((runs) => ({
+								align: 'left',
+								runs: runs.map((text) => ({ text })),
+							})),
+						},
+					}),
+				},
+			],
+		}).nodes
+		return node.kind === 'shape' ? wordsOf(node) : undefined
+	}
+
+	it('joins runs as they stand and paragraphs with a space', () => {
+		expect(wordsIn(['Welt-', 'Sichten'], ['  von\n heute '])).toBe('Welt-Sichten von heute')
+	})
+
+	it('is empty without words', () => {
+		expect(wordsIn([' '], ['\n'])).toBe('')
+		expect(wordsIn()).toBe('')
 	})
 })

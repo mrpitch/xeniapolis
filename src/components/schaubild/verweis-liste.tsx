@@ -47,7 +47,7 @@ function Beschriftung({ verweis: { key, text }, isSelected, onSelect }: Beschrif
 	)
 }
 
-// What the Lesekarte says about the Verweise of a Schaubild (issue #367): where the picked label
+// What its card (verweis-karte.tsx) says about the Verweise of a Schaubild (issue #367): where the picked label
 // stands as well, then every related Schaubild with the labels both have. A link from the picked
 // label arrives at that label, a link from the list at the whole sheet.
 function VerweisListe({

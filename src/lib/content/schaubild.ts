@@ -8,7 +8,8 @@ import {
 	SCHAUBILD_HASH_FIELD,
 	SCHAUBILD_SLUG_FIELD,
 } from './errors'
-import type { Loaded, LoadedGroup, LoadedScene } from './loader'
+import { resolveLesegang } from './lesegang'
+import type { Loaded, LoadedGroup, LoadedScene, LoadedSchaubilder } from './loader'
 import { parentId, teilIdOfSchaubild } from './locations'
 import { assertNotDraft } from './references'
 import type { Schaubild, SchaubildStelle, Teil, Visibility } from './types'
@@ -152,8 +153,7 @@ export interface ResolvedSchaubilder {
 // loaded Teile, `visibleTeile` the ones the graph shows, whose order the result follows; within
 // a Teil it follows the text, a group after the Schaubild it lies in, in the order of its entries.
 export function resolveSchaubilder(
-	scenes: readonly LoadedScene[],
-	groups: readonly LoadedGroup[],
+	{ scenes, groups, lesegaenge }: LoadedSchaubilder,
 	teile: readonly Loaded<'teil'>[],
 	visibleTeile: readonly Teil[],
 	isVisible: Visibility,
@@ -180,6 +180,7 @@ export function resolveSchaubilder(
 	const urlById = new Map(addresses.map(({ id, url }) => [id, url]))
 	const sceneById = new Map(scenes.map((scene) => [scene.id, scene]))
 	const groupById = new Map(groups.map((group) => [group.id, group]))
+	const lesegangById = new Map(lesegaenge.map((lesegang) => [lesegang.id, lesegang]))
 	const scenesByWerk = new Map<string, LoadedScene[]>()
 	addresses.forEach(({ werkId }, index) => {
 		scenesByWerk.set(werkId, [...(scenesByWerk.get(werkId) ?? []), scenes[index]])
@@ -218,6 +219,7 @@ export function resolveSchaubilder(
 				}
 				const { abbildung, group } = origin
 				const parent = group && sceneById.get(group.id)
+				const lesegang = lesegangById.get(id)
 				assertNotDraft(loaded, PARENT_FIELD, parent ?? teil, isVisible)
 				return {
 					id,
@@ -243,6 +245,7 @@ export function resolveSchaubilder(
 					}),
 					stelle: group ? undefined : stelleOf(teilUrl, abbildung.ueberschrift),
 					scene,
+					lesegang: lesegang && resolveLesegang(lesegang, scene, teil),
 				}
 			})
 			function positionOf({ id, gruppeId }: Schaubild): number {

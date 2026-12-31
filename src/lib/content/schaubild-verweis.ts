@@ -1,4 +1,4 @@
-import { wordsOf } from '@/lib/utils/words-of'
+import { wordsOf } from '@/lib/schaubild'
 
 import type { SceneNode } from './scene'
 import type { Schaubild, SchaubildVerweis, VerwandtesSchaubild } from './types'
@@ -53,7 +53,7 @@ function labelsOf(nodes: readonly SceneNode[]): Map<string, SchaubildVerweis> {
 	const labels = new Map<string, SchaubildVerweis>()
 	for (const node of nodes) {
 		if (node.kind !== 'shape' || node.parent !== undefined) continue
-		const text = wordsOf(node.text)
+		const text = wordsOf(node)
 		const key = verweisKey(text)
 		if (!isTerm(text, key)) continue
 		const known = labels.get(key)

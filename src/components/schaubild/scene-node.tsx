@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import * as React from 'react'
 
 import type { SceneNode as SceneNodeData } from '@/lib/content'
-import { wordsOf } from '@/lib/utils/words-of'
+import { wordsOf } from '@/lib/schaubild'
 
 import type { KarteiLook, Look } from './kartei-look'
 import { karteiLook } from './kartei-look'
@@ -73,7 +73,7 @@ function Shape({ node, width, height, kartei }: FormProps<'shape'>) {
 		)
 	}
 	// The colour of the words was chosen for the ground of the kind, not for what shines through.
-	const fillOpacity = kartei && wordsOf(node.text) ? 1 : node.fillOpacity
+	const fillOpacity = kartei && wordsOf(node) ? 1 : node.fillOpacity
 	const line = lineOf(node, kartei)
 	const shade = node.fill && shapeShade(shape, width, height, adjust)
 	// The inner lines belong to the form, not to its kind, so they follow the original.

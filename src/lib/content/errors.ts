@@ -108,10 +108,11 @@ export const WERK_SLUG_FIELD = '(werk-slug)'
 // of its Werk (issue #373).
 export const TEIL_SLUG_FIELD = '(teil-slug)'
 
-// The field name when a Schaubild's scene.json or group.json isn't tied to one of its
+// The field name when a Schaubild's scene.json, group.json or lesegang.json isn't tied to one of its
 // keys (issue #359): invalid JSON, or a schema issue with no path of its own.
 export const SCENE_FIELD = '(scene)'
 export const GROUP_FIELD = '(group)'
+export const LESEGANG_FIELD = '(lesegang)'
 
 // The field name when a scene has neither an Abbildung in its Teil nor an entry in a
 // group, so nothing gives it a title or a place in the Werk.

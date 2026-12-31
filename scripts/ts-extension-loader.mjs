@@ -3,7 +3,7 @@
 // a failed relative resolution with `.ts`, so content-check.mts can import
 // the content graph's normal, extensionless internal imports unchanged. It
 // also maps the `@/` alias to `src/` (tsconfig `paths`), which Node doesn't
-// read, for the one `@/lib/dictionary` import the content graph makes.
+// read, for the `@/lib/dictionary` and `@/lib/schaubild` imports the content graph makes.
 const srcUrl = new URL('../src/', import.meta.url)
 
 export async function resolve(specifier, context, nextResolve) {

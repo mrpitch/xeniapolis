@@ -3,12 +3,12 @@
 import { cn } from 'cn'
 import * as React from 'react'
 
-import type { KarteiKind } from '@/components/schaubild/kartei-kind'
 import { KarteiZeichen } from '@/components/schaubild/kartei-zeichen'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { t } from '@/lib/dictionary'
+import type { KarteiKind } from '@/lib/schaubild'
 
 interface LegendeProps extends React.ComponentProps<'div'> {
 	// The kinds that occur in the scene.

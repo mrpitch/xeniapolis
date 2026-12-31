@@ -13,6 +13,8 @@
 	// The same holds for the related texts of the Werke, which are Aufsätze (issue #339).
 	"ignorePaths": [
 		"src/content/atelier-fuer-innovationen/!(werkgeschichte)/**/*.mdx",
+		// A passage of a Werk, word for word (issue #368).
+		"src/lib/content/__fixtures__/lesegang-abbildung-5-3/index.mdx",
 		"src/content/wissensstadt/bibliothek/aufsaetze/{die-schwebende-infothek,gestalt-analyse-kapitel-1,kunst-der-natur,maerchen-und-mythen-zur-informationsgesellschaft,marianne-der-unternehmer-und-gantenbein,sisyphos-erzaehlt,von-bedenkentraegern-und-innovatoren,wege-zur-wissens-und-zivilgesellschaft}/index.mdx"
 	],
 	"overrides": [

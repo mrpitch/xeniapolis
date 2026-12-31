@@ -15,6 +15,8 @@ interface PictureFrame {
 	// The scale that shows the whole picture; it never gets smaller.
 	readonly fitted: number
 	readonly largest: number
+	// How wide something lies over the left of the area. The picture can be moved out from under it.
+	readonly covered?: number
 }
 
 type ScaleRange = Pick<PictureFrame, 'fitted' | 'largest'>
@@ -75,17 +77,42 @@ function movePicture(
 	// Zoomed out, or in an area grown so large that it shows the whole picture.
 	const isWhole = newScale <= frame.fitted && (scale !== undefined || view.scale < frame.fitted)
 	const beyond = isWhole ? undefined : view.beyond
+	// The left edge can come out from under what covers it, but not with the whole picture in view.
+	const covered = newScale > frame.fitted ? (frame.covered ?? 0) : 0
+	const overX = (frame.picture.width * newScale - frame.area.width) / 2
+	const farthest = { x: Math.max(reach.x, overX + covered), y: reach.y }
 
 	function moved(axis: 'x' | 'y') {
 		const extra = beyond?.[axis] ?? 0
 		return clamp(
 			at[axis] - (at[axis] - view[axis]) * factor + by[axis],
 			-reach[axis] + Math.min(0, extra),
-			reach[axis] + Math.max(0, extra),
+			Math.max(farthest[axis], reach[axis] + extra),
 		)
 	}
 
 	return { scale: newScale, x: moved('x'), y: moved('y'), ...(beyond && { beyond }) }
+}
+
+// The space around a part in view, as a share of the part on each side.
+const PART_MARGIN = 0.1
+
+// The picture with a part of it as large as it fits into the area, beside what covers the
+// left of it. Near an edge of the picture the part can't always be in the middle. A part that
+// only fits with the whole picture shows that.
+function framePart(part: Point & Size, frame: PictureFrame): PictureView {
+	const { picture, area, fitted, largest, covered = 0 } = frame
+	// A single line has no height.
+	const size = {
+		width: Math.max(1, part.width) * (1 + 2 * PART_MARGIN),
+		height: Math.max(1, part.height) * (1 + 2 * PART_MARGIN),
+	}
+	const free = { width: area.width - covered, height: area.height }
+	const scale = clamp(fittedScale(size, free), fitted, largest)
+	if (scale === fitted) return { scale, x: 0, y: 0 }
+	const x = covered / 2 - (part.x + part.width / 2 - picture.width / 2) * scale
+	const y = -(part.y + part.height / 2 - picture.height / 2) * scale
+	return movePicture({ scale, x, y }, {}, frame)
 }
 
 // The part of the picture that the area shows, in pixels of the picture. It reaches over
@@ -139,7 +166,9 @@ function placeOf(part: Box, view: PictureView, frame: PictureFrame): Box {
 
 // The view that shows a part inside a free box of the area, at the `wanted` scale or as large as
 // it fits: as near to the middle as it can, and past the edge of the picture only if it must.
-function viewInBox(part: Box, wanted: number, free: Box, frame: PictureFrame) {
+function viewInBox(part: Box, wanted: number, free: Box, currentFrame: PictureFrame) {
+	// The free box already leaves out what lies on the area.
+	const frame = { ...currentFrame, covered: 0 }
 	const { picture, area, fitted, largest } = frame
 	const whole = Math.min(fittedScale(part, area) * MAX_PART_SHARE, fittedScale(part, free))
 	const scale = clamp(Math.min(wanted, whole), fitted, largest)
@@ -249,6 +278,7 @@ function showPart(
 export {
 	type CoversOf,
 	fittedScale,
+	framePart,
 	isFittedView,
 	movePicture,
 	nextScale,

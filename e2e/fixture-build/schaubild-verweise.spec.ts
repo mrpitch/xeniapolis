@@ -251,7 +251,7 @@ test('a list longer than the stage scrolls in its card, not the page', async ({ 
 	// As long as the list of Abbildung 5-3; the fixture has only two labels.
 	await page.addStyleTag({ content: '[data-slot="verweis-liste"] { min-height: 1400px }' })
 	const [pageOverflow, cardOverflow] = await page.evaluate(() =>
-		[document.documentElement, document.querySelector('[data-slot="lesekarte"] > div')].map(
+		[document.documentElement, document.querySelector('[data-slot="verweis-karte"] > div')].map(
 			(element) => (element ? element.scrollHeight - element.clientHeight : undefined),
 		),
 	)
@@ -277,6 +277,53 @@ test.describe('without JavaScript', () => {
 			page.getByRole('navigation', { name: 'Zusammengehörige Schaubilder' }),
 		).toContainText('2\u00a0Verweise')
 	})
+})
+
+// "Der Hammer im Plan" has a Lesegang as well (issue #368), whose card lies on a wide stage.
+test('with a Lesegang, a label comes into view clear of its card, and a step releases it', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 })
+	const karte = page.locator('[data-slot="lesekarte"]')
+	await open(page, `${HAMMER}#verweis-dashaus`)
+	await expect(mark(page, 'Das Haus')).toHaveAttribute('aria-pressed', 'true')
+
+	await page.keyboard.press('ArrowRight')
+	await expect(page).toHaveURL(`${HAMMER}#blickpunkt-1`)
+	await expect(toggle(page)).toHaveAttribute('aria-pressed', 'true')
+	await expect(targets(page)).toHaveCount(0)
+
+	// The second one lies in the bottom left corner of the sheet, where the card is.
+	await page.getByRole('button', { name: 'Einpassen', exact: true }).click()
+	await mark(page, 'Am steilen Hang:').nth(1).press('Enter')
+	await expect(targets(page)).toBeVisible()
+	await expect
+		.poll(async () => {
+			const form = await drawing(page)
+				.locator('[data-node="hang-unten"] path')
+				.first()
+				.boundingBox()
+			const card = await karte.boundingBox()
+			const area = await stage(page).boundingBox()
+			if (!form || !card || !area) return false
+			const isOnStage = form.x >= area.x && form.y + form.height <= area.y + area.height
+			return isOnStage && (form.y + form.height <= card.y || form.x >= card.x + card.width)
+		})
+		.toBe(true)
+})
+
+test('in a narrow window the Verweise take the place of the Lesegang until they are off', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 })
+	const karte = page.locator('[data-slot="lesekarte"]')
+	await open(page, HAMMER)
+	await expect(karte).toBeVisible()
+	await toggle(page).click()
+	await expect(karte).toBeHidden()
+	await expect(card(page)).toBeInViewport({ ratio: 1 })
+	await toggle(page).click()
+	await expect(karte).toBeVisible()
 })
 
 for (const colorScheme of ['light', 'dark'] as const) {

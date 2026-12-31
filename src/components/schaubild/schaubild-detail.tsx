@@ -4,12 +4,12 @@ import type * as React from 'react'
 
 import { AbbildungVergleich } from '@/components/schaubild/abbildung-vergleich'
 import { GruppenLeiste } from '@/components/schaubild/gruppen-leiste'
-import { kindsIn } from '@/components/schaubild/kartei-kind'
 import { SchaubildBuehne } from '@/components/schaubild/schaubild-buehne'
 import { planWidth, stillScene, STRIP_WIDTH } from '@/components/schaubild/still-scene'
 import type { GruppenEintrag, Schaubild } from '@/lib/content'
 import { contentAssetUrl, contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
+import { kindsIn } from '@/lib/schaubild'
 
 interface SchaubildDetailProps extends React.ComponentProps<'div'> {
 	schaubild: Schaubild
@@ -44,7 +44,7 @@ function miniaturenOf({ scene }: Schaubild, gruppe: readonly GruppenEintrag[]) {
 // the drawing on a stage that takes the rest of the window (SiteShell, `buehne`). In a
 // window too low for it the page scrolls instead of losing the picture.
 function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDetailProps) {
-	const { id, title, description, draft, abbildung, gruppeId, scene } = schaubild
+	const { id, title, description, draft, abbildung, gruppeId, scene, lesegang } = schaubild
 	const graph = contentGraph()
 	const gruppe = graph.getSchaubildGruppe(id, locale)
 	const verwandte = graph.getVerwandteSchaubilder(id, locale)
@@ -86,6 +86,13 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 					url: item.url,
 					title: item.title,
 					verweise,
+				}))}
+				// The nodes of a Blickpunkt stay out of the page data until the stage draws by them.
+				lesegang={lesegang?.map(({ title: titel, lesehilfe, saetze, framed }) => ({
+					title: titel,
+					lesehilfe,
+					saetze,
+					framed,
 				}))}
 				beside={
 					hasVergleich &&

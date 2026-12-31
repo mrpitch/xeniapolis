@@ -66,7 +66,7 @@ describe('SchaubildBuehne', () => {
 		)
 
 		expect(html).toMatch(/<button[^>]*aria-pressed="false"[^>]*>Verweise \(1\)</)
-		expect(html).not.toContain('data-slot="lesekarte"')
+		expect(html).not.toContain('data-slot="verweis-karte"')
 		expect(html).not.toContain('data-slot="verweis-marken"')
 	})
 })

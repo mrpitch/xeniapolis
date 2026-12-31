@@ -520,6 +520,24 @@ describe('Schaubild (issue #359)', () => {
 			/scene\.json/,
 		],
 		[
+			'a Lesegang without a scene',
+			{ [`${TEIL}/schaubilder/leer/lesegang.json`]: '[]' },
+			`${TEIL}/schaubilder/leer/lesegang.json`,
+			'(lesegang)',
+			/scene\.json/,
+		],
+		[
+			'a Lesegang of a Draft that opens with words the Teil does not have',
+			{
+				[`${ENTWURF}/lesegang.json`]: JSON.stringify([
+					{ title: 'Eins', lesehilfe: 'Hier.', opening: 'Kein solcher Satz' },
+				]),
+			},
+			`${ENTWURF}/lesegang.json`,
+			'0.opening',
+			/open no sentence/,
+		],
+		[
 			'a published one in a Draft group',
 			{ [planScene]: scene([frame('a', HASH_INNEN)], { draft: true }) },
 			`${TEIL}/schaubilder/innen/scene.json`,
