@@ -1,4 +1,5 @@
 import type { Strang } from './locations'
+import type { Scene } from './scene'
 import type {
 	FassungFrontmatter,
 	TeilRolle,
@@ -10,6 +11,7 @@ import type {
 } from './schemas'
 import type { OutlineEintrag, TocEintrag } from './toc'
 
+export type { Scene, SceneNode, SceneText } from './scene'
 export type {
 	Site,
 	TeilRolle,
@@ -40,18 +42,28 @@ export type ContentKind =
 	| 'person'
 	| 'werk'
 	| 'teil'
+	| 'schaubild'
+	| 'schaubildUebersicht'
+
+// The types whose documents are MDX files. A Schaubild is a scene (scene.ts), and the
+// overview of a Werk's Schaubilder has no file (schaubild-uebersicht.ts).
+export type MdxKind = Exclude<ContentKind, 'schaubild' | 'schaubildUebersicht'>
 
 // What every resolved document carries, whatever its type. `url` follows the
 // type's URL rule (ADR-0003); `draft` is only ever true in a development
 // graph, since a production graph exposes no Draft.
-export interface BaseDocument {
+export interface PageDocument {
 	readonly id: string
 	readonly url: string
 	readonly title: string
 	readonly description: string
 	readonly shortTitle?: string
-	readonly body: string
 	readonly draft: boolean
+}
+
+// A document with a text of its own, from its MDX file.
+export interface BaseDocument extends PageDocument {
+	readonly body: string
 }
 
 // `tagline`, `heading`, `intro` and `zitat` (issue #129, epic #128) are the
@@ -419,6 +431,100 @@ export interface ViertelVerweis {
 	readonly ueberschrift: TocEintrag
 }
 
+// The place in the Werk a Schaubild belongs to: the nearest H2 or H3 above its
+// Abbildung, or the Teil itself when there is none. That of a Blickpunkt is a sentence: the
+// heading is the nearest above it, and `url` ends in a text fragment if there are words that find it (stelle.ts).
+export interface SchaubildStelle {
+	readonly title?: string
+	// The ID of that heading.
+	readonly anchor?: string
+	readonly url: string
+}
+
+// A part of a sheet, in its pixels.
+export interface SheetBox {
+	readonly x: number
+	readonly y: number
+	readonly width: number
+	readonly height: number
+}
+
+// One part of a Schaubild that its Lesegang leads to (issue #368, lesegang.ts). `title` and
+// `lesehilfe` are written for the site; `saetze` are the author's sentences, word for word,
+// one entry per paragraph, with a GAP_MARK where the manuscript has a gap; `suchworte` are the words
+// that find the first of them on the page of its Teil (without it, none do), and `stelle` leads there. The others say what
+// the drawing does: the IDs of the nodes that are drawn (without it, all) and that stand out
+// (without it, none steps back), the part the view frames (without it, the whole sheet) and
+// where the mark sits.
+export interface Blickpunkt {
+	readonly title: string
+	readonly lesehilfe: string
+	readonly saetze: readonly string[]
+	readonly suchworte?: string
+	readonly stelle: SchaubildStelle
+	readonly drawn?: readonly string[]
+	readonly emphasised?: readonly string[]
+	readonly framed?: SheetBox
+	readonly mark?: Pick<SheetBox, 'x' | 'y'>
+}
+
+// The guided reading of a Schaubild (glossary): how to read the picture, written for the site,
+// and its Blickpunkte in the order of the text.
+export interface Lesegang {
+	readonly introduction: string
+	readonly blickpunkte: readonly Blickpunkt[]
+}
+
+// A diagram of a Werk on a page of its own (issue #359, schaubild.ts). `title` and
+// `description` are the caption of its Abbildung and what its picture shows; a
+// Schaubild without an Abbildung has them from the group of the one it lies in,
+// `gruppeId`, and has neither Teil nor place. `enthaelt` are the Schaubilder that lie in it,
+// in the order of its group. `abbildung.position` counts every `<Abbildung>` of the Teil from 0, and
+// `abbildung.bildUrl` is the address of its picture.
+export interface Schaubild extends PageDocument {
+	readonly werkId: string
+	readonly teilId?: string
+	readonly abbildung?: {
+		readonly anchor: string
+		readonly position: number
+		readonly bildUrl: string
+	}
+	readonly gruppeId?: string
+	readonly enthaelt: readonly string[]
+	readonly stelle?: SchaubildStelle
+	readonly scene: Scene
+	readonly lesegang?: Lesegang
+}
+
+// How a Schaubild of a group relates to the one in view: it is that one, lies in it, contains it,
+// or lies in the same one.
+export type SchaubildLage = 'aktuell' | 'liegtDarin' | 'enthaelt' | 'daneben'
+
+// One Schaubild of a group (issue #366, gruppe.ts).
+export interface GruppenEintrag {
+	readonly lage: SchaubildLage
+	readonly schaubild: Schaubild
+}
+
+// A label of a Schaubild that stands on another one too (issue #367, schaubild-verweis.ts). `key` is
+// the same on both, `text` is the label as this one has it, and `nodeIds` are its nodes that carry it.
+export interface SchaubildVerweis {
+	readonly key: string
+	readonly text: string
+	readonly nodeIds: readonly string[]
+}
+
+// Another Schaubild with the labels it shares with the one in view.
+export interface VerwandtesSchaubild {
+	readonly schaubild: Schaubild
+	readonly verweise: readonly SchaubildVerweis[]
+}
+
+// The page that lists the Schaubilder of a Werk (issue #373, schaubild-uebersicht.ts).
+export interface SchaubildUebersicht extends PageDocument {
+	readonly werkId: string
+}
+
 // One resolved document type per kind.
 export interface KindMap {
 	readonly seite: Seite
@@ -437,6 +543,8 @@ export interface KindMap {
 	readonly person: Person
 	readonly werk: Werk
 	readonly teil: Teil
+	readonly schaubild: Schaubild
+	readonly schaubildUebersicht: SchaubildUebersicht
 }
 
 // A set of resolved documents, one list per kind. The German graph, each

@@ -1,0 +1,11 @@
+{
+	"introduction": "Das Bild zeigt eine Bank im Dunkeln. Sie steht unten links.",
+	"blickpunkte": [
+		{
+			"title": "Die leere Bank",
+			"lesehilfe": "Unten links steht ein rotes Feld.",
+			"opening": "Am Rand steht",
+			"framed": [{ "label": "Die leere Bank" }]
+		}
+	]
+}

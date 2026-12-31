@@ -84,3 +84,9 @@ export function extractRelativeImages(body: string): string[] {
 export function resolveBodyAssetPath(id: string, relativeImagePath: string): string {
 	return path.posix.normalize(path.posix.join(id, relativeImagePath))
 }
+
+// The address of a copied file, or of a document's folder of them:
+// content-images.mts copies each to public/content/<its path under the content directory>.
+export function contentAssetUrl(assetPath: string): string {
+	return `/content/${assetPath}`
+}

@@ -4,6 +4,8 @@ import { createRequire } from 'node:module'
 import type { Page } from 'playwright/test'
 import { expect, test } from 'playwright/test'
 
+import { contrastRatio, toSrgb } from '../contrast'
+
 // The left column of the Leseseite (issue #318).
 const WERK = '/atelier-fuer-innovationen/haus-am-hang'
 const DACH = `${WERK}/das-dach`
@@ -301,28 +303,15 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		await page.goto(DACH)
 		await expect(page.locator('html')).toHaveClass(new RegExp(colorScheme))
 
-		const contrast = await page
+		const [border, ground] = await page
 			.getByRole('combobox', { name: 'Werk wechseln' })
-			.evaluate((trigger) => {
-				// A canvas turns any CSS colour into sRGB bytes.
-				function luminance(color: string) {
-					const context = document.createElement('canvas').getContext('2d')
-					if (!context) throw new Error('no canvas')
-					context.fillStyle = color
-					context.fillRect(0, 0, 1, 1)
-					const [red = 0, green = 0, blue = 0] = [...context.getImageData(0, 0, 1, 1).data].map(
-						(byte) => {
-							const value = byte / 255
-							return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
-						},
-					)
-					return 0.2126 * red + 0.7152 * green + 0.0722 * blue
-				}
-				const border = luminance(getComputedStyle(trigger).borderTopColor)
-				const ground = luminance(getComputedStyle(document.body).backgroundColor)
-				return (Math.max(border, ground) + 0.05) / (Math.min(border, ground) + 0.05)
-			})
-		expect(contrast).toBeGreaterThanOrEqual(3)
+			.evaluate((trigger) => [
+				getComputedStyle(trigger).borderTopColor,
+				getComputedStyle(document.body).backgroundColor,
+			])
+		expect(
+			contrastRatio(await toSrgb(page, border), await toSrgb(page, ground)),
+		).toBeGreaterThanOrEqual(3)
 	})
 
 	test(`axe finds no violations in the column, ${colorScheme} mode`, async ({ page }) => {

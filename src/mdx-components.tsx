@@ -14,7 +14,7 @@ import { ViertelVerweis } from '@/components/teil/viertel-verweis'
 import { Lead } from '@/components/ui/lead'
 import { ViertelTeaser } from '@/components/viertel/viertel-teaser'
 import type { TocEintrag } from '@/lib/content'
-import { isRelativeImagePath, resolveBodyAssetPath } from '@/lib/content'
+import { contentAssetUrl, isRelativeImagePath, resolveBodyAssetPath } from '@/lib/content'
 
 // The registered component set (issue #35): every component a body can use
 // without an import (content-layer.md). A page adds its own, local `img`
@@ -56,7 +56,7 @@ function createBodyImage(documentId: string) {
 	function BodyImage({ src, alt, ...props }: React.ComponentProps<'img'>) {
 		if (typeof src !== 'string') return null
 		const resolvedSrc = isRelativeImagePath(src)
-			? `/content/${resolveBodyAssetPath(documentId, src)}`
+			? contentAssetUrl(resolveBodyAssetPath(documentId, src))
 			: src
 		return <img data-slot="body-image" src={resolvedSrc} alt={alt ?? ''} {...props} />
 	}

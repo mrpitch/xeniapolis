@@ -1,6 +1,7 @@
 import path from 'node:path'
 
 import { orderAbschnitte } from './abschnitt'
+import type { AtelierLinkTarget } from './atelier-links'
 import { validateAtelierLinks } from './atelier-links'
 import { resolveAufsaetze } from './aufsatz'
 import type { LoadedBibliothekDocuments } from './bibliothek'
@@ -30,6 +31,7 @@ import {
 	WERK_ORDER_FIELD,
 } from './errors'
 import { validateFrontPages } from './front-page'
+import { gruppeOf } from './gruppe'
 import { resolveKapitel } from './kapitel'
 import { validateLandingpage } from './landingpage'
 import {
@@ -39,6 +41,7 @@ import {
 	loadMeta,
 	loadOptionalOrder,
 	loadOrder,
+	loadSchaubilder,
 	loadSite,
 	loadTranslations,
 	validateAreaFolders,
@@ -65,6 +68,9 @@ import { buildNavigation, orderSeiten } from './navigation'
 import { resolvePersonen, validateZurPerson } from './person'
 import { shortTitleOrTitle } from './presentation'
 import { orderRundgaenge, summarizeRundgang } from './rundgang'
+import { resolveSchaubilder } from './schaubild'
+import { resolveSchaubildUebersichten } from './schaubild-uebersicht'
+import { verwandteOf } from './schaubild-verweis'
 import { stationOrderSchema, teilOrderSchema } from './schemas'
 import type { SitemapGroup } from './sitemap'
 import { groupByStrang, listSitemap, SITEMAP_SEITE_ID } from './sitemap'
@@ -86,8 +92,10 @@ import type {
 	DossierEintrag,
 	Ereignis,
 	Fassung,
+	GruppenEintrag,
 	Kapitel,
 	KindMap,
+	MdxKind,
 	MosaikBaustein,
 	NavigationLink,
 	NavigationNode,
@@ -95,18 +103,21 @@ import type {
 	Person,
 	ResolvedDocument,
 	Rundgang,
+	Schaubild,
+	SchaubildUebersicht,
 	Seite,
 	Site,
 	Station,
 	Teil,
 	Thema,
 	ThemenOrt,
+	VerwandtesSchaubild,
 	Viertel,
 	ViertelVerweis,
 	Werk,
 	Zentrum,
 } from './types'
-import { bibliothekUrl, pathUrl } from './urls'
+import { bibliothekUrl, pathUrl, schaubildUebersichtUrl } from './urls'
 import { orderViertel, resolveHinweise, resolveZentrum } from './viertel'
 import { listViertelVerweise, validateViertelVerweise } from './viertel-verweis'
 import { resolveWerke } from './werk'
@@ -391,6 +402,22 @@ export interface ContentGraph {
 	readonly teile: readonly Teil[]
 	getTeileByWerk(werkId: string): readonly Teil[]
 	getTeil(id: string, locale?: string): Teil | undefined
+	// Every Schaubild (issue #359), Teil by Teil in the order of the text, one without an
+	// Abbildung after the one it lies in, and one Teil's or one Werk's own. One without an
+	// Abbildung belongs to no Teil.
+	readonly schaubilder: readonly Schaubild[]
+	getSchaubilderByTeil(teilId: string): readonly Schaubild[]
+	getSchaubilderByWerk(werkId: string): readonly Schaubild[]
+	getSchaubild(id: string, locale?: string): Schaubild | undefined
+	// The Schaubilder of its group (issue #366), itself included; empty without a group.
+	getSchaubildGruppe(id: string, locale?: string): readonly GruppenEintrag[]
+	// The Schaubilder that share a label with this one (issue #367), each with those labels.
+	getVerwandteSchaubilder(id: string, locale?: string): readonly VerwandtesSchaubild[]
+	// The page that lists a Werk's Schaubilder (issue #373), one per Werk that has any:
+	// derived from them, never written as a file.
+	readonly schaubildUebersichten: readonly SchaubildUebersicht[]
+	getSchaubildUebersicht(id: string, locale?: string): SchaubildUebersicht | undefined
+	getSchaubildUebersichtByWerk(werkId: string, locale?: string): SchaubildUebersicht | undefined
 	// The districts in the text of the Teile that link to a Viertel (issue #323),
 	// in the order of `teile` — derived from each `<ViertelVerweis id>` in their
 	// bodies, never listed by hand on the Viertel. Of the German text only.
@@ -403,7 +430,7 @@ export interface ContentGraph {
 	getWerkgeschichteUrl(werkId: string, locale?: string): string | undefined
 
 	// Every relative image a published document's body references (translations
-	// included), resolved to its path under the content directory (body.ts) —
+	// included) or a published Schaubild draws, resolved to its path under the content directory (body.ts) —
 	// content-images.mts copies each one into public/content/ before next
 	// build, so the static export can serve it (issue #35).
 	readonly bodyImages: readonly string[]
@@ -534,6 +561,14 @@ export function buildContentGraph(
 		isVisible,
 	)
 	const teile = werke.flatMap((werk) => teileByWerk.get(werk.id) ?? [])
+	const loadedSchaubilder = loadSchaubilder(contentDir)
+	const { schaubilder, addresses: schaubildAddresses } = resolveSchaubilder(
+		loadedSchaubilder,
+		loaded.teil,
+		teile,
+		isVisible,
+	)
+	const schaubildUebersichten = resolveSchaubildUebersichten(werke, schaubilder)
 	const fassungen = resolveFassungen(loaded.seite, loaded.werk, werke, isVisible)
 
 	// Dossier and Dossier-Eintrag (issue #230): the same two-step split
@@ -687,9 +722,11 @@ export function buildContentGraph(
 		person: personen,
 		werk: werke,
 		teil: teile,
+		schaubild: schaubilder,
+		schaubildUebersicht: schaubildUebersichten,
 	}
 	const everyLoaded = listLoaded(loaded)
-	const kindById = new Map<string, ContentKind>(
+	const kindById = new Map<string, MdxKind>(
 		everyLoaded.map((document) => [document.id, document.kind]),
 	)
 	const hinweise = resolveHinweise(
@@ -765,11 +802,27 @@ export function buildContentGraph(
 		if (kindById.get(id) !== 'teil') return []
 		return extractOutline(file, body).map((heading) => heading.id)
 	}
-	const atelierLinkTargets = new Map(
+	const atelierLinkTargets = new Map<string, AtelierLinkTarget>(
 		everyLoaded
 			.filter(({ id }) => strangOfId(id) === ATELIER_ID)
 			.map(({ id, file, body, draft }) => [id, { id, draft, anchors: anchorsOf(id, file, body) }]),
 	)
+	// The types of the Atelier without an MDX file: a Schaubild, whose address isn't its
+	// folder path, and the overview of a Werk's Schaubilder.
+	for (const { id, file, draft, url } of schaubildAddresses) {
+		atelierLinkTargets.set(url.slice(1), { id, file, draft, anchors: [] })
+	}
+	for (const { id } of loaded.werk) {
+		const ofWerk = schaubildAddresses.filter(({ werkId }) => werkId === id)
+		if (ofWerk.length === 0) continue
+		const address = schaubildUebersichtUrl(pathUrl(id)).slice(1)
+		atelierLinkTargets.set(address, {
+			id: address,
+			file: ofWerk[0].file,
+			draft: ofWerk.every(({ draft }) => draft),
+			anchors: [],
+		})
+	}
 	// A text about a Werk is read like one of its own (issue #339).
 	const werkTextIds = new Set(loaded.aufsatz.filter(({ werkId }) => werkId).map(({ id }) => id))
 	function checkBody(id: string, file: string, body: string, draft: boolean) {
@@ -799,6 +852,11 @@ export function buildContentGraph(
 			const translation = ofLocale.get(document.id)
 			if (translation) checkBody(document.id, translation.file, translation.body, document.draft)
 		}
+	}
+
+	const visibleSchaubildIds = new Set(schaubilder.map(({ id }) => id))
+	for (const { id, images } of loadedSchaubilder.scenes) {
+		if (visibleSchaubildIds.has(id)) images.forEach((image) => bodyImages.add(image))
 	}
 
 	const viertelVerweise = listViertelVerweise(teile)
@@ -866,6 +924,8 @@ export function buildContentGraph(
 		personen: published(personen),
 		werke: published(werke),
 		teile: published(teile),
+		schaubilder: published(schaubilder),
+		schaubildUebersichten: published(schaubildUebersichten),
 	})
 	function getMenu(name: MenuName) {
 		return menus.get(name) ?? []
@@ -979,6 +1039,26 @@ export function buildContentGraph(
 		teile,
 		getTeileByWerk: (werkId) => teileByWerk.get(werkId) ?? [],
 		getTeil: (id, locale) => find('teil', id, locale),
+		schaubilder,
+		getSchaubilderByTeil: (teilId) => schaubilder.filter((item) => item.teilId === teilId),
+		getSchaubilderByWerk: (werkId) => schaubilder.filter((item) => item.werkId === werkId),
+		getSchaubild: (id, locale) => find('schaubild', id, locale),
+		getSchaubildGruppe: (id, locale) =>
+			gruppeOf(id, schaubilder).flatMap((eintrag) => {
+				const schaubild = find('schaubild', eintrag.schaubild.id, locale)
+				return schaubild ? [{ ...eintrag, schaubild }] : []
+			}),
+		getVerwandteSchaubilder: (id, locale) =>
+			verwandteOf(id, schaubilder).flatMap((verwandtes) => {
+				const schaubild = find('schaubild', verwandtes.schaubild.id, locale)
+				return schaubild ? [{ ...verwandtes, schaubild }] : []
+			}),
+		schaubildUebersichten,
+		getSchaubildUebersicht: (id, locale) => find('schaubildUebersicht', id, locale),
+		getSchaubildUebersichtByWerk: (werkId, locale) => {
+			const uebersicht = schaubildUebersichten.find((item) => item.werkId === werkId)
+			return uebersicht && find('schaubildUebersicht', uebersicht.id, locale)
+		},
 		getVerweiseByViertel: (viertelId) =>
 			viertelVerweise.filter((verweis) => verweis.viertelId === viertelId),
 		fassungen,

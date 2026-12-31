@@ -13,6 +13,8 @@ import type {
 	NavigationNode,
 	Person,
 	Rundgang,
+	Schaubild,
+	SchaubildUebersicht,
 	Station,
 	Teil,
 	Thema,
@@ -57,6 +59,10 @@ export interface SitemapInput {
 	// Atelier: each Werk in its order, with its own Teile.
 	readonly werke: readonly Werk[]
 	readonly teile: readonly Teil[]
+	// Each Teil's Schaubilder, in the order of its text.
+	readonly schaubilder: readonly Schaubild[]
+	// The overview of each Werk with Schaubilder.
+	readonly schaubildUebersichten: readonly SchaubildUebersicht[]
 }
 
 // Children are built before the node is returned, so a node's list is
@@ -84,7 +90,10 @@ function node(document: Parameters<typeof toLink>[0], children: MutableNode[] = 
 //     Rundgänge   → Rundgänge, each followed by its Stationen (number order)
 //     Chronik     → Ereignisse (issue #190)
 //     Mitwirkende → Personen
-//     Atelier     → Werke, each followed by its Teile (order files, issue #312)
+//     Atelier     → Werke, each followed by its Teile (order files, issue #312),
+//                   each Teil by its Schaubilder (issue #359), one without an
+//                   Abbildung under the one it lies in (issue #366), then
+//                   the overview of the Schaubilder (issue #373)
 //
 // An area is the folder its type's documents sit in (AREA_IDS, locations.ts).
 // With no published Seite at that folder — real content has none for the
@@ -169,10 +178,29 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 	attach(
 		ATELIER_ID,
 		input.werke.map((werk) =>
-			node(
-				werk,
-				input.teile.filter((teil) => teil.werkId === werk.id).map((teil) => node(teil)),
-			),
+			node(werk, [
+				...input.teile
+					.filter((teil) => teil.werkId === werk.id)
+					.map((teil) =>
+						node(
+							teil,
+							input.schaubilder
+								.filter((schaubild) => schaubild.teilId === teil.id)
+								.map((schaubild) =>
+									node(
+										schaubild,
+										// Those without an Abbildung, and so without a Teil.
+										input.schaubilder
+											.filter((item) => item.gruppeId === schaubild.id)
+											.map((item) => node(item)),
+									),
+								),
+						),
+					),
+				...input.schaubildUebersichten
+					.filter((uebersicht) => uebersicht.werkId === werk.id)
+					.map((uebersicht) => node(uebersicht)),
+			]),
 		),
 	)
 

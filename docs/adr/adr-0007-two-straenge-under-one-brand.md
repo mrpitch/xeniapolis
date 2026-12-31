@@ -29,25 +29,27 @@ The new addresses break published links, so all of them change in one release (i
 
 **URL rules.** The principle of [ADR-0003](adr-0003-urls-from-content-graph-rules.md) stays: one rule per content type, in the content graph. This table replaces the ones in ADR-0003 and [ADR-0005](adr-0005-bibliothek-chronik-url-rules.md).
 
-| Type                              | URL                                             |
-| --------------------------------- | ----------------------------------------------- |
-| Viertel                           | `/wissensstadt/stadt/{viertel}`                 |
-| Zentrum                           | `/wissensstadt/stadt/zentrum`                   |
-| Kapitel                           | `/wissensstadt/stadt/{viertel}/kapitel-{n}`     |
-| Abschnitt                         | `/wissensstadt/stadt/{viertel}/kapitel-{n}/{m}` |
-| Rundgang                          | `/wissensstadt/rundgaenge/{rundgang}`           |
-| Station                           | `/wissensstadt/rundgaenge/{rundgang}/{n}`       |
-| Thema, Themen-Ort                 | `/wissensstadt/themen/{thema}`                  |
-| Aufsatz, Dossier, Mosaik-Baustein | `/wissensstadt/bibliothek/{slug}`               |
-| Dossier-Eintrag                   | `/wissensstadt/bibliothek/{dossier}/{n}`        |
-| Ereignis                          | `/wissensstadt/chronik/{slug}`                  |
-| Person                            | `/wissensstadt/mitwirkende/{slug}`              |
-| Werk                              | `/atelier-fuer-innovationen/{werk}`             |
-| Teil                              | `/atelier-fuer-innovationen/{werk}/{teil}`      |
-| Werkgeschichte                    | `/atelier-fuer-innovationen/werkgeschichte`     |
-| Seite                             | its folder path                                 |
+| Type                              | URL                                                         |
+| --------------------------------- | ----------------------------------------------------------- |
+| Viertel                           | `/wissensstadt/stadt/{viertel}`                             |
+| Zentrum                           | `/wissensstadt/stadt/zentrum`                               |
+| Kapitel                           | `/wissensstadt/stadt/{viertel}/kapitel-{n}`                 |
+| Abschnitt                         | `/wissensstadt/stadt/{viertel}/kapitel-{n}/{m}`             |
+| Rundgang                          | `/wissensstadt/rundgaenge/{rundgang}`                       |
+| Station                           | `/wissensstadt/rundgaenge/{rundgang}/{n}`                   |
+| Thema, Themen-Ort                 | `/wissensstadt/themen/{thema}`                              |
+| Aufsatz, Dossier, Mosaik-Baustein | `/wissensstadt/bibliothek/{slug}`                           |
+| Dossier-Eintrag                   | `/wissensstadt/bibliothek/{dossier}/{n}`                    |
+| Ereignis                          | `/wissensstadt/chronik/{slug}`                              |
+| Person                            | `/wissensstadt/mitwirkende/{slug}`                          |
+| Werk                              | `/atelier-fuer-innovationen/{werk}`                         |
+| Teil                              | `/atelier-fuer-innovationen/{werk}/{teil}`                  |
+| Schaubild                         | `/atelier-fuer-innovationen/{werk}/schaubilder/{schaubild}` |
+| Overview of a Werk's Schaubilder  | `/atelier-fuer-innovationen/{werk}/schaubilder`             |
+| Werkgeschichte                    | `/atelier-fuer-innovationen/werkgeschichte`                 |
+| Seite                             | its folder path                                             |
 
-`werkgeschichte` is reserved and can't be the slug of a Werk. Neither can the names of the Wissensstadt's area folders (`stadt`, `leitthema`, `themen`, `rundgaenge`, `bibliothek`, `chronik`, `mitwirkende`): the build rejects such a folder directly in `atelier-fuer-innovationen/`. A locale prefix ([ADR-0001](adr-0001-unprefixed-default-locale-urls.md)) comes before the Strang.
+`werkgeschichte` is reserved and can't be the slug of a Werk. Neither can the names of the Wissensstadt's area folders (`stadt`, `leitthema`, `themen`, `rundgaenge`, `bibliothek`, `chronik`, `mitwirkende`): the build rejects such a folder directly in `atelier-fuer-innovationen/`. `schaubilder` can't be the slug of a Teil. A locale prefix ([ADR-0001](adr-0001-unprefixed-default-locale-urls.md)) comes before the Strang.
 
 **Redirects.** One CloudFront Function answers with the final address, so an old link needs one hop. If the domain moves later, the same Function decides host and path together, which keeps it at one hop.
 

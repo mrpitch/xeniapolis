@@ -1,0 +1,26 @@
+{
+	"width": 1280,
+	"height": 640,
+	"background": "#fff8dc",
+	"nodes": [
+		{"kind": "shape", "id": "bahn", "x": 40, "y": 40, "width": 340, "height": 60, "shape": "rect", "fill": "#ffd700"},
+		{"kind":"shape","id":"querung","x":440,"y":60,"width":340,"height":50,"shape":"rect","fill":"#ffd700","rotation":350,"text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"Schräge","size":16,"color":"#123456"}]}]}},
+		{"kind":"shape","id":"halt","x":860,"y":40,"width":160,"height":70,"shape":"rect","fill":"#5b9bd5","line":"#000000","text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"Satori","size":20,"color":"#123456"}]}]}},
+		{"kind":"shape","id":"marke","x":1100,"y":40,"width":70,"height":70,"shape":"ellipse","fill":"#ffffff","line":"#000000","lineWidth":3,"text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"7","size":16,"color":"#123456"}]}]}},
+		{"kind":"shape","id":"pfeil","x":40,"y":160,"width":160,"height":60,"shape":"rightArrow","fill":"#ed7d31","line":"#000000"},
+		{"kind":"connector","id":"linie","x":260,"y":190,"width":160,"height":0,"line":"#000000","lineWidth":3,"arrowEnd":true},
+		{"kind":"shape","id":"worte","x":480,"y":160,"width":240,"height":60,"shape":"rect","text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"Worte ohne Grund","size":16,"color":"#123456"}]}]}},
+		{"kind":"shape","id":"feld","x":780,"y":150,"width":440,"height":130,"shape":"rect","fill":"#fbe5d6","text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"Weites Feld","size":16,"color":"#123456"}]}]}},
+		{"kind":"shape","id":"rahmen","x":40,"y":300,"width":300,"height":140,"shape":"frame","fill":"#5b9bd5","text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"Im Rahmen","size":16,"color":"#123456"}]}]}},
+		{"kind":"shape","id":"begriff","x":400,"y":310,"width":220,"height":70,"shape":"rect","fill":"#ff3300","text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"Lautes Wort","size":16,"color":"#123456"}]}]}},
+		{"kind":"shape","id":"etikett","x":680,"y":320,"width":130,"height":40,"shape":"rect","fill":"#fbe5d6","line":"#000000","text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"Zettel","size":14,"color":"#123456"}]}]}},
+		{"kind":"shape","id":"kuerzel","x":880,"y":320,"width":60,"height":50,"shape":"roundRect","fill":"#92d050","line":"#000000","text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"Ro","size":16,"color":"#123456"}]}]}},
+		{"kind":"shape","id":"zaehler","x":1000,"y":320,"width":50,"height":50,"shape":"roundRect","fill":"#ffffff","line":"#000000","text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"12","size":16,"color":"#123456"}]}]}},
+		{"kind":"shape","id":"akzent","x":40,"y":500,"width":220,"height":80,"shape":"rect","fill":"#335577","line":"#000000","text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"Blauer Kasten","size":16,"color":"#123456"}]}]}},
+		{"kind":"shape","id":"dunkel","x":320,"y":500,"width":220,"height":80,"shape":"rect","fill":"#000000","text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"Schwarzer Kasten","size":16,"color":"#123456"}]}]}},
+		{"kind":"shape","id":"omega","x":500,"y":500,"width":40,"height":40,"shape":"rect","text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"Ω","size":20,"color":"#ffffff"}]}]}},
+		{"kind":"shape","id":"form","x":600,"y":500,"width":220,"height":80,"shape":"rect","fill":"#808080","line":"#000000","text":{"anchor":"middle","paragraphs":[{"align":"center","runs":[{"text":"Grauer Kasten","size":16,"color":"#123456"}]}]}},
+		{"kind":"frame","id":"folie","x":880,"y":450,"width":160,"height":120,"slideWidth":800,"slideHeight":600,"background":"#ffffff"},
+		{"kind":"image","id":"bild","x":1080,"y":450,"width":160,"height":120,"src":"weiss.svg"}
+	]
+}

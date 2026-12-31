@@ -1,0 +1,242 @@
+{
+	"introduction": "Das Bild hat eine Mitte und einen Rand. In der Mitte liegt ein großes Textfeld mit acht Absätzen. In den vier Ecken stehen kurze Beschriftungen, und oben, unten und links verlaufen lange Bänder. Beginnen Sie am Rand, und lesen Sie dann die Mitte von oben nach unten. Das Werk zeigt als Abbildung nur das Textfeld, hier sehen Sie das ganze Blatt. Die Absätze haben in dieser Zeichnung keine Nummern: Zählen Sie von oben, dann passen sie zu den nummerierten Punkten im Text.",
+	"blickpunkte": [
+		{
+			"title": "Der Rand mit seinen vier Ecken",
+			"lesehilfe": "Zuerst ist nur der Rand gezeichnet. Jede Ecke hat eine Überschrift mit einem Buchstaben: oben links Menschen & Systeme, oben rechts Weg-Ziel-Markierung, unten links Unser Planet, unten rechts Cooperationen. Vergrößern Sie das Bild, um auch die kleineren Beschriftungen zu lesen.",
+			"opening": "Ein Grand Design, wie es",
+			"drawn": [
+				{
+					"region": {
+						"x": -20,
+						"y": -20,
+						"width": 1320,
+						"height": 200
+					}
+				},
+				{
+					"region": {
+						"x": -20,
+						"y": 180,
+						"width": 100,
+						"height": 440
+					}
+				},
+				{
+					"region": {
+						"x": -20,
+						"y": 620,
+						"width": 1320,
+						"height": 120
+					}
+				}
+			],
+			"emphasised": [
+				{
+					"region": {
+						"x": -20,
+						"y": -20,
+						"width": 260,
+						"height": 120
+					}
+				},
+				{
+					"region": {
+						"x": 1040,
+						"y": -20,
+						"width": 260,
+						"height": 120
+					}
+				},
+				{
+					"region": {
+						"x": -20,
+						"y": 640,
+						"width": 240,
+						"height": 100
+					}
+				},
+				{
+					"region": {
+						"x": 1060,
+						"y": 640,
+						"width": 240,
+						"height": 100
+					}
+				}
+			]
+		},
+		{
+			"title": "Das Band zum Back-Casting",
+			"lesehilfe": "Suchen Sie das Band am unteren Rand. In seiner Mitte stehen die Worte Erstrebenswerte Zukunft für ein Back-Casting. Fast dieselben Worte stehen klein auf dem Band am linken Rand, von unten nach oben geschrieben. Vergrößern Sie das Bild, um sie zu lesen.",
+			"opening": "Die Wissensarbeit zum Wandel der Gesellschaft wird",
+			"drawn": [
+				{
+					"region": {
+						"x": -20,
+						"y": -20,
+						"width": 1320,
+						"height": 200
+					}
+				},
+				{
+					"region": {
+						"x": -20,
+						"y": 180,
+						"width": 100,
+						"height": 440
+					}
+				},
+				{
+					"region": {
+						"x": -20,
+						"y": 620,
+						"width": 1320,
+						"height": 120
+					}
+				}
+			],
+			"emphasised": [
+				{
+					"label": "Erstrebenswerte Zukunft für ein Back-Casting"
+				},
+				{
+					"kind": "akzent",
+					"region": {
+						"x": 0,
+						"y": 340,
+						"width": 30,
+						"height": 40
+					}
+				},
+				{
+					"kind": "akzent",
+					"region": {
+						"x": 630,
+						"y": 700,
+						"width": 30,
+						"height": 15
+					}
+				}
+			],
+			"mark": [
+				{
+					"label": "Erstrebenswerte Zukunft für ein Back-Casting"
+				}
+			]
+		},
+		{
+			"title": "Das Textfeld in der Mitte",
+			"lesehilfe": "Jetzt kommt das große Textfeld dazu. Es enthält dieselben acht Punkte, die der Text als Liste bringt. Jeder Absatz ist ein Punkt. Überfliegen Sie zuerst nur die Anfänge der Absätze.",
+			"opening": "Die Hypothetische Zukunft bildet",
+			"emphasised": [
+				{
+					"kind": "feld",
+					"region": {
+						"x": 600,
+						"y": 360,
+						"width": 80,
+						"height": 50
+					}
+				}
+			],
+			"framed": [
+				{
+					"kind": "feld",
+					"region": {
+						"x": 600,
+						"y": 360,
+						"width": 80,
+						"height": 50
+					}
+				}
+			]
+		},
+		{
+			"title": "Die ersten beiden Absätze",
+			"lesehilfe": "Beginnen Sie im Textfeld ganz oben. In jedem der beiden ersten Absätze steht eine Zahl: im ersten das 2-Grad-Ziel, im zweiten eine Angabe in Milliarden. Der zweite Absatz ist der kürzeste von allen.",
+			"opening": "Das 2-Grad-Ziel ist erreicht",
+			"emphasised": [
+				{
+					"kind": "feld",
+					"region": {
+						"x": 600,
+						"y": 360,
+						"width": 80,
+						"height": 50
+					}
+				}
+			],
+			"framed": [
+				{
+					"kind": "feld",
+					"region": {
+						"x": 600,
+						"y": 360,
+						"width": 80,
+						"height": 50
+					}
+				}
+			]
+		},
+		{
+			"title": "Jahreszahlen und Maßzahlen",
+			"lesehilfe": "Jetzt geht es um die Absätze drei bis sechs. Zahlen helfen beim Suchen: Im dritten und im sechsten Absatz steht eine Jahreszahl, im fünften stehen die Maßzahlen. Der vierte kommt ohne Zahlen aus.",
+			"opening": "Der 6. Kondratieff-Zyklus ist",
+			"emphasised": [
+				{
+					"kind": "feld",
+					"region": {
+						"x": 600,
+						"y": 360,
+						"width": 80,
+						"height": 50
+					}
+				}
+			],
+			"framed": [
+				{
+					"kind": "feld",
+					"region": {
+						"x": 600,
+						"y": 360,
+						"width": 80,
+						"height": 50
+					}
+				}
+			]
+		},
+		{
+			"title": "Die letzten beiden Absätze",
+			"lesehilfe": "Der siebte Absatz ist der längste. Er zählt zwei Aufgaben, jede mit einer Zahl in Klammern. Der achte steht ganz unten. Suchen Sie darin den Ausdruck in Anführungszeichen, es gibt in diesem Absatz nur einen.",
+			"opening": "Alle agierenden Gestaltensysteme engagieren",
+			"emphasised": [
+				{
+					"kind": "feld",
+					"region": {
+						"x": 600,
+						"y": 360,
+						"width": 80,
+						"height": 50
+					}
+				}
+			],
+			"framed": [
+				{
+					"kind": "feld",
+					"region": {
+						"x": 600,
+						"y": 360,
+						"width": 80,
+						"height": 50
+					}
+				}
+			]
+		},
+		{
+			"title": "Das ganze Bild",
+			"lesehilfe": "Zum Schluss tritt nichts mehr zurück. Ist das Textfeld leer, vergrößern Sie das Bild. Über dem Textfeld steht Offene Gesellschaft. Unter dem Feld liegt das Primäre Potenzial, mit Input links und Output rechts. Gehen Sie dann noch einmal die vier Ecken ab.",
+			"opening": "Diese 8-Punkte-Skizze mag"
+		}
+	]
+}

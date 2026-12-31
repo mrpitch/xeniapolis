@@ -6,6 +6,7 @@ import { toBaumTeile } from '@/components/teil/baum-teile'
 import { FussnotenListe } from '@/components/teil/fussnoten-liste'
 import { InhaltsLeiste } from '@/components/teil/inhalts-leiste'
 import { KlebendeLeiste } from '@/components/teil/klebende-leiste'
+import { linkSchaubilder } from '@/components/teil/link-schaubilder'
 import { numberedBody } from '@/components/teil/numbered-body'
 import { StandVermerk } from '@/components/teil/stand-vermerk'
 import { teilBezeichnung } from '@/components/teil/teil-bezeichnung'
@@ -37,17 +38,19 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 	const werk = graph.getWerk(teil.werkId, locale)
 	if (!werk) throw new Error(`TeilDetail: unknown Werk ID: ${teil.werkId}`)
 	const renderBody = await graph.getBody(teil.id, locale)
-	const { body, fussnoten } = numberedBody(
-		renderBody({
-			components: {
-				...bodyImageComponents(teil.id),
-				...headingAnchorComponents({
-					h2: teil.outline.filter(({ level }) => level === 2),
-					h3: teil.outline.filter(({ level }) => level === 3),
-				}),
-			},
-		}),
-	)
+	const schaubilder = graph
+		.getSchaubilderByTeil(teil.id)
+		.map((item) => graph.getSchaubild(item.id, locale) ?? item)
+	const text = renderBody({
+		components: {
+			...bodyImageComponents(teil.id),
+			...headingAnchorComponents({
+				h2: teil.outline.filter(({ level }) => level === 2),
+				h3: teil.outline.filter(({ level }) => level === 3),
+			}),
+		},
+	})
+	const { body, fussnoten } = numberedBody(linkSchaubilder(text, schaubilder))
 
 	function getTeileOf(werkId: string): Teil[] {
 		return graph.getTeileByWerk(werkId).map((item) => graph.getTeil(item.id, locale) ?? item)
@@ -134,7 +137,7 @@ async function TeilDetail({ teil, locale, ...props }: TeilDetailProps) {
 					    1024px 27px below the sticky bar. A heading that opens the text has no space
 					    of its own, so it stands 40px below the head; an H2 after an Übersicht
 					    stands 40px below it too. */}
-					<RichText className="gap-4 wrap-break-word *:max-w-152 *:first:mt-0 *:data-[breite=weit]:max-w-4xl xl:*:max-w-190 [&_:is(h2,h3,sup)]:scroll-mt-24 lg:[&_:is(h2,h3,sup)]:scroll-mt-6 [&_h2]:mt-8 [&_h3]:mt-4 [&_h4]:mt-2 [&_h4]:font-sans [&_h4]:text-base [&_h4]:font-medium [&>[data-slot=uebersicht]+h2]:mt-6">
+					<RichText className="gap-4 wrap-break-word *:max-w-152 *:first:mt-0 *:data-[breite=weit]:max-w-4xl xl:*:max-w-190 [&_::target-text]:bg-secondary [&_::target-text]:text-secondary-foreground [&_:is(h2,h3,sup)]:scroll-mt-24 lg:[&_:is(h2,h3,sup)]:scroll-mt-6 [&_h2]:mt-8 [&_h3]:mt-4 [&_h4]:mt-2 [&_h4]:font-sans [&_h4]:text-base [&_h4]:font-medium [&>[data-slot=uebersicht]+h2]:mt-6">
 						{body}
 					</RichText>
 					{fussnoten.length > 0 && (

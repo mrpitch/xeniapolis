@@ -5,7 +5,12 @@
 import 'server-only'
 
 export type { BodyImage } from './body'
-export { extractBodyImages, isRelativeImagePath, resolveBodyAssetPath } from './body'
+export {
+	contentAssetUrl,
+	extractBodyImages,
+	isRelativeImagePath,
+	resolveBodyAssetPath,
+} from './body'
 export type { BodyNode } from './body-tree'
 export { isFussnote, listNodes, parseBody, stringProp } from './body-tree'
 export {
@@ -48,12 +53,14 @@ export { sortPersonen } from './mitwirkende'
 export { placeOf } from './place'
 export type { ShortTitled } from './presentation'
 export { shortTitleOrTitle } from './presentation'
+export { sceneSchema } from './scene'
 export { flattenNavigation, SITEMAP_SEITE_ID } from './sitemap'
 export type {
 	Abschnitt,
 	Aufsatz,
 	BaseDocument,
 	BibliothekEintrag,
+	Blickpunkt,
 	ChronikEintrag,
 	ChronikTimelineAction,
 	ChronikTimelineItem,
@@ -63,8 +70,10 @@ export type {
 	DossierEintrag,
 	Ereignis,
 	Fassung,
+	GruppenEintrag,
 	Hinweis,
 	Kapitel,
+	MdxKind,
 	MosaikBaustein,
 	NavigationLink,
 	NavigationNode,
@@ -74,7 +83,15 @@ export type {
 	PersonGruppe,
 	ResolvedDocument,
 	Rundgang,
+	Scene,
+	SceneNode,
+	SceneText,
+	Schaubild,
+	SchaubildLage,
+	SchaubildUebersicht,
+	SchaubildVerweis,
 	Seite,
+	SheetBox,
 	Site,
 	Station,
 	StrangText,
@@ -83,6 +100,7 @@ export type {
 	Thema,
 	ThemenOrt,
 	TocEintrag,
+	VerwandtesSchaubild,
 	Viertel,
 	ViertelSteckbrief,
 	ViertelVerweis,

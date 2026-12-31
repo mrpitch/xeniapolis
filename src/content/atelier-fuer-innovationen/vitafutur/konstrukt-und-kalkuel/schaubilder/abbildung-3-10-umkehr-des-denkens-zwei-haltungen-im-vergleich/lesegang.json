@@ -1,0 +1,307 @@
+{
+	"introduction": "Das Bild stellt zwei Spalten einander gegenüber: links die zum „Weiter so“, rechts die zu einem „Neuen Weg“. Jede Spalte lesen Sie von oben nach unten, Feld für Feld. Neben den Feldern stehen die Buchstaben M, P, C und W. Dieselben Buchstaben finden Sie in den vier Ecken des Blattes wieder. In der Mitte steht die Planetarische Vision. Der Lesegang beginnt mit den Überschriften der beiden Spalten.",
+	"blickpunkte": [
+		{
+			"title": "Zwei Spalten, zwei Haltungen",
+			"lesehilfe": "Suchen Sie zuerst das oberste Feld jeder Spalte. Links steht dort „Weiter so“, rechts „Neuen Weg“. Die Klammer darunter nennt den Buchstaben, mit dem die Spalte beginnt, und eine Richtung. Beides brauchen Sie später noch.",
+			"opening": "Mit dieser Imagination",
+			"emphasised": [
+				{
+					"region": {
+						"x": 84,
+						"y": 189,
+						"width": 257,
+						"height": 114
+					}
+				},
+				{
+					"region": {
+						"x": 934,
+						"y": 115,
+						"width": 260,
+						"height": 114
+					}
+				}
+			],
+			"mark": [
+				{
+					"region": {
+						"x": 84,
+						"y": 189,
+						"width": 257,
+						"height": 114
+					}
+				}
+			]
+		},
+		{
+			"title": "Die vier Ecken",
+			"lesehilfe": "In jeder Ecke des Blattes liegt eine Gruppe von Feldern mit einem Buchstaben: oben links M, oben rechts W, unten links P und unten rechts C. Am oberen Rand steht dazwischen „Die Welt herum in Fluss“. Vergrößern Sie das Bild, um die kleinen Felder zu lesen.",
+			"opening": "Zur Welt herum in Fluss stellt",
+			"emphasised": [
+				{
+					"region": {
+						"x": 0,
+						"y": 0,
+						"width": 230,
+						"height": 80
+					}
+				},
+				{
+					"region": {
+						"x": 1050,
+						"y": 0,
+						"width": 230,
+						"height": 80
+					}
+				},
+				{
+					"region": {
+						"x": 0,
+						"y": 645,
+						"width": 217,
+						"height": 75
+					}
+				},
+				{
+					"region": {
+						"x": 1060,
+						"y": 645,
+						"width": 220,
+						"height": 75
+					}
+				},
+				{
+					"label": "Die Welt herum in Fluss"
+				}
+			],
+			"mark": [
+				{
+					"label": "Die Welt herum in Fluss"
+				}
+			]
+		},
+		{
+			"title": "Die linke Spalte: „Weiter so“",
+			"lesehilfe": "Lesen Sie die linke Spalte von oben nach unten. Unter der Überschrift folgen die Buchstaben M, P, C und W. Achten Sie auf die drei Punkte: Sie stehen am Ende des Feldes bei M und am Anfang des Feldes bei P. Dort läuft ein Satz über zwei Felder.",
+			"opening": "Anstelle genereller",
+			"emphasised": [
+				{
+					"region": {
+						"x": 84,
+						"y": 189,
+						"width": 257,
+						"height": 412
+					}
+				}
+			],
+			"framed": [
+				{
+					"region": {
+						"x": 84,
+						"y": 189,
+						"width": 257,
+						"height": 412
+					}
+				}
+			],
+			"mark": [
+				{
+					"label": "M",
+					"region": {
+						"x": 84,
+						"y": 304,
+						"width": 44,
+						"height": 65
+					}
+				}
+			]
+		},
+		{
+			"title": "Die rechte Spalte: ein neuer Weg",
+			"lesehilfe": "Lesen Sie nun die rechte Spalte, wieder von oben nach unten. Hier folgen die Buchstaben W, C, P und M. Der Buchstabe, mit dem diese Spalte beginnt, stand links am Ende.",
+			"opening": "Laut zitiert werden",
+			"emphasised": [
+				{
+					"region": {
+						"x": 934,
+						"y": 115,
+						"width": 262,
+						"height": 411
+					}
+				}
+			],
+			"framed": [
+				{
+					"region": {
+						"x": 934,
+						"y": 115,
+						"width": 262,
+						"height": 411
+					}
+				}
+			],
+			"mark": [
+				{
+					"label": "W",
+					"region": {
+						"x": 934,
+						"y": 230,
+						"width": 41,
+						"height": 65
+					}
+				}
+			]
+		},
+		{
+			"title": "Die Folge der Buchstaben",
+			"lesehilfe": "Jetzt treten nur die Buchstaben neben den Feldern hervor. Lesen Sie sie links von oben nach unten und danach rechts von unten nach oben: Es ist beide Male dieselbe Folge.",
+			"opening": "Das Ergebnis einer ersten Analyse",
+			"emphasised": [
+				{
+					"label": ["M", "P", "C", "W"],
+					"region": {
+						"x": 84,
+						"y": 304,
+						"width": 44,
+						"height": 297
+					}
+				},
+				{
+					"label": ["W", "C", "P", "M"],
+					"region": {
+						"x": 933,
+						"y": 230,
+						"width": 42,
+						"height": 296
+					}
+				}
+			],
+			"mark": [
+				{
+					"label": "M",
+					"region": {
+						"x": 84,
+						"y": 304,
+						"width": 44,
+						"height": 65
+					}
+				}
+			]
+		},
+		{
+			"title": "Der Weg um das Blatt",
+			"lesehilfe": "Gehen Sie von Ecke zu Ecke. Für „Weiter so“ beginnen Sie oben links bei M, dann geht es hinunter zu P, hinüber zu C und hinauf zu W. Der „Neue Weg“ läuft umgekehrt: von W hinunter zu C, hinüber zu P und hinauf zu M. Um P und C zu lesen, vergrößern Sie das Bild.",
+			"opening": "„Umkehr“, physikalisch gedeutet",
+			"emphasised": [
+				{
+					"region": {
+						"x": 0,
+						"y": 0,
+						"width": 230,
+						"height": 80
+					}
+				},
+				{
+					"region": {
+						"x": 1050,
+						"y": 0,
+						"width": 230,
+						"height": 80
+					}
+				},
+				{
+					"region": {
+						"x": 0,
+						"y": 645,
+						"width": 217,
+						"height": 75
+					}
+				},
+				{
+					"region": {
+						"x": 1060,
+						"y": 645,
+						"width": 220,
+						"height": 75
+					}
+				}
+			]
+		},
+		{
+			"title": "Die Mitte des Bildes",
+			"lesehilfe": "Zwischen den Spalten steht oben „Die Planetarische Vision“. Darunter folgt ein kleines Feld mit den Wörtern „Umkehr des Denkens!“ und dann ein großes mit vier Zeilen. Lesen Sie die drei Felder von oben nach unten.",
+			"opening": "Es ergibt sich ein anderer Blick",
+			"emphasised": [
+				{
+					"label": [
+						"Die Planetarische Vision",
+						"Umkehr des Denkens!",
+						"Planetarische Zivilisation und Solidarität in kultureller Vielfalt und zur Bewahrung der Schöpfung"
+					]
+				}
+			],
+			"framed": [
+				{
+					"label": [
+						"Die Planetarische Vision",
+						"Umkehr des Denkens!",
+						"Planetarische Zivilisation und Solidarität in kultureller Vielfalt und zur Bewahrung der Schöpfung"
+					]
+				}
+			]
+		},
+		{
+			"title": "Feld gegen Feld",
+			"lesehilfe": "Vergleichen Sie zum Schluss die Felder mit demselben Buchstaben, links und rechts. M steht links als erster Buchstabe und rechts als letzter, bei W ist es umgekehrt. P und C liegen dazwischen und haben die Plätze getauscht.",
+			"opening": "Im wiederholten Vergleich",
+			"emphasised": [
+				{
+					"region": {
+						"x": 84,
+						"y": 304,
+						"width": 257,
+						"height": 297
+					}
+				},
+				{
+					"region": {
+						"x": 933,
+						"y": 230,
+						"width": 263,
+						"height": 296
+					}
+				}
+			],
+			"mark": [
+				{
+					"label": "W",
+					"region": {
+						"x": 934,
+						"y": 230,
+						"width": 41,
+						"height": 65
+					}
+				}
+			],
+			"framed": [
+				{
+					"region": {
+						"x": 84,
+						"y": 304,
+						"width": 257,
+						"height": 297
+					}
+				},
+				{
+					"region": {
+						"x": 933,
+						"y": 230,
+						"width": 263,
+						"height": 296
+					}
+				}
+			]
+		}
+	]
+}

@@ -22,6 +22,8 @@ import { PersonDetail } from '@/components/person/person-detail'
 import { RundgaengeHub } from '@/components/rundgang/rundgaenge-hub'
 import { RundgangDetail } from '@/components/rundgang/rundgang-detail'
 import { StationDetail } from '@/components/rundgang/station-detail'
+import { SchaubildDetail } from '@/components/schaubild/schaubild-detail'
+import { SchaubildUebersichtDetail } from '@/components/schaubild/schaubild-uebersicht-detail'
 import { StadtplanHub } from '@/components/stadt/stadtplan-hub'
 import { StartHub } from '@/components/start/start-hub'
 import { TeilDetail } from '@/components/teil/teil-detail'
@@ -62,9 +64,9 @@ function resolveSlug(slug: string[] | undefined) {
 	return resolved
 }
 
-// This route serves every Seite, Werk and Teil, German or localized, and every
-// localized document of any other type (issue #36, ADR-0001). A Werk and a Teil
-// have no dedicated route because the export fails for a dynamic route without a
+// This route serves every Seite, Werk, Teil, Schaubild and overview of Schaubilder, German or localized, and every
+// localized document of any other type (issue #36, ADR-0001). These types of the
+// Atelier have no dedicated route because the export fails for a dynamic route without a
 // page, and the content may hold no Werk (issue #312). A German Viertel,
 // Kapitel, … has its own dedicated route, so its only URLs here are
 // the prefixed ones, one per `getLocalizedDocuments(locale)` entry for each
@@ -72,9 +74,13 @@ function resolveSlug(slug: string[] | undefined) {
 // prefixed route.
 export function generateStaticParams() {
 	const graph = contentGraph()
-	const german = [...graph.seiten, ...graph.werke, ...graph.teile].map(({ url }) => ({
-		slug: urlSegments(url),
-	}))
+	const german = [
+		...graph.seiten,
+		...graph.werke,
+		...graph.teile,
+		...graph.schaubilder,
+		...graph.schaubildUebersichten,
+	].map(({ url }) => ({ slug: urlSegments(url) }))
 	const localized = graph.locales.flatMap((locale) =>
 		graph
 			.getLocalizedDocuments(locale)
@@ -413,6 +419,25 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 				<SiteShell documentId={resolved.document.id}>
 					<main data-pagefind-meta={`type:${t('search.resultType.teil')}`}>
 						<TeilDetail teil={resolved.document} locale={locale} />
+					</main>
+				</SiteShell>
+			)
+		case 'schaubild':
+			return (
+				<SiteShell documentId={resolved.document.id} layout="buehne">
+					<main
+						data-pagefind-meta={`type:${t('search.resultType.schaubild')}`}
+						className="flex flex-1 flex-col"
+					>
+						<SchaubildDetail schaubild={resolved.document} locale={locale} />
+					</main>
+				</SiteShell>
+			)
+		case 'schaubildUebersicht':
+			return (
+				<SiteShell documentId={resolved.document.id}>
+					<main data-pagefind-meta={`type:${t('search.resultType.schaubildUebersicht')}`}>
+						<SchaubildUebersichtDetail uebersicht={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
 			)

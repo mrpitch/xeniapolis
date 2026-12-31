@@ -4,21 +4,26 @@ import path from 'node:path'
 import type { z } from 'zod'
 
 import { extractRelativeImages, resolveBodyAssetPath } from './body'
-import { CONTENT_KINDS } from './documents'
+import { MDX_KINDS } from './documents'
 import {
 	AREA_FOLDER_FIELD,
 	BODY_IMAGE_FIELD,
 	ContentValidationError,
 	FRONTMATTER_FIELD,
+	GROUP_FIELD,
+	LESEGANG_FIELD,
 	MENU_FIELD,
 	META_FIELD,
 	PARENT_FIELD,
+	SCENE_FIELD,
 	SITE_FIELD,
 	SITE_FILE_NAME,
 	TRANSLATION_FIELD,
 	WERK_SLUG_FIELD,
 } from './errors'
 import { splitDocument } from './frontmatter'
+import type { LesegangData } from './lesegang'
+import { lesegangSchema } from './lesegang'
 import {
 	areaFolderOutsideStrang,
 	deriveId,
@@ -32,6 +37,8 @@ import {
 	WERKGESCHICHTE_ID,
 } from './locations'
 import type { Meta } from './order'
+import type { Group, Scene } from './scene'
+import { groupSchema, sceneSchema } from './scene'
 import type { MenuEntry, Site, TranslationFrontmatter } from './schemas'
 import {
 	abschnittFrontmatterSchema,
@@ -61,7 +68,7 @@ import {
 	werkTranslationFrontmatterSchema,
 	zentrumFrontmatterSchema,
 } from './schemas'
-import type { ContentKind } from './types'
+import type { MdxKind } from './types'
 
 // This module is the only one in the content layer that reads the file
 // system (plus validateBodyImages' existence check): everything it returns is
@@ -86,7 +93,7 @@ export const FRONTMATTER_SCHEMAS = {
 	person: personFrontmatterSchema,
 	werk: werkFrontmatterSchema,
 	teil: teilFrontmatterSchema,
-} as const satisfies Record<ContentKind, z.ZodType>
+} as const satisfies Record<MdxKind, z.ZodType>
 
 // A translation file may set exactly the keys of its type's translation
 // schema (issue #36): every type's title, Short title, description and slug,
@@ -109,25 +116,25 @@ const TRANSLATION_SCHEMAS = {
 	person: translationFrontmatterSchema,
 	werk: werkTranslationFrontmatterSchema,
 	teil: teilTranslationFrontmatterSchema,
-} as const satisfies Record<ContentKind, z.ZodObject>
+} as const satisfies Record<MdxKind, z.ZodObject>
 
 // A document as read from disk, before its references, order and URL are
 // resolved: its ID, the source file for error messages, the validated
 // frontmatter (Draft flag included) and the body. Resolution (viertel.ts,
 // kapitel.ts, …) turns it into the public type and drops `file`.
-export type Loaded<K extends ContentKind> = {
+export type Loaded<K extends MdxKind> = {
 	readonly id: string
 	// The source file's path relative to the content directory.
 	readonly file: string
 	readonly body: string
 } & z.infer<(typeof FRONTMATTER_SCHEMAS)[K]>
 
-export type LoadedContent = { readonly [K in ContentKind]: readonly Loaded<K>[] }
+export type LoadedContent = { readonly [K in MdxKind]: readonly Loaded<K>[] }
 
 // A loaded document of any type, reduced to what every type shares — for the
 // graph's checks that span every type (IDs, bodies).
 export interface LoadedDocument {
-	readonly kind: ContentKind
+	readonly kind: MdxKind
 	readonly id: string
 	readonly file: string
 	readonly body: string
@@ -135,7 +142,7 @@ export interface LoadedDocument {
 }
 
 export function listLoaded(content: LoadedContent): LoadedDocument[] {
-	return CONTENT_KINDS.flatMap((kind) =>
+	return MDX_KINDS.flatMap((kind) =>
 		(content[kind] as readonly Omit<LoadedDocument, 'kind'>[]).map(({ id, file, body, draft }) => ({
 			kind,
 			id,
@@ -146,18 +153,20 @@ export function listLoaded(content: LoadedContent): LoadedDocument[] {
 	)
 }
 
-// One frontmatter validator for every content type: only the schema differs. It
+// One validator for the data of every content file: only the schema differs, and the field
+// an error names when its issue has no path. It
 // infers the schema, not its output: from a union of schemas, TypeScript picks one
 // output, and which one depends on the order it checks files in.
-function validateFrontmatter<Schema extends z.ZodType>(
+function validateData<Schema extends z.ZodType>(
 	schema: Schema,
 	file: string,
 	data: unknown,
+	fallbackField = FRONTMATTER_FIELD,
 ): z.infer<Schema> {
 	const result = schema.safeParse(data)
 	if (!result.success) {
 		const issue = result.error.issues[0]
-		const field = issue.path.length > 0 ? issue.path.join('.') : FRONTMATTER_FIELD
+		const field = issue.path.length > 0 ? issue.path.join('.') : fallbackField
 		throw new ContentValidationError(file, field, issue.message)
 	}
 	return result.data
@@ -190,7 +199,7 @@ function assertNoWerk(file: string, frontmatter: unknown): void {
 // (locations.ts). Drafts are loaded and validated like any document — hiding
 // them is the graph's `isVisible`, not the loader's.
 export function loadDocuments(contentDir: string): LoadedContent {
-	const result: { [K in ContentKind]: Loaded<K>[] } = {
+	const result: { [K in MdxKind]: Loaded<K>[] } = {
 		seite: [],
 		viertel: [],
 		zentrum: [],
@@ -215,7 +224,7 @@ export function loadDocuments(contentDir: string): LoadedContent {
 		const kind = kindOfPath(relativePath)
 		const raw = fs.readFileSync(path.join(contentDir, relativePath), 'utf8')
 		const { frontmatter, body } = splitDocument(relativePath, raw)
-		const data = validateFrontmatter(FRONTMATTER_SCHEMAS[kind], relativePath, frontmatter)
+		const data = validateData(FRONTMATTER_SCHEMAS[kind], relativePath, frontmatter)
 		const id = deriveId(relativePath)
 		if (id === WERKGESCHICHTE_ID) assertNoWerk(relativePath, frontmatter)
 		if (isBelowTeil(id)) {
@@ -271,7 +280,7 @@ function listMetaFiles(contentDir: string): string[] {
 
 // meta.json sits beside the index.mdx of the folder it orders, so the folder's
 // ID is the same ID the loader would derive for that index.mdx.
-function folderIdFromMetaPath(relativePath: string): string {
+function folderIdOf(relativePath: string): string {
 	const dir = path.dirname(relativePath)
 	if (dir === '.') return ''
 	return dir.split(path.sep).join('/')
@@ -291,7 +300,7 @@ export function loadMeta(contentDir: string): Map<string, Meta> {
 			META_FIELD,
 			metaSchema,
 		)
-		result.set(folderIdFromMetaPath(relativePath), meta)
+		result.set(folderIdOf(relativePath), meta)
 	}
 
 	return result
@@ -346,15 +355,7 @@ export function loadSite(contentDir: string): Site {
 	}
 
 	const data = readJsonFile(SITE_FILE_NAME, absolutePath, SITE_FIELD)
-
-	const parsed = siteSchema.safeParse(data)
-	if (!parsed.success) {
-		const issue = parsed.error.issues[0]
-		const field = issue.path.length > 0 ? issue.path.join('.') : SITE_FIELD
-		throw new ContentValidationError(SITE_FILE_NAME, field, issue.message)
-	}
-
-	return parsed.data
+	return validateData(siteSchema, SITE_FILE_NAME, data, SITE_FIELD)
 }
 
 const MENUS_DIR_NAME = 'menus'
@@ -396,6 +397,111 @@ export function loadMenus(contentDir: string): ReadonlyMap<string, RawMenu> {
 	}
 
 	return result
+}
+
+const SCENE_FILE_NAME = 'scene.json'
+const GROUP_FILE_NAME = 'group.json'
+const LESEGANG_FILE_NAME = 'lesegang.json'
+
+// A Schaubild as read from disk (issue #359): its folder is its ID, `images` are the
+// pictures of its scene as paths under the content directory.
+export interface LoadedScene {
+	readonly id: string
+	readonly file: string
+	readonly draft: boolean
+	readonly scene: Scene
+	readonly images: readonly string[]
+}
+
+export interface LoadedGroup {
+	readonly id: string
+	readonly file: string
+	readonly entries: Group
+}
+
+export interface LoadedLesegang extends Readonly<LesegangData> {
+	readonly id: string
+	readonly file: string
+}
+
+// Every file of the Schaubilder, as resolveSchaubilder takes them.
+export interface LoadedSchaubilder {
+	readonly scenes: readonly LoadedScene[]
+	readonly groups: readonly LoadedGroup[]
+	readonly lesegaenge: readonly LoadedLesegang[]
+}
+
+// Every file of this name in the content directory, wherever it lies, so one in a
+// folder where no Schaubild can be fails (schaubild.ts) instead of being skipped.
+function listFilesNamed(contentDir: string, name: string): string[] {
+	return fs
+		.readdirSync(contentDir, { recursive: true, withFileTypes: true })
+		.filter((entry) => entry.isFile() && entry.name === name)
+		.map((entry) => path.relative(contentDir, path.join(entry.parentPath, entry.name)))
+		.sort()
+}
+
+function readSchaubildFile<Schema extends z.ZodType>(
+	contentDir: string,
+	file: string,
+	field: string,
+	schema: Schema,
+): z.infer<Schema> {
+	const data = readJsonFile(file, path.join(contentDir, file), field)
+	return validateData(schema, file, data, field)
+}
+
+// The scenes of all Schaubilder, each checked against the contract (scene.ts) and
+// for its pictures, which lie next to it.
+function loadScenes(contentDir: string): LoadedScene[] {
+	return listFilesNamed(contentDir, SCENE_FILE_NAME).map((file) => {
+		const id = folderIdOf(file)
+		const { draft, ...scene } = readSchaubildFile(contentDir, file, SCENE_FIELD, sceneSchema)
+		const images = scene.nodes.flatMap((node, index) => {
+			if (node.kind !== 'image') return []
+			const image = path.posix.join(id, node.src)
+			if (!fs.existsSync(path.join(contentDir, image))) {
+				throw new ContentValidationError(file, `nodes.${index}.src`, `image not found: ${node.src}`)
+			}
+			return [image]
+		})
+		return { id, file, draft, scene, images }
+	})
+}
+
+// The files of this name that say more about a Schaubild, each next to its scene.
+function loadBesideScenes<Schema extends z.ZodType>(
+	contentDir: string,
+	name: string,
+	field: string,
+	schema: Schema,
+): { id: string; file: string; data: z.infer<Schema> }[] {
+	return listFilesNamed(contentDir, name).map((file) => {
+		if (!fs.existsSync(path.join(contentDir, path.dirname(file), SCENE_FILE_NAME))) {
+			throw new ContentValidationError(
+				file,
+				field,
+				`belongs to no Schaubild: expected a ${SCENE_FILE_NAME} next to it`,
+			)
+		}
+		return { id: folderIdOf(file), file, data: readSchaubildFile(contentDir, file, field, schema) }
+	})
+}
+
+// The scenes of all Schaubilder with their groups (what lies in them) and their Lesegänge.
+export function loadSchaubilder(contentDir: string): LoadedSchaubilder {
+	return {
+		scenes: loadScenes(contentDir),
+		groups: loadBesideScenes(contentDir, GROUP_FILE_NAME, GROUP_FIELD, groupSchema).map(
+			({ data, ...group }) => ({ ...group, entries: data }),
+		),
+		lesegaenge: loadBesideScenes(
+			contentDir,
+			LESEGANG_FILE_NAME,
+			LESEGANG_FIELD,
+			lesegangSchema,
+		).map(({ data, ...lesegang }) => ({ ...lesegang, ...data })),
+	}
 }
 
 // Every relative image a body references (issue #35) must actually sit next
@@ -470,7 +576,7 @@ export interface Translation {
 export function loadTranslations(
 	contentDir: string,
 	locales: readonly string[],
-	kindById: ReadonlyMap<string, ContentKind>,
+	kindById: ReadonlyMap<string, MdxKind>,
 ): ReadonlyMap<string, ReadonlyMap<string, Translation>> {
 	const result = new Map<string, Map<string, Translation>>(
 		locales.map((locale) => [locale, new Map()]),
@@ -502,7 +608,7 @@ export function loadTranslations(
 			}
 		}
 
-		const data = validateFrontmatter(schema as z.ZodType<TranslationFrontmatter>, file, frontmatter)
+		const data = validateData(schema as z.ZodType<TranslationFrontmatter>, file, frontmatter)
 		result.get(locale)?.set(id, { file, frontmatter: data, body })
 	}
 

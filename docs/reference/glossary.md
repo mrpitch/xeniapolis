@@ -4,7 +4,7 @@ title: Glossary
 description: Canonical definitions for domain terms — the shared vocabulary used by the codebase, docs, and AI agents.
 tags: [glossary, domain, language]
 status: stable
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 authoritative: true
 ---
 
@@ -201,11 +201,11 @@ How a Werk counts its Teile, following the manuscript: Arabic (1, 2, 3) or Roman
 _Avoid_: number format
 
 **Schaubild**
-A diagram of a Werk on a page of its own, drawn from its shapes so that a reader can zoom in and every label stays sharp ([ADR-0009](../adr/adr-0009-schaubild-redrawn-in-kartei-look.md)). Most belong to an Abbildung, the image with its caption in a Teil; one that has none belongs to the Schaubild it lies in. "Folie" is the source slide a Schaubild was taken from, not a term of the site.
+A diagram of a Werk on a page of its own, drawn from its shapes so that a reader can zoom in and every label stays sharp ([ADR-0009](../adr/adr-0009-schaubild-redrawn-in-kartei-look.md)). Most belong to an Abbildung, the image with its caption in a Teil; one that has none belongs to the Schaubild it lies in. A Schaubild and those that lie in it form a group. "Folie" is the source slide a Schaubild was taken from, not a term of the site. A Werk with Schaubilder has an overview of them, a page that lists each with a still picture.
 _Avoid_: Folie, Abbildung (for the page), Diagramm, Grafik
 
 **Lesegang**
-The guided reading of one Schaubild: an ordered sequence of Blickpunkte that follows the text of the Werk. Not every Schaubild has one. Not a Rundgang, which leads through the Wissensstadt; a Schaubild never has a Rundgang.
+The guided reading of one Schaubild: an ordered sequence of Blickpunkte that follows the text of the Werk. Not every Schaubild has one. The reader can leave it for "Frei", the whole picture without a guide, and come back to the same Blickpunkt. Not a Rundgang, which leads through the Wissensstadt; a Schaubild never has a Rundgang.
 _Avoid_: Rundgang, Route, tour
 
 **Blickpunkt**
@@ -220,8 +220,12 @@ _Avoid_: Erklärung, Zusammenfassung, caption
 The card on a Schaubild that holds what there is to read. In a Lesegang it shows the current Blickpunkt.
 _Avoid_: Karteikarte, sidebar, panel
 
+**Beschriftung**
+The words on one form of a Schaubild. The Lesekarte ties a word of its text to the Beschriftung that says the same; one that stands on two Schaubilder is a Verweis.
+_Avoid_: Label (in German copy)
+
 **Verweis (between Schaubilder)**
-A label that stands, letter for letter, on two Schaubilder and so connects them. It is found by comparing the labels, never set by hand. Not a Viertel-Verweis, which is set by hand and leads from a Teil to a Viertel.
+A label that stands on two Schaubilder and so connects them. It is found by comparing the letters and digits of the labels, never set by hand; case, blanks, hyphens and punctuation don't count, so "Welt-Sichten" and "Weltsichten" are one. Not a Viertel-Verweis, which is set by hand and leads from a Teil to a Viertel.
 _Avoid_: Hinweis (a Viertel's link to one other document), cross-reference
 
 **Werkgeschichte**

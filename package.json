@@ -1,10 +1,10 @@
 {
 	"name": "xeniapolis",
-	"version": "0.17.1",
+	"version": "0.18.0",
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"dev": "pnpm content:images && next dev",
+		"dev": "pnpm content:images --drafts && next dev",
 		"build": "pnpm content:images && next build && pnpm pages:check && pnpm search:index && pnpm search:budget && pnpm search:check && pnpm export:flat-check",
 		"build:fixture": "CONTENT_DIR=e2e/__fixtures__/content pnpm build",
 		"start": "next start",
@@ -82,6 +82,7 @@
 		"playwright": "1.66.0-alpha-2026-11-18",
 		"prettier": "^3.10.1",
 		"prettier-plugin-tailwindcss": "^0.8.1",
+		"sharp": "0.35.5",
 		"tailwindcss": "4.3.3",
 		"typescript": "^5",
 		"vitest": "^5.1.1"

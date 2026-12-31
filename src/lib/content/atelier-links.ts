@@ -30,8 +30,9 @@ function linkOf(node: BodyNode): string | undefined {
 
 // Every link in a body to an address of the Atelier, checked like a reference
 // (issue #312): the address has to be a document's, and an anchor one on
-// its page. In every type of the Atelier the address is the document's folder
-// path (urls.ts), so its ID; a body there may also link relatively. A body
+// its page. In the Atelier the address is the document's folder
+// path (urls.ts), so its ID, except for a Schaubild: `targets` is keyed by the address.
+// A body there may also link relatively. A body
 // outside the Atelier that never names it isn't parsed.
 export function validateAtelierLinks(
 	referrer: LinkingBody,
@@ -45,10 +46,10 @@ export function validateAtelierLinks(
 		const link = linkOf(node)
 		if (link === undefined || (!isInAtelier && !link.startsWith('/'))) continue
 		const url = URL.parse(link, `${SITE}/${referrer.id}`)
-		const id = url?.pathname.slice(1) ?? ''
-		if (url?.origin !== SITE || strangOfId(id) !== ATELIER_ID) continue
+		const address = url?.pathname.slice(1) ?? ''
+		if (url?.origin !== SITE || strangOfId(address) !== ATELIER_ID) continue
 
-		const target = targets.get(id)
+		const target = targets.get(address)
 		if (!target) {
 			throw new ContentValidationError(
 				referrer.file,
@@ -59,7 +60,7 @@ export function validateAtelierLinks(
 		assertNotDraft(referrer, BODY_LINK_FIELD, target, isVisible)
 
 		const anchor = url.hash.slice(1)
-		const { anchors } = id === referrer.id ? referrer : target
+		const { anchors } = address === referrer.id ? referrer : target
 		if (anchor !== '' && !anchors.includes(anchor)) {
 			throw new ContentValidationError(
 				referrer.file,

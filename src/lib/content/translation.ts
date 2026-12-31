@@ -1,10 +1,14 @@
 import type { Translation } from './loader'
+import { teilIdOfSchaubild } from './locations'
+import { resolveSchaubildUebersichten } from './schaubild-uebersicht'
+import { stelleOf } from './stelle'
 import { measureTeilText } from './teil-text'
 import type {
 	Abschnitt,
 	BaseDocument,
 	ContentSet,
 	Kapitel,
+	SchaubildStelle,
 	Teil,
 	Thema,
 	Viertel,
@@ -19,6 +23,7 @@ import {
 	kapitelUrl,
 	mitwirkendeUrl,
 	pathUrl,
+	schaubildUrl,
 	stationUrl,
 	teilUrl,
 } from './urls'
@@ -280,6 +285,41 @@ export function localizeSet(
 		return { ...localized, ...measureTeilText(translation.file, localized.body) }
 	})
 
+	// Schaubild: its texts stay German, since its scene can't be translated. Its address
+	// and its place in the Werk continue the translated ones.
+	const teilById = new Map(teil.map((item) => [item.id, item]))
+	const germanOutlines = new Map(set.teil.map(({ id, outline }) => [id, outline]))
+	const schaubild = set.schaubild.map((document) => {
+		const { werkId, stelle, lesegang } = document
+		const url = schaubildUrl(werkUrls.get(werkId) ?? '', document.id)
+		// The Teil its folder lies in: a Schaubild without an Abbildung has no `teilId`, but its
+		// Lesegang reads that Teil too.
+		const teilId = teilIdOfSchaubild(document.id) ?? ''
+		const { url: urlOfTeil = '', outline = [] } = teilById.get(teilId) ?? {}
+		// A translated heading has another anchor, so the section is the one at the same
+		// position; index -1 has none.
+		function sectionOf({ anchor }: SchaubildStelle) {
+			return outline[germanOutlines.get(teilId)?.findIndex(({ id }) => id === anchor) ?? -1]
+		}
+		return {
+			...document,
+			url,
+			stelle: stelle && stelleOf(urlOfTeil, sectionOf(stelle)),
+			lesegang: lesegang && {
+				...lesegang,
+				blickpunkte: lesegang.blickpunkte.map((blickpunkt) => ({
+					...blickpunkt,
+					stelle: stelleOf(
+						urlOfTeil,
+						sectionOf(blickpunkt.stelle),
+						// A translated Teil doesn't have the German words.
+						translations.has(teilId) ? undefined : blickpunkt.suchworte,
+					),
+				})),
+			},
+		}
+	})
+
 	return {
 		seite: localizeAtPath(set.seite),
 		viertel,
@@ -297,5 +337,7 @@ export function localizeSet(
 		person,
 		werk,
 		teil,
+		schaubild,
+		schaubildUebersicht: resolveSchaubildUebersichten(werk, set.schaubild),
 	}
 }

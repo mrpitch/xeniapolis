@@ -20,7 +20,7 @@ src/
 │   ├── pro-blocks/      shadcndesign Pro Blocks, one folder per block category
 │   ├── utils/           providers without markup of their own (theme-provider.tsx)
 │   └── <feature>/       project components by feature: layout/, viertel/, rundgang/ …
-├── content/             MDX content (ADR-0002), one top folder per Strang (ADR-0007)
+├── content/             MDX content (ADR-0002) and the JSON of the Schaubilder, one top folder per Strang (ADR-0007)
 │   ├── index.mdx                   the Landingpage at /
 │   ├── wissensstadt/               Städte des Wissens
 │   ├── atelier-fuer-innovationen/  Atelier für Innovationen: the Einstieg and one folder per released Werk
@@ -107,12 +107,13 @@ A concern gets a domain folder once it needs at least two of these:
 
 A hook built on modules of one feature stays in that feature's folder, because `src/lib/` doesn't import from `src/components/`: `components/search/use-search.ts`.
 
-| Domain folder    | What it owns                                                                                                                                                     |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `content/`       | The content layer of epic #23: loader, frontmatter schemas per content type, the content graph                                                                   |
-| `reading-place/` | Where the reader jumped from on a page, kept in the history entry for Back (issue #319), and the jumps to a chapter or a footnote that the router would not make |
-| `picture-zoom/`  | Zooming and moving a picture at full screen: the arithmetic, and the hook with keys and pointers (issue #317)                                                    |
-| `dictionary/`    | The German UI dictionary (issue #26): lookup by key, interpolation                                                                                               |
+| Domain folder    | What it owns                                                                                                                                                                                                                                                |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `content/`       | The content layer of epic #23: loader, frontmatter schemas per content type, the content graph                                                                                                                                                              |
+| `reading-place/` | Where the reader jumped from on a page, kept in the history entry for Back (issue #319), and the jumps to a chapter or a footnote that the router would not make                                                                                            |
+| `picture-zoom/`  | Zooming and moving a picture at full screen or the drawing of a Schaubild: the arithmetic, and the hook with keys, wheel and pointers (issues #317, #360)                                                                                                   |
+| `schaubild/`     | What a node of a Schaubild is in the Kartei drawing: its kind and its words, for the drawing and for the selectors of a Lesegang, the mark of a gap in its quotes, and the words of its texts that stand as labels in the picture (issues #361, #368, #371) |
+| `dictionary/`    | The German UI dictionary (issue #26): lookup by key, interpolation                                                                                                                                                                                          |
 
 A domain folder has an `index.ts` as its public API. Consumers import from `@/lib/<domain>`, never from a file inside it. One exception: `next.config.ts` imports `src/lib/content/content-dir.ts` directly, because the entry imports `server-only`. Lint enforces this for every folder in `src/lib/` except the type-based `utils/`, `styles/` and `hooks/`, static and dynamic imports alike (`restrictions/lib-domain-deep-imports`, `restrictions/lib-domain-deep-dynamic-imports`).
 

@@ -4,6 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import sharp from 'sharp'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { PROCESS_TIMEOUT_MS } from './process-timeout'
@@ -27,8 +28,11 @@ afterEach(() => {
 	}
 })
 
-function runContentImages(contentDir: string, publicDir: string) {
-	execFileSync('node', [scriptPath, contentDir, publicDir], { encoding: 'utf8', stdio: 'pipe' })
+function runContentImages(contentDir: string, publicDir: string, ...flags: string[]) {
+	execFileSync('node', [scriptPath, contentDir, publicDir, ...flags], {
+		encoding: 'utf8',
+		stdio: 'pipe',
+	})
 }
 
 describe('content:images', { timeout: PROCESS_TIMEOUT_MS }, () => {
@@ -39,6 +43,53 @@ describe('content:images', { timeout: PROCESS_TIMEOUT_MS }, () => {
 
 		expect(fs.existsSync(path.join(publicDir, 'content', 'wissensstadt', 'foto.svg'))).toBe(true)
 		expect(fs.existsSync(path.join(publicDir, 'wissensstadt', 'foto.svg'))).toBe(false)
+	})
+
+	it.each([
+		{ flags: [], withDraft: false },
+		{ flags: ['--drafts'], withDraft: true },
+	])(
+		'copies the pictures of a Schaubild, of a Draft: $withDraft, with $flags',
+		({ flags, withDraft }) => {
+			const publicDir = makeTempDir()
+			const folder = path.join(
+				publicDir,
+				'content/atelier-fuer-innovationen/ein-werk/ein-teil/schaubilder',
+			)
+
+			runContentImages(path.join(fixturesDir, 'schaubild-valid'), publicDir, ...flags)
+
+			expect(fs.existsSync(path.join(folder, 'der-plan-2/bild.svg'))).toBe(true)
+			expect(fs.existsSync(path.join(folder, 'abbildung-4-der-entwurf/entwurf.svg'))).toBe(
+				withDraft,
+			)
+		},
+	)
+
+	it('writes a small version of a picture of a Schaubild beside the full one', async () => {
+		const [contentDir, publicDir] = [makeTempDir(), makeTempDir()]
+		fs.cpSync(path.join(fixturesDir, 'schaubild-valid'), contentDir, { recursive: true })
+		const folder = 'atelier-fuer-innovationen/ein-werk/ein-teil/schaubilder/der-plan-2'
+		const sceneFile = path.join(contentDir, folder, 'scene.json')
+		const scene = fs.readFileSync(sceneFile, 'utf8')
+		fs.writeFileSync(sceneFile, scene.replaceAll('bild.svg', 'foto.webp'))
+		const { width, nodes } = JSON.parse(scene)
+		const node = nodes.find(({ kind }: { kind: string }) => kind === 'image')
+		const noise = { type: 'gaussian', mean: 128, sigma: 60 } as const
+		await sharp({
+			create: { width: 1600, height: 1600, channels: 3, background: '#808080', noise },
+		}).toFile(path.join(contentDir, folder, 'foto.webp'))
+
+		runContentImages(contentDir, publicDir)
+
+		const written = path.join(publicDir, 'content', folder)
+		const [full, small] = await Promise.all(
+			['foto.webp', 'klein/foto.webp'].map((file) => sharp(path.join(written, file)).metadata()),
+		)
+		expect(full.width).toBe(1600)
+		// Twice as many pixels as it has on a still picture of 400px.
+		const side = Math.max(node.width, node.height)
+		expect(small.width).toBe(Math.ceil((side * 800) / width))
 	})
 
 	it('removes the images of an earlier build from another content directory', () => {
