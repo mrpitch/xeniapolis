@@ -1,7 +1,7 @@
 import { cn } from 'cn'
-import Link from 'next/link'
 import * as React from 'react'
 
+import { SchaubildLink } from '@/components/schaubild/schaubild-link'
 import { Button } from '@/components/ui/button'
 import type { SchaubildVerweis } from '@/lib/content'
 import { t } from '@/lib/dictionary'
@@ -72,9 +72,9 @@ function VerweisListe({
 						<ul className="flex flex-col gap-2">
 							{targets.map(({ url, title }) => (
 								<li key={url}>
-									<Link href={`${url}#${verweisAnchor(selected.key)}`} className={LINK}>
+									<SchaubildLink href={`${url}#${verweisAnchor(selected.key)}`} className={LINK}>
 										{title}
-									</Link>
+									</SchaubildLink>
 								</li>
 							))}
 						</ul>
@@ -90,9 +90,9 @@ function VerweisListe({
 				<ul className="flex flex-col gap-5">
 					{verwandte.map(({ url, title, verweise }) => (
 						<li key={url} className="flex flex-col gap-2">
-							<Link href={url} className={LINK}>
+							<SchaubildLink href={url} className={LINK}>
 								{title}
-							</Link>
+							</SchaubildLink>
 							<ul className="flex flex-wrap gap-1.5">
 								{verweise.map((verweis) => (
 									<li key={verweis.key} className="max-w-full">
