@@ -19,9 +19,9 @@ function labels(ids: readonly string[] = []): string[] {
 }
 
 describe('The Lesegang of Abbildung 4-8', () => {
-	it('is a Draft that no release has', () => {
-		expect(schaubild?.draft).toBe(true)
-		expect(released).toBeUndefined()
+	it('is released with all its Blickpunkte', () => {
+		expect(released?.draft).toBe(false)
+		expect(released?.lesegang?.blickpunkte).toHaveLength(7)
 	})
 
 	it('says how to read the picture and has a title and a Lesehilfe at each Blickpunkt', () => {
