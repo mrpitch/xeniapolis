@@ -11,7 +11,7 @@ last_reviewed: 2026-12-23
 
 How does a page of Xeniapolis get from a text file to the visitor, and where does each part of that path live?
 
-The site is a Next.js static export with no CMS and no server. Content is MDX in the repository; the build turns it into HTML files. Four accepted ADRs fix the shape of that path.
+The site is a Next.js static export with no CMS and no server. Content is files in the repository, MDX for the texts and JSON for the Schaubilder; the build turns them into HTML files. Four accepted ADRs fix the shape of that path.
 
 ## Two Stränge, one build
 
@@ -25,7 +25,7 @@ The address `/` belongs to neither Strang. It is the Landingpage, the document `
 
 ```mermaid
 flowchart LR
-  mdx["MDX + frontmatter<br/>src/content"] --> loader["Loader<br/>Zod schema per content type"]
+  mdx["MDX + frontmatter,<br/>JSON of the Schaubilder<br/>src/content"] --> loader["Loader<br/>Zod schema per content type"]
   meta["meta.json, Menus,<br/>site data"] --> loader
   loader --> graph["Content graph<br/>src/lib/content"]
   graph --> pages["Pages<br/>generateStaticParams"]

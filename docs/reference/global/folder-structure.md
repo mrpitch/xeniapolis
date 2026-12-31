@@ -20,7 +20,7 @@ src/
 │   ├── pro-blocks/      shadcndesign Pro Blocks, one folder per block category
 │   ├── utils/           providers without markup of their own (theme-provider.tsx)
 │   └── <feature>/       project components by feature: layout/, viertel/, rundgang/ …
-├── content/             MDX content (ADR-0002), one top folder per Strang (ADR-0007)
+├── content/             MDX content (ADR-0002) and the JSON of the Schaubilder, one top folder per Strang (ADR-0007)
 │   ├── index.mdx                   the Landingpage at /
 │   ├── wissensstadt/               Städte des Wissens
 │   ├── atelier-fuer-innovationen/  Atelier für Innovationen: the Einstieg and one folder per released Werk
