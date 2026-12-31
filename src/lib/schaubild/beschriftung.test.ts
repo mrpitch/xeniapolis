@@ -198,10 +198,13 @@ describe('the numbered circles', () => {
 		expect(tiedIn(text, ...circles)).toEqual(numbers.map((number) => [number, [number]]))
 	})
 
-	it('are circles only, not other forms with a number', () => {
-		expect(tiedIn('(13)', { lines: ['13'], id: 'zahl' }, circle('13', 'kreis'))).toEqual([
-			['13', ['kreis']],
-		])
+	it.each<[string, Fields]>([
+		['the same number', { lines: ['13'], id: 'zahl' }],
+		['a measurement', { lines: ['13‘‘'], id: 'mass', fill: '#c00000' }],
+		['a number in an ellipse', circle('13.', 'punkt')],
+	])('are circles only, not a form with %s', (_name, label) => {
+		expect(tiedIn('(13)', label)).toEqual([])
+		expect(tiedIn('(13)', label, circle('13', 'kreis'))).toEqual([['13', ['kreis']]])
 	})
 })
 

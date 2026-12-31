@@ -132,7 +132,6 @@ function SchaubildBuehne({
 	// is gone, for the word may have left with its text.
 	const [pointed, setPointed] = React.useState<{
 		keys: readonly string[]
-		nodeIds: readonly string[]
 		nummer?: number
 	}>()
 	if (pointed && pointed.nummer !== nummer) setPointed(undefined)
@@ -218,8 +217,15 @@ function SchaubildBuehne({
 	const shown = pickedKind || selected || chosen ? undefined : blickpunkt
 	const drawnIds = shown?.drawn && new Set(shown.drawn)
 
-	// The same array until the reader points at something else: the whole drawing gets it.
-	const lit = pointed?.nodeIds ?? chosen?.nodeIds
+	// What the reader points at, and the chosen label beside it. The same array until one of them
+	// changes: the whole drawing gets it.
+	const pointedKeys = pointed?.keys
+	// eslint-disable-next-line restrictions/memoization-syntax -- measured on Abbildung 5-3 in the dev build with a chosen label: a step of the arrow keys takes 7ms with it, 10ms without
+	const lit = React.useMemo(() => {
+		const keys = [...(pointedKeys ?? []), ...(chosenKey === undefined ? [] : [chosenKey])]
+		if (keys.length === 0) return undefined
+		return beschriftungen.filter(({ key }) => keys.includes(key)).flatMap(({ nodeIds }) => nodeIds)
+	}, [beschriftungen, chosenKey, pointedKeys])
 	const verweisNodeIds = new Set(isVerweiseOn ? verweise.flatMap(({ nodeIds }) => nodeIds) : [])
 
 	function isDrawn({ id }: { id: string }) {
@@ -250,12 +256,7 @@ function SchaubildBuehne({
 	}
 
 	function handlePoint(keys: readonly string[] | undefined) {
-		const nodeIds = beschriftungen
-			.filter(({ key }) => keys?.includes(key))
-			.flatMap((beschriftung) => beschriftung.nodeIds)
-			// The chosen one stays lit beside it.
-			.concat(chosen?.nodeIds ?? [])
-		setPointed(keys && { keys, nodeIds, nummer })
+		setPointed(keys && { keys, nummer })
 	}
 
 	function handleNodePoint(nodeId: string | undefined) {
@@ -469,7 +470,7 @@ function SchaubildBuehne({
 								onStep={handleStep}
 								{...(beschriftungen.length > 0 && {
 									bezug: {
-										pointed: pointed?.keys ?? [],
+										pointed: pointedKeys ?? [],
 										chosen: chosenKey,
 										onPoint: handlePoint,
 										onSelect: handleBeschriftungSelect,

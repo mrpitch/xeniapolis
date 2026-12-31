@@ -106,7 +106,8 @@ function patternOf(name: string): RegExp {
 }
 
 // The labels of a sheet, without those of an embedded slide, which belong to that slide. Of the
-// numbers, only the circles count: the author points at those.
+// numbers, only the circles count: the author points at those. This goes by the key, for the
+// measurement "8‘‘" has the same one as the circle 8.
 function beschriftungenOf(nodes: readonly SceneNode[]) {
 	const byKey = new Map<string, Beschriftung & { readonly writings: readonly string[][] }>()
 	for (const node of nodes) {
@@ -114,7 +115,7 @@ function beschriftungenOf(nodes: readonly SceneNode[]) {
 		const lines = linesOf(node)
 		const text = lines.join(' ')
 		const key = labelKey(text)
-		if (key === '' || (/^\d+$/.test(text) && karteiKind(node) !== 'marke')) continue
+		if (key === '' || (/^\d+$/.test(key) && karteiKind(node) !== 'marke')) continue
 		const known = byKey.get(key)
 		byKey.set(key, {
 			key,

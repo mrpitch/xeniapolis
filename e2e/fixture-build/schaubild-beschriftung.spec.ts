@@ -128,6 +128,17 @@ for (const [width, height] of [
 	})
 }
 
+test('a word chosen after another one takes the light from it at once', async ({ page }) => {
+	await open(page, '#blickpunkt-1')
+	await word(page, '2').click()
+	await word(page, '1').hover()
+	await expectLit(page, ['eins', 'zwei'])
+	await word(page, '1').click()
+	await expect(page).toHaveURL(`${SCHAUBILD}#blickpunkt-1&beschriftung-1`)
+	// The pointer is still on the word.
+	await expectLit(page, ['eins'])
+})
+
 test('a label under the pointer marks its word in the card', async ({ page }) => {
 	await open(page, '#blickpunkt-3')
 	await expect(word(page, 'Wasser')).not.toHaveAttribute('data-pointed')
