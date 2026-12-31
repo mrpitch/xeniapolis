@@ -181,13 +181,14 @@ The theme maps no shadow tokens, so `shadow-*` utilities carry Tailwind's defaul
 
 ## Shapes
 
-| Element                                         | Utility              |
-| ----------------------------------------------- | -------------------- |
-| Small buttons, tab triggers, menu items         | `rounded-sm`         |
-| Buttons, inputs, selects, list items, nav items | `rounded-lg`         |
-| Cards, dialogs, the Gangart box                 | `rounded-xl`         |
-| Badges                                          | `rounded-4xl` (pill) |
-| Stadtplan tiles, Rundgang cards, Thema-Kachel   | `rounded-none`       |
+| Element                                                                                                                 | Utility              |
+| ----------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| The marks on a Schaubild and the tied words of its Lesekarte                                                            | `rounded-xs`         |
+| Small buttons, tab triggers, menu items, the tags of the miniatures on a Schaubild                                      | `rounded-sm`         |
+| Buttons, inputs, selects, list items, nav items, a card that lies on the stage of a Schaubild (legend, plan, Lesekarte) | `rounded-lg`         |
+| Cards, dialogs, the Gangart box                                                                                         | `rounded-xl`         |
+| Badges                                                                                                                  | `rounded-4xl` (pill) |
+| Stadtplan tiles, Rundgang cards, Thema-Kachel, the tabs of a group of Schaubilder                                       | `rounded-none`       |
 
 Stadtplan tiles, Rundgang cards and the Thema-Kachel are square-cornered so their grid reads as one continuous surface rather than a set of cards.
 
