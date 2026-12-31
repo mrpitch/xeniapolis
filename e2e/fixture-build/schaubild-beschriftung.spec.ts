@@ -318,6 +318,15 @@ test('the link to the Werk grows with a long title of its section', async ({ pag
 	}
 })
 
+test('a Blickpunkt that is not there leaves the address', async ({ page }) => {
+	await open(page, '#blickpunkt-99')
+	await expect(page).toHaveURL(SCHAUBILD)
+	await page.goto('about:blank')
+	await open(page, '#blickpunkt-99&beschriftung-wasser')
+	await expect(page).toHaveURL(`${SCHAUBILD}#beschriftung-wasser`)
+	await expect(places(page)).toBeVisible()
+})
+
 for (const theme of ['light', 'dark'] as const) {
 	test(`has no accessibility violations, ${theme}`, async ({ page }) => {
 		await page.emulateMedia({ colorScheme: theme })

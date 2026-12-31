@@ -1,3 +1,5 @@
+import * as React from 'react'
+
 import { replaceFragment, useAddress } from '@/lib/hooks/use-address'
 import { verweisAnchor } from '@/lib/utils/verweis-anchor'
 
@@ -56,10 +58,20 @@ function setPlace({ nummer, key, verweis }: BuehnePlace) {
 // The Blickpunkt in view and the chosen label or the picked Verweis, as the address has them (issues
 // #368, #371 and #367): `#blickpunkt-3&beschriftung-agora`, `#blickpunkt-3&verweis-agora`, or one
 // alone. So the address can be shared, and Back restores them. None for a number or a key the stage
-// doesn't have, and in the exported page until it has hydrated.
+// doesn't have, and in the exported page until it has hydrated. Such a number leaves the address: the
+// links to other Schaubilder would hand it on as the place the reader left (herkunft.ts).
 function useBuehneAddress(inhalt: BuehneInhalt) {
 	const hash = useAddress(readHash, '')
-	return [placeIn(hash, inhalt), setPlace] as const
+	const place = placeIn(hash, inhalt)
+	const isNummerUnknown = blickpunktOfHash(hash) !== undefined && place.nummer === undefined
+
+	const dropNummer = React.useEffectEvent(() => setPlace(place))
+
+	React.useEffect(() => {
+		if (isNummerUnknown) dropNummer()
+	}, [isNummerUnknown])
+
+	return [place, setPlace] as const
 }
 
 export { placeIn, useBuehneAddress }
