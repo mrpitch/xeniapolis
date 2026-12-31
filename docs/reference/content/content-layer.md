@@ -231,7 +231,7 @@ An embedded slide is one thing: a selector sees its frame (`"kind": "folie"`, or
 
 - A label answers to its whole text and to its first line, both also without a leading single letter ("W Weg-Ziel-Markierung"), without a last punctuation mark and with the hyphen at a line break closed ("Auf- Bruch" is "Auf-Bruch", "Beteiligungs- potenzial" is "Beteiligungspotenzial").
 - Every word may have another German ending; one with fewer than six letters only gains one. Upper and lower case count, and so do whole words: "Narrative" is not in "Narrative-Karte". Of two labels at one place the longer one is taken.
-- A number is only tied to a numbered circle (kind `marke`), and only in a list in brackets: "(13, 15, 17)", "(3-4, 7)", "(horizontal; 3-4, 7)", but not "(Abschnitt 3)".
+- A number is only tied to a numbered circle (kind `marke`), and only in a list in brackets: "(13, 15, 17)", "(3-4, 7)", "(13; 15 und 17)", "(horizontal; 3-4, 7)", but not "(Abschnitt 3)". A range such as "(9-13)" is one word for all its circles.
 - Names with fewer than four letters and digits, names without three letters in a row and the general words in `src/lib/schaubild/stop-words.ts`, one list for the whole site, tie nothing. A longer label with such a word in it does.
 - The labels of an embedded slide are left out.
 

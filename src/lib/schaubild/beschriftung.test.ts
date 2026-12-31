@@ -189,6 +189,9 @@ describe('the numbered circles', () => {
 		['die Schleifen (13,15,17) zur', ['13', '15', '17']],
 		['die Bahnen (horizontal; 3-4, 9–11, 7) sind', ['3', '4', '9', '11']],
 		['die Schleifen (13 15 17) zur', ['13', '15', '17']],
+		['die Schleifen (13; 15) zur', ['13', '15']],
+		['die Schleifen (13, 15 und 17) zur', ['13', '15', '17']],
+		['die Bahnen (3 bis 4) sind', ['3', '4']],
 		['bis zur (3) hin', ['3']],
 		['die 13 Schleifen, 15 und 17', []],
 		['als Ganzes (Abschnitt 3)', []],
@@ -196,6 +199,13 @@ describe('the numbered circles', () => {
 		['3, 4', []],
 	])('are named in the brackets of "%s"', (text, numbers) => {
 		expect(tiedIn(text, ...circles)).toEqual(numbers.map((number) => [number, [number]]))
+	})
+
+	it.each(['9-15', '9 – 15', '9 bis 15'])('are one word for all in the range "%s"', (range) => {
+		expect(tiedIn(`die Bahnen (3, ${range}) sind`, ...circles)).toEqual([
+			['3', ['3']],
+			[range, ['9', '11', '13', '15']],
+		])
 	})
 
 	it('are part of a label that has them in its own words', () => {

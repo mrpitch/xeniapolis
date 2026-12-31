@@ -53,8 +53,13 @@ const MIN_INFLECTED_LENGTH = 6
 // Shorter names are codes and rests of a word.
 const MIN_NAME_LENGTH = 4
 
-// The author names the numbered circles in brackets, also after a word: "(horizontal; 3-4, 7)".
-const NUMBER_LIST = /\((?:[^()\d;]*;\s*)?\d{1,2}(?:(?:\s*[,–-]\s*|\s+)\d{1,2})*\)/g
+// The author names the numbered circles in brackets, also after a word: "(horizontal; 3-4, 7)",
+// "(13; 15)", "(13, 15 und 17)".
+const NUMBER_LIST =
+	/\((?:[^()\d;]*;\s*)?\d{1,2}(?:(?:\s*[,;–-]\s*|\s+(?:(?:und|bis)\s+)?)\d{1,2})*\)/g
+
+// A range in such a list, or one number.
+const NUMBER_RANGE = /(\d{1,2})(?:\s*[–-]\s*|\s+bis\s+)(\d{1,2})|\d{1,2}/g
 
 function escapeRegExp(text: string): string {
 	return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -148,10 +153,24 @@ function beschriftungsFinder(nodes: readonly SceneNode[]) {
 		.map(([name, keys]) => ({ pattern: patternOf(name), keys: [...keys] }))
 	const numbers = new Set(labels.map(({ key }) => key).filter((key) => /^\d+$/.test(key)))
 
+	// The numbers of the circles between two others, in their order.
+	function numbersBetween(from: number, to: number): string[] {
+		return [...numbers]
+			.filter((number) => Number(number) > from && Number(number) < to)
+			.toSorted((a, b) => Number(a) - Number(b))
+	}
+
 	function matchesIn(text: string): Match[] {
 		const matches: Match[] = []
 		function takenAt(start: number, end: number) {
 			return matches.findIndex((other) => start < other.end && end > other.start)
+		}
+		function addNumber(number: string, start: number) {
+			const end = start + number.length
+			// The label "Weg (3)" is one word, with its number.
+			if (numbers.has(number) && takenAt(start, end) === -1) {
+				matches.push({ start, end, keys: [number] })
+			}
 		}
 		for (const { pattern, keys } of names) {
 			for (const { 0: found, index: start } of text.matchAll(pattern)) {
@@ -169,12 +188,17 @@ function beschriftungsFinder(nodes: readonly SceneNode[]) {
 			}
 		}
 		for (const list of text.matchAll(NUMBER_LIST)) {
-			for (const { 0: number, index } of list[0].matchAll(/\d+/g)) {
+			for (const { 0: words, 1: from, 2: to, index } of list[0].matchAll(NUMBER_RANGE)) {
 				const start = list.index + index
-				const end = start + number.length
-				// The label "Weg (3)" is one word, with its number.
-				if (numbers.has(number) && takenAt(start, end) === -1) {
-					matches.push({ start, end, keys: [number] })
+				const between = numbersBetween(Number(from), Number(to))
+				// A range is one word for all its circles, unless its two ends are all it has.
+				if (between.length > 0) {
+					const keys = [from, ...between, to].filter((number) => numbers.has(number))
+					matches.push({ start, end: start + words.length, keys })
+					continue
+				}
+				for (const { 0: number, index: offset } of words.matchAll(/\d+/g)) {
+					addNumber(number, start + offset)
 				}
 			}
 		}
