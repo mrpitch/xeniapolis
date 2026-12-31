@@ -27,6 +27,31 @@ describe('shapePath', () => {
 		)
 	})
 
+	it('leaves the hole of a ring open, as wide as its adjust value leaves it', () => {
+		expect(shapePath('donut', 20, 10, [0.2])).toBe(
+			'M0,5A10,5 0 1 0 20,5A10,5 0 1 0 0,5ZM2,5A8,3 0 1 0 18,5A8,3 0 1 0 2,5Z',
+		)
+	})
+
+	it('cuts the notch of an arrow as deep as its head slopes', () => {
+		expect(shapePath('notchedRightArrow', 40, 10, [0.5, 0.8])).toBe(
+			'M0,2.5H32V0L40,5L32,10V7.5H0L4,5Z',
+		)
+		expect(shapePath('notchedRightArrow', 40, 10, [1, 0.8])).toBe('M0,0H32V0L40,5L32,10V10H0L8,5Z')
+	})
+
+	it('gives a star ten points that reach the edges of its box', () => {
+		const points = [
+			...(shapePath('star10', 20, 10, [0.4, 1.05146]) ?? '').matchAll(/([\d.]+),([\d.]+)/g),
+		].map(([, x, y]) => [Number(x), Number(y)])
+
+		expect(points).toHaveLength(20)
+		expect(points[0]).toEqual([10, 0])
+		expect(Math.min(...points.map(([x]) => x))).toBeCloseTo(0, 2)
+		expect(Math.max(...points.map(([x]) => x))).toBeCloseTo(20, 2)
+		expect(Math.max(...points.map(([, y]) => y))).toBe(10)
+	})
+
 	it('draws the curls of a scroll and the billows of a cloud as lines of their own', () => {
 		expect(shapePath('verticalScroll', 40, 16)).toMatch(/^M2,14V1A1,1 0 0 1 3,0H39/)
 		expect(shapeDetail('verticalScroll', 40, 16)).toBeDefined()

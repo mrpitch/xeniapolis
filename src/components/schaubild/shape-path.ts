@@ -118,6 +118,15 @@ const OUTLINES: Record<string, (box: Box) => string> = {
 		const a = Math.min(w, m * adjust)
 		return `M0,0H${w - a}L${w},${h / 2}L${w - a},${h}H0Z`
 	},
+	// The notch at its end is as steep as its head. Its values are the thickness of the shaft and
+	// the length of the head.
+	notchedRightArrow({ w, h, m, adjusts }) {
+		const [shaft = 0.5, head = 0.5] = adjusts
+		const a = Math.min(w, m * head)
+		const thickness = Math.min(shaft, 1)
+		const top = (h * (1 - thickness)) / 2
+		return `M0,${top}H${w - a}V0L${w},${h / 2}L${w - a},${h}V${h - top}H0L${a * thickness},${h / 2}Z`
+	},
 	diamond({ w, h }) {
 		return `M${w / 2},0L${w},${h / 2}L${w / 2},${h}L0,${h / 2}Z`
 	},
@@ -147,6 +156,24 @@ const OUTLINES: Record<string, (box: Box) => string> = {
 	},
 	cloud(box) {
 		return `${cloudPath(box, CLOUD_START, CLOUD_ARCS)}Z`
+	},
+	// A ring: its inner edge is a hole by the even-odd rule.
+	donut({ w, h, m, adjust = 0.25 }) {
+		const t = m * Math.min(adjust, 0.5)
+		const [rx, ry] = [w / 2, h / 2]
+		return `M0,${ry}A${rx},${ry} 0 1 0 ${w},${ry}A${rx},${ry} 0 1 0 0,${ry}ZM${t},${ry}A${rx - t},${ry - t} 0 1 0 ${w - t},${ry}A${rx - t},${ry - t} 0 1 0 ${t},${ry}Z`
+	},
+	// Ten points, the first at the top. Its first value is how far out the corners between them
+	// lie, its second widens the star until its points reach the sides of the box.
+	star10({ w, h, adjusts }) {
+		const [inner = 0.42533, widen = 1.05146] = adjusts
+		const corners = Array.from({ length: 20 }, (_, index) => {
+			const angle = (index * Math.PI) / 10 - Math.PI / 2
+			const reach = index % 2 === 0 ? 1 : Math.min(inner, 0.5) * 2
+			const x = w / 2 + (w / 2) * widen * reach * Math.cos(angle)
+			return `${round(x)},${round(h / 2 + (h / 2) * reach * Math.sin(angle))}`
+		})
+		return `M${corners.join('L')}Z`
 	},
 	// A piece of a ring, clockwise from its first angle to its second. PowerPoint counts an
 	// angle in 60000ths of a degree. Its third value is the thickness.
