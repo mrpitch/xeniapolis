@@ -26,6 +26,7 @@ import { Button } from '@/components/ui/button'
 import { ZoomLeiste } from '@/components/ui/zoom-leiste'
 import type { Scene, SceneNode } from '@/lib/content'
 import { t } from '@/lib/dictionary'
+import { useIsWide } from '@/lib/hooks/use-is-wide'
 import { useLocationHash } from '@/lib/hooks/use-location-hash'
 import { type Box, boxOnArea, overlaps, usePictureZoom } from '@/lib/picture-zoom'
 import type { GenannteBeschriftung, KarteiKind } from '@/lib/schaubild'
@@ -97,6 +98,8 @@ function boxOnStage(card: HTMLElement | null, stage: HTMLElement | null): Box[] 
 // into view (issue #371).
 // "Frei" takes the Lesegang away until the reader comes back to the Blickpunkt they left (issue #370)
 // or chooses a label it names.
+// In a window below `lg` the card is a sheet along the bottom edge with the stage above it, and the
+// legend and the plan, which is always there then, stand in the rows of controls, so that nothing lies on the picture (issue #374).
 function SchaubildBuehne({
 	scene,
 	still,
@@ -114,6 +117,8 @@ function SchaubildBuehne({
 	const [look, handleLookChange] = React.useState<Look>('kartei')
 	// The signs are those of the Kartei drawing, so the original has no legend and no kind stands out in it.
 	const hasLegende = look === 'kartei'
+	const [isLegendeOpen, setIsLegendeOpen] = React.useState(false)
+	const isWide = useIsWide()
 	const hasLesegang = lesegang.length > 0
 	const [{ nummer, key: chosenKey }, setPlace] = useLesegangAddress(
 		lesegang.length,
@@ -150,13 +155,10 @@ function SchaubildBuehne({
 	const planRef = React.useRef<HTMLDivElement>(null)
 
 	// What lies on the stage and hides the sheet there.
-	function readCovers(isAtTarget: boolean) {
+	function readCovers() {
 		const stage = areaRef.current
-		const karte = boxOnStage(karteRef.current, stage)
-		const cards = [...boxOnStage(legendeRef.current, stage), ...karte]
-		// With the card below the stage, the plan waits until the reader moves the sheet.
-		const hasPlan = !isAtTarget || karte.length > 0
-		const plan = hasPlan ? boxOnStage(planRef.current, stage) : []
+		const cards = [legendeRef, karteRef].flatMap((ref) => boxOnStage(ref.current, stage))
+		const plan = boxOnStage(planRef.current, stage)
 		const area = { width: stage?.clientWidth ?? 0, height: stage?.clientHeight ?? 0 }
 		// With the whole sheet in view there is no plan.
 		return (part: Box, isWholeSheet: boolean) =>
@@ -170,7 +172,7 @@ function SchaubildBuehne({
 		readCovers,
 		targetRoom: FRAME_ROOM,
 	})
-	const { areaRef, areaProps, show, isFitted, isWhole, isAtTarget, visible } = pictureZoom
+	const { areaRef, areaProps, show, isFitted, isWhole, visible } = pictureZoom
 	const { steadyScale, visibleScale: scale } = pictureZoom
 	// The sheet follows the hand at once, the labels as soon as there is time for them. On
 	// Abbildung 5-3 in the dev build, a frame of the zoom takes 17ms so and 67ms without.
@@ -236,6 +238,13 @@ function SchaubildBuehne({
 		if (keys.length === 0) return undefined
 		return beschriftungen.filter(({ key }) => keys.includes(key)).flatMap(({ nodeIds }) => nodeIds)
 	}, [beschriftungen, chosenKey, pointedKeys])
+	// What the card marks: a picked Verweis has its word there too, also after a tap.
+	const markedKeys = [
+		...(pointedKeys ?? []),
+		...beschriftungen
+			.filter(({ nodeIds }) => nodeIds.some((id) => selected?.nodeIds.includes(id)))
+			.map(({ key }) => key),
+	]
 	const verweisNodeIds = new Set(isVerweiseOn ? verweise.flatMap(({ nodeIds }) => nodeIds) : [])
 
 	function isDrawn({ id }: { id: string }) {
@@ -340,37 +349,49 @@ function SchaubildBuehne({
 		pictureZoom.handleKeyDown(event)
 	}
 
+	// On the stage in a wide window, among the controls in a narrow one.
+	const legende = {
+		kinds,
+		kind,
+		onKindChange: handleKindChange,
+		isOpen: isLegendeOpen,
+		onOpenChange: setIsLegendeOpen,
+	}
+	const plan = visible && { still, imageBase, look, visible, framed: blickpunkt?.framed }
+
 	return (
 		<>
-			<div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-5 py-3 md:px-6">
+			<div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 px-5 py-2 md:px-6 lg:gap-y-3 lg:py-3">
 				{children}
 				<div
 					data-pagefind-ignore=""
-					className="flex max-w-full flex-wrap items-center gap-x-6 gap-y-3 text-sm noscript:hidden"
+					className="flex max-w-full flex-wrap items-center gap-1.5 text-sm md:gap-x-3 lg:gap-x-6 lg:gap-y-3 noscript:hidden"
 				>
-					{/* One line that scrolls sideways in a narrow window: a second one would come out of the
-					    height of the stage. The padding leaves room for the focus rings. */}
-					<div className="-mx-5 -my-1 flex min-w-0 items-center gap-x-2 overflow-x-auto px-5 py-1 md:contents">
-						{verweise.length > 0 && (
-							<Button
-								variant={isVerweiseOn ? 'secondary' : 'outline'}
-								size="lg"
-								aria-pressed={isVerweiseOn}
-								onClick={handleVerweiseToggle}
-								className="h-11 aria-pressed:border-foreground lg:h-9"
-							>
-								{t('schaubild.verweise', { n: verweise.length })}
-							</Button>
-						)}
-						{hasLesegang && <LesegangSwitch isFrei={isFrei} onFreiChange={handleFreiChange} />}
-						<LookSwitch look={look} onLookChange={handleLookChange} />
-					</div>
+					{verweise.length > 0 && (
+						<Button
+							variant={isVerweiseOn ? 'secondary' : 'outline'}
+							size="lg"
+							aria-pressed={isVerweiseOn}
+							onClick={handleVerweiseToggle}
+							// Beside the zoom buttons in a narrow window: the switches fill the first line.
+							className="order-1 h-11 px-2 aria-pressed:border-foreground lg:order-none lg:h-9 lg:px-2.5"
+						>
+							{t('schaubild.verweise', { n: verweise.length })}
+						</Button>
+					)}
+					{hasLesegang && <LesegangSwitch isFrei={isFrei} onFreiChange={handleFreiChange} />}
+					<LookSwitch look={look} onLookChange={handleLookChange} />
+					{!isWide && hasLegende && (
+						// The exported page doesn't know the window yet; a wide one has the legend on the stage.
+						<Legende {...legende} layout="zeile" className="lg:hidden" />
+					)}
 					<ZoomLeiste pictureZoom={pictureZoom} hasFit onKeyDown={handleKeyDown} />
+					{!isWide && plan && <BlattPlan {...plan} layout="zeile" className="order-2" />}
 				</div>
 			</div>
 			<div className="flex min-h-0 flex-1 flex-col lg:flex-row">
 				<div className="relative isolate flex min-w-0 flex-1 flex-col">
-					<div className="relative flex min-h-48 flex-1">
+					<div className="relative flex min-h-48 flex-1 basis-48 lg:basis-0">
 						<div
 							ref={areaRef}
 							data-slot="buehne"
@@ -446,37 +467,25 @@ function SchaubildBuehne({
 									]}
 								/>
 							)}
-							{visible && (
+							{isWide && plan && (
 								<BlattPlan
-									still={still}
-									imageBase={imageBase}
-									look={look}
-									visible={visible}
-									framed={blickpunkt?.framed}
+									{...plan}
 									cardRef={planRef}
 									// Drawn before the first zoom, which would wait for it otherwise. Invisible, not
 									// hidden: its words are measured to fit their forms.
-									className={cn(
-										isWhole && 'invisible',
-										// On a narrow stage it would hide what the Blickpunkt has just brought into view.
-										!isWhole && isAtTarget && 'invisible lg:visible',
-									)}
+									className={cn(isWhole && 'invisible')}
 								/>
 							)}
 						</div>
 						{/* Beside the zoom area, not in it: there the wheel, a drag and the arrow keys move the sheet. */}
-						<Legende
-							kinds={kinds}
-							kind={kind}
-							onKindChange={handleKindChange}
-							cardRef={legendeRef}
-							// Still mounted, so that it is as open as before when the Kartei drawing is back.
-							className={cn(
-								!hasLegende && 'hidden',
+						{isWide && hasLegende && (
+							<Legende
+								{...legende}
+								cardRef={legendeRef}
 								// Open, it ends above the highest Lesekarte.
-								isLed && 'lg:bottom-2/3',
-							)}
-						/>
+								className={cn(isLed && 'bottom-2/3')}
+							/>
+						)}
 					</div>
 					{hasLesegang && (
 						// Below the stage in a narrow window. In a wide one it lies over its bottom left corner
@@ -485,10 +494,10 @@ function SchaubildBuehne({
 							// Still mounted, so that it is as the reader left it when they come back from "Frei".
 							hidden={isFrei}
 							className={cn(
-								'flex max-h-1/2 min-h-0 border-t lg:pointer-events-none lg:absolute lg:inset-y-2 lg:right-1/2 lg:left-2 lg:max-h-none lg:items-end lg:border-t-0 lg:pr-2',
 								// A narrow window has no room for both cards and the stage. This one says where the
 								// chosen label is named.
-								isVerweiseOn && !chosen && 'hidden lg:flex',
+								isVerweiseOn && !chosen ? 'hidden' : 'contents',
+								'lg:pointer-events-none lg:absolute lg:inset-y-2 lg:right-1/2 lg:left-2 lg:flex lg:items-end lg:pr-2',
 							)}
 						>
 							<Lesekarte
@@ -500,7 +509,7 @@ function SchaubildBuehne({
 								onStep={handleStep}
 								{...(beschriftungen.length > 0 && {
 									bezug: {
-										pointed: pointedKeys ?? [],
+										pointed: markedKeys,
 										chosen: chosenKey,
 										onPoint: handlePoint,
 										onSelect: handleBeschriftungSelect,
@@ -513,7 +522,9 @@ function SchaubildBuehne({
 										onRelease: handleBeschriftungRelease,
 									}
 								}
-								className="w-full lg:pointer-events-auto lg:max-h-3/5 lg:max-w-152 lg:rounded-lg lg:border"
+								// Below the stage its height doesn't follow its text, or the picture would move with every
+								// step. The band of a chosen label needs room beside the text. Folded it is one line.
+								className="min-h-0 flex-1 basis-44 border-t data-folded:flex-none not-data-folded:data-fundstellen:min-h-60 lg:pointer-events-auto lg:max-h-3/5 lg:w-full lg:max-w-152 lg:flex-initial lg:rounded-lg lg:border lg:not-data-folded:data-fundstellen:min-h-0 noscript:flex-none"
 							/>
 						</div>
 					)}

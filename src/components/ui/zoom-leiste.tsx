@@ -10,7 +10,9 @@ import { formatNumber } from '@/lib/utils/format-number'
 interface ZoomLeisteProps extends React.ComponentProps<'div'> {
 	pictureZoom: Pick<PictureZoom, 'zoom' | 'fit' | 'scale' | 'isFitted' | 'isSmallest' | 'isLargest'>
 	zoomInRef?: React.Ref<HTMLButtonElement>
-	// Where the steps back to the whole picture are many, a third button makes it in one.
+	// Where the steps back to the whole picture are many, a third button makes it in one. Such a
+	// picture shares a narrow window with other controls, so there the button is an icon and the
+	// readout is for a screen reader only.
 	hasFit?: boolean
 }
 
@@ -31,7 +33,11 @@ function ZoomLeiste({ pictureZoom, zoomInRef, hasFit, className, ...props }: Zoo
 	}
 
 	return (
-		<div data-slot="zoom-leiste" className={cn('flex items-center gap-2', className)} {...props}>
+		<div
+			data-slot="zoom-leiste"
+			className={cn('flex items-center gap-2', hasFit && 'gap-1.5 md:gap-2', className)}
+			{...props}
+		>
 			<Button
 				variant="outline"
 				size="icon-lg"
@@ -46,7 +52,10 @@ function ZoomLeiste({ pictureZoom, zoomInRef, hasFit, className, ...props }: Zoo
 			<output
 				data-slot="zoomstufe"
 				// Next to a third button, a longer number must not push the others away.
-				className={cn('font-medium', hasFit && 'min-w-20 text-center tabular-nums')}
+				className={cn(
+					'font-medium',
+					hasFit && 'sr-only md:not-sr-only md:min-w-20 md:text-center md:tabular-nums',
+				)}
 			>
 				{isFitted || scale === undefined
 					? t('zoom.eingepasst')
@@ -68,12 +77,13 @@ function ZoomLeiste({ pictureZoom, zoomInRef, hasFit, className, ...props }: Zoo
 				<Button
 					variant="outline"
 					size="lg"
-					className={cn(BUTTON_CLASS, 'h-11 lg:h-9')}
+					className={cn(BUTTON_CLASS, 'size-11 md:w-auto lg:h-9')}
 					focusableWhenDisabled
 					disabled={isFitted}
 					onClick={fit}
 				>
-					{t('zoom.einpassen')}
+					<Icon iconName="arrowShrink" className="size-5 md:hidden" />
+					<span className="sr-only md:not-sr-only">{t('zoom.einpassen')}</span>
 				</Button>
 			)}
 		</div>

@@ -163,9 +163,8 @@ test('is drawn in the look the switch has picked', async ({ page }) => {
 	await expect(house).toHaveAttribute('fill', '#aa3322')
 })
 
+// In a narrow window neither is on the stage (schaubild-schmal.spec.ts).
 for (const [width, height] of [
-	[320, 480],
-	[390, 844],
 	[1024, 768],
 	[1440, 900],
 ]) {

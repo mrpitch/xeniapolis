@@ -5,6 +5,7 @@ import ArrowLeft01Icon from '@hugeicons/core-free-icons/ArrowLeft01Icon'
 import ArrowLeft02Icon from '@hugeicons/core-free-icons/ArrowLeft02Icon'
 import ArrowRight01Icon from '@hugeicons/core-free-icons/ArrowRight01Icon'
 import ArrowRight02Icon from '@hugeicons/core-free-icons/ArrowRight02Icon'
+import ArrowShrink02Icon from '@hugeicons/core-free-icons/ArrowShrink02Icon'
 import ArrowUp02Icon from '@hugeicons/core-free-icons/ArrowUp02Icon'
 import Cancel01Icon from '@hugeicons/core-free-icons/Cancel01Icon'
 import ComputerIcon from '@hugeicons/core-free-icons/ComputerIcon'
@@ -27,6 +28,7 @@ const icons = {
 	arrowExpand: ArrowExpandIcon,
 	arrowLeft: ArrowLeft02Icon,
 	arrowRight: ArrowRight02Icon,
+	arrowShrink: ArrowShrink02Icon,
 	arrowUp: ArrowUp02Icon,
 	check: Tick02Icon,
 	chevronDown: ArrowDown01Icon,

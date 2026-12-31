@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import type { Scene, SchaubildLage } from '@/lib/content'
 import { pluralForm, t } from '@/lib/dictionary'
+import { useCurrentInLine } from '@/lib/hooks/use-current-in-line'
 
 interface LeistenEintrag {
 	nummer: number
@@ -47,18 +48,9 @@ function verweiseLabel(count: number): string {
 // #370). Without JavaScript the line stands there folded, and its links work.
 function GruppenLeiste({ eintraege, className, ...props }: GruppenLeisteProps) {
 	const [hasBilder, setHasBilder] = React.useState(false)
-	const listRef = React.useRef<HTMLUListElement>(null)
 	const listId = React.useId()
-
 	// In a narrow window the tab of the current one can stand outside the line.
-	React.useEffect(() => {
-		const list = listRef.current
-		const current = list?.querySelector('[aria-current]')
-		if (!list || !current) return
-		const tab = current.getBoundingClientRect()
-		const line = list.getBoundingClientRect()
-		list.scrollLeft += tab.left + tab.width / 2 - (line.left + line.width / 2)
-	}, [])
+	const listRef = useCurrentInLine<HTMLUListElement>()
 
 	function handleToggle() {
 		setHasBilder((current) => !current)
@@ -69,12 +61,16 @@ function GruppenLeiste({ eintraege, className, ...props }: GruppenLeisteProps) {
 			data-slot="gruppen-leiste"
 			data-pagefind-ignore=""
 			aria-label={t('schaubild.gruppe')}
-			className={cn('flex items-start gap-3 border-b bg-card px-5 py-2 md:px-6', className)}
+			className={cn('flex items-start gap-3 border-b bg-card py-2 pr-5 md:pr-6 lg:pl-6', className)}
 			{...props}
 		>
-			<ul ref={listRef} id={listId} className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
+			<ul
+				ref={listRef}
+				id={listId}
+				className="flex min-w-0 flex-1 gap-1 overflow-x-auto pl-5 md:pl-6 lg:pl-0"
+			>
 				{eintraege.map(({ nummer, lage, url, title, verweiseCount, imageBase, still }) => (
-					<li key={url} className="max-w-60 min-w-44 flex-1">
+					<li key={url} className="max-w-60 min-w-60 flex-1 lg:min-w-44">
 						<SchaubildLink
 							href={url}
 							isReturn
@@ -89,7 +85,9 @@ function GruppenLeiste({ eintraege, className, ...props }: GruppenLeisteProps) {
 							)}
 							<span className="flex items-baseline gap-2">
 								<span className="font-mono text-xs">{nummer}</span>
-								<span className={cn('font-medium', !hasBilder && 'line-clamp-2')}>{title}</span>
+								<span className={cn('font-medium', !hasBilder && 'line-clamp-1 lg:line-clamp-2')}>
+									{title}
+								</span>
 							</span>
 							<span className="text-xs">
 								{lage === 'aktuell'

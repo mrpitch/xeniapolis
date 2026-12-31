@@ -37,6 +37,24 @@ describe('BlattPlan', () => {
 		)
 	})
 
+	it('is as high as a control in a row, and a broad sheet no wider than one of 16:9', () => {
+		function sizeOf(width: number, height: number) {
+			const html = renderToStaticMarkup(
+				<BlattPlan
+					still={{ ...still, width, height }}
+					imageBase="/content/plan"
+					look="kartei"
+					visible={{ x: 0, y: 0, width, height }}
+					layout="zeile"
+				/>,
+			)
+			return /width:([\d.]+)px;aspect-ratio/.exec(html)?.[1]
+		}
+
+		expect(sizeOf(500, 1000)).toBe('19')
+		expect(sizeOf(3000, 1000)).toBe('68')
+	})
+
 	it('ends the mark at the edge of the sheet where the stage shows more', () => {
 		expect(markStyle({ x: 250, y: -100, width: 500, height: 700 })).toBe(
 			'left:50%;top:50%;width:50%;height:100%',

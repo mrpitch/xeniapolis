@@ -135,20 +135,21 @@ test('the original drawing has no legend and shows every shape', async ({ page }
 })
 
 test('a tag that lies under the legend stands above it with the focus', async ({ page }) => {
-	await page.setViewportSize({ width: 390, height: 844 })
+	await page.setViewportSize({ width: 1024, height: 600 })
 	await open(page)
 	await unfold(page)
 	const zoomIn = page.getByRole('button', { name: 'Vergrößern', exact: true })
 	await page.locator('[data-slot="buehne"]').focus()
 	for (let step = 0; step < 12; step++) await page.keyboard.press('+')
 	await expect(zoomIn).toBeDisabled()
-	// In the lower right corner of the sheet the miniature is larger than the stage, so its tag
-	// stands in the top left corner of the stage, where the legend is.
+	// In the lower right corner of the sheet, its miniature reaches to the top of the stage.
 	for (let step = 0; step < 40; step++) {
 		await page.keyboard.press('ArrowRight')
 		await page.keyboard.press('ArrowDown')
 	}
 	const tag = page.locator('[data-slot="miniatur-marken"] a')
+	// The one miniature of the fixture never gets as far left as the legend on a wide stage.
+	await page.addStyleTag({ content: '[data-slot="legende"] { left: 18rem }' })
 	const isOnTop = () =>
 		tag.evaluate((element) => {
 			const { x, y, width, height } = element.getBoundingClientRect()
@@ -160,9 +161,8 @@ test('a tag that lies under the legend stands above it with the focus', async ({
 	expect(await isOnTop()).toBe(true)
 })
 
+// In a narrow window it is not on the stage (schaubild-schmal.spec.ts).
 for (const [width, height] of [
-	[320, 480],
-	[390, 844],
 	[1024, 768],
 	[1440, 900],
 ]) {

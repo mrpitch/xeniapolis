@@ -112,7 +112,7 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 							{back.label}
 						</SchaubildLink>
 					)}
-					<h1 className="font-heading text-2xl text-foreground">{title}</h1>
+					<h1 className="font-heading text-xl text-foreground lg:text-2xl">{title}</h1>
 				</div>
 			</SchaubildBuehne>
 		</div>

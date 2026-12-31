@@ -51,7 +51,11 @@ function Fundstellen({
 	...props
 }: FundstellenProps) {
 	return (
-		<div data-slot="fundstellen" className={cn('flex flex-col gap-2', className)} {...props}>
+		<div
+			data-slot="fundstellen"
+			className={cn('flex flex-col gap-1 lg:gap-2', className)}
+			{...props}
+		>
 			<div className="flex items-start justify-between gap-2">
 				<p className="line-clamp-2 min-w-0 pt-1">
 					{t('schaubild.beschriftung.kommtVor', { text })}
@@ -60,9 +64,9 @@ function Fundstellen({
 					{t('schaubild.beschriftung.loesen')}
 				</Button>
 			</div>
-			<ul className="flex flex-wrap gap-1.5">
+			<ul className="-mx-4 flex gap-1.5 overflow-x-auto px-4 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
 				{blickpunkte.map((nummer) => (
-					<li key={nummer} className="max-w-full">
+					<li key={nummer} className="max-w-full shrink-0">
 						<Fundstelle
 							nummer={nummer}
 							titel={titles[nummer - 1]}
