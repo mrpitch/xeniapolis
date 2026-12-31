@@ -283,7 +283,7 @@ test('beside the Verweise, a label still names its Blickpunkte in a narrow windo
 		.click()
 	await expect(verweise).toBeVisible()
 	await expect(card(page)).toBeHidden()
-	await expect(page).toHaveURL(HAMMER)
+	await expect(page).toHaveURL(`${HAMMER}#verweis-amsteilenhang`)
 })
 
 test('"Frei" releases a chosen label, and one chosen there leads back to the Lesekarte', async ({

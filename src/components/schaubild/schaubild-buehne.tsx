@@ -16,7 +16,7 @@ import { MiniaturMarken } from '@/components/schaubild/miniatur-marken'
 import { FRAME_ROOM, placeBlickpunkte } from '@/components/schaubild/place-blickpunkte'
 import { planBox } from '@/components/schaubild/plan-corner'
 import { comfortableScale, largestScale } from '@/components/schaubild/type-size'
-import { useLesegangAddress } from '@/components/schaubild/use-lesegang-address'
+import { useBuehneAddress } from '@/components/schaubild/use-buehne-address'
 import { stepOf, useStepKeys } from '@/components/schaubild/use-step-keys'
 import { VerweisKarte } from '@/components/schaubild/verweis-karte'
 import { type Verwandtes, VerweisListe } from '@/components/schaubild/verweis-liste'
@@ -28,10 +28,8 @@ import type { Scene, SceneNode } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { useIsWide } from '@/lib/hooks/use-is-wide'
 import { useKeptFocus } from '@/lib/hooks/use-kept-focus'
-import { useLocationHash } from '@/lib/hooks/use-location-hash'
 import { type Box, boxOnArea, overlaps, usePictureZoom } from '@/lib/picture-zoom'
 import type { GenannteBeschriftung, KarteiKind } from '@/lib/schaubild'
-import { verweisAnchor } from '@/lib/utils/verweis-anchor'
 
 interface SchaubildBuehneProps {
 	scene: Scene
@@ -122,13 +120,24 @@ function SchaubildBuehne({
 	const isWide = useIsWide()
 	const blickpunkte = lesegang?.blickpunkte ?? []
 	const hasLesegang = lesegang !== undefined
-	const [{ nummer, key: chosenKey }, setPlace] = useLesegangAddress(
-		blickpunkte.length,
-		beschriftungen.map(({ key }) => key),
-	)
+	const verweise = [
+		...new Map(
+			verwandte.flatMap((item) => item.verweise).map((verweis) => [verweis.key, verweis]),
+		).values(),
+	]
+	const [{ nummer, key: chosenKey, verweis: selectedKey }, setPlace] = useBuehneAddress({
+		count: blickpunkte.length,
+		keys: beschriftungen.map(({ key }) => key),
+		verweise: verweise.map(({ key }) => key),
+	})
 	const chosen = beschriftungen.find(({ key }) => key === chosenKey)
+	// A Verweis and a label of the Lesegang are never picked together: the address has one of them.
+	const selected = verweise.find(({ key }) => key === selectedKey)
 	// The one picked on the stage: a label can stand on the sheet twice.
-	const [chosenNodeId, setChosenNodeId] = React.useState<string>()
+	const [pickedNodeId, setPickedNodeId] = React.useState<string>()
+	// The outlines stay when the picked one is released. An address with a Verweis shows them too.
+	const [hasOutlines, setHasOutlines] = React.useState(false)
+	const isVerweiseOn = hasOutlines || selected !== undefined
 	// The address keeps the Blickpunkt left for "Frei"; one that names another leads on from there,
 	// and so does a chosen label: the Lesekarte says where the text names it.
 	const [freiFrom, setFreiFrom] = React.useState<{ nummer?: number }>()
@@ -182,33 +191,9 @@ function SchaubildBuehne({
 	// Abbildung 5-3 in the dev build, a frame of the zoom takes 17ms so and 67ms without.
 	const labelScale = React.useDeferredValue(steadyScale)
 
-	const verweise = [
-		...new Map(
-			verwandte.flatMap((item) => item.verweise).map((verweis) => [verweis.key, verweis]),
-		).values(),
-	]
-	const hash = useLocationHash()
-	const arrivedAt = verweise.find(({ key }) => hash === `#${verweisAnchor(key)}`)
-	// What the reader chose here; until then, and once the address changes, the address decides.
-	const [choice, setChoice] = React.useState<{
-		hash: string
-		isVerweiseOn: boolean
-		key?: string
-		// The node picked on the stage: a label can stand on the sheet twice.
-		nodeId?: string
-	}>()
-	const current = choice?.hash === hash ? choice : undefined
-	const { isVerweiseOn, key: selectedKey } = current ?? {
-		isVerweiseOn: arrivedAt !== undefined,
-		key: arrivedAt?.key,
-	}
-	const selected = verweise.find(({ key }) => key === selectedKey)
-	// A Verweis and a label of the Lesegang are never picked together: the address has one of them.
 	const pickedNodeIds = chosen?.nodeIds ?? selected?.nodeIds ?? []
 	// The one that is in view. The address can have changed to another label since the pick.
-	const shownNodeId =
-		pickedNodeIds.find((id) => id === (chosen ? chosenNodeId : current?.nodeId)) ??
-		pickedNodeIds.at(0)
+	const shownNodeId = pickedNodeIds.find((id) => id === pickedNodeId) ?? pickedNodeIds.at(0)
 	const pickedBoxes = scene.nodes.filter(({ id }) => pickedNodeIds.includes(id)).map(boundsOf)
 
 	const showPicked = React.useEffectEvent(() => {
@@ -265,7 +250,8 @@ function SchaubildBuehne({
 	}
 
 	function handleVerweiseToggle() {
-		setChoice({ hash, isVerweiseOn: !isVerweiseOn })
+		setHasOutlines(!isVerweiseOn)
+		if (selected) setPlace({ nummer })
 	}
 
 	// The other place of a label that stands on the sheet twice: a pick there moves the view to it.
@@ -276,12 +262,9 @@ function SchaubildBuehne({
 	// Picked again, a label is released.
 	function handleVerweisSelect(key: string, nodeId?: string) {
 		const isReleased = key === selectedKey && !isOtherPlace(nodeId)
-		if (chosen) setPlace({ nummer })
-		setChoice({
-			hash: window.location.hash,
-			isVerweiseOn: true,
-			...(!isReleased && { key, nodeId }),
-		})
+		setPlace({ nummer, verweis: isReleased ? undefined : key })
+		setPickedNodeId(nodeId)
+		setHasOutlines(true)
 	}
 
 	// Returns what ends it, unless the reader points at something else by then.
@@ -300,8 +283,8 @@ function SchaubildBuehne({
 	// outlines stay as they are.
 	function choose(key: string | undefined, nodeId?: string) {
 		setPlace({ nummer, key })
-		setChosenNodeId(nodeId)
-		setChoice({ hash: window.location.hash, isVerweiseOn })
+		setPickedNodeId(nodeId)
+		setHasOutlines(isVerweiseOn)
 	}
 
 	// Chosen again, a label is released.
@@ -316,22 +299,18 @@ function SchaubildBuehne({
 		areaRef.current?.focus({ preventScroll: true })
 	}
 
-	// The picture leaves a picked Verweis for the Blickpunkt or for "Frei"; the outlines stay as they are.
-	function releaseVerweis() {
-		setChoice({ hash: window.location.hash, isVerweiseOn })
-	}
-
 	function handleFreiChange(next: boolean) {
-		if (chosen) setPlace({ nummer })
+		if (chosen || selected) setPlace({ nummer })
 		setFreiFrom(next ? { nummer } : undefined)
 		setPick(undefined)
-		releaseVerweis()
+		setHasOutlines(isVerweiseOn)
 		pictureZoom.showTarget()
 	}
 
 	function handleBlickpunktChange(next: number | undefined) {
+		// The picture leaves a picked Verweis for the Blickpunkt; the outlines stay as they are.
 		setPlace({ nummer: next })
-		releaseVerweis()
+		setHasOutlines(isVerweiseOn)
 		// The current one can be picked again, to come back to it from another part of the sheet.
 		pictureZoom.showTarget()
 	}

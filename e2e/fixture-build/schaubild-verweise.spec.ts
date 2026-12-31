@@ -127,6 +127,38 @@ test('following a label arrives on the other Schaubild with it in view and marke
 	await expect(mark(page, 'Das Haus')).toHaveAttribute('aria-pressed', 'true')
 })
 
+test('a picked label stands in the address, and Back restores it', async ({ page }) => {
+	await openVerweise(page)
+	await mark(page, 'Das Haus').click()
+	await expect(page).toHaveURL(`${PLAN}#verweis-dashaus`)
+	await targets(page).getByRole('link', { name: 'Der Hammer im Plan' }).click()
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Der Hammer im Plan')
+	await page.goBack()
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Abbildung 1 Der große Plan')
+	await expect(page).toHaveURL(`${PLAN}#verweis-dashaus`)
+	await expect(mark(page, 'Das Haus')).toHaveAttribute('aria-pressed', 'true')
+
+	await toggle(page).click()
+	await expect(page).toHaveURL(PLAN)
+	await expect(marks(page)).toHaveCount(0)
+})
+
+test('at a Blickpunkt the address has the picked label beside it', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 })
+	await open(page, `${HAMMER}#blickpunkt-1`)
+	await toggle(page).click()
+	await card(page).getByRole('button', { name: 'Das Haus' }).click()
+	await expect(page).toHaveURL(`${HAMMER}#blickpunkt-1&verweis-dashaus`)
+	await page.reload()
+	await expect(mark(page, 'Das Haus')).toHaveAttribute('aria-pressed', 'true')
+	await expect(targets(page).getByRole('link')).toHaveAttribute(
+		'href',
+		`${PLAN}?von=der-hammer-im-plan&von-blickpunkt=1#verweis-dashaus`,
+	)
+	await card(page).getByRole('button', { name: 'Das Haus' }).click()
+	await expect(page).toHaveURL(`${HAMMER}#blickpunkt-1`)
+})
+
 test('an address with a label opens there, and one without that label opens the whole sheet', async ({
 	page,
 }) => {
