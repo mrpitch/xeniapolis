@@ -1,5 +1,6 @@
 'use client'
 
+import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
 import * as React from 'react'
 
@@ -10,26 +11,65 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { t } from '@/lib/dictionary'
 import type { KarteiKind } from '@/lib/schaubild'
 
-const LAYOUTS = {
-	karte: {
-		root: 'pointer-events-none absolute inset-y-2 right-1/2 left-2 flex items-start pr-2',
-		card: 'pointer-events-auto flex max-h-full max-w-full flex-col rounded-lg border bg-card text-card-foreground',
-		button: 'h-9 w-full min-w-0 justify-between',
-		signs:
-			'min-h-0 w-full flex-col items-stretch overflow-y-auto overscroll-contain rounded-t-none border-0 border-t bg-card p-1',
-		sign: 'min-h-8 px-1.5 py-1 text-left whitespace-normal',
+// A card on the stage, or a button in a row that wraps, with the signs as a line below the row:
+// one cva for each part that differs between the two.
+const legendeVariants = cva('noscript:hidden', {
+	variants: {
+		layout: {
+			karte: 'pointer-events-none absolute inset-y-2 right-1/2 left-2 flex items-start pr-2',
+			zeile: 'contents',
+		},
 	},
-	zeile: {
-		root: 'contents',
-		card: 'contents',
-		button:
-			'h-11 border-border bg-background px-2 aria-expanded:bg-muted data-picked:border-foreground data-picked:bg-secondary data-picked:text-secondary-foreground',
-		signs: 'order-3 h-11 w-full overflow-x-auto',
-		sign: 'h-full px-2',
-	},
-} as const
+	defaultVariants: { layout: 'karte' },
+})
 
-interface LegendeProps extends React.ComponentProps<'div'> {
+const legendeCardVariants = cva('', {
+	variants: {
+		layout: {
+			karte:
+				'pointer-events-auto flex max-h-full max-w-full flex-col rounded-lg border bg-card text-card-foreground',
+			zeile: 'contents',
+		},
+	},
+	defaultVariants: { layout: 'karte' },
+})
+
+const legendeButtonVariants = cva('group/legende', {
+	variants: {
+		layout: {
+			karte: 'h-9 w-full min-w-0 justify-between',
+			zeile:
+				'h-11 border-border bg-background px-2 aria-expanded:bg-muted data-picked:border-foreground data-picked:bg-secondary data-picked:text-secondary-foreground',
+		},
+	},
+	defaultVariants: { layout: 'karte' },
+})
+
+const legendeSignsVariants = cva('', {
+	variants: {
+		layout: {
+			karte:
+				'min-h-0 w-full flex-col items-stretch overflow-y-auto overscroll-contain rounded-t-none border-0 border-t bg-card p-1',
+			zeile: 'order-3 h-11 w-full overflow-x-auto',
+		},
+	},
+	defaultVariants: { layout: 'karte' },
+})
+
+const legendeSignVariants = cva(
+	'h-auto shrink-0 justify-start gap-2 border border-transparent text-foreground focus-visible:ring-inset aria-pressed:border-foreground',
+	{
+		variants: {
+			layout: {
+				karte: 'min-h-8 px-1.5 py-1 text-left whitespace-normal',
+				zeile: 'h-full px-2',
+			},
+		},
+		defaultVariants: { layout: 'karte' },
+	},
+)
+
+interface LegendeProps extends React.ComponentProps<'div'>, VariantProps<typeof legendeVariants> {
 	// The kinds that occur in the scene.
 	kinds: readonly KarteiKind[]
 	// The picked one.
@@ -37,8 +77,6 @@ interface LegendeProps extends React.ComponentProps<'div'> {
 	onKindChange: (kind: KarteiKind | undefined) => void
 	isOpen: boolean
 	onOpenChange: (isOpen: boolean) => void
-	// A card on the stage, or a button in a row that wraps, with the signs as a line below the row.
-	layout?: keyof typeof LAYOUTS
 	// The card itself, without the space around it.
 	cardRef?: React.Ref<HTMLDivElement>
 }
@@ -54,13 +92,12 @@ function Legende({
 	onKindChange,
 	isOpen,
 	onOpenChange,
-	layout = 'karte',
+	layout,
 	cardRef,
 	className,
 	...props
 }: LegendeProps) {
 	const listId = React.useId()
-	const styles = LAYOUTS[layout]
 	const isLine = layout === 'zeile'
 	if (kinds.length === 0) return null
 
@@ -80,14 +117,14 @@ function Legende({
 		<div
 			data-slot="legende"
 			data-pagefind-ignore=""
-			className={cn(styles.root, 'noscript:hidden', className)}
+			className={cn(legendeVariants({ layout }), className)}
 			{...props}
 		>
-			<div ref={cardRef} className={styles.card}>
+			<div ref={cardRef} className={cn(legendeCardVariants({ layout }))}>
 				<Button
 					variant="ghost"
 					size="lg"
-					className={cn('group/legende', styles.button)}
+					className={cn(legendeButtonVariants({ layout }))}
 					aria-expanded={isOpen}
 					aria-controls={isOpen ? listId : undefined}
 					// The row has no room for the name of a sign, so there the button is filled.
@@ -111,16 +148,13 @@ function Legende({
 						aria-label={t('schaubild.legende.zeichen')}
 						value={kind ? [kind] : []}
 						onValueChange={handleValueChange}
-						className={styles.signs}
+						className={cn(legendeSignsVariants({ layout }))}
 					>
 						{kinds.map((item) => (
 							<ToggleGroupItem
 								key={item}
 								value={item}
-								className={cn(
-									'h-auto shrink-0 justify-start gap-2 border border-transparent text-foreground focus-visible:ring-inset aria-pressed:border-foreground',
-									styles.sign,
-								)}
+								className={cn(legendeSignVariants({ layout }))}
 							>
 								<KarteiZeichen kind={item} />
 								<span className="min-w-0 hyphens-auto">{t(`schaubild.zeichen.${item}`)}</span>
@@ -133,4 +167,11 @@ function Legende({
 	)
 }
 
-export { Legende }
+export {
+	Legende,
+	legendeButtonVariants,
+	legendeCardVariants,
+	legendeSignsVariants,
+	legendeSignVariants,
+	legendeVariants,
+}

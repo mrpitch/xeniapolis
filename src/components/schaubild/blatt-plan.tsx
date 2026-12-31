@@ -1,3 +1,4 @@
+import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
 import type * as React from 'react'
 
@@ -8,16 +9,36 @@ import { Zeichnung } from '@/components/schaubild/zeichnung'
 import type { Scene } from '@/lib/content'
 import type { Box } from '@/lib/picture-zoom'
 
-const LAYOUTS = {
-	karte: {
-		root: 'pointer-events-none absolute right-2 left-1/2 flex justify-end pl-2 data-[corner=bottom]:bottom-2 data-[corner=top]:top-2',
-		card: 'pointer-events-auto max-w-full rounded-lg p-1',
-		sheet: 'max-w-full',
+// A card on the stage, or a small picture in a row of controls: one cva for each part that
+// differs between the two.
+const blattPlanVariants = cva('flex', {
+	variants: {
+		layout: {
+			karte:
+				'pointer-events-none absolute right-2 left-1/2 justify-end pl-2 data-[corner=bottom]:bottom-2 data-[corner=top]:top-2',
+			zeile: '',
+		},
 	},
-	zeile: { root: 'flex', card: 'flex h-11 items-center rounded-sm p-0.5', sheet: '' },
-} as const
+	defaultVariants: { layout: 'karte' },
+})
 
-interface BlattPlanProps extends React.ComponentProps<'div'> {
+const blattPlanCardVariants = cva('border bg-card', {
+	variants: {
+		layout: {
+			karte: 'pointer-events-auto max-w-full rounded-lg p-1',
+			zeile: 'flex h-11 items-center rounded-sm p-0.5',
+		},
+	},
+	defaultVariants: { layout: 'karte' },
+})
+
+const blattPlanSheetVariants = cva('relative', {
+	variants: { layout: { karte: 'max-w-full', zeile: '' } },
+	defaultVariants: { layout: 'karte' },
+})
+
+interface BlattPlanProps
+	extends React.ComponentProps<'div'>, VariantProps<typeof blattPlanVariants> {
 	// The scene without what the plan can't show (still-scene.ts). The same object on every
 	// step of a drag, or the plan is drawn anew each time.
 	still: Scene
@@ -27,8 +48,6 @@ interface BlattPlanProps extends React.ComponentProps<'div'> {
 	visible: Box
 	// The part of the sheet the current Blickpunkt frames, filled with Petrol.
 	framed?: Box
-	// A card on the stage, or a small picture in a row of controls.
-	layout?: keyof typeof LAYOUTS
 	// The card itself, without the space around it.
 	cardRef?: React.Ref<HTMLDivElement>
 }
@@ -60,13 +79,12 @@ function BlattPlan({
 	look,
 	visible,
 	framed,
-	layout = 'karte',
+	layout,
 	cardRef,
 	className,
 	...props
 }: BlattPlanProps) {
 	const { width, height } = still
-	const styles = LAYOUTS[layout]
 	const across = markSide(visible.x, visible.width, width)
 	const down = markSide(visible.y, visible.height, height)
 
@@ -76,17 +94,17 @@ function BlattPlan({
 			data-corner={planCorner(visible, still)}
 			aria-hidden="true"
 			data-pagefind-ignore=""
-			className={cn(styles.root, className)}
+			className={cn(blattPlanVariants({ layout }), className)}
 			{...props}
 		>
-			<div ref={cardRef} className={cn('border bg-card', styles.card)}>
+			<div ref={cardRef} className={cn(blattPlanCardVariants({ layout }))}>
 				<div
-					className={cn('relative', styles.sheet)}
+					className={cn(blattPlanSheetVariants({ layout }))}
 					style={{
 						width:
-							layout === 'karte'
-								? planWidth(still)
-								: Math.min(LINE_SIZE.width, (LINE_SIZE.height * width) / height),
+							layout === 'zeile'
+								? Math.min(LINE_SIZE.width, (LINE_SIZE.height * width) / height)
+								: planWidth(still),
 						aspectRatio: `${width} / ${height}`,
 					}}
 				>
@@ -120,4 +138,4 @@ function BlattPlan({
 	)
 }
 
-export { BlattPlan }
+export { BlattPlan, blattPlanCardVariants, blattPlanSheetVariants, blattPlanVariants }
