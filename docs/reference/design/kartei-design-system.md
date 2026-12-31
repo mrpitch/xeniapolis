@@ -71,7 +71,7 @@ Every drawing is built from seven colours, which the export maps to theme tokens
 
 ### Colour rules
 
-**The Petrol Rule.** Petrol marks what moves the visitor forward and the centre of the city: primary buttons ("Rundgang starten", "Kapitel 3 lesen"), the Zentrum, the current place on the Mini-Stadtplan (a Petrol Plan-Feld with white text), the current Blickpunkt, completed progress, links and focus. It's never a section background.
+**The Petrol Rule.** Petrol marks what moves the visitor forward and the centre of the city: primary buttons ("Rundgang starten", "Kapitel 3 lesen"), the Zentrum, the current place on the Mini-Stadtplan (a Petrol Plan-Feld with white text), the current Blickpunkt, completed progress, links and focus. On the page of a Schaubild it also marks what the reader is at or has picked: the current tab of the group, the tags of the miniatures, the outlines of the Verweise and the picked one in their list, a word of the Lesekarte that is tied to a label, and its label while it is lit or chosen. It's never a section background.
 
 **The Mist Rule.** Petrolschleier marks the guided way: illustration discs, the Stadtrundgänge band, the "Gangart wechseln" box, the current station, a visited Blickpunkt, the current chapter in the tree of the Leseseite, the footnote just jumped to, the words of the Werk a Blickpunkt leads to, the open Strang switcher, secondary buttons and badges. It's never used as a decorative background outside those roles.
 
