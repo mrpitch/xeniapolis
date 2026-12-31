@@ -23,6 +23,8 @@ Drawing from shapes means choosing how they look. The site can use the author's 
 
 **The redrawing keeps every shape, text and position.** It adds, drops, moves and rewords nothing. The page may hide small lettering until the reader zooms in, or fade what a Blickpunkt does not speak of, but the drawing still contains it. Only the look changes: colours, line styles, fonts, and the size of the lettering where a font needs it to fit its shape. Where the author's colours tell kinds of shapes apart, the Kartei drawing gives each kind a look of its own.
 
+**One exception: words nobody can see in the original.** Some slides hold words in the colour of what lies under them, such as black on the black sheet. The Kartei colours would show them, and that would add something the author left unseen. The owner decided on 2026-12-31 that such words may be left out of the scene, and so of both drawings. The owner approves each one in the check before release, and the commit names it (issue #380).
+
 **The image in the Teil stays the author's.** The Abbildung and its Vollbild are unchanged. The Schaubild is an addition to them, never a replacement.
 
 **The owner checks each Schaubild before release.** They compare it with the original once. An Abbildung whose drawing loses or distorts something stays an image and gets no Schaubild. A Schaubild without an Abbildung is not released in that case.

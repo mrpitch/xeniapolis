@@ -1,5 +1,4 @@
 {
-"draft": true,
 "hash": "3c713efb8e",
 "width": 1280,
 "height": 720,
@@ -186,7 +185,6 @@
 {"id":"n178","x":743.684,"y":48.879,"width":113.094,"height":14.541,"kind":"shape","shape":"rect","text":{"anchor":"top","nowrap":true,"insets":[0,0,0,0],"paragraphs":[{"align":"left","runs":[{"text":"Welt-herum-","size":9,"color":"#ffffff","font":"Times New Roman"},{"text":"Dynamik","size":9,"color":"#ffffff","font":"Times New Roman"},{"text":"k","size":8,"font":"Times New Roman"}]}]}},
 {"id":"n179","x":885.494,"y":130.815,"width":296.806,"height":172.71,"kind":"shape","shape":"foldedCorner","adjust":[0.0625],"fill":"#ed7d31","fillOpacity":0.67,"line":"#41719c","lineWidth":1.333,"text":{"anchor":"middle","insets":[0,0,0,0],"paragraphs":[{"align":"center","runs":[{"text":"Planetarische Zivilisation","color":"#ffffff"}]},{"align":"center","runs":[{"text":" und Solidarität","color":"#ffffff"}]},{"align":"center","runs":[{"text":"in kultureller Vielfalt","color":"#ffffff"}]},{"align":"center","runs":[{"text":"zur Bewahrung der Schöpfung","color":"#ffffff"}]}]}},
 {"id":"n180","x":1052.264,"y":57.258,"width":52.101,"height":27.354,"kind":"shape","shape":"bevel","adjust":[0.125],"fill":"#00cc99","line":"#000000","text":{"anchor":"middle","nowrap":true,"paragraphs":[{"align":"center","runs":[{"text":"Wozu?","size":10,"bold":true,"font":"Times New Roman"}]}]}},
-{"id":"n181","x":285.656,"y":109,"width":196.66,"height":42.006,"kind":"shape","shape":"rect","text":{"anchor":"top","paragraphs":[{"align":"left","runs":[{"text":"Kontextwissen","size":20}]}]}},
 {"id":"n182","x":628.416,"y":520.47,"width":23.545,"height":20.306,"kind":"shape","shape":"ellipse","fill":"#ffffff","line":"#92d050","lineWidth":3,"text":{"anchor":"middle","nowrap":true,"paragraphs":[{"align":"center","runs":[{"text":"17","size":12,"bold":true,"font":"Times New Roman"}]}]}},
 {"id":"n183","x":1203.327,"y":291.091,"width":24.408,"height":24.127,"kind":"shape","shape":"ellipse","fill":"#ffffff","line":"#ff0000","lineWidth":3,"text":{"anchor":"middle","nowrap":true,"paragraphs":[{"align":"center","runs":[{"text":"B","size":14,"bold":true,"font":"Times New Roman"}]}]}},
 {"id":"n184","x":249.345,"y":347.708,"width":23.545,"height":20.306,"kind":"shape","shape":"ellipse","fill":"#ffffff","line":"#92d050","lineWidth":3,"text":{"anchor":"middle","nowrap":true,"paragraphs":[{"align":"center","runs":[{"text":"1","size":12,"bold":true,"font":"Times New Roman"}]}]}},

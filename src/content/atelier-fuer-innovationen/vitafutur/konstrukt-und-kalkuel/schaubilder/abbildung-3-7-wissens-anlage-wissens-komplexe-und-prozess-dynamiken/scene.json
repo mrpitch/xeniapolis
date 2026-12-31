@@ -1,5 +1,4 @@
 {
-"draft": true,
 "hash": "2c9ecb49df",
 "width": 1280,
 "height": 720,
@@ -35,7 +34,6 @@
 {"id":"n27","x":524.399,"y":598.618,"width":11.027,"height":34.933,"rotation":90,"kind":"shape","shape":"upArrow","fill":"#c769c9","line":"#41719c","lineWidth":1.333},
 {"id":"n28","x":121.217,"y":123.762,"width":11.027,"height":34.933,"kind":"shape","shape":"upArrow","fill":"#c769c9","line":"#41719c","lineWidth":1.333},
 {"id":"n29","x":114.482,"y":190.554,"width":23.545,"height":20.306,"kind":"shape","shape":"ellipse","fill":"#ffffff","line":"#92d050","lineWidth":3,"text":{"anchor":"middle","nowrap":true,"paragraphs":[{"align":"center","runs":[{"text":"5","size":12,"bold":true,"font":"Times New Roman"}]}]}},
-{"id":"n30","x":697.274,"y":303.836,"width":52.714,"height":29.081,"kind":"shape","shape":"rect","text":{"anchor":"top","paragraphs":[{"align":"left","runs":[{"text":"Flow","size":12,"italic":true}]}]}},
 {"id":"n31","x":881.833,"y":340.253,"width":89.316,"height":42.006,"kind":"shape","shape":"rect","text":{"anchor":"top","paragraphs":[{"align":"center","runs":[{"text":"Konstrukt-","size":10,"italic":true}]},{"align":"center","runs":[{"text":"Puzzle","size":10,"italic":true}]}]}},
 {"id":"n32","x":524.473,"y":598.789,"width":11.027,"height":34.933,"rotation":90,"kind":"shape","shape":"upArrow","fill":"#c769c9","line":"#41719c","lineWidth":1.333},
 {"id":"n33","x":42.182,"y":598.449,"width":4.8,"height":32.989,"rotation":90,"kind":"shape","shape":"upArrow","fill":"#c769c9","line":"#41719c","lineWidth":1.333},

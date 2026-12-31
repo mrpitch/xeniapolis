@@ -1,5 +1,4 @@
 {
-"draft": true,
 "hash": "22a4e1e0dc",
 "width": 1280,
 "height": 720,
@@ -50,7 +49,6 @@
 {"id":"n42","x":241.004,"y":628.922,"width":24.408,"height":24.127,"kind":"shape","shape":"ellipse","fill":"#ffffff","line":"#ff0000","lineWidth":3,"text":{"anchor":"middle","nowrap":true,"paragraphs":[{"align":"center","runs":[{"text":"G","size":14,"bold":true,"font":"Times New Roman"}]}]}},
 {"id":"n43","x":1140.284,"y":362.557,"width":105.499,"height":97.179,"kind":"shape","shape":"roundRect","adjust":[0.09155],"fill":"#bdd7ee","text":{"anchor":"middle","insets":[0,0,0,0],"paragraphs":[{"align":"center","runs":[{"text":"Agierende","size":11,"bold":true}]},{"align":"center","runs":[{"text":"Gestalten-systeme ","size":11,"bold":true}]},{"align":"center","runs":[{"text":"Handlungen","size":11,"italic":true}]}]}},
 {"id":"n44","x":1126.542,"y":436.027,"width":24.408,"height":24.127,"kind":"shape","shape":"ellipse","fill":"#ffffff","line":"#ff0000","lineWidth":3,"text":{"anchor":"middle","nowrap":true,"paragraphs":[{"align":"center","runs":[{"text":"D","size":14,"bold":true,"font":"Times New Roman"}]}]}},
-{"id":"n45","x":240.678,"y":570.305,"width":224.109,"height":42.006,"kind":"shape","shape":"rect","text":{"anchor":"top","paragraphs":[{"align":"left","runs":[{"text":"Gestaltungswissen","size":20}]}]}},
 {"id":"n46","x":742.946,"y":120.649,"width":111.747,"height":51.7,"kind":"shape","shape":"rect","text":{"anchor":"top","nowrap":true,"insets":[0,0,0,0],"paragraphs":[{"align":"left","runs":[{"text":"Welt-herum-","size":16,"color":"#ffffff","font":"Times New Roman"}]},{"align":"left","runs":[{"text":"Dynamik","size":16,"color":"#ffffff","font":"Times New Roman"}]}]}},
 {"id":"n47","x":598.261,"y":26.631,"width":85.864,"height":20.258,"kind":"shape","shape":"roundRect","adjust":[0.09125],"fill":"#d6d6f5","line":"#00956f","lineWidth":2.667,"text":{"anchor":"middle","insets":[0,7.56,0,0],"paragraphs":[{"align":"center","runs":[{"text":"Weltsichten","size":10,"bold":true,"font":"Times New Roman"}]},{"align":"center","runs":[{"text":" ","size":8,"font":"Times New Roman"}]}]}},
 {"id":"n48","x":575.804,"y":660.043,"width":128.392,"height":32.327,"kind":"shape","shape":"roundRect","adjust":[0.18625],"fill":"#bdd7ee","line":"#c55a11","lineWidth":2.667,"text":{"anchor":"middle","insets":[0,0,0,0],"paragraphs":[{"align":"center","runs":[{"text":"Primäres Potenzial","size":10,"bold":true,"font":"Times New Roman"}]},{"align":"center","runs":[{"text":"Aktueller","size":10,"bold":true,"font":"Times New Roman"},{"text":" Fokus","size":10,"bold":true,"font":"Times New Roman"},{"text":"  ","size":10,"font":"Times New Roman"}]}]}},
