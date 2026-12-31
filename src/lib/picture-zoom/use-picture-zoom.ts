@@ -54,6 +54,8 @@ interface PictureZoomOptions {
 	coverRef?: React.RefObject<HTMLElement | null>
 	// Reads from the page what lies on the area.
 	readCovers?: () => CoversOf
+	// Changes with the size of a card that `readCovers` reads and `coverRef` doesn't name.
+	coversState?: unknown
 	// What a target needs around it on the area. The same object every time.
 	targetRoom?: Room
 }
@@ -118,6 +120,7 @@ export function usePictureZoom({
 	target,
 	coverRef,
 	readCovers,
+	coversState,
 	targetRoom,
 }: PictureZoomOptions = {}) {
 	const areaRef = React.useRef<HTMLDivElement>(null)
@@ -249,6 +252,15 @@ export function usePictureZoom({
 	React.useLayoutEffect(() => {
 		if (isMeasured) measure({ isArriving: true })
 	}, [isMeasured])
+
+	// Only the card has changed, so there is nothing to observe on the area.
+	// On arrival the area measures itself.
+	const measureAgain = React.useEffectEvent(() => {
+		if (measured) measure()
+	})
+	React.useLayoutEffect(() => {
+		measureAgain()
+	}, [coversState])
 
 	const glideFrom = glide?.from
 	React.useEffect(() => {

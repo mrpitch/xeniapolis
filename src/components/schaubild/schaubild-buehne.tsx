@@ -171,6 +171,7 @@ function SchaubildBuehne({
 		target: blickpunkt,
 		coverRef: karteRef,
 		readCovers,
+		coversState: isLegendeOpen,
 		targetRoom: FRAME_ROOM,
 	})
 	const { areaRef, areaProps, show, isFitted, isWhole, visible } = pictureZoom

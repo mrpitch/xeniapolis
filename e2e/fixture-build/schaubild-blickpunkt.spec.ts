@@ -189,6 +189,28 @@ test('the next number waits clear of the plan once the reader moves the sheet in
 	await expect(page).toHaveURL(/#blickpunkt-2$/)
 })
 
+test('an opened legend does not cover the number of the next Blickpunkt', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' })
+	await page.setViewportSize({ width: 1440, height: 900 })
+	await open(page, '#blickpunkt-2')
+	const NEXT = '[data-slot="blickpunkt-marken"] button'
+	const LEGENDE = '[data-slot="legende"] > div'
+	const distance = async () => {
+		const [number, legende] = await boxes(page, NEXT, LEGENDE)
+		return Math.max(number.top - legende.bottom, legende.top - number.bottom)
+	}
+	// The number waits at the left edge, and follows its mark up until it is just below the legend.
+	await stage(page).focus()
+	await expect(async () => {
+		await page.keyboard.press('Shift+ArrowDown')
+		expect(await distance()).toBeLessThan(100)
+	}).toPass({ intervals: [50] })
+	expect(await distance()).toBeGreaterThanOrEqual(0)
+
+	await page.getByRole('button', { name: /^Legende/ }).click()
+	await expect.poll(distance).toBeGreaterThanOrEqual(0)
+})
+
 test('the view glides to the next Blickpunkt', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'no-preference' })
 	await open(page, '#blickpunkt-1')
