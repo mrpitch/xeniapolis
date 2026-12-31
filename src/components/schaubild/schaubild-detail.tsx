@@ -47,6 +47,10 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 	const { id, title, description, draft, abbildung, gruppeId, scene } = schaubild
 	const graph = contentGraph()
 	const gruppe = graph.getSchaubildGruppe(id, locale)
+	const verwandte = graph.getVerwandteSchaubilder(id, locale)
+	const verweiseCountById = new Map(
+		verwandte.map(({ schaubild: item, verweise }) => [item.id, verweise.length]),
+	)
 	const back = wayBack(schaubild, gruppeId ? graph.getSchaubild(gruppeId, locale) : undefined)
 	// For the check before the release (ADR-0009): a release has neither the Draft nor this view.
 	const hasVergleich = process.env.NODE_ENV === 'development' && draft
@@ -65,6 +69,7 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 						lage,
 						url: item.url,
 						title: item.title,
+						verweiseCount: verweiseCountById.get(item.id) ?? 0,
 						imageBase: contentAssetUrl(item.id),
 						still: stillScene(item.scene, STRIP_WIDTH),
 					}))}
@@ -76,6 +81,11 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 				label={description}
 				kinds={kindsIn(scene.nodes)}
 				miniaturen={miniaturenOf(schaubild, gruppe)}
+				verwandte={verwandte.map(({ schaubild: item, verweise }) => ({
+					url: item.url,
+					title: item.title,
+					verweise,
+				}))}
 				beside={
 					hasVergleich &&
 					abbildung && <AbbildungVergleich src={abbildung.bildUrl} alt={description} />

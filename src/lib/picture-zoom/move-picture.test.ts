@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { fittedScale, movePicture, nextScale, visiblePart } from './move-picture'
+import { fittedScale, movePicture, nextScale, showPart, visiblePart } from './move-picture'
 
 const area = { width: 1000, height: 500 }
 const picture = { width: 2000, height: 500 }
@@ -71,6 +71,34 @@ describe('movePicture', () => {
 			y: 0,
 		})
 		expect(movePicture({ scale: 1, x: 0, y: 0 }, { scale: 9 }, frame).scale).toBe(4)
+	})
+})
+
+describe('showPart', () => {
+	const frame = { picture, area, fitted: 0.5, largest: 4 }
+	const whole = { scale: 0.5, x: 0, y: 0 }
+	const part = { x: 1500, y: 200, width: 100, height: 40 }
+
+	it('brings the part to the middle, as large as it takes to read', () => {
+		const view = showPart(whole, part, 2, frame)
+		expect(view).toEqual({ scale: 2, x: -1100, y: 60 })
+		expect(visiblePart(view, frame)).toEqual({ x: 1300, y: 95, width: 500, height: 250 })
+	})
+
+	it('leaves a view that already shows it large enough', () => {
+		const view = { scale: 2, x: -1000, y: 100 }
+		expect(showPart(view, part, 2, frame)).toBe(view)
+		expect(showPart(whole, part, 0.4, frame)).toBe(whole)
+	})
+
+	it('keeps a larger scale, and shows a large part whole all the same', () => {
+		expect(showPart({ scale: 3, x: 0, y: 0 }, part, 2, frame).scale).toBe(3)
+		expect(showPart(whole, { ...part, width: 400 }, 4, frame).scale).toBe(2)
+	})
+
+	it('keeps to the edges of the picture and to its largest scale', () => {
+		const corner = { x: 1990, y: 490, width: 10, height: 10 }
+		expect(showPart(whole, corner, 9, frame)).toEqual({ scale: 4, x: -3500, y: -750 })
 	})
 })
 

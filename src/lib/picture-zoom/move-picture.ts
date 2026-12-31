@@ -87,6 +87,40 @@ function visiblePart({ scale, x, y }: PictureView, { picture, area }: PictureFra
 	}
 }
 
+// How much of the area a part may take that is shown with something around it.
+const MAX_PART_SHARE = 0.8
+
+// The picture moved so that a part of it is in view, enlarged to at least `readable`, or as
+// far as the whole part fits. A view that already shows it that large stays; else the part comes to
+// the middle.
+function showPart(
+	view: PictureView,
+	part: Point & Size,
+	readable: number,
+	frame: PictureFrame,
+): PictureView {
+	const { picture, area, fitted, largest } = frame
+	const visible = visiblePart(view, frame)
+	const isInView =
+		part.x >= visible.x &&
+		part.y >= visible.y &&
+		part.x + part.width <= visible.x + visible.width &&
+		part.y + part.height <= visible.y + visible.height
+	if (isInView && view.scale >= readable) return view
+
+	const whole = fittedScale(part, area) * MAX_PART_SHARE
+	const scale = clamp(Math.min(Math.max(view.scale, readable), whole), fitted, largest)
+	return movePicture(
+		{
+			scale,
+			x: (picture.width / 2 - part.x - part.width / 2) * scale,
+			y: (picture.height / 2 - part.y - part.height / 2) * scale,
+		},
+		{},
+		frame,
+	)
+}
+
 export {
 	fittedScale,
 	movePicture,
@@ -95,6 +129,7 @@ export {
 	type PictureMove,
 	type PictureView,
 	type Point,
+	showPart,
 	type Size,
 	visiblePart,
 }

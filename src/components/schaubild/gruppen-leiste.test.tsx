@@ -13,6 +13,7 @@ describe('GruppenLeiste', () => {
 				lage,
 				url: `/werk/schaubilder/${lage}`,
 				title: `Titel ${lage}`,
+				verweiseCount: index,
 				imageBase: '/content',
 				still,
 			}))}
@@ -20,15 +21,34 @@ describe('GruppenLeiste', () => {
 	)
 	const tabs = html.split('<li').slice(1)
 
-	it('names number, title and relation of every Schaubild', () => {
+	it('names number, title, relation and count of shared labels of every Schaubild', () => {
 		const texts = tabs.map((tab) => tab.split('</li>')[0].match(/(?<=>)[^<]+/g))
 
 		expect(texts).toEqual([
-			['1', 'Titel enthaelt', 'enthält dieses Schaubild'],
+			['1', 'Titel enthaelt', 'enthält dieses Schaubild · kein\u00a0Verweis'],
 			['2', 'Titel aktuell', 'Sie sind hier'],
-			['3', 'Titel daneben', 'liegt im selben Schaubild'],
-			['4', 'Titel liegtDarin', 'liegt in diesem Schaubild'],
+			['3', 'Titel daneben', 'liegt im selben Schaubild · 2\u00a0Verweise'],
+			['4', 'Titel liegtDarin', 'liegt in diesem Schaubild · 3\u00a0Verweise'],
 		])
+	})
+
+	it('counts a single shared label in the singular', () => {
+		const single = renderToStaticMarkup(
+			<GruppenLeiste
+				eintraege={[
+					{
+						nummer: 1,
+						lage: 'daneben',
+						url: '/a',
+						title: 'A',
+						verweiseCount: 1,
+						imageBase: '/content',
+						still,
+					},
+				]}
+			/>,
+		)
+		expect(single).toContain('liegt im selben Schaubild · 1\u00a0Verweis<')
 	})
 
 	it('marks the current one alone', () => {

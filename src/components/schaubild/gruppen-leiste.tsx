@@ -8,13 +8,15 @@ import { Zeichnung } from '@/components/schaubild/zeichnung'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import type { Scene, SchaubildLage } from '@/lib/content'
-import { t } from '@/lib/dictionary'
+import { pluralForm, t } from '@/lib/dictionary'
 
 interface LeistenEintrag {
 	nummer: number
 	lage: SchaubildLage
 	url: string
 	title: string
+	// How many labels it shares with the one in view (issue #367).
+	verweiseCount: number
 	imageBase: string
 	// Its scene without what a picture of the strip can't show (still-scene.ts).
 	still: Scene
@@ -31,8 +33,16 @@ const LAGE_LABEL = {
 	daneben: t('schaubild.lage.daneben'),
 } as const satisfies Record<SchaubildLage, string>
 
-// The line of a group above the stage (issue #366): every Schaubild with its number, its title and
-// how it relates to the one in view. "Bilder" unfolds it into a strip with a small picture of
+function verweiseLabel(count: number): string {
+	if (count === 0) return t('schaubild.verweiseCount.none')
+	return t(
+		pluralForm(count) === 'one' ? 'schaubild.verweiseCount.one' : 'schaubild.verweiseCount.other',
+		{ n: count },
+	)
+}
+
+// The line of a group above the stage (issue #366): every Schaubild with its number, its title, how
+// it relates to the one in view and how many labels both have. "Bilder" unfolds it into a strip with a small picture of
 // each. Without JavaScript the line stands there folded, and its links work.
 function GruppenLeiste({ eintraege, className, ...props }: GruppenLeisteProps) {
 	const [hasBilder, setHasBilder] = React.useState(false)
@@ -62,7 +72,7 @@ function GruppenLeiste({ eintraege, className, ...props }: GruppenLeisteProps) {
 			{...props}
 		>
 			<ul ref={listRef} id={listId} className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
-				{eintraege.map(({ nummer, lage, url, title, imageBase, still }) => (
+				{eintraege.map(({ nummer, lage, url, title, verweiseCount, imageBase, still }) => (
 					<li key={url} className="max-w-60 min-w-44 flex-1">
 						<Link
 							href={url}
@@ -79,7 +89,14 @@ function GruppenLeiste({ eintraege, className, ...props }: GruppenLeisteProps) {
 								<span className="font-mono text-xs">{nummer}</span>
 								<span className={cn('font-medium', !hasBilder && 'line-clamp-2')}>{title}</span>
 							</span>
-							<span className="text-xs">{LAGE_LABEL[lage]}</span>
+							<span className="text-xs">
+								{lage === 'aktuell'
+									? LAGE_LABEL[lage]
+									: t('schaubild.lage.mitVerweisen', {
+											lage: LAGE_LABEL[lage],
+											verweise: verweiseLabel(verweiseCount),
+										})}
+							</span>
 						</Link>
 					</li>
 				))}

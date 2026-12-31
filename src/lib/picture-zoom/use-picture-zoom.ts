@@ -8,6 +8,7 @@ import {
 	type PictureMove,
 	type PictureView,
 	type Point,
+	showPart,
 	type Size,
 	visiblePart,
 } from './move-picture'
@@ -17,6 +18,9 @@ const KEY_STEP = 80
 
 // The largest scale of a picture; above it, it only gets blurred.
 const MAX_PICTURE_SCALE = 4
+
+// How far a pointer moves until it drags the picture. Less is a click on something that lies on it.
+const DRAG_START = 4
 
 // How far the wheel turns until the scale has grown about 2.7 times: a turn of it comes in
 // larger numbers than a pinch.
@@ -70,13 +74,16 @@ export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 		return movePicture(current, {}, currentFrame)
 	}
 
-	function change(toMove: (view: PictureView) => PictureMove) {
+	function changeView(toView: (view: PictureView, currentFrame: PictureFrame) => PictureView) {
 		if (!frame) return
 		setZoomed((current) => {
-			const view = viewIn(frame, current)
-			const next = movePicture(view, toMove(view), frame)
+			const next = toView(viewIn(frame, current), frame)
 			return next.scale > frame.fitted ? next : undefined
 		})
+	}
+
+	function change(toMove: (view: PictureView) => PictureMove) {
+		changeView((view, currentFrame) => movePicture(view, toMove(view), currentFrame))
 	}
 
 	const zoomByWheel = React.useEffectEvent((event: WheelEvent) => {
@@ -146,6 +153,11 @@ export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 		setZoomed(undefined)
 	}
 
+	// Brings a part of the picture into view, enlarged to at least `readable` where it fits.
+	function show(part: Point & Size, readable: number) {
+		changeView((view, currentFrame) => showPart(view, part, readable, currentFrame))
+	}
+
 	function handleKeyDown(event: React.KeyboardEvent) {
 		// With one of these, the keys are the browser's own.
 		if (event.ctrlKey || event.metaKey || event.altKey) return
@@ -159,7 +171,6 @@ export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 
 	function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
 		if (event.button !== 0) return
-		event.currentTarget.setPointerCapture(event.pointerId)
 		pointersRef.current.set(event.pointerId, pointIn(event.currentTarget, event))
 	}
 
@@ -167,8 +178,18 @@ export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 		const pointers = pointersRef.current
 		const from = pointers.get(event.pointerId)
 		if (!from) return
+		// It was released outside the area before it dragged anything.
+		if (event.buttons === 0) {
+			pointers.delete(event.pointerId)
+			return
+		}
 		const to = pointIn(event.currentTarget, event)
 		const other = [...pointers].find(([id]) => id !== event.pointerId)?.[1]
+		// Taken any earlier, the pointer would never click what lies on the picture.
+		if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
+			if (!other && distance(to, from) < DRAG_START) return
+			event.currentTarget.setPointerCapture(event.pointerId)
+		}
 		pointers.set(event.pointerId, to)
 
 		if (!other) {
@@ -201,6 +222,7 @@ export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 		handleKeyDown,
 		zoom,
 		fit,
+		show,
 		scale: view?.scale,
 		isFitted: !frame || !view || view.scale <= frame.fitted,
 		isLargest: frame !== undefined && view !== undefined && view.scale >= frame.largest,

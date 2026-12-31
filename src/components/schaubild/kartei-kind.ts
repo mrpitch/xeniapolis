@@ -1,4 +1,5 @@
 import type { SceneNode } from '@/lib/content'
+import { wordsOf } from '@/lib/utils/words-of'
 
 // What a node of a scene is in the Kartei drawing (ADR-0009, issue #361). The author tells
 // kinds of shapes apart by their colour; each kind keeps a look of its own (kartei-look.ts).
@@ -47,12 +48,6 @@ const HALTE = new Set([
 // The size from which a pale form is an area, in square pixels of its own slide.
 const MIN_FELD_AREA = 6000
 
-// The words of a form on one line, '' for one that has only blanks.
-function wordsOf({ text }: ShapeNode): string {
-	const lines = text?.paragraphs.map(({ runs }) => runs.map((run) => run.text).join('')) ?? []
-	return lines.join(' ').replace(/\s+/g, ' ').trim()
-}
-
 // The words without what a line break, a hyphen or a space changes in them.
 function toKey(words: string): string {
 	return words
@@ -80,7 +75,7 @@ function toHsl(color: string): { hue: number; saturation: number; lightness: num
 
 function shapeKind(node: ShapeNode): KarteiKind {
 	const { shape, fill, rotation, width, height, scale } = node
-	const words = wordsOf(node)
+	const words = wordsOf(node.text)
 	if (shape === 'frame') return 'rahmen'
 	if (HALTE.has(toKey(words))) return 'halt'
 	if (shape === 'ellipse' && /^(\d{1,2}|[A-L])$/.test(words)) return 'marke'
@@ -150,4 +145,4 @@ function isOfKind(node: SceneNode, kind: KarteiKind): boolean {
 	return karteiKind(node) === kind || (kind === 'folie' && node.parent !== undefined)
 }
 
-export { isOfKind, type KarteiKind, karteiKind, kindsIn, wordsOf }
+export { isOfKind, type KarteiKind, karteiKind, kindsIn }

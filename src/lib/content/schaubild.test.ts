@@ -345,6 +345,40 @@ describe('Schaubild (issue #359)', () => {
 		})
 	})
 
+	describe('Verweise (issue #367)', () => {
+		const ANFANG = `${TEIL}/schaubilder/abbildung-1-vor-dem-anfang`
+		function label(id: string, text: string) {
+			const paragraphs = [{ align: 'left', runs: [{ text }] }]
+			return { ...BOX, id, text: { anchor: 'top', paragraphs } }
+		}
+		const files = {
+			[`${ANFANG}/scene.json`]: scene([label('x', 'Das Haus'), label('y', 'Der Garten')]),
+			[`${ENTWURF}/scene.json`]: scene([label('z', 'Das Haus')], { draft: true }),
+			[`${PLAN}/scene.json`]: scene([frame('f', HASH_INNEN), label('a', 'Das Haus!')]),
+			[`${WERK}/index.xx.mdx`]: '---\nslug: a-work\n---\n\nText.\n',
+		}
+		const directory = changed(files)
+
+		it('lists the related Schaubilder with the labels as this one has them', () => {
+			expect(
+				buildContentGraph(directory)
+					.getVerwandteSchaubilder(PLAN)
+					.map(({ schaubild, verweise }) => [schaubild.id, verweise]),
+			).toEqual([[ANFANG, [{ key: 'dashaus', text: 'Das Haus!', nodeIds: ['a'] }]]])
+		})
+
+		it('shows a Draft in development only, and has localized addresses', () => {
+			const development = buildContentGraph(directory, { development: true, locales: ['xx'] })
+			expect(
+				development.getVerwandteSchaubilder(PLAN, 'xx').map(({ schaubild: { url } }) => url),
+			).toEqual(
+				['abbildung-1-vor-dem-anfang', 'abbildung-4-der-entwurf'].map(
+					(slug) => `/xx/atelier-fuer-innovationen/a-work/schaubilder/${slug}`,
+				),
+			)
+		})
+	})
+
 	const planScene = `${PLAN}/scene.json`
 	const planGroup = `${PLAN}/group.json`
 	const entry = { slug: 'innen', title: 'T', description: 'D' }

@@ -155,6 +155,8 @@ test('zooms, moves and fits by the keyboard alone', async ({ page }) => {
 	await openStage(page)
 	await page.getByRole('link', { name: /^Zurück zum Abschnitt/ }).focus()
 	await page.keyboard.press('Tab')
+	await expect(button(page, 'Verweise (2)')).toBeFocused()
+	await page.keyboard.press('Tab')
 	await expect(button(page, 'Kartei')).toBeFocused()
 	await page.keyboard.press('Tab')
 	await expect(button(page, 'Verkleinern')).toBeFocused()

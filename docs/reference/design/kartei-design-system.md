@@ -319,10 +319,17 @@ A legend (issue #362, `legende.tsx`) lies over the top left corner of the stage 
 
 The line of a group (issue #366, `gruppen-leiste.tsx`) stands above the way back, on a page whose Schaubild belongs to one:
 
-- One tab per Schaubild with its number, its title and how it relates to the one in view: "liegt in diesem Schaubild", "enthält dieses Schaubild", "liegt im selben Schaubild". The current one is filled with Petrol and says "Sie sind hier". A line too long for the window scrolls sideways and starts at the current tab.
+- One tab per Schaubild with its number, its title and how it relates to the one in view: "liegt in diesem Schaubild", "enthält dieses Schaubild", "liegt im selben Schaubild", and how many labels both share: "3 Verweise". The current one is filled with Petrol and says "Sie sind hier". A line too long for the window scrolls sideways and starts at the current tab.
 - "Bilder" unfolds the line into a strip with a still picture above each title. A tab is 176 to 240px wide. Folded, a title takes two lines at most.
 - On the drawing, each miniature that is a Schaubild of its own has a Petrol tag with its number and an arrow, 48 × 28px at every zoom, above the corner of the miniature. Tags that would cover each other stand one below the other (`place-tags.ts`). They need JavaScript; the tabs don't.
 - A Schaubild without an Abbildung leads back to the Schaubild it lies in, not to the Werk.
+
+The Verweise (issue #367) are the labels that stand on another Schaubild too:
+
+- A switch before the drawings, "Verweise (N)", outlines them and opens the Lesekarte. It starts off, and a Schaubild without a Verweis has none. It needs JavaScript; the counts in the tabs don't.
+- An outline (`verweis-marken.tsx`) is a 2px Petrol line with a 2px ring in the page colour, because it can lie on a Petrol road. The picked label has a 4px line and a Petrol tint, on every node that carries it. The outlines are buttons of at least 24px over the drawing, in both drawings. A press picks a label, a second one releases it, and a drag that starts on one moves the sheet.
+- A picked label comes into view at 12px or more, or as large as the whole label fits, unless the stage already shows it so. One picked on the stage stays the one in view, even if the sheet has it twice.
+- The Lesekarte (`lesekarte.tsx`) stands to the right of the stage, 320px wide, and below `lg` under it, at most 256px high. It never covers the sheet, and a long list scrolls in it. Its head says where the picked label stands as well and stays in sight; each link arrives on the other Schaubild at that label. Below it are the related Schaubilder with the shared labels, which are buttons too; the picked one is filled with Petrol, like its outline.
 
 ### Overview of the Schaubilder of a Werk
 

@@ -6,15 +6,21 @@ import * as React from 'react'
 import type { KarteiKind } from '@/components/schaubild/kartei-kind'
 import type { Look } from '@/components/schaubild/kartei-look'
 import { Legende } from '@/components/schaubild/legende'
+import { Lesekarte } from '@/components/schaubild/lesekarte'
 import { LookSwitch } from '@/components/schaubild/look-switch'
 import type { Miniatur } from '@/components/schaubild/miniatur-marken'
 import { MiniaturMarken } from '@/components/schaubild/miniatur-marken'
-import { largestScale } from '@/components/schaubild/type-size'
+import { comfortableScale, largestScale } from '@/components/schaubild/type-size'
+import { type Verwandtes, VerweisListe } from '@/components/schaubild/verweis-liste'
+import { VerweisMarken } from '@/components/schaubild/verweis-marken'
 import { Zeichnung } from '@/components/schaubild/zeichnung'
+import { Button } from '@/components/ui/button'
 import { ZoomLeiste } from '@/components/ui/zoom-leiste'
-import type { Scene } from '@/lib/content'
+import type { Scene, SceneNode } from '@/lib/content'
 import { t } from '@/lib/dictionary'
+import { useLocationHash } from '@/lib/hooks/use-location-hash'
 import { usePictureZoom } from '@/lib/picture-zoom'
+import { verweisAnchor } from '@/lib/utils/verweis-anchor'
 
 interface SchaubildBuehneProps {
 	scene: Scene
@@ -29,8 +35,24 @@ interface SchaubildBuehneProps {
 	kinds: readonly KarteiKind[]
 	// The embedded slides on the sheet that are Schaubilder of their own.
 	miniaturen?: readonly Miniatur[]
+	// The other Schaubilder that share a label with this one.
+	verwandte?: readonly Verwandtes[]
 	// What stands next to the stage.
 	beside?: React.ReactNode
+}
+
+// The box around a node as it stands on the sheet, turned or not.
+function boundsOf({ x, y, width, height, rotation }: SceneNode) {
+	const angle = (rotation * Math.PI) / 180
+	const [cos, sin] = [Math.abs(Math.cos(angle)), Math.abs(Math.sin(angle))]
+	const across = width * cos + height * sin
+	const down = width * sin + height * cos
+	return {
+		x: x + (width - across) / 2,
+		y: y + (height - down) / 2,
+		width: across,
+		height: down,
+	}
 }
 
 // The stage of a Schaubild (issue #360): the reader zooms with the wheel, a pinch, the buttons
@@ -38,7 +60,8 @@ interface SchaubildBuehneProps {
 // has measured the stage, and without JavaScript, the whole sheet stands there with every label.
 // A switch changes between the Kartei drawing and the original one (issue #361). A tag on each
 // miniature leads to its own page (issue #366). The legend brings one kind of shape forward
-// (issue #362).
+// (issue #362). Another switch outlines the labels that stand on other Schaubilder too and opens the
+// Lesekarte with them; an address that names such a label starts there (issue #367).
 function SchaubildBuehne({
 	scene,
 	imageBase,
@@ -46,6 +69,7 @@ function SchaubildBuehne({
 	children,
 	kinds,
 	miniaturen = [],
+	verwandte = [],
 	beside,
 }: SchaubildBuehneProps) {
 	// The Kartei drawing first (ADR-0009).
@@ -56,10 +80,53 @@ function SchaubildBuehne({
 	const pictureZoom = usePictureZoom({
 		drawing: { width: scene.width, height: scene.height, largest: largestScale(scene.nodes) },
 	})
-	const { areaRef, areaProps, handleKeyDown, scale, isFitted, visible } = pictureZoom
+	const { areaRef, areaProps, handleKeyDown, show, scale, isFitted, visible } = pictureZoom
 	// The sheet follows the hand at once, the labels as soon as there is time for them. On
 	// Abbildung 5-3 in the dev build, a frame of the zoom takes 17ms so and 67ms without.
 	const labelScale = React.useDeferredValue(scale)
+
+	const verweise = [
+		...new Map(
+			verwandte.flatMap((item) => item.verweise).map((verweis) => [verweis.key, verweis]),
+		).values(),
+	]
+	const hash = useLocationHash()
+	const arrivedAt = verweise.find(({ key }) => hash === `#${verweisAnchor(key)}`)
+	// What the reader chose here; until then, and once the address changes, the address decides.
+	const [choice, setChoice] = React.useState<{
+		hash: string
+		isVerweiseOn: boolean
+		key?: string
+		// The node picked on the stage: a label can stand on the sheet twice.
+		nodeId?: string
+	}>()
+	const current = choice?.hash === hash ? choice : undefined
+	const { isVerweiseOn, key: selectedKey } = current ?? {
+		isVerweiseOn: arrivedAt !== undefined,
+		key: arrivedAt?.key,
+	}
+	const selected = verweise.find(({ key }) => key === selectedKey)
+
+	const showSelected = React.useEffectEvent(() => {
+		const nodeId = current?.nodeId ?? selected?.nodeIds[0]
+		const node = scene.nodes.find(({ id }) => id === nodeId)
+		if (node) show(boundsOf(node), comfortableScale(node, look))
+	})
+
+	// The address can name a label before the stage has a size to show it in.
+	const isMeasured = scale !== undefined
+	React.useEffect(() => {
+		if (isMeasured && selectedKey !== undefined) showSelected()
+	}, [isMeasured, selectedKey])
+
+	function handleVerweiseToggle() {
+		setChoice({ hash, isVerweiseOn: !isVerweiseOn })
+	}
+
+	// Picked again, a label is released.
+	function handleVerweisSelect(key: string, nodeId?: string) {
+		setChoice({ hash, isVerweiseOn: true, ...(key !== selectedKey && { key, nodeId }) })
+	}
 
 	return (
 		<>
@@ -69,6 +136,17 @@ function SchaubildBuehne({
 					data-pagefind-ignore=""
 					className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm noscript:hidden"
 				>
+					{verweise.length > 0 && (
+						<Button
+							variant={isVerweiseOn ? 'secondary' : 'outline'}
+							size="lg"
+							aria-pressed={isVerweiseOn}
+							onClick={handleVerweiseToggle}
+							className="h-11 aria-pressed:border-foreground lg:h-9"
+						>
+							{t('schaubild.verweise', { n: verweise.length })}
+						</Button>
+					)}
 					<LookSwitch look={look} onLookChange={handleLookChange} />
 					<ZoomLeiste pictureZoom={pictureZoom} hasFit onKeyDown={handleKeyDown} />
 				</div>
@@ -103,6 +181,16 @@ function SchaubildBuehne({
 							data-pagefind-ignore=""
 							className="absolute inset-0"
 						/>
+						{isVerweiseOn && visible && scale !== undefined && (
+							<VerweisMarken
+								nodes={scene.nodes}
+								verweise={verweise}
+								selected={selectedKey}
+								onSelect={handleVerweisSelect}
+								visible={visible}
+								scale={scale}
+							/>
+						)}
 						{visible && scale !== undefined && (
 							<MiniaturMarken miniaturen={miniaturen} visible={visible} scale={scale} />
 						)}
@@ -116,6 +204,15 @@ function SchaubildBuehne({
 						className={cn(!hasLegende && 'hidden')}
 					/>
 				</div>
+				{isVerweiseOn && (
+					<Lesekarte>
+						<VerweisListe
+							verwandte={verwandte}
+							selected={selected}
+							onSelect={handleVerweisSelect}
+						/>
+					</Lesekarte>
+				)}
 				{beside}
 			</div>
 		</>
