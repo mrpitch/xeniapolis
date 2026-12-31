@@ -29,7 +29,7 @@ async function unfold(page: Page) {
 // The nodes on the stage at their full strength.
 function clearNodes(page: Page) {
 	return page
-		.locator('[data-slot="buehne"] [data-node]')
+		.locator('[data-slot="buehne"] [role="img"] [data-node]')
 		.evaluateAll((nodes) =>
 			nodes
 				.filter((node) => getComputedStyle(node).opacity === '1')
@@ -89,7 +89,7 @@ test('works by the keyboard alone, and its arrow keys leave the sheet where it i
 }) => {
 	await open(page)
 	await page.getByRole('button', { name: 'Vergrößern', exact: true }).click()
-	const drawing = page.locator('[data-slot="buehne"] [data-slot="zeichnung"]')
+	const drawing = page.locator('[data-slot="buehne"] [data-slot="zeichnung"][role="img"]')
 	await expect(drawing).not.toHaveAttribute('viewBox', /^0 0 /)
 	const viewBox = await drawing.getAttribute('viewBox')
 

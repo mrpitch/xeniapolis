@@ -9,6 +9,8 @@ const PLAN = `${SCHAUBILDER}/abbildung-1-der-gro-e-plan`
 const HAMMER = `${SCHAUBILDER}/der-hammer-im-plan`
 
 const stage = (page: Page) => page.locator('[data-slot="buehne"]')
+// The drawing on the stage, not the one in the plan (issue #363).
+const drawing = (page: Page) => stage(page).getByRole('img')
 const toggle = (page: Page) => page.getByRole('button', { name: 'Verweise (2)', exact: true })
 const marks = (page: Page) => page.locator('[data-slot="verweis-marken"]').getByRole('button')
 const mark = (page: Page, text: string) =>
@@ -37,7 +39,7 @@ function placeOf(page: Page, text: string, nodeId: string) {
 				return box
 			}
 			const outline = boxOf(`[aria-label="Verweis: ${name}"] > span`)
-			const form = boxOf(`[data-slot="buehne"] [data-node="${id}"] path`)
+			const form = boxOf(`[data-slot="buehne"] [role="img"] [data-node="${id}"] path`)
 			const area = boxOf('[data-slot="buehne"]')
 			return {
 				distance: Math.max(
@@ -106,7 +108,7 @@ test('following a label arrives on the other Schaubild with it in view and marke
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Der Hammer im Plan')
 	await expect(mark(page, 'Das Haus')).toHaveAttribute('aria-pressed', 'true')
 	// Too small to read on the whole sheet, so the stage has zoomed in.
-	await expect(stage(page).getByText('Das Haus')).toBeVisible()
+	await expect(drawing(page).getByText('Das Haus')).toBeVisible()
 	await expect(page.locator('[data-slot="zoomstufe"]')).toHaveText(/^\d+\u00a0%$/)
 	await expect.poll(async () => (await placeOf(page, 'Das Haus', 'haus-dort')).isInView).toBe(true)
 	expect((await placeOf(page, 'Das Haus', 'haus-dort')).distance).toBeLessThan(2.5)
@@ -151,8 +153,8 @@ test('of a label that stands on the sheet twice, the clicked one comes into view
 	await expect(twins).toHaveCount(2)
 	await twins.nth(1).click()
 	await expect(page.locator('[data-slot="zoomstufe"]')).toHaveText(/^\d+\u00a0%$/)
-	await expect(stage(page).locator('[data-node="hang-unten"] path')).toBeInViewport({ ratio: 1 })
-	await expect(stage(page).locator('[data-node="hang-dort"] path')).not.toBeInViewport()
+	await expect(drawing(page).locator('[data-node="hang-unten"] path')).toBeInViewport({ ratio: 1 })
+	await expect(drawing(page).locator('[data-node="hang-dort"] path')).not.toBeInViewport()
 })
 
 test('the related Schaubilder and their shared labels are there by the keyboard alone', async ({
