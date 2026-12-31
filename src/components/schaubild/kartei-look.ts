@@ -72,9 +72,10 @@ const LOOKS: Record<KarteiKind, KarteiLook> = {
 		face: SANS,
 	},
 	begriff: { ...ON_CARD, line: 'stroke-foreground', lineWidth: 1.25 },
+	// In the dark Darstellung its fill is as dark as that of `bahn`, so the line is always there.
 	rahmen: {
 		fill: 'fill-border',
-		edge: 'stroke-muted-foreground',
+		line: 'stroke-muted-foreground',
 		words: 'text-foreground',
 		face: SANS,
 	},
@@ -86,9 +87,10 @@ const LOOKS: Record<KarteiKind, KarteiLook> = {
 		face: SANS,
 	},
 	dunkel: { ...ON_INK, face: SANS },
+	// Not the line of `etikett`: in the dark Darstellung the two fills are almost the same.
 	form: {
 		fill: 'fill-muted',
-		line: 'stroke-muted-foreground',
+		line: 'stroke-input',
 		lineWidth: 0.75,
 		words: 'text-foreground',
 		face: SANS,

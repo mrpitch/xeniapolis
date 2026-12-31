@@ -165,6 +165,12 @@ describe('SceneNode', () => {
 		expect(draw(chevron, true, 'kartei')).not.toContain('stroke-')
 	})
 
+	it('gives a hollow frame a line where the original has none', () => {
+		expect(draw({ kind: 'shape', shape: 'frame', fill: '#5b9bd5' }, true, 'kartei')).toContain(
+			'fill-border stroke-muted-foreground',
+		)
+	})
+
 	it('lets what lies under a form without words shine through', () => {
 		const text = { anchor: 'top', paragraphs: [{ align: 'left', runs: [{ text: ' ' }] }] }
 		const form = { kind: 'shape', shape: 'rect', fill: '#dddddd', fillOpacity: 0.4, text }

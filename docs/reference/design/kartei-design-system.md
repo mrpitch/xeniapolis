@@ -50,7 +50,7 @@ The Kartei names are the vocabulary of the rules below. Each names one token; it
 | Bleigrau       | `muted-foreground`     | secondary text, captions, meta lines, the wordmark subtitle                                                                                                                                                     |
 | Pappe          | `muted`                | the active nav item, the Rundgang illustration stage, the Weg-Leiste, open progress segments, the chosen drawing of a Schaubild, disabled fills                                                                 |
 | Haarlinie      | `border`               | every border, divider and grid line                                                                                                                                                                             |
-| Feldlinie      | `input`                | input borders                                                                                                                                                                                                   |
+| Feldlinie      | `input`                | input borders, the line of a `form` in the Kartei drawing of a Schaubild                                                                                                                                        |
 | Petrol         | `primary`, `ring`      | primary buttons, the Zentrum tile, completed progress, the current Blickpunkt, links, focus rings                                                                                                               |
 | Petrolschleier | `secondary`            | illustration discs, the Stadtrundgänge band, the "Gangart wechseln" box, the current station stop, a visited Blickpunkt, the words of the Werk it leads to, the open Strang switcher, badges, secondary buttons |
 | Tiefpetrol     | `secondary-foreground` | text and icons on Petrolschleier                                                                                                                                                                                |
@@ -281,7 +281,7 @@ Not drawn in Figma (issues #359 and #360, `src/components/schaubild/`). An Abbil
 - A label whose largest words would be under 6.5px on the screen is left out until the reader zooms in; its shape stays (`src/components/schaubild/type-size.ts`). Without JavaScript every label is drawn and there are no buttons.
 - In a window too low for a stage of 192px the page scrolls.
 - A switch beside the zoom buttons, "Kartei" and "Original", changes between the two drawings of [ADR-0009](../../adr/adr-0009-schaubild-redrawn-in-kartei-look.md) (issue #361). Kartei comes first. Without JavaScript it is the only one.
-- The original shows the author's colours and typefaces in the light and the dark Darstellung alike. The Kartei drawing follows the Darstellung.
+- The original shows the author's colours and typefaces in the light and the dark Darstellung alike. The Kartei drawing follows the Darstellung through the tokens alone (issue #375). Only a picture needs more: a filter darkens it in Dark, or its white ground would glare.
 
 The Kartei drawing is a picture, not interface, so the Petrol Rule, the Mist Rule and the Source Text Rule don't bind it: its colours tell the author's kinds of shapes apart, and its lettering keeps to the forms. Each node has a kind, taken from its own form, colour, size and words (`src/lib/schaubild/kartei-kind.ts`), and each kind has a look (`kartei-look.ts`):
 
@@ -294,18 +294,19 @@ The Kartei drawing is a picture, not interface, so the Petrol Rule, the Mist Rul
 | `etikett` | a small pale label                        | Karteikarte with a Bleigrau line                         |
 | `marke`   | a circle with a number or a letter        | Karteikarte with a Graphit line, DM Mono                 |
 | `akzent`  | a blue form                               | Schieferblau; white words, near-black in Dark            |
-| `kuerzel` | a green tag with a code of two characters | Graphit with light words, DM Mono                        |
+| `kuerzel` | a green tag with a code of two characters | Graphit with light words, dark in Dark; DM Mono          |
 | `zaehler` | a white counter                           | Karteikarte with a thin Graphit line, DM Mono            |
 | `pfeil`   | an arrow without words                    | Bleigrau                                                 |
 | `begriff` | a box in a loud colour with a term        | Karteikarte with a strong Graphit line                   |
-| `rahmen`  | a hollow frame                            | Haarlinie                                                |
+| `rahmen`  | a hollow frame                            | Haarlinie with a Bleigrau line                           |
 | `linie`   | a connector, or words without a ground    | a Graphit line; the words have a halo of the page colour |
-| `dunkel`  | a black form                              | Graphit with light words                                 |
-| `form`    | any other form                            | Pappe with a Bleigrau line                               |
+| `dunkel`  | a black form                              | Graphit with light words, dark in Dark                   |
+| `form`    | any other form                            | Pappe with a Feldlinie                                   |
 | `folie`   | an embedded slide with a background       | Karteikarte with a Haarlinie                             |
-| `bild`    | a picture                                 | grey                                                     |
+| `bild`    | a picture                                 | grey, darkened to 75 % in Dark                           |
 
 - A kind without a line of its own gets a thin Karteikarte line where the original has one, or a blue form on a blue ground would be gone.
+- Boxes of different kinds differ in fill or line in both Darstellungen. Two pairs have the same colours: a `halt` and a `begriff`, which differ in typeface, and a `feld` and a `folie`, both an empty card. A frame always has its line, because in Dark Haarlinie and Petrolschleier are almost the same; so are Pappe and Karteikarte, so a `form` has another line than an `etikett`. `schaubild-darstellung.spec.ts` measures this and the contrast of the words, because axe can't see the ground of words on an SVG form.
 - Schibsted Grotesk and DM Mono run wider than Calibri, so they are set smaller than the author's type (`kartei-look.ts`). The words of an arrow keep to its shaft (`shape-path.ts`). Words that still don't fit the outline of their form get smaller in steps, and blank lines the author typed go before the words get much smaller (`fit-words.ts`). This needs JavaScript.
 - In the dev build a Draft has "Abbildung daneben zeigen": the image of its Abbildung beside the stage, with zoom buttons of its own, for the check before the release. A Schaubild without an Abbildung has no such view.
 

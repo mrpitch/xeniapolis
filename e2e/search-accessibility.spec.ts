@@ -1,6 +1,7 @@
 import type { Locator } from 'playwright/test'
 import { expect, test } from 'playwright/test'
 
+import { contrastRatio, toSrgb } from './contrast'
 import { runAxe } from './run-axe'
 
 // Playwright check for the Suche dialog's accessibility pattern (issue #282, on top of #281's
@@ -227,41 +228,14 @@ test('holds its layout at 390 with the on-screen keyboard open', async ({ page }
 	await expect(dialog.getByRole('combobox')).toBeInViewport()
 })
 
-// WCAG 2.1 relative luminance and contrast ratio (the axe scan below covers the rest), used to check the two
-// text colours the dialog actually renders (Graphit/foreground, Bleigrau/muted-foreground) against
-// its own background in each mode, and the Petrol focus/active-option colour as a UI component.
-function relativeLuminance([r, g, b]: readonly [number, number, number]): number {
-	const [rs, gs, bs] = [r, g, b].map((channel) => {
-		const s = channel / 255
-		return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
-	})
-	return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs
-}
-
-function contrastRatio(a: readonly [number, number, number], b: readonly [number, number, number]) {
-	const [lighter, darker] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x)
-	return (lighter + 0.05) / (darker + 0.05)
-}
-
-// Tailwind v4's tokens compute to `lab()`/`oklch()`, not `rgb()`; a 1x1 canvas asks the browser
-// itself to resolve whatever colour function to sRGB, instead of parsing the CSS string by hand.
 type ColorProperty = 'color' | 'backgroundColor' | 'borderLeftColor' | 'borderBottomColor'
 
-async function srgbOf(
-	locator: Locator,
-	property: ColorProperty,
-): Promise<[number, number, number]> {
-	const [r, g, b] = await locator.evaluate((el, cssProperty: ColorProperty) => {
-		const canvas = document.createElement('canvas')
-		canvas.width = 1
-		canvas.height = 1
-		const ctx = canvas.getContext('2d')
-		if (!ctx) throw new Error('2D canvas context unavailable')
-		ctx.fillStyle = getComputedStyle(el)[cssProperty]
-		ctx.fillRect(0, 0, 1, 1)
-		return Array.from(ctx.getImageData(0, 0, 1, 1).data)
-	}, property)
-	return [r, g, b]
+async function srgbOf(locator: Locator, property: ColorProperty) {
+	const colour = await locator.evaluate(
+		(element, cssProperty: ColorProperty) => getComputedStyle(element)[cssProperty],
+		property,
+	)
+	return toSrgb(locator.page(), colour)
 }
 
 for (const colorScheme of ['light', 'dark'] as const) {
