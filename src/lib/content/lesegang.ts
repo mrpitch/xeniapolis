@@ -190,12 +190,18 @@ function boxAround(nodes: readonly SceneNode[], sheet: Scene): SheetBox {
 export function resolveLesegang(
 	{ file, introduction, blickpunkte }: Omit<LoadedLesegang, 'id'>,
 	scene: Scene,
-	text: { readonly file: string; readonly body: string; readonly url: string },
+	text: {
+		readonly file: string
+		readonly title: string
+		readonly body: string
+		readonly url: string
+	},
 ): Lesegang {
 	const cut = cutQuotes(
 		text.file,
 		text.body,
 		blickpunkte.map(({ opening }) => opening),
+		text.title,
 	)
 	if ('problem' in cut) {
 		const { index, reason } = cut.problem

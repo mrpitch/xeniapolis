@@ -29,8 +29,8 @@ Umbruch. *Es wird angestrebt, dass er endet.*
 Nach dem Ende. Doppelt gesagt. Doppelt gesagt.
 `
 
-function quotesOf(body: string, openings: string[]) {
-	const cut = cutQuotes('teil/index.mdx', body, openings)
+function quotesOf(body: string, openings: string[], title = '') {
+	const cut = cutQuotes('teil/index.mdx', body, openings, title)
 	if ('problem' in cut) throw new Error(cut.problem.reason)
 	return cut.quotes
 }
@@ -186,6 +186,24 @@ describe('cutQuotes (issue #368)', () => {
 			'Der Weg endet hier.',
 		],
 		[
+			'more words than the title of a Kasten',
+			'<Kasten titel="Der Weg">\nHier steht er.\n</Kasten>\n\nDer Weg endet.',
+			'Der Weg',
+			'Der Weg endet.',
+		],
+		[
+			'more words than the title of a table',
+			'<Matrix titel="Der Weg">\n<tr><td>Eine Zelle</td></tr>\n</Matrix>\n\nDer Weg endet.',
+			'Der Weg',
+			'Der Weg endet.',
+		],
+		[
+			'more words than one that differs in its umlaut only',
+			'Er war schon da. Schön ist der Weg.',
+			'Schön',
+			'Schön ist',
+		],
+		[
 			'nothing where a gap follows words that stand earlier',
 			'Dort liegt der Weg. Der Weg <Luecke /> endet.',
 			'Der Weg',
@@ -195,9 +213,14 @@ describe('cutQuotes (issue #368)', () => {
 		expect(quotesOf(body, [opening])[0].suchworte).toBe(words)
 	})
 
+	it('finds a sentence by more words than the title of the Teil has', () => {
+		const [{ suchworte }] = quotesOf('Der Weg endet.', ['Der Weg'], 'Der Weg')
+		expect(suchworte).toBe('Der Weg endet.')
+	})
+
 	it('takes no opening from the middle of a sentence with a gap', () => {
 		expect(
-			cutQuotes('teil/index.mdx', 'Erster Satz und <Luecke /> hier weiter.', ['hier weiter']),
+			cutQuotes('teil/index.mdx', 'Erster Satz und <Luecke /> hier weiter.', ['hier weiter'], ''),
 		).toEqual({ problem: { index: 0, reason: expect.stringMatching(/open no sentence/) } })
 	})
 
@@ -210,7 +233,7 @@ describe('cutQuotes (issue #368)', () => {
 		['an opening before the last one', ['Der dritte', 'Der zweite'], 1, /order of the text/],
 		['the same opening twice', ['Der dritte', 'Der dritte'], 1, /order of the text/],
 	])('rejects %s', (_name, openings, index, reason) => {
-		expect(cutQuotes('teil/index.mdx', BODY, openings)).toEqual({
+		expect(cutQuotes('teil/index.mdx', BODY, openings, '')).toEqual({
 			problem: { index, reason: expect.stringMatching(reason) },
 		})
 	})

@@ -64,7 +64,7 @@ function resolve(...blickpunkte: object[]) {
 			...lesegangSchema.parse({ introduction: INTRODUCTION, blickpunkte }),
 		},
 		scene,
-		{ file: 'teil/index.mdx', body: BODY, url: '/werk/teil' },
+		{ file: 'teil/index.mdx', title: 'Der Teil', body: BODY, url: '/werk/teil' },
 	)
 }
 
