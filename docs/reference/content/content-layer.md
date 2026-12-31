@@ -175,6 +175,8 @@ A `text` has an `anchor` (`top`, `middle`, `bottom`), `paragraphs` of `{ align, 
 
 The `adjust` values are a list in PowerPoint's order, each one divided by 100000. A form the author drew by hand is a `custom` shape. It needs a `path`, and no other shape has one: the outline as the `d` of an SVG path with absolute commands, in the node's box before `scale` and flip (`width / scale` by `height / scale`).
 
+One module draws a node in both drawings, `src/components/schaubild/scene-node.tsx`; the looks of the Kartei drawing are in the [Kartei design system](../design/kartei-design-system.md#page-of-a-schaubild). It knows the outlines in `shape-path.ts` and shows any other form as a faint dashed box, so the owner sees in the Draft what is missing. An `href` in a text is underlined but not yet a link.
+
 ### The Lesegang
 
 A `lesegang.json` beside the scene is the Lesegang of the Schaubild (glossary, issue #368): how to read this picture, and its Blickpunkte in the order of the text. The schema is `lesegangSchema` in `src/lib/content/lesegang.ts`, and it is strict too.
@@ -234,8 +236,6 @@ An embedded slide is one thing: a selector sees its frame (`"kind": "folie"`, or
 - The labels of an embedded slide are left out.
 
 **The place of a Blickpunkt is its first sentence** (issue #372, `stelle.ts`). `stelle.url` is the address of the nearest H2 or H3 above it plus a text fragment of the `suchworte`, the words of the `opening`, `#der-platz:~:text=Unten%20links%20beginnt`, which the browser scrolls to and marks. A browser takes the first place on the page that has the words, so an `opening` that stands earlier in the text, or in any heading (the tree beside the text lists them all), gets more words of its sentence. The titles of the Teile are not compared. It finds no words across a line break, a footnote number or a gap, so they end there. If the words left don't single out the sentence, the address has no text fragment and leads to the heading, and so does one to a translated Teil. Such a link needs a plain `<a>` (`SatzLink`), because `next/link` doesn't load the page.
-
-One module draws a node in both drawings, `src/components/schaubild/scene-node.tsx`; the looks of the Kartei drawing are in the [Kartei design system](../design/kartei-design-system.md#page-of-a-schaubild). It knows the outlines in `shape-path.ts` and shows any other form as a faint dashed box, so the owner sees in the Draft what is missing. An `href` in a text is underlined but not yet a link.
 
 ## Document IDs
 
