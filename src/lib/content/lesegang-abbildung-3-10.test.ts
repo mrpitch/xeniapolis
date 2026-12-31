@@ -25,9 +25,9 @@ function lettersOf(ids: readonly string[] = []) {
 }
 
 describe('The Lesegang of Abbildung 3-10', () => {
-	it('is a Draft that no release has', () => {
-		expect(schaubild?.draft).toBe(true)
-		expect(released).toBeUndefined()
+	it('is released with all its Blickpunkte', () => {
+		expect(released?.draft).toBe(false)
+		expect(released?.lesegang?.blickpunkte).toHaveLength(8)
 	})
 
 	it('frames the columns and the middle, each column with its letters in the order the Lesehilfe names', () => {
