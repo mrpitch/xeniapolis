@@ -338,7 +338,7 @@ A plan of the whole sheet (issue #363, `blatt-plan.tsx`) lies in the bottom righ
 - With the whole sheet in view the plan is gone, because it would show the same picture again.
 - The sheet stops at its edge, so once its own bottom right corner is in view the plan moves to the top right corner of the stage. Otherwise it would hide that corner at every zoom.
 - Only a label or a Blickpunkt the reader is led to takes the sheet past its edge, see below.
-- It ends 8px after the middle of the stage and the legend 8px before it, so the two never meet.
+- It ends after the middle of the stage and the legend before it, so the two never meet.
 - It is a still picture from the same module as the stage, in the look the switch has picked, without what is too small to see on it (`still-scene.ts`). A pick in the legend doesn't change it.
 - It lies in the zoom area, so the wheel and a drag work there as on the rest of the stage. A tag below it takes no click. A screen reader passes over it.
 
