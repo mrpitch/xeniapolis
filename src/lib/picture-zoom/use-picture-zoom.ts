@@ -1,15 +1,16 @@
 import * as React from 'react'
 
+import type { Box, Point, Size } from './box'
 import {
+	type CoversOf,
 	fittedScale,
+	isFittedView,
 	movePicture,
 	nextScale,
 	type PictureFrame,
 	type PictureMove,
 	type PictureView,
-	type Point,
 	showPart,
-	type Size,
 	visiblePart,
 } from './move-picture'
 
@@ -78,7 +79,7 @@ export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 		if (!frame) return
 		setZoomed((current) => {
 			const next = toView(viewIn(frame, current), frame)
-			return next.scale > frame.fitted ? next : undefined
+			return isFittedView(next, frame) ? undefined : next
 		})
 	}
 
@@ -100,11 +101,11 @@ export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 		change(({ scale }) => ({ scale: scale * factor, at }))
 	})
 
-	const measure = React.useEffectEvent(() => {
+	function readFrame(): PictureFrame | undefined {
 		const area = areaRef.current
 		const image = area?.querySelector('img')
 		const picture = drawing ?? { width: image?.naturalWidth, height: image?.naturalHeight }
-		if (!area || !picture.width || !picture.height) return
+		if (!area || !picture.width || !picture.height) return undefined
 		const { paddingLeft, paddingRight, paddingTop, paddingBottom } = getComputedStyle(area)
 		const { clientWidth: width, clientHeight: height } = area
 		const size = { width: picture.width, height: picture.height }
@@ -112,12 +113,17 @@ export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 			width: width - Number.parseFloat(paddingLeft) - Number.parseFloat(paddingRight),
 			height: height - Number.parseFloat(paddingTop) - Number.parseFloat(paddingBottom),
 		})
-		setFrame({
+		return {
 			picture: size,
 			area: { width, height },
 			fitted: drawing ? whole : Math.min(1, whole),
 			largest: drawing ? Math.max(drawing.largest, whole) : MAX_PICTURE_SCALE,
-		})
+		}
+	}
+
+	const measure = React.useEffectEvent(() => {
+		const current = readFrame()
+		if (current) setFrame(current)
 	})
 
 	React.useEffect(() => {
@@ -153,9 +159,15 @@ export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 		setZoomed(undefined)
 	}
 
-	// Brings a part of the picture into view, enlarged to at least `readable` where it fits.
-	function show(part: Point & Size, readable: number) {
-		changeView((view, currentFrame) => showPart(view, part, readable, currentFrame))
+	// Brings a part of the picture into view, clear of what lies on the area and enlarged to at
+	// least `readable` where it fits. What was opened with it can have resized the area just now, so
+	// that is measured anew.
+	function show(part: Box, readable: number, coversOf?: CoversOf) {
+		const current = readFrame()
+		if (!current) return
+		setFrame(current)
+		const next = showPart(viewIn(current, zoomed), part, readable, current, coversOf)
+		setZoomed(isFittedView(next, current) ? undefined : next)
 	}
 
 	function handleKeyDown(event: React.KeyboardEvent) {
@@ -224,7 +236,7 @@ export function usePictureZoom({ drawing }: PictureZoomOptions = {}) {
 		fit,
 		show,
 		scale: view?.scale,
-		isFitted: !frame || !view || view.scale <= frame.fitted,
+		isFitted: !frame || !view || isFittedView(view, frame),
 		isLargest: frame !== undefined && view !== undefined && view.scale >= frame.largest,
 		visible: frame && view && visiblePart(view, frame),
 		pictureStyle: frame &&

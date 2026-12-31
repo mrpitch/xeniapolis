@@ -2,10 +2,11 @@ import { cn } from 'cn'
 import type * as React from 'react'
 
 import type { Look } from '@/components/schaubild/kartei-look'
+import { planCorner } from '@/components/schaubild/plan-corner'
 import { planWidth } from '@/components/schaubild/still-scene'
 import { Zeichnung } from '@/components/schaubild/zeichnung'
 import type { Scene } from '@/lib/content'
-import type { Point, Size } from '@/lib/picture-zoom'
+import type { Box } from '@/lib/picture-zoom'
 
 interface BlattPlanProps extends React.ComponentProps<'div'> {
 	// The scene without what the plan can't show (still-scene.ts). The same object on every
@@ -14,12 +15,10 @@ interface BlattPlanProps extends React.ComponentProps<'div'> {
 	imageBase: string
 	look: Look
 	// The part of the sheet the stage shows (usePictureZoom).
-	visible: Point & Size
+	visible: Box
+	// The card itself, without the space around it.
+	cardRef?: React.Ref<HTMLDivElement>
 }
-
-// Closer than this, in pixels of the sheet, the view is at the edge: the sums of the zoom are
-// rarely exact.
-const EDGE = 0.5
 
 function percent(part: number, whole: number): string {
 	return `${(part / whole) * 100}%`
@@ -38,17 +37,23 @@ function markSide(start: number, length: number, whole: number) {
 // so the two never meet. The sheet stops at its edge, so with its own bottom right corner in
 // view the plan moves to the top, or it would hide that corner at every zoom. It lies in the
 // zoom area: the wheel and a drag on it move the sheet, and a tag below it takes no click.
-function BlattPlan({ still, imageBase, look, visible, className, ...props }: BlattPlanProps) {
+function BlattPlan({
+	still,
+	imageBase,
+	look,
+	visible,
+	cardRef,
+	className,
+	...props
+}: BlattPlanProps) {
 	const { width, height } = still
 	const across = markSide(visible.x, visible.width, width)
 	const down = markSide(visible.y, visible.height, height)
-	const isCornerInView =
-		visible.x + visible.width > width - EDGE && visible.y + visible.height > height - EDGE
 
 	return (
 		<div
 			data-slot="blatt-plan"
-			data-corner={isCornerInView ? 'top' : 'bottom'}
+			data-corner={planCorner(visible, still)}
 			aria-hidden="true"
 			data-pagefind-ignore=""
 			className={cn(
@@ -57,7 +62,7 @@ function BlattPlan({ still, imageBase, look, visible, className, ...props }: Bla
 			)}
 			{...props}
 		>
-			<div className="pointer-events-auto max-w-full rounded-lg border bg-card p-1">
+			<div ref={cardRef} className="pointer-events-auto max-w-full rounded-lg border bg-card p-1">
 				<div
 					className="relative max-w-full"
 					style={{ width: planWidth(still), aspectRatio: `${width} / ${height}` }}

@@ -44,6 +44,17 @@ describe('placeTags', () => {
 		])
 	})
 
+	it('moves a tag past a label that has to stay in sight, and past the tags it meets there', () => {
+		const label = { x: 90, y: 60, width: 200, height: 50 }
+		const low = { ...label, y: 240 }
+
+		expect(placeTags([box(100, 100), box(110, 130)], AREA, TAG, [label])).toEqual([
+			{ x: 100, y: 110 },
+			{ x: 110, y: 138 },
+		])
+		expect(placeTags([box(100, 280)], AREA, TAG, [low])).toEqual([{ x: 100, y: 212 }])
+	})
+
 	it('keeps every tag inside an area too small for all of them', () => {
 		const small = { width: 60, height: 40 }
 

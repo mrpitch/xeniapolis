@@ -29,7 +29,8 @@ async function openVerweise(page: Page, path = PLAN) {
 	await expect(card(page)).toBeVisible()
 }
 
-// How far the outline of a label lies from its form, and whether the whole form is on the stage.
+// How far the outline of a label lies from its form, and whether the whole form is on the stage
+// and nothing that lies there covers it.
 function placeOf(page: Page, text: string, nodeId: string) {
 	return page.evaluate(
 		([name, id]) => {
@@ -41,6 +42,7 @@ function placeOf(page: Page, text: string, nodeId: string) {
 			const outline = boxOf(`[aria-label="Verweis: ${name}"] > span`)
 			const form = boxOf(`[data-slot="buehne"] [role="img"] [data-node="${id}"] path`)
 			const area = boxOf('[data-slot="buehne"]')
+			const cards = ['legende', 'blatt-plan'].map((slot) => boxOf(`[data-slot="${slot}"] > div`))
 			return {
 				distance: Math.max(
 					Math.abs(outline.left - form.left),
@@ -52,7 +54,14 @@ function placeOf(page: Page, text: string, nodeId: string) {
 					form.left >= area.left &&
 					form.top >= area.top &&
 					form.right <= area.right &&
-					form.bottom <= area.bottom,
+					form.bottom <= area.bottom &&
+					cards.every(
+						(card) =>
+							form.left >= card.right ||
+							form.right <= card.left ||
+							form.top >= card.bottom ||
+							form.bottom <= card.top,
+					),
 			}
 		},
 		[text, nodeId],
@@ -131,6 +140,36 @@ test('an address with a label opens there, and one without that label opens the 
 	await expect(toggle(page)).toHaveAttribute('aria-pressed', 'false')
 	await expect(page.locator('[data-slot="zoomstufe"]')).toHaveText('Eingepasst')
 })
+
+// "Das Haus" lies in the corner of its sheet under the legend, "Am steilen Hang:" in the one
+// under the plan, and the sheet stops at its edges.
+for (const [width, height] of [
+	[390, 844],
+	[1440, 900],
+]) {
+	test(`a followed label in a corner of its sheet is covered by nothing, ${width}px`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width, height })
+		await open(page, `${HAMMER}#verweis-dashaus`)
+		await expect(drawing(page).getByText('Das Haus')).toBeVisible()
+		await expect
+			.poll(async () => (await placeOf(page, 'Das Haus', 'haus-dort')).isInView)
+			.toBe(true)
+
+		await page.evaluate(() => {
+			location.hash = 'verweis-amsteilenhang'
+		})
+		await expect(page.locator('[data-slot="zoomstufe"]')).toHaveText(/^\d+\u00a0%$/)
+		await expect
+			.poll(async () => (await placeOf(page, 'Am steilen Hang:', 'hang-dort')).isInView)
+			.toBe(true)
+
+		// The way back to the whole sheet takes the sheet to its place again.
+		await page.getByRole('button', { name: 'Einpassen', exact: true }).click()
+		await expect(page.locator('[data-slot="zoomstufe"]')).toHaveText('Eingepasst')
+	})
+}
 
 test('another label in the address of the same Schaubild leads there, even after a choice', async ({
 	page,

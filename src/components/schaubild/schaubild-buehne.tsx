@@ -11,6 +11,7 @@ import { Lesekarte } from '@/components/schaubild/lesekarte'
 import { LookSwitch } from '@/components/schaubild/look-switch'
 import type { Miniatur } from '@/components/schaubild/miniatur-marken'
 import { MiniaturMarken } from '@/components/schaubild/miniatur-marken'
+import { planBox } from '@/components/schaubild/plan-corner'
 import { comfortableScale, largestScale } from '@/components/schaubild/type-size'
 import { type Verwandtes, VerweisListe } from '@/components/schaubild/verweis-liste'
 import { VerweisMarken } from '@/components/schaubild/verweis-marken'
@@ -20,7 +21,7 @@ import { ZoomLeiste } from '@/components/ui/zoom-leiste'
 import type { Scene, SceneNode } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { useLocationHash } from '@/lib/hooks/use-location-hash'
-import { usePictureZoom } from '@/lib/picture-zoom'
+import { type Box, usePictureZoom } from '@/lib/picture-zoom'
 import { verweisAnchor } from '@/lib/utils/verweis-anchor'
 
 interface SchaubildBuehneProps {
@@ -45,7 +46,7 @@ interface SchaubildBuehneProps {
 }
 
 // The box around a node as it stands on the sheet, turned or not.
-function boundsOf({ x, y, width, height, rotation }: SceneNode) {
+function boundsOf({ x, y, width, height, rotation }: SceneNode): Box {
 	const angle = (rotation * Math.PI) / 180
 	const [cos, sin] = [Math.abs(Math.cos(angle)), Math.abs(Math.sin(angle))]
 	const across = width * cos + height * sin
@@ -56,6 +57,16 @@ function boundsOf({ x, y, width, height, rotation }: SceneNode) {
 		width: across,
 		height: down,
 	}
+}
+
+// The box of a card that lies on the stage, seen from the stage's top left corner; nothing for
+// one that is not there.
+function boxOnStage(card: HTMLElement | null, stage: HTMLElement | null): Box[] {
+	if (!card || !stage) return []
+	const { left, top, width, height } = card.getBoundingClientRect()
+	if (width === 0) return []
+	const origin = stage.getBoundingClientRect()
+	return [{ x: left - origin.left, y: top - origin.top, width, height }]
 }
 
 // The stage of a Schaubild (issue #360): the reader zooms with the wheel, a pinch, the buttons
@@ -86,6 +97,8 @@ function SchaubildBuehne({
 		drawing: { width: scene.width, height: scene.height, largest: largestScale(scene.nodes) },
 	})
 	const { areaRef, areaProps, handleKeyDown, show, scale, isFitted, visible } = pictureZoom
+	const legendeRef = React.useRef<HTMLDivElement>(null)
+	const planRef = React.useRef<HTMLDivElement>(null)
 	// The sheet follows the hand at once, the labels as soon as there is time for them. On
 	// Abbildung 5-3 in the dev build, a frame of the zoom takes 17ms so and 67ms without.
 	const labelScale = React.useDeferredValue(scale)
@@ -111,11 +124,26 @@ function SchaubildBuehne({
 		key: arrivedAt?.key,
 	}
 	const selected = verweise.find(({ key }) => key === selectedKey)
+	const selectedBoxes = selected
+		? scene.nodes.filter(({ id }) => selected.nodeIds.includes(id)).map(boundsOf)
+		: []
 
 	const showSelected = React.useEffectEvent(() => {
 		const nodeId = current?.nodeId ?? selected?.nodeIds[0]
 		const node = scene.nodes.find(({ id }) => id === nodeId)
-		if (node) show(boundsOf(node), comfortableScale(node, look))
+		if (!node) return
+		const stage = areaRef.current
+		const legende = boxOnStage(legendeRef.current, stage)
+		const plan = boxOnStage(planRef.current, stage)
+
+		function coversOf(part: Box, isWholeSheet: boolean) {
+			// With the whole sheet in view there is no plan.
+			if (isWholeSheet || !stage) return legende
+			const area = { width: stage.clientWidth, height: stage.clientHeight }
+			return [...legende, ...plan.map((box) => planBox(box, area, part, scene))]
+		}
+
+		show(boundsOf(node), comfortableScale(node, look), coversOf)
 	})
 
 	// The address can name a label before the stage has a size to show it in.
@@ -197,7 +225,12 @@ function SchaubildBuehne({
 							/>
 						)}
 						{visible && scale !== undefined && (
-							<MiniaturMarken miniaturen={miniaturen} visible={visible} scale={scale} />
+							<MiniaturMarken
+								miniaturen={miniaturen}
+								visible={visible}
+								scale={scale}
+								keepClear={selectedBoxes}
+							/>
 						)}
 						{visible && (
 							<BlattPlan
@@ -205,6 +238,7 @@ function SchaubildBuehne({
 								imageBase={imageBase}
 								look={look}
 								visible={visible}
+								cardRef={planRef}
 								// Drawn before the first zoom, which would wait for it otherwise. Invisible, not
 								// hidden: its words are measured to fit their forms.
 								className={cn(isFitted && 'invisible')}
@@ -216,6 +250,7 @@ function SchaubildBuehne({
 						kinds={kinds}
 						kind={kind}
 						onKindChange={handleKindChange}
+						cardRef={legendeRef}
 						// Still mounted, so that it is as open as before when the Kartei drawing is back.
 						className={cn(!hasLegende && 'hidden')}
 					/>

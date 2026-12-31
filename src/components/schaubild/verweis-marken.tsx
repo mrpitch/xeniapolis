@@ -3,7 +3,7 @@ import type * as React from 'react'
 
 import type { SceneNode, SchaubildVerweis } from '@/lib/content'
 import { t } from '@/lib/dictionary'
-import type { Point, Size } from '@/lib/picture-zoom'
+import type { Box, Size } from '@/lib/picture-zoom'
 
 interface VerweisMarkenProps extends Omit<React.ComponentProps<'ul'>, 'onSelect'> {
 	nodes: readonly SceneNode[]
@@ -12,7 +12,7 @@ interface VerweisMarkenProps extends Omit<React.ComponentProps<'ul'>, 'onSelect'
 	selected?: string
 	onSelect: (key: string, nodeId: string) => void
 	// The part of the sheet the stage shows, and its scale (usePictureZoom).
-	visible: Point & Size
+	visible: Box
 	scale: number
 }
 
