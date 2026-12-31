@@ -142,13 +142,25 @@ function Lesekarte({
 		setIsSaetzeOpen((open) => !open)
 	}
 
+	// Whether the text of the Blickpunkt names one of the labels in its sentences alone.
+	function isOnlyInSaetzen(nummer: number, labels: readonly string[]) {
+		const { lesehilfe, saetze } = blickpunkte[nummer - 1]
+		const [isInLesehilfe, isInSaetzen] = [lesehilfe, saetze.flat()].map((stuecke) =>
+			stuecke.some(({ keys }) => keys?.some((key) => labels.includes(key))),
+		)
+		return isInSaetzen && !isInLesehilfe
+	}
+
+	// The word of what the reader points at in the picture is out of sight.
+	const isWordFolded =
+		!isIntroduction && !isSaetzeOpen && isOnlyInSaetzen(current, bezug?.pointed ?? [])
+
 	// The reader goes there for the word, so the text that has it is open.
 	function handleFundstelle(nummer: number) {
-		const isInLesehilfe = blickpunkte[nummer - 1].lesehilfe.some(
-			({ keys }) => fundstellen && keys?.includes(fundstellen.beschriftung.key),
-		)
 		setIsOpen(true)
-		if (!isInLesehilfe) setIsSaetzeOpen(true)
+		if (fundstellen && isOnlyInSaetzen(nummer, [fundstellen.beschriftung.key])) {
+			setIsSaetzeOpen(true)
+		}
 		fundstellen?.onBlickpunktSelect(nummer)
 	}
 
@@ -335,7 +347,8 @@ function Lesekarte({
 						<Button
 							variant="ghost"
 							size="lg"
-							className="group/saetze h-11 lg:h-9"
+							data-pointed={isWordFolded || undefined}
+							className="group/saetze h-11 data-pointed:bg-primary data-pointed:text-primary-foreground lg:h-9"
 							aria-expanded={isSaetzeOpen}
 							aria-controls={isSaetzeOpen ? saetzeId : undefined}
 							onClick={handleSaetze}

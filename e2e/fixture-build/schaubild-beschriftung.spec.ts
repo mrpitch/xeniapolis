@@ -343,6 +343,19 @@ test('the word with the focus keeps its light when the pointer passes over anoth
 	await expectLit(page, [])
 })
 
+test('a label whose word is folded away marks the button that unfolds it', async ({ page }) => {
+	const saetze = card(page).getByRole('button', { name: 'Sätze des Werks' })
+	await open(page, '#blickpunkt-2')
+	await fit(page)
+	await expect(saetze).not.toHaveAttribute('data-pointed')
+	await label(page, 'Wasser').hover()
+	await expect(saetze).toHaveAttribute('data-pointed', 'true')
+	await saetze.click()
+	await label(page, 'Wasser').hover()
+	await expect(word(page, 'Wasser')).toHaveAttribute('data-pointed', 'true')
+	await expect(saetze).not.toHaveAttribute('data-pointed')
+})
+
 for (const theme of ['light', 'dark'] as const) {
 	test(`has no accessibility violations, ${theme}`, async ({ page }) => {
 		await page.emulateMedia({ colorScheme: theme })
