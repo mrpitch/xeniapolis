@@ -4,12 +4,14 @@ import { cn } from 'cn'
 import * as React from 'react'
 
 import { BlattPlan } from '@/components/schaubild/blatt-plan'
+import { BlickpunktMarken } from '@/components/schaubild/blickpunkt-marken'
 import type { Look } from '@/components/schaubild/kartei-look'
 import { Legende } from '@/components/schaubild/legende'
 import { type LesegangBlickpunkt, Lesekarte } from '@/components/schaubild/lesekarte'
 import { LookSwitch } from '@/components/schaubild/look-switch'
 import type { Miniatur } from '@/components/schaubild/miniatur-marken'
 import { MiniaturMarken } from '@/components/schaubild/miniatur-marken'
+import { FRAME_ROOM, placeBlickpunkte } from '@/components/schaubild/place-blickpunkte'
 import { planBox } from '@/components/schaubild/plan-corner'
 import { comfortableScale, largestScale } from '@/components/schaubild/type-size'
 import { useBlickpunkt } from '@/components/schaubild/use-blickpunkt'
@@ -23,7 +25,7 @@ import { ZoomLeiste } from '@/components/ui/zoom-leiste'
 import type { Scene, SceneNode } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { useLocationHash } from '@/lib/hooks/use-location-hash'
-import { type Box, overlaps, usePictureZoom } from '@/lib/picture-zoom'
+import { type Box, boxOnArea, overlaps, usePictureZoom } from '@/lib/picture-zoom'
 import type { KarteiKind } from '@/lib/schaubild'
 import { verweisAnchor } from '@/lib/utils/verweis-anchor'
 
@@ -85,7 +87,8 @@ function boxOnStage(card: HTMLElement | null, stage: HTMLElement | null): Box[] 
 // Another switch outlines the labels that stand on other Schaubilder too and lists them beside the
 // stage; an address that names such a label starts there (issue #367).
 // The Lesekarte leads through the Lesegang, if there is one, and moves the view to what each
-// Blickpunkt frames (issue #368).
+// Blickpunkt frames (issue #368), clear of the card. There a frame carries the number of the
+// Blickpunkt, the rest of the drawing steps back, and the next one is marked (issue #369).
 function SchaubildBuehne({
 	scene,
 	still,
@@ -100,26 +103,49 @@ function SchaubildBuehne({
 }: SchaubildBuehneProps) {
 	// The Kartei drawing first (ADR-0009).
 	const [look, handleLookChange] = React.useState<Look>('kartei')
-	const [kind, handleKindChange] = React.useState<KarteiKind>()
-	// The signs are those of the Kartei drawing, so the original has no legend and shows all.
+	// The signs are those of the Kartei drawing, so the original has no legend and no kind stands out in it.
 	const hasLegende = look === 'kartei'
 	const hasLesegang = lesegang.length > 0
 	const [nummer, setNummer] = useBlickpunkt(lesegang.length)
+	const blickpunkt = nummer === undefined ? undefined : lesegang[nummer - 1]
+	const nextBlickpunkt = nummer === undefined ? undefined : lesegang.at(nummer)
+	// A sign is picked for the Blickpunkt in view: at the next one, that one's nodes stand out.
+	const [pick, setPick] = React.useState<{ kind?: KarteiKind; nummer?: number }>()
+	if (pick && pick.nummer !== nummer) setPick(undefined)
+	const kind = pick?.kind
 	const [visited, setVisited] = React.useState<ReadonlySet<number>>(new Set())
 	// However the reader got there: by a button, a key or the address.
 	if (nummer !== undefined && !visited.has(nummer)) setVisited(new Set([...visited, nummer]))
 	const karteRef = React.useRef<HTMLElement>(null)
-	const pictureZoom = usePictureZoom({
-		drawing: { width: scene.width, height: scene.height, largest: largestScale(scene.nodes) },
-		target: nummer === undefined ? undefined : lesegang[nummer - 1],
-		coverRef: karteRef,
-	})
-	const { areaRef, areaProps, show, scale, isFitted, isAtTarget, visible } = pictureZoom
 	const legendeRef = React.useRef<HTMLDivElement>(null)
 	const planRef = React.useRef<HTMLDivElement>(null)
+
+	// What lies on the stage and hides the sheet there.
+	function readCovers(isAtBlickpunkt: boolean) {
+		const stage = areaRef.current
+		const karte = boxOnStage(karteRef.current, stage)
+		const cards = [...boxOnStage(legendeRef.current, stage), ...karte]
+		// With the card below the stage, the plan waits until the reader moves the sheet.
+		const hasPlan = !isAtBlickpunkt || karte.length > 0
+		const plan = hasPlan ? boxOnStage(planRef.current, stage) : []
+		const area = { width: stage?.clientWidth ?? 0, height: stage?.clientHeight ?? 0 }
+		// With the whole sheet in view there is no plan.
+		return (part: Box, isWholeSheet: boolean) =>
+			isWholeSheet ? cards : [...cards, ...plan.map((box) => planBox(box, area, part, scene))]
+	}
+
+	const pictureZoom = usePictureZoom({
+		drawing: { width: scene.width, height: scene.height, largest: largestScale(scene.nodes) },
+		target: blickpunkt,
+		coverRef: karteRef,
+		readCovers,
+		targetRoom: FRAME_ROOM,
+	})
+	const { areaRef, areaProps, show, isFitted, isWhole, isAtTarget, visible } = pictureZoom
+	const { steadyScale, visibleScale: scale } = pictureZoom
 	// The sheet follows the hand at once, the labels as soon as there is time for them. On
 	// Abbildung 5-3 in the dev build, a frame of the zoom takes 17ms so and 67ms without.
-	const labelScale = React.useDeferredValue(scale)
+	const labelScale = React.useDeferredValue(steadyScale)
 
 	const verweise = [
 		...new Map(
@@ -149,19 +175,7 @@ function SchaubildBuehne({
 	const showSelected = React.useEffectEvent(() => {
 		const nodeId = current?.nodeId ?? selected?.nodeIds[0]
 		const node = scene.nodes.find(({ id }) => id === nodeId)
-		if (!node) return
-		const stage = areaRef.current
-		const cards = [legendeRef, karteRef].flatMap((ref) => boxOnStage(ref.current, stage))
-		const plan = boxOnStage(planRef.current, stage)
-
-		function coversOf(part: Box, isWholeSheet: boolean) {
-			// With the whole sheet in view there is no plan.
-			if (isWholeSheet || !stage) return cards
-			const area = { width: stage.clientWidth, height: stage.clientHeight }
-			return [...cards, ...plan.map((box) => planBox(box, area, part, scene))]
-		}
-
-		show(boundsOf(node), comfortableScale(node, look), coversOf)
+		if (node) show(boundsOf(node), comfortableScale(node, look))
 	})
 
 	// The address can name a label before the stage has a size to show it in.
@@ -169,6 +183,25 @@ function SchaubildBuehne({
 	React.useEffect(() => {
 		if (isMeasured && selectedKey !== undefined) showSelected()
 	}, [isMeasured, selectedKey])
+
+	const places =
+		blickpunkt &&
+		visible &&
+		scale !== undefined &&
+		placeBlickpunkte(blickpunkt, nextBlickpunkt, scene, visible, scale, pictureZoom.covers)
+	const numbers = places ? [...places.current, ...(places.next ? [places.next] : [])] : []
+	// A picked sign or label is what the reader looks for now, on the whole drawing.
+	const pickedKind = hasLegende ? kind : undefined
+	const shown = pickedKind || selected ? undefined : blickpunkt
+	const drawnIds = shown?.drawn && new Set(shown.drawn)
+
+	function isDrawn({ id }: { id: string }) {
+		return !drawnIds || drawnIds.has(id)
+	}
+
+	function handleKindChange(next: KarteiKind | undefined) {
+		setPick({ kind: next, nummer })
+	}
 
 	function handleVerweiseToggle() {
 		setChoice({ hash, isVerweiseOn: !isVerweiseOn })
@@ -190,6 +223,12 @@ function SchaubildBuehne({
 	function handleStep(step: -1 | 1) {
 		const next = (nummer ?? 0) + step
 		if (next >= 0 && next <= lesegang.length) handleBlickpunktChange(next || undefined)
+	}
+
+	function handleNext() {
+		handleStep(1)
+		// The mark is gone after the last one, and the focus with it.
+		areaRef.current?.focus({ preventScroll: true })
 	}
 	useStepKeys(hasLesegang ? handleStep : undefined)
 
@@ -246,7 +285,9 @@ function SchaubildBuehne({
 								label={label}
 								look={look}
 								scale={labelScale}
-								emphasis={hasLegende ? kind : undefined}
+								emphasis={pickedKind ?? shown?.emphasised}
+								drawn={shown?.drawn}
+								isCloseUp={shown !== undefined && pictureZoom.isCloseUp}
 								{...(visible && {
 									viewBox: `${visible.x} ${visible.y} ${visible.width} ${visible.height}`,
 								})}
@@ -255,7 +296,7 @@ function SchaubildBuehne({
 							/>
 							{isVerweiseOn && visible && scale !== undefined && (
 								<VerweisMarken
-									nodes={scene.nodes}
+									nodes={scene.nodes.filter(isDrawn)}
 									verweise={verweise}
 									selected={selectedKey}
 									onSelect={handleVerweisSelect}
@@ -263,12 +304,23 @@ function SchaubildBuehne({
 									scale={scale}
 								/>
 							)}
+							{nummer !== undefined && places && (
+								<BlickpunktMarken
+									nummer={nummer}
+									places={places}
+									nextTitle={nextBlickpunkt?.title}
+									onNext={handleNext}
+								/>
+							)}
 							{visible && scale !== undefined && (
 								<MiniaturMarken
-									miniaturen={miniaturen}
+									miniaturen={miniaturen.filter(isDrawn)}
 									visible={visible}
 									scale={scale}
-									keepClear={selectedBoxes}
+									keepClear={[
+										...selectedBoxes.map((box) => boxOnArea(box, visible, scale)),
+										...numbers,
+									]}
 								/>
 							)}
 							{visible && (
@@ -277,13 +329,14 @@ function SchaubildBuehne({
 									imageBase={imageBase}
 									look={look}
 									visible={visible}
+									framed={blickpunkt?.framed}
 									cardRef={planRef}
 									// Drawn before the first zoom, which would wait for it otherwise. Invisible, not
 									// hidden: its words are measured to fit their forms.
 									className={cn(
-										isFitted && 'invisible',
+										isWhole && 'invisible',
 										// On a narrow stage it would hide what the Blickpunkt has just brought into view.
-										!isFitted && isAtTarget && 'invisible lg:visible',
+										!isWhole && isAtTarget && 'invisible lg:visible',
 									)}
 								/>
 							)}

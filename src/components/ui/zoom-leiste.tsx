@@ -8,7 +8,7 @@ import type { PictureZoom } from '@/lib/picture-zoom'
 import { formatNumber } from '@/lib/utils/format-number'
 
 interface ZoomLeisteProps extends React.ComponentProps<'div'> {
-	pictureZoom: Pick<PictureZoom, 'zoom' | 'fit' | 'scale' | 'isFitted' | 'isLargest'>
+	pictureZoom: Pick<PictureZoom, 'zoom' | 'fit' | 'scale' | 'isFitted' | 'isSmallest' | 'isLargest'>
 	zoomInRef?: React.Ref<HTMLButtonElement>
 	// Where the steps back to the whole picture are many, a third button makes it in one.
 	hasFit?: boolean
@@ -20,7 +20,7 @@ const ICON_BUTTON_CLASS = cn(BUTTON_CLASS, 'size-11 lg:size-9')
 // The buttons that zoom a picture, with the readout between them (Figma 37123:12787). A
 // button at the end of its range keeps the focus, so the keys still work.
 function ZoomLeiste({ pictureZoom, zoomInRef, hasFit, className, ...props }: ZoomLeisteProps) {
-	const { zoom, fit, scale, isFitted, isLargest } = pictureZoom
+	const { zoom, fit, scale, isFitted, isSmallest, isLargest } = pictureZoom
 
 	function handleZoomIn() {
 		zoom('in')
@@ -37,7 +37,7 @@ function ZoomLeiste({ pictureZoom, zoomInRef, hasFit, className, ...props }: Zoo
 				size="icon-lg"
 				className={ICON_BUTTON_CLASS}
 				focusableWhenDisabled
-				disabled={isFitted}
+				disabled={isSmallest}
 				aria-label={t('zoom.verkleinern')}
 				onClick={handleZoomOut}
 			>

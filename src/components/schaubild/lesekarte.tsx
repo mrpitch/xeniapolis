@@ -2,6 +2,7 @@ import { cn } from 'cn'
 import * as React from 'react'
 
 import { BlickpunktLeiste } from '@/components/schaubild/blickpunkt-leiste'
+import { BlickpunktNummer } from '@/components/schaubild/blickpunkt-nummer'
 import { Luecke } from '@/components/teil/luecke'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
@@ -12,7 +13,7 @@ import { t } from '@/lib/dictionary'
 import { GAP_MARK } from '@/lib/schaubild'
 
 // What the page of a Schaubild gets of a Blickpunkt.
-type LesegangBlickpunkt = Pick<Blickpunkt, 'title' | 'lesehilfe' | 'saetze' | 'stelle' | 'framed'>
+type LesegangBlickpunkt = Omit<Blickpunkt, 'suchworte'>
 
 interface LesekarteProps extends React.ComponentProps<'section'> {
 	lesegang: readonly LesegangBlickpunkt[]
@@ -62,7 +63,7 @@ function ImWerk({
 
 // The Lesekarte (issue #368): it holds the Lesegang as ordinary text, a heading, the
 // introduction and a list of Blickpunkte, and leads through it. Where it lies is up to the
-// stage. Folded it keeps the way on and the strip.
+// stage. Folded it is one line with the title and the way on (issue #369).
 function Lesekarte({
 	lesegang,
 	current,
@@ -82,6 +83,9 @@ function Lesekarte({
 	const saetzeId = React.useId()
 	const count = lesegang.length
 	const isIntroduction = current === undefined
+	const title = isIntroduction
+		? t('schaubild.lesegang.einleitung.titel')
+		: lesegang[current - 1].title
 
 	React.useLayoutEffect(() => {
 		if (bodyRef.current) bodyRef.current.scrollTop = 0
@@ -126,16 +130,28 @@ function Lesekarte({
 					t('schaubild.lesegang.standTitel', {
 						n: current,
 						count,
-						titel: lesegang[current - 1].title,
+						titel: title,
 					})}
 			</p>
 			<div className="flex flex-col gap-2 border-b px-4 py-2 noscript:hidden">
 				<div className="flex items-center gap-2">
-					<MonoLabel tone="muted" aria-hidden="true" className="min-w-0 flex-1">
-						{isIntroduction
-							? t('schaubild.lesegang')
-							: t('schaubild.lesegang.stand', { n: current, count })}
-					</MonoLabel>
+					{/* The same number stands on the frame in the picture. */}
+					{!isIntroduction && <BlickpunktNummer aria-hidden="true">{current}</BlickpunktNummer>}
+					{isOpen ? (
+						<MonoLabel tone="muted" aria-hidden="true" className="min-w-0 flex-1">
+							{isIntroduction
+								? t('schaubild.lesegang')
+								: t('schaubild.lesegang.stand', { n: current, count })}
+						</MonoLabel>
+					) : (
+						<p
+							data-slot="lesekarte-titel"
+							aria-hidden="true"
+							className="min-w-0 flex-1 truncate font-heading text-lg"
+						>
+							{title}
+						</p>
+					)}
 					<Button
 						variant="ghost"
 						size="icon-lg"
@@ -181,12 +197,14 @@ function Lesekarte({
 						/>
 					</Button>
 				</div>
-				<BlickpunktLeiste
-					titles={lesegang.map(({ title }) => title)}
-					current={current}
-					visited={visited}
-					onBlickpunktChange={handleChange}
-				/>
+				{isOpen && (
+					<BlickpunktLeiste
+						titles={lesegang.map((blickpunkt) => blickpunkt.title)}
+						current={current}
+						visited={visited}
+						onBlickpunktChange={handleChange}
+					/>
+				)}
 			</div>
 			<div
 				ref={bodyRef}
@@ -207,7 +225,7 @@ function Lesekarte({
 					<p className="text-base">{t('schaubild.lesegang.einleitung')}</p>
 				</div>
 				<ol aria-label={t('schaubild.lesegang')} className="noscript:mt-6 noscript:space-y-6">
-					{lesegang.map(({ title, lesehilfe, saetze, stelle }, index) => {
+					{lesegang.map(({ title: titel, lesehilfe, saetze, stelle }, index) => {
 						const nummer = index + 1
 						const isCurrent = nummer === current
 						return (
@@ -217,7 +235,7 @@ function Lesekarte({
 								aria-current={isCurrent ? 'step' : undefined}
 								className={PART_CLASS}
 							>
-								<h3 className={HEADING_CLASS}>{title}</h3>
+								<h3 className={HEADING_CLASS}>{titel}</h3>
 								<div className="flex flex-col gap-1">
 									<MonoLabel tone="muted">{t('schaubild.lesegang.lesehilfe')}</MonoLabel>
 									<p className="text-base">{lesehilfe}</p>

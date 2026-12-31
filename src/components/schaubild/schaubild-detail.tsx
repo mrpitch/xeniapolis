@@ -87,14 +87,8 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 					title: item.title,
 					verweise,
 				}))}
-				// The nodes of a Blickpunkt stay out of the page data until the stage draws by them.
-				lesegang={lesegang?.map(({ title: titel, lesehilfe, saetze, stelle, framed }) => ({
-					title: titel,
-					lesehilfe,
-					saetze,
-					stelle,
-					framed,
-				}))}
+				// The words that find a sentence in the Werk are in its address already.
+				lesegang={lesegang?.map(({ suchworte: _, ...blickpunkt }) => blickpunkt)}
 				beside={
 					hasVergleich &&
 					abbildung && <AbbildungVergleich src={abbildung.bildUrl} alt={description} />

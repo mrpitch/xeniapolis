@@ -1,17 +1,25 @@
 import * as React from 'react'
 
+import { usePrefersReducedMotion } from '@/lib/hooks/use-prefers-reduced-motion'
+
 import type { Box, Point, Size } from './box'
 import {
 	type CoversOf,
 	fittedScale,
 	framePart,
 	isFittedView,
+	isSameView,
+	isSmallestView,
+	isWholeView,
 	movePicture,
 	nextScale,
 	type PictureFrame,
 	type PictureMove,
 	type PictureView,
+	type Room,
 	showPart,
+	viewBetween,
+	viewInArea,
 	visiblePart,
 } from './move-picture'
 
@@ -32,6 +40,12 @@ const WHEEL_TRAVEL = 400
 // Firefox counts the turn of a mouse wheel in lines, three where others say 120px.
 const LINE_HEIGHT = 40
 
+// How much larger than the whole picture a close-up is, both framed for the reader's target.
+const CLOSE_UP = 1.5
+
+// How long the view glides to the next target, in milliseconds.
+const GLIDE_TIME = 450
+
 interface PictureZoomOptions {
 	// The size of a drawing. It stays sharp, so it fills the area and grows up to its own
 	// `largest` scale, and it is all the area is for, so the plain wheel zooms it too. Without
@@ -39,9 +53,33 @@ interface PictureZoomOptions {
 	drawing?: Size & { readonly largest: number }
 	// What the reader is led to: its part of the picture is in view, or the whole picture if it
 	// has none, until the reader moves the picture. Another object leads there anew.
-	target?: { readonly framed?: Point & Size }
-	// What lies over the left side of the area, which hides a framed part under it.
+	target?: { readonly framed?: Box }
+	// The card over the left side of the area. The target is framed anew when its size changes, and
+	// the picture can be dragged out from under it.
 	coverRef?: React.RefObject<HTMLElement | null>
+	// Reads from the page what lies on the area, for a target or for any other view.
+	readCovers?: (isAtTarget: boolean) => CoversOf
+	// What a target needs around it on the area. The same object every time.
+	targetRoom?: Room
+}
+
+// The area and what lies on it, read from the page together.
+interface Measured {
+	readonly frame: PictureFrame
+	readonly coversOf?: CoversOf
+	readonly windowHeight: number
+}
+
+// On the way to the view at rest.
+interface Glide {
+	readonly from: PictureView
+	// From 0 to 1.
+	readonly progress: number
+}
+
+// Starts and ends slowly.
+function ease(time: number): number {
+	return time < 0.5 ? 4 * time ** 3 : 1 - (2 - 2 * time) ** 3 / 2
 }
 
 // How far something lies over the left side of the area: not at all if it stands beside or below it.
@@ -74,34 +112,61 @@ function pointIn(area: HTMLElement, { clientX, clientY }: { clientX: number; cli
 // Zooms and moves the one picture in an area: by buttons, by keys, by the wheel, with one
 // pointer that drags and with two that pinch. The padding of the area is the space around the
 // whole picture; an enlarged one fills the area to its edges.
-export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions = {}) {
+export function usePictureZoom({
+	drawing,
+	target,
+	coverRef,
+	readCovers,
+	targetRoom,
+}: PictureZoomOptions = {}) {
 	const areaRef = React.useRef<HTMLDivElement>(null)
 	const pointersRef = React.useRef(new Map<number, Point>())
-	const [frame, setFrame] = React.useState<PictureFrame>()
+	const isMotionReduced = usePrefersReducedMotion()
+	const [measured, setMeasured] = React.useState<Measured>()
 	// What the reader did since they were led to `target`. Without a `view` the picture shows
 	// whole, so a resize fits it to the new window.
-	const [moved, setMoved] = React.useState<{
-		readonly from: PictureZoomOptions['target']
-		readonly view?: PictureView
-	}>()
+	const [moved, setMoved] = React.useState<{ readonly view?: PictureView }>()
+	const [glide, setGlide] = React.useState<Glide>()
+	const [lastTarget, setLastTarget] = React.useState(target)
 
-	// Led on, by a button or by the address, the reader leaves the old view behind for good.
-	if (moved && moved.from !== target) setMoved(undefined)
+	// Where the view is once no glide is under way.
+	function restIn({ frame, coversOf }: Measured, by: typeof moved, to: typeof target): PictureView {
+		if (by?.view) return movePicture(by.view, {}, frame)
+		if (!by && to) return framePart(to.framed, frame, { coversOf, room: targetRoom })
+		return { scale: frame.fitted, x: 0, y: 0 }
+	}
+
+	// What the reader sees now, on the way to `rest`.
+	function seenFrom(rest: PictureView, { frame }: Measured): PictureView {
+		return glide ? viewBetween(glide.from, rest, ease(glide.progress), frame) : rest
+	}
+
+	function startGlide(from: PictureView) {
+		setGlide(isMotionReduced ? undefined : { from, progress: 0 })
+	}
+
+	// Led on, by a button or by the address, the reader leaves the old view behind for good. The
+	// view glides there from what they saw, unless there was nothing to see yet.
+	if (lastTarget !== target) {
+		setLastTarget(target)
+		setMoved(undefined)
+		if (measured) startGlide(seenFrom(restIn(measured, moved, lastTarget), measured))
+	}
 
 	// Whether the view is still the one the reader was led to.
 	const isAtTarget = target !== undefined && !moved
+	const frame = measured?.frame
+	const rest = measured && restIn(measured, moved, target)
+	const seen = measured && rest && seenFrom(rest, measured)
 
-	function viewIn(currentFrame: PictureFrame, current: typeof moved): PictureView {
-		if (current?.view) return movePicture(current.view, {}, currentFrame)
-		if (!current && target?.framed) return framePart(target.framed, currentFrame)
-		return { scale: currentFrame.fitted, x: 0, y: 0 }
-	}
-
+	// The reader takes over from what they see, also in the middle of a glide.
 	function changeView(toView: (view: PictureView, currentFrame: PictureFrame) => PictureView) {
-		if (!frame) return
+		if (!measured || !seen) return
+		setGlide(undefined)
 		setMoved((current) => {
-			const next = toView(viewIn(frame, current), frame)
-			return { from: target, view: isFittedView(next, frame) ? undefined : next }
+			const view = current ? restIn(measured, current, target) : seen
+			const next = toView(view, measured.frame)
+			return { view: isFittedView(next, measured.frame) ? undefined : next }
 		})
 	}
 
@@ -123,7 +188,7 @@ export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions
 		change(({ scale }) => ({ scale: scale * factor, at }))
 	})
 
-	function readFrame(): PictureFrame | undefined {
+	function read(): Measured | undefined {
 		const area = areaRef.current
 		const image = area?.querySelector('img')
 		const picture = drawing ?? { width: image?.naturalWidth, height: image?.naturalHeight }
@@ -136,21 +201,68 @@ export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions
 			height: height - Number.parseFloat(paddingTop) - Number.parseFloat(paddingBottom),
 		})
 		return {
-			picture: size,
-			area: { width, height },
-			fitted: drawing ? whole : Math.min(1, whole),
-			largest: drawing ? Math.max(drawing.largest, whole) : MAX_PICTURE_SCALE,
-			covered: coveredWidth(
-				area.getBoundingClientRect(),
-				coverRef?.current?.getBoundingClientRect(),
-			),
+			frame: {
+				picture: size,
+				area: { width, height },
+				fitted: drawing ? whole : Math.min(1, whole),
+				largest: drawing ? Math.max(drawing.largest, whole) : MAX_PICTURE_SCALE,
+				covered: coveredWidth(
+					area.getBoundingClientRect(),
+					coverRef?.current?.getBoundingClientRect(),
+				),
+			},
+			coversOf: readCovers?.(true),
+			windowHeight: window.innerHeight,
 		}
 	}
 
-	const measure = React.useEffectEvent(() => {
-		const current = readFrame()
-		if (current) setFrame(current)
+	const measure = React.useEffectEvent(({ isArriving = false } = {}) => {
+		const current = read()
+		if (!current) return
+		setMeasured(current)
+		if (isArriving) return
+		if (!measured || !rest || !seen || moved || !(target || glide)) return
+		// In a window of another size everything has moved already.
+		if (
+			current.frame.area.width !== measured.frame.area.width ||
+			current.windowHeight !== measured.windowHeight
+		) {
+			setGlide(undefined)
+			return
+		}
+		const from = viewInArea(seen, measured.frame.area, current.frame)
+		const isSameArea = current.frame.area.height === measured.frame.area.height
+		if (isSameArea && isSameView(rest, restIn(current, moved, target))) return
+		// The card has another size, by a fold or by its text.
+		startGlide(from)
 	})
+
+	// The card has the text of the new target now, and with it another size.
+	React.useLayoutEffect(() => {
+		if (target) measure()
+	}, [target])
+
+	// What lies on the area only once it is measured, such as a plan, is there now.
+	const isMeasured = measured !== undefined
+	React.useLayoutEffect(() => {
+		if (isMeasured) measure({ isArriving: true })
+	}, [isMeasured])
+
+	const glideFrom = glide?.from
+	React.useEffect(() => {
+		if (!glideFrom) return
+		let start: number | undefined
+		let request = requestAnimationFrame(function step(now) {
+			start ??= now
+			const progress = (now - start) / GLIDE_TIME
+			setGlide((current) => {
+				if (current?.from !== glideFrom) return current
+				return progress < 1 ? { from: glideFrom, progress } : undefined
+			})
+			if (progress < 1) request = requestAnimationFrame(step)
+		})
+		return () => cancelAnimationFrame(request)
+	}, [glideFrom])
 
 	React.useEffect(() => {
 		const area = areaRef.current
@@ -166,6 +278,7 @@ export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions
 
 		const observer = new ResizeObserver(handleMeasure)
 		observer.observe(area)
+		if (coverRef?.current) observer.observe(coverRef.current)
 		picture?.addEventListener('load', handleMeasure)
 		// React's own wheel listener is passive and can't keep the browser from zooming the page.
 		area.addEventListener('wheel', handleWheel, { passive: false })
@@ -174,31 +287,38 @@ export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions
 			picture?.removeEventListener('load', handleMeasure)
 			area.removeEventListener('wheel', handleWheel)
 		}
-	}, [])
+	}, [coverRef])
 
 	function zoom(direction: 'in' | 'out') {
 		if (!frame) return
-		change(({ scale }) => ({ scale: nextScale(scale, direction, frame) }))
+		change(({ scale, least = frame.fitted }) => ({
+			scale: nextScale(scale, direction, { ...frame, fitted: Math.min(least, frame.fitted) }),
+		}))
 	}
 
 	function fit() {
-		setMoved({ from: target })
+		setGlide(undefined)
+		setMoved({})
 	}
 
 	// Back to the target, wherever the reader has moved the picture.
 	function showTarget() {
+		if (!moved || !seen) return
+		startGlide(seen)
 		setMoved(undefined)
 	}
 
 	// Brings a part of the picture into view, clear of what lies on the area and enlarged to at
 	// least `readable` where it fits. What was opened with it can have resized the area just now, so
 	// that is measured anew.
-	function show(part: Box, readable: number, coversOf?: CoversOf) {
-		const current = readFrame()
+	function show(part: Box, readable: number) {
+		const current = read()
 		if (!current) return
-		setFrame(current)
-		const next = showPart(viewIn(current, moved), part, readable, current, coversOf)
-		setMoved({ from: target, view: isFittedView(next, current) ? undefined : next })
+		setMeasured(current)
+		setGlide(undefined)
+		const view = restIn(current, moved, target)
+		const next = showPart(view, part, readable, current.frame, readCovers?.(false))
+		setMoved({ view: isFittedView(next, current.frame) ? undefined : next })
 	}
 
 	function handleKeyDown(event: React.KeyboardEvent) {
@@ -253,7 +373,11 @@ export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions
 		pointersRef.current.delete(event.pointerId)
 	}
 
-	const view = frame && viewIn(frame, moved)
+	// The smaller end of a glide, so that nothing small is drawn while it is under way.
+	const steadyScale = rest && Math.min(rest.scale, glide?.from.scale ?? rest.scale)
+	const isWhole = !frame || !rest || isWholeView(rest, frame)
+	const visible = frame && seen && visiblePart(seen, frame)
+	const wholeScale = measured && restIn(measured, undefined, target && {}).scale
 	return {
 		areaRef,
 		areaProps: {
@@ -268,15 +392,28 @@ export function usePictureZoom({ drawing, target, coverRef }: PictureZoomOptions
 		show,
 		showTarget,
 		isAtTarget,
-		scale: view?.scale,
-		isFitted: !frame || !view || isFittedView(view, frame),
-		isLargest: frame !== undefined && view !== undefined && view.scale >= frame.largest,
-		visible: frame && view && visiblePart(view, frame),
+		// The view at rest: a glide counts as having arrived.
+		scale: rest?.scale,
+		isFitted: !frame || !rest || isFittedView(rest, frame),
+		isWhole,
+		isSmallest: !frame || !rest || isSmallestView(rest, frame),
+		isLargest: frame !== undefined && rest !== undefined && rest.scale >= frame.largest,
+		// What the reader sees, at every step of a glide.
+		visible,
+		// What lies on the area at a target, in pixels of the screen.
+		covers: (visible && measured?.coversOf?.(visible, isWhole)) ?? [],
+		visibleScale: seen?.scale,
+		steadyScale,
+		isCloseUp:
+			!isWhole &&
+			steadyScale !== undefined &&
+			wholeScale !== undefined &&
+			steadyScale > wholeScale * CLOSE_UP,
 		pictureStyle: frame &&
-			view && {
-				width: frame.picture.width * view.scale,
-				height: frame.picture.height * view.scale,
-				transform: `translate(calc(-50% + ${view.x}px), calc(-50% + ${view.y}px))`,
+			seen && {
+				width: frame.picture.width * seen.scale,
+				height: frame.picture.height * seen.scale,
+				transform: `translate(calc(-50% + ${seen.x}px), calc(-50% + ${seen.y}px))`,
 			},
 	}
 }

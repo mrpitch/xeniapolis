@@ -7,12 +7,15 @@ interface PictureView extends Point {
 	// How far the picture may stand off an edge it would stop at, in pixels of the screen. What
 	// lies on the area would cover a part in the corner of the picture otherwise.
 	readonly beyond?: Point
+	// The scale of a view that is smaller than the whole picture in the area, because something
+	// lies on the area. Until the picture is as large as that again, it gets no smaller than this.
+	readonly least?: number
 }
 
 interface PictureFrame {
 	readonly picture: Size
 	readonly area: Size
-	// The scale that shows the whole picture; it never gets smaller.
+	// The scale that shows the whole picture; it never gets smaller, except in a view with `least`.
 	readonly fitted: number
 	readonly largest: number
 	// How wide something lies over the left of the area. The picture can be moved out from under it.
@@ -71,11 +74,16 @@ function movePicture(
 	{ scale, at = { x: 0, y: 0 }, by = { x: 0, y: 0 } }: PictureMove,
 	frame: PictureFrame,
 ): PictureView {
-	const newScale = clamp(scale ?? view.scale, frame.fitted, frame.largest)
+	const smallest = Math.min(frame.fitted, view.least ?? frame.fitted)
+	const newScale = clamp(scale ?? view.scale, smallest, frame.largest)
+	const least = newScale < frame.fitted ? view.least : undefined
 	const factor = newScale / view.scale
 	const reach = reachOf(newScale, frame)
 	// Zoomed out, or in an area grown so large that it shows the whole picture.
-	const isWhole = newScale <= frame.fitted && (scale !== undefined || view.scale < frame.fitted)
+	const isWhole =
+		least === undefined &&
+		newScale <= frame.fitted &&
+		(scale !== undefined || view.scale < frame.fitted)
 	const beyond = isWhole ? undefined : view.beyond
 	// The left edge can come out from under what covers it, but not with the whole picture in view.
 	const covered = newScale > frame.fitted ? (frame.covered ?? 0) : 0
@@ -91,28 +99,13 @@ function movePicture(
 		)
 	}
 
-	return { scale: newScale, x: moved('x'), y: moved('y'), ...(beyond && { beyond }) }
-}
-
-// The space around a part in view, as a share of the part on each side.
-const PART_MARGIN = 0.1
-
-// The picture with a part of it as large as it fits into the area, beside what covers the
-// left of it. Near an edge of the picture the part can't always be in the middle. A part that
-// only fits with the whole picture shows that.
-function framePart(part: Point & Size, frame: PictureFrame): PictureView {
-	const { picture, area, fitted, largest, covered = 0 } = frame
-	// A single line has no height.
-	const size = {
-		width: Math.max(1, part.width) * (1 + 2 * PART_MARGIN),
-		height: Math.max(1, part.height) * (1 + 2 * PART_MARGIN),
+	return {
+		scale: newScale,
+		x: moved('x'),
+		y: moved('y'),
+		...(beyond && { beyond }),
+		...(least !== undefined && { least }),
 	}
-	const free = { width: area.width - covered, height: area.height }
-	const scale = clamp(fittedScale(size, free), fitted, largest)
-	if (scale === fitted) return { scale, x: 0, y: 0 }
-	const x = covered / 2 - (part.x + part.width / 2 - picture.width / 2) * scale
-	const y = -(part.y + part.height / 2 - picture.height / 2) * scale
-	return movePicture({ scale, x, y }, {}, frame)
 }
 
 // The part of the picture that the area shows, in pixels of the picture. It reaches over
@@ -137,11 +130,46 @@ const COVER_GAP = 8
 
 // What lies on the area and hides the picture there while it shows this part of it: boxes in
 // pixels of the screen, from the area's top left corner.
-type CoversOf = (visible: Box, isFitted: boolean) => readonly Box[]
+type CoversOf = (visible: Box, isWhole: boolean) => readonly Box[]
 
 // Whether a view shows the whole picture in its place.
-function isFittedView({ scale, beyond }: PictureView, { fitted }: PictureFrame): boolean {
-	return scale <= fitted && !beyond
+function isFittedView({ scale, beyond, least }: PictureView, { fitted }: PictureFrame): boolean {
+	return scale <= fitted && !beyond && least === undefined
+}
+
+// Whether a view shows the whole picture, in its place or beside what lies on the area.
+function isWholeView(view: PictureView, frame: PictureFrame): boolean {
+	const { x, y, width, height } = visiblePart(view, frame)
+	const touch = TOUCH / view.scale
+	return (
+		isFittedView(view, frame) ||
+		(x <= touch &&
+			y <= touch &&
+			x + width >= frame.picture.width - touch &&
+			y + height >= frame.picture.height - touch)
+	)
+}
+
+// Whether a view gets no smaller.
+function isSmallestView(view: PictureView, frame: PictureFrame): boolean {
+	return isFittedView(view, frame) || (view.least !== undefined && view.scale <= view.least)
+}
+
+// The space a part needs on the area for what stands around it, in pixels of the screen: a line
+// on each side and, at the top, a tag.
+interface Room {
+	readonly top: number
+	readonly side: number
+}
+
+const NO_ROOM: Room = { top: 0, side: 0 }
+
+function withRoom({ x, y, width, height }: Box, { top, side }: Room): Box {
+	return { x: x - side, y: y - top, width: width + 2 * side, height: height + top + side }
+}
+
+function withoutRoom({ x, y, width, height }: Box, { top, side }: Room): Box {
+	return { x: x + side, y: y + top, width: width - 2 * side, height: height - top - side }
 }
 
 // Every box between the edges of the area and of the covers that no cover reaches into.
@@ -164,19 +192,31 @@ function placeOf(part: Box, view: PictureView, frame: PictureFrame): Box {
 	return boxOnArea(part, visiblePart(view, frame), view.scale)
 }
 
-// The view that shows a part inside a free box of the area, at the `wanted` scale or as large as
-// it fits: as near to the middle as it can, and past the edge of the picture only if it must.
-function viewInBox(part: Box, wanted: number, free: Box, currentFrame: PictureFrame) {
+interface Candidate {
+	readonly view: PictureView
+	// How far the picture stands past its edge, and how far the part is from where it should be.
+	readonly beyondBy: number
+	readonly shiftedBy: number
+}
+
+// The view that shows a part at one scale inside a free box of the area: as near to the middle
+// of the box `about` as it can, and past the edge of the picture only if it must.
+function placeInBox(
+	part: Box,
+	scale: number,
+	{ about, free }: { about: Box; free: Box },
+	currentFrame: PictureFrame,
+): Candidate | undefined {
 	// The free box already leaves out what lies on the area.
 	const frame = { ...currentFrame, covered: 0 }
-	const { picture, area, fitted, largest } = frame
-	const whole = Math.min(fittedScale(part, area) * MAX_PART_SHARE, fittedScale(part, free))
-	const scale = clamp(Math.min(wanted, whole), fitted, largest)
+	const { picture, area, fitted } = frame
+	const least = scale < fitted ? { least: scale } : undefined
 	const centred = movePicture(
 		{
 			scale,
-			x: (picture.width / 2 - part.x - part.width / 2) * scale,
-			y: (picture.height / 2 - part.y - part.height / 2) * scale,
+			x: (picture.width / 2 - part.x - part.width / 2) * scale + middleOffset(about, area).x,
+			y: (picture.height / 2 - part.y - part.height / 2) * scale + middleOffset(about, area).y,
+			...least,
 		},
 		{},
 		frame,
@@ -199,13 +239,28 @@ function viewInBox(part: Box, wanted: number, free: Box, currentFrame: PictureFr
 		x: x.target,
 		y: y.target,
 		...(beyondBy > TOUCH && { beyond }),
+		...least,
 	}
 	return { view, beyondBy, shiftedBy: Math.hypot(x.shift, y.shift) }
 }
 
+// How far the middle of a box is from the middle of the area.
+function middleOffset({ x, y, width, height }: Box, area: Size): Point {
+	return { x: x + (width - area.width) / 2, y: y + (height - area.height) / 2 }
+}
+
+// The view that shows a part inside a free box of the area, at the `wanted` scale or as large as
+// it fits, and as near to the middle of the area as it can.
+function viewInBox(part: Box, wanted: number, free: Box, frame: PictureFrame) {
+	const { area, fitted, largest } = frame
+	const whole = Math.min(fittedScale(part, area) * MAX_PART_SHARE, fittedScale(part, free))
+	const scale = clamp(Math.min(wanted, whole), fitted, largest)
+	return placeInBox(part, scale, { about: { x: 0, y: 0, ...area }, free }, frame)
+}
+
 // The covers in one view, each with the space around it.
 function coversIn(view: PictureView, frame: PictureFrame, coversOf: CoversOf): Box[] {
-	return coversOf(visiblePart(view, frame), isFittedView(view, frame)).map(
+	return coversOf(visiblePart(view, frame), isWholeView(view, frame)).map(
 		({ x, y, width, height }) => ({
 			x: x - COVER_GAP,
 			y: y - COVER_GAP,
@@ -215,12 +270,18 @@ function coversIn(view: PictureView, frame: PictureFrame, coversOf: CoversOf): B
 	)
 }
 
-// The views in which nothing covers the part, the best one first. A cover can change its place
-// with the view, so each arrangement a view leads to is tried as well.
-function clearViews(part: Box, wanted: number, frame: PictureFrame, coversOf: CoversOf) {
+// The views in which nothing covers the part or the `room` around it, the best one first. A
+// cover can change its place with the view, so each arrangement a view leads to is tried as well.
+function clearViews(
+	part: Box,
+	frame: PictureFrame,
+	coversOf: CoversOf,
+	toView: (free: Box) => Candidate | undefined,
+	room: Room = NO_ROOM,
+) {
 	const arrangements: Box[][] = [[]]
 	const known = new Set<string>()
-	const clear: NonNullable<ReturnType<typeof viewInBox>>[] = []
+	const clear: Candidate[] = []
 
 	function add(covers: Box[]) {
 		const key = JSON.stringify(covers)
@@ -232,10 +293,10 @@ function clearViews(part: Box, wanted: number, frame: PictureFrame, coversOf: Co
 	// It grows while it is read.
 	for (const arrangement of arrangements) {
 		for (const free of freeBoxes(frame.area, arrangement)) {
-			const candidate = viewInBox(part, wanted, free, frame)
+			const candidate = toView(free)
 			if (!candidate) continue
 			const covers = coversIn(candidate.view, frame, coversOf)
-			const place = placeOf(part, candidate.view, frame)
+			const place = withRoom(placeOf(part, candidate.view, frame), room)
 			if (covers.some((cover) => overlaps(place, cover))) {
 				add(covers)
 				add([...arrangement, ...covers])
@@ -271,8 +332,84 @@ function showPart(
 	if (isInView && !isCovered && view.scale >= readable) return view
 
 	const wanted = Math.max(view.scale, readable)
-	const [clear] = clearViews(part, wanted, frame, coversOf)
+	const [clear] = clearViews(part, frame, coversOf, (free) => viewInBox(part, wanted, free, frame))
 	return clear ?? viewInBox(part, wanted, { x: 0, y: 0, ...area }, frame)?.view ?? view
+}
+
+// The space around a framed part, as a share of the part on each side.
+const PART_MARGIN = 0.1
+
+// The picture with a part of it, or the whole of it, as large as it fits into the area clear of
+// what lies there: of all the places it could take, the one that shows it largest. The whole
+// picture can get smaller for that than it is in an empty area. Where nothing is clear, it is
+// shown as if nothing covered it.
+function framePart(
+	framed: Box | undefined,
+	frame: PictureFrame,
+	{ coversOf = () => [], room = NO_ROOM }: { coversOf?: CoversOf; room?: Room } = {},
+): PictureView {
+	const part = framed ?? { x: 0, y: 0, ...frame.picture }
+	const share = framed ? 1 + 2 * PART_MARGIN : 1
+	// A single line has no height.
+	const size = { width: Math.max(1, part.width) * share, height: Math.max(1, part.height) * share }
+
+	function toView(box: Box) {
+		const free = withoutRoom(box, room)
+		if (free.width <= 0 || free.height <= 0) return undefined
+		const scale = Math.min(fittedScale(size, free), frame.largest)
+		return placeInBox(part, scale, { about: free, free }, frame)
+	}
+
+	const [clear] = clearViews(part, frame, coversOf, toView, room)
+	const whole = { scale: frame.fitted, x: 0, y: 0 }
+	return clear ?? toView({ x: 0, y: 0, ...frame.area })?.view ?? whole
+}
+
+// A view as it stands, wherever that is, so that a move goes on from there.
+function standingView({ scale, x, y }: PictureView, frame: PictureFrame): PictureView {
+	const reach = reachOf(scale, frame)
+	const beyond = { x: x - clamp(x, -reach.x, reach.x), y: y - clamp(y, -reach.y, reach.y) }
+	return {
+		scale,
+		x,
+		y,
+		...(Math.hypot(beyond.x, beyond.y) > TOUCH && { beyond }),
+		...(scale < frame.fitted && { least: scale }),
+	}
+}
+
+// The view on the way from one to another, at a `progress` from 0 to 1. The scale grows by the
+// same factor all the way, and what both views show keeps to a straight line.
+function viewBetween(
+	from: PictureView,
+	to: PictureView,
+	progress: number,
+	frame: PictureFrame,
+): PictureView {
+	const scale = from.scale * (to.scale / from.scale) ** progress
+	const isZoom = Math.abs(to.scale / from.scale - 1) > 1e-6
+	const way = isZoom ? (1 / scale - 1 / from.scale) / (1 / to.scale - 1 / from.scale) : progress
+	function along(axis: 'x' | 'y') {
+		const [start, end] = [from[axis] / from.scale, to[axis] / to.scale]
+		return (start + (end - start) * way) * scale
+	}
+	return standingView({ scale, x: along('x'), y: along('y') }, frame)
+}
+
+// The same view in an area of another size, with the picture at its place from the top left.
+function viewInArea(view: PictureView, from: Size, to: PictureFrame): PictureView {
+	const x = view.x + (from.width - to.area.width) / 2
+	const y = view.y + (from.height - to.area.height) / 2
+	return standingView({ ...view, x, y }, to)
+}
+
+// Whether two views show the same.
+function isSameView(a: PictureView, b: PictureView): boolean {
+	return (
+		Math.abs(a.scale / b.scale - 1) < 1e-6 &&
+		Math.abs(a.x - b.x) < TOUCH &&
+		Math.abs(a.y - b.y) < TOUCH
+	)
 }
 
 export {
@@ -280,11 +417,17 @@ export {
 	fittedScale,
 	framePart,
 	isFittedView,
+	isSameView,
+	isSmallestView,
+	isWholeView,
 	movePicture,
 	nextScale,
 	type PictureFrame,
 	type PictureMove,
 	type PictureView,
+	type Room,
 	showPart,
+	viewBetween,
+	viewInArea,
 	visiblePart,
 }

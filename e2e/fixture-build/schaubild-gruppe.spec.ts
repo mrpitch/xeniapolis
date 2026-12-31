@@ -77,7 +77,9 @@ test('one without an Abbildung leads to the Schaubild it lies in, not to the Wer
 	page,
 }) => {
 	await open(page, HAMMER)
-	await expect(page.getByRole('main').locator(`a[href^="${TEIL}"]`)).toHaveCount(0)
+	// The Lesekarte leads to the sentences of its Blickpunkte.
+	const links = page.getByRole('main').locator(`a[href^="${TEIL}"]:not([data-slot="satz-link"])`)
+	await expect(links).toHaveCount(0)
 	await expect(page.getByRole('link', { name: /^Zurück zum Abschnitt/ })).toHaveCount(0)
 	await page
 		.getByRole('link', { name: 'Zurück zum Schaubild: Abbildung 1 Der große Plan', exact: true })

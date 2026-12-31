@@ -63,6 +63,16 @@ describe('The Lesegang of Abbildung 5-3', () => {
 		])
 	})
 
+	// The stage test of issue #369 takes these boxes (frame-abbildung-5-3.test.ts).
+	it('frames these parts of the sheet', () => {
+		expect(lesegang.flatMap(({ framed }) => framed ?? [])).toEqual([
+			{ x: 763, y: 7, width: 517, height: 282 },
+			{ x: 171, y: 432, width: 223, height: 160 },
+			{ x: 586, y: 412, width: 114, height: 116 },
+			{ x: 555, y: 574, width: 167, height: 76 },
+		])
+	})
+
 	it('quotes the passage once, word for word, from the first opening to the end of its section', () => {
 		const passage = fs
 			.readFileSync(path.join(LESEGANG, 'index.mdx'), 'utf8')

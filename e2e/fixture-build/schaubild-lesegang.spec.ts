@@ -5,6 +5,9 @@ import { runAxe } from '../run-axe'
 // The Lesekarte and the Lesegang on the stage of a Schaubild (issue #368).
 const SCHAUBILD = '/atelier-fuer-innovationen/die-bank/schaubilder/abbildung-1-die-bank-im-park'
 
+// The glide is in schaubild-blickpunkt.spec.ts; here the view is where it leads at once.
+test.use({ contextOptions: { reducedMotion: 'reduce' } })
+
 const stage = (page: Page) => page.locator('[data-slot="buehne"]')
 const card = (page: Page) => page.locator('[data-slot="lesekarte"]')
 const strip = (page: Page) => page.locator('[data-slot="blickpunkt-leiste"]')
@@ -193,7 +196,9 @@ for (const [width, height] of [
 		await expect.poll(() => isFree(page, 'beet')).toBe(true)
 
 		await stop(page, 1).click()
-		await expect(page.locator('output')).toHaveText('Eingepasst')
+		// The whole sheet, smaller than it would be without the card.
+		await expect.poll(() => isFree(page, 'weg')).toBe(true)
+		expect(await isFree(page, 'beet')).toBe(true)
 	})
 
 	test(`the open legend and the plan stay clear of the card at ${width} × ${height}`, async ({

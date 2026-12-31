@@ -3,6 +3,7 @@
 		"title": "Der Weg vor der Bank",
 		"lesehilfe": "Die gelbe Bahn quert das ganze Bild.",
 		"opening": "Vor der Bank liegt",
+		"drawn": [{ "kind": ["bahn", "marke", "akzent"] }, { "label": "Die Bank" }],
 		"emphasised": [{ "kind": "bahn" }],
 		"mark": [{ "kind": "marke", "label": "1" }]
 	},
@@ -10,6 +11,7 @@
 		"title": "Der Brunnen",
 		"lesehilfe": "Oben rechts stehen zwei blaue Kreise.",
 		"opening": "Wer sitzt, sieht",
+		"emphasised": [{ "kind": "akzent" }],
 		"framed": [{ "kind": "akzent", "region": { "x": 1000, "y": 0, "width": 280, "height": 240 } }]
 	},
 	{

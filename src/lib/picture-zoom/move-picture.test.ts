@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest'
 
-import type { Box } from './box'
+import { type Box, boxOnArea } from './box'
 import {
 	fittedScale,
 	framePart,
+	isSmallestView,
+	isWholeView,
 	movePicture,
 	nextScale,
 	type PictureView,
 	showPart,
+	viewBetween,
+	viewInArea,
 	visiblePart,
 } from './move-picture'
 
@@ -186,10 +190,10 @@ describe('showPart', () => {
 			largest: 4,
 		}
 		const label = { x: 282.8, y: 257.1, width: 515.2, height: 150.8 }
-		function coversOf({ x, y, width, height }: Box, isFitted: boolean): Box[] {
+		function coversOf({ x, y, width, height }: Box, isWhole: boolean): Box[] {
 			const isCorner = x + width > 959.5 && y + height > 719.5
 			const plan = { x: 222, y: isCorner ? 8 : 169.5, width: 160, height: 122.5 }
-			return [{ x: 8, y: 8, width: 120, height: 46 }, ...(isFitted ? [] : [plan])]
+			return [{ x: 8, y: 8, width: 120, height: 46 }, ...(isWhole ? [] : [plan])]
 		}
 		const view = showPart({ scale: 0.40625, x: 0, y: 0 }, label, 1.89, sheet, coversOf)
 		const visible = visiblePart(view, sheet)
@@ -220,6 +224,11 @@ describe('showPart', () => {
 describe('framePart', () => {
 	const frame = { picture, area, fitted: 0.5, largest: 4 }
 
+	// Where a part lies in the area, in pixels of the screen.
+	function placeOf(view: PictureView, part: Box): Box {
+		return boxOnArea(part, visiblePart(view, frame), view.scale)
+	}
+
 	it('shows the part in the middle, with space around it', () => {
 		const view = framePart({ x: 1000, y: 200, width: 200, height: 100 }, frame)
 
@@ -229,35 +238,113 @@ describe('framePart', () => {
 		expect(view.y).toBeCloseTo(0)
 	})
 
-	it('puts it beside what lies over the left', () => {
+	it('goes beside a card or above it, whichever shows the part larger', () => {
+		const card = { x: 0, y: 200, width: 400, height: 300 }
+		function coversOf() {
+			return [card]
+		}
+		const tall = { x: 900, y: 100, width: 100, height: 300 }
+		const flat = { x: 600, y: 200, width: 800, height: 50 }
+
+		expect(placeOf(framePart(tall, frame, { coversOf }), tall).x).toBeGreaterThan(400)
+		const above = placeOf(framePart(flat, frame, { coversOf }), flat)
+		expect(above.x).toBeLessThan(400)
+		expect(above.y + above.height).toBeLessThan(200)
+	})
+
+	it('moves a part at the left edge out from under a card, and a drag leaves it there', () => {
+		const part = { x: 0, y: 150, width: 200, height: 200 }
+		const view = framePart(part, frame, {
+			coversOf: () => [{ x: 0, y: 0, width: 400, height: 500 }],
+		})
+
+		expect(placeOf(view, part).x).toBeGreaterThan(400)
+		expect(movePicture(view, { by: { x: 50, y: 0 } }, frame).x).toBeCloseTo(view.x)
+	})
+
+	it('makes the whole picture smaller to clear a card, and no zoom out makes it smaller still', () => {
+		function coversOf() {
+			return [{ x: 0, y: 0, width: 392, height: 500 }]
+		}
+		const view = framePart(undefined, frame, { coversOf })
+
+		expect(view.scale).toBeCloseTo(0.3)
+		expect(placeOf(view, { x: 0, y: 0, ...picture }).x).toBeCloseTo(400)
+		expect(movePicture(view, { by: { x: 0, y: 0 } }, frame)).toEqual(view)
+		expect(movePicture(view, { scale: 0.1 }, frame).scale).toBeCloseTo(0.3)
+		expect(isWholeView(view, frame) && isSmallestView(view, frame)).toBe(true)
+		// Enlarged a little, its edge is out of view, and it can get smaller again.
+		const enlarged = movePicture(view, { scale: 0.45 }, frame)
+		expect(isWholeView(enlarged, frame) || isSmallestView(enlarged, frame)).toBe(false)
+		// Once it has been larger, the whole picture is back in its place.
+		const larger = movePicture(view, { scale: 1 }, frame)
+		expect(movePicture(larger, { scale: 0.1 }, frame)).toEqual({ scale: 0.5, x: 0, y: 0 })
+	})
+
+	it('keeps the room for a line and a tag around the part', () => {
+		const room = { top: 40, side: 12 }
+		const place = placeOf(framePart(undefined, frame, { room }), { x: 0, y: 0, ...picture })
+
+		expect(place.x).toBeCloseTo(12)
+		expect(place.width).toBeCloseTo(976)
+	})
+
+	it('shows the part as well as it can where all is covered', () => {
 		const part = { x: 900, y: 150, width: 200, height: 200 }
-		const { x, width, ...view } = visiblePart(framePart(part, { ...frame, covered: 400 }), frame)
-		const scale = area.width / width
 
-		expect((part.x - x) * scale).toBeGreaterThan(400)
-		expect((part.x + part.width - x) * scale).toBeLessThan(area.width)
-		expect(view.y).toBeLessThan(part.y)
-	})
-
-	it('moves a part at the left edge out from under it, and a drag leaves it there', () => {
-		const covering = { ...frame, covered: 400 }
-		const view = framePart({ x: 0, y: 150, width: 200, height: 200 }, covering)
-		const { x, width } = visiblePart(view, covering)
-
-		expect(-x * (area.width / width)).toBeCloseTo(400)
-		expect(movePicture(view, { by: { x: 50, y: 0 } }, covering)).toEqual(view)
-	})
-
-	it('shows the whole picture for a part that does not fit beside it', () => {
-		const part = { x: 0, y: 0, width: 2000, height: 100 }
-
-		expect(framePart(part, { ...frame, covered: 400 })).toEqual({ scale: 0.5, x: 0, y: 0 })
+		expect(framePart(part, frame, { coversOf: () => [{ x: 0, y: 0, ...area }] })).toEqual(
+			framePart(part, frame),
+		)
 	})
 
 	it('stops at the edge of the picture and at its largest scale', () => {
 		const corner = framePart({ x: 0, y: 0, width: 1, height: 0 }, frame)
 
 		expect(corner).toEqual({ scale: 4, x: 3500, y: 750 })
+	})
+})
+
+describe('viewBetween', () => {
+	const frame = { picture, area, fitted: 0.5, largest: 4 }
+	const whole = { scale: 0.5, x: 0, y: 0 }
+	const close = { scale: 2, x: -1000, y: 100 }
+
+	it('starts at one view and ends at the other', () => {
+		expect(viewBetween(whole, close, 0, frame)).toMatchObject(whole)
+		expect(viewBetween(whole, close, 1, frame)).toMatchObject(close)
+	})
+
+	it('has grown by the same factor in each half', () => {
+		expect(viewBetween(whole, close, 0.5, frame).scale).toBeCloseTo(1)
+	})
+
+	it('goes straight from one part to the next at the same scale', () => {
+		const next = { scale: 2, x: -500, y: 0 }
+		expect(viewBetween(close, next, 0.5, frame)).toMatchObject({ scale: 2, x: -750, y: 50 })
+	})
+
+	it('can be stopped anywhere without a jump', () => {
+		const card = framePart(undefined, frame, {
+			coversOf: () => [{ x: 0, y: 0, width: 392, height: 500 }],
+		})
+		for (const progress of [0.1, 0.4, 0.8]) {
+			const view = viewBetween(card, close, progress, frame)
+			expect(movePicture(view, { by: { x: 0, y: 0 } }, frame)).toEqual(view)
+		}
+	})
+})
+
+describe('viewInArea', () => {
+	it('keeps the picture at its place from the top left', () => {
+		const frame = { picture, area, fitted: 0.5, largest: 4 }
+		const lower = { ...frame, area: { width: 1000, height: 300 } }
+		const view = { scale: 2, x: -1000, y: 100 }
+		const before = visiblePart(view, frame)
+
+		expect(visiblePart(viewInArea(view, area, lower), lower)).toMatchObject({
+			x: before.x,
+			y: before.y,
+		})
 	})
 })
 
