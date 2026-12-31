@@ -170,6 +170,22 @@ test('a label that leaves the stage with the focus takes the mark from its word'
 	await expectLit(page, [])
 })
 
+test('the stage keeps the keys when the button with the focus leaves it', async ({ page }) => {
+	await open(page, '#blickpunkt-3')
+	await fit(page)
+	await label(page, 'Wasser').focus()
+	await zoomPast(page, label(page, 'Wasser'))
+	await expect(stage(page)).toBeFocused()
+
+	await open(page, '#blickpunkt-1', HAMMER)
+	await page.getByRole('button', { name: /^Verweise \(/ }).click()
+	await fit(page)
+	const verweis = stage(page).getByRole('button', { name: 'Verweis: Das Haus' })
+	await verweis.focus()
+	await zoomPast(page, verweis)
+	await expect(stage(page)).toBeFocused()
+})
+
 test('an outlined Verweis that leaves the stage takes the mark from its word', async ({ page }) => {
 	await open(page, '#blickpunkt-1', HAMMER)
 	await page.getByRole('button', { name: /^Verweise \(/ }).click()

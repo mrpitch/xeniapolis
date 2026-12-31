@@ -27,6 +27,7 @@ import { ZoomLeiste } from '@/components/ui/zoom-leiste'
 import type { Scene, SceneNode } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { useIsWide } from '@/lib/hooks/use-is-wide'
+import { useKeptFocus } from '@/lib/hooks/use-kept-focus'
 import { useLocationHash } from '@/lib/hooks/use-location-hash'
 import { type Box, boxOnArea, overlaps, usePictureZoom } from '@/lib/picture-zoom'
 import type { GenannteBeschriftung, KarteiKind } from '@/lib/schaubild'
@@ -176,6 +177,7 @@ function SchaubildBuehne({
 	})
 	const { areaRef, areaProps, show, isFitted, isWhole, visible } = pictureZoom
 	const { steadyScale, visibleScale: scale } = pictureZoom
+	const keptFocus = useKeptFocus(areaRef)
 	// The sheet follows the hand at once, the labels as soon as there is time for them. On
 	// Abbildung 5-3 in the dev build, a frame of the zoom takes 17ms so and 67ms without.
 	const labelScale = React.useDeferredValue(steadyScale)
@@ -417,6 +419,7 @@ function SchaubildBuehne({
 								!isFitted && 'cursor-grab active:cursor-grabbing',
 							)}
 							{...areaProps}
+							{...keptFocus}
 							// Before the stage is measured, the keys would do nothing.
 							{...(scale !== undefined && { tabIndex: 0, onKeyDown: handleKeyDown })}
 						>

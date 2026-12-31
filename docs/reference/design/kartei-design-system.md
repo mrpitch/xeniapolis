@@ -371,6 +371,7 @@ The words of the card and the labels in the picture belong together (issue #371)
 - A label that the Lesegang names can be chosen in the picture too. Its button can't be seen until the pointer or the focus is on it, measures at least 24px, and is missing where a card leaves less than that of it. While the Verweise are outlined, a label that is one of them belongs to its outline, which marks the word too.
 - For a chosen label, a band below the head of the card says at which Blickpunkte the text names it (`fundstellen.tsx`), with a button to each and "Auswahl aufheben". It is there on a folded card too. A button leads to the Blickpunkt, unfolds the card and opens the sentences if the Lesehilfe doesn't have the word.
 - The address has the label beside the Blickpunkt: `#blickpunkt-3&beschriftung-agora`, or alone at the introduction. It adds no entry to the history.
+- When a label with the focus leaves the stage, the stage takes the focus (`use-kept-focus.ts`), so the keys still move and zoom the sheet.
 - Below `lg` a chosen label puts the card of the Lesegang in the place of the Verweise until it is released. A label and a Verweis are never picked together.
 
 A switch before the drawings, "Lesegang" and "Frei" (issue #370, `lesegang-switch.tsx`), lets the reader explore on their own, on a page whose Schaubild has a Lesegang:
