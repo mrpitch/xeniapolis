@@ -10,7 +10,7 @@ import { planWidth, stillScene, STRIP_WIDTH } from '@/components/schaubild/still
 import type { GruppenEintrag, Schaubild } from '@/lib/content'
 import { contentAssetUrl, contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
-import { kindsIn, tieLesegang } from '@/lib/schaubild'
+import { kindsIn, tieLesegang, withSmallImages } from '@/lib/schaubild'
 
 interface SchaubildDetailProps extends React.ComponentProps<'div'> {
 	schaubild: Schaubild
@@ -89,7 +89,7 @@ function SchaubildDetail({ schaubild, locale, className, ...props }: SchaubildDe
 						title: item.title,
 						verweiseCount: verweiseCountById.get(item.id) ?? 0,
 						imageBase: contentAssetUrl(item.id),
-						still: stillScene(item.scene, STRIP_WIDTH),
+						still: withSmallImages(stillScene(item.scene, STRIP_WIDTH)),
 					}))}
 				/>
 			)}

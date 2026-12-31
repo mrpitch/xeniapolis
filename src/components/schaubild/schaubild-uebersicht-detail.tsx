@@ -8,6 +8,7 @@ import { Item, ItemContent, ItemTitle } from '@/components/ui/item'
 import { MonoLabel } from '@/components/ui/mono-label'
 import type { Schaubild, SchaubildUebersicht } from '@/lib/content'
 import { contentAssetUrl, contentGraph, shortTitleOrTitle } from '@/lib/content'
+import { withSmallImages } from '@/lib/schaubild'
 
 import { stillScene } from './still-scene'
 
@@ -29,7 +30,7 @@ function SchaubildKachel({ schaubild }: { schaubild: Schaubild }) {
 		>
 			<div data-slot="schaubild-standbild" className="relative aspect-video border-b bg-card">
 				<Zeichnung
-					scene={stillScene(scene)}
+					scene={withSmallImages(stillScene(scene))}
 					imageBase={contentAssetUrl(id)}
 					className="absolute inset-0"
 				/>

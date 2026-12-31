@@ -3,6 +3,8 @@ import { register } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import sharp from 'sharp'
+
 register('./ts-extension-loader.mjs', import.meta.url)
 
 const scriptsDir = path.dirname(fileURLToPath(import.meta.url))
@@ -18,6 +20,18 @@ const imagesDir = path.join(publicDir, 'content')
 
 const { buildContentGraph, ContentValidationError, rejectContentDirInEnvFile, resolveContentDir } =
 	await import('../src/lib/content/index')
+const { smallImageSizes, smallImageSrc } = await import('../src/lib/schaubild/index')
+
+// The version of a scene's picture for the still pictures of the overview and the strip (issue #356):
+// no larger than it stands there. One that would not get smaller is the full one.
+async function writeSmallImage(from: string, to: string, size: { width: number; height: number }) {
+	fs.mkdirSync(path.dirname(to), { recursive: true })
+	const small = await sharp(from)
+		.resize({ ...size, fit: 'outside', withoutEnlargement: true })
+		.toBuffer()
+	if (small.length < fs.statSync(from).size) fs.writeFileSync(to, small)
+	else fs.copyFileSync(from, to)
+}
 
 rejectContentDirInEnvFile(repoRoot)
 const contentDir = path.resolve(contentDirArg ?? path.join(repoRoot, resolveContentDir(repoRoot)))
@@ -36,7 +50,18 @@ try {
 		fs.copyFileSync(from, to)
 	}
 
-	console.log(`content:images: copied ${graph.bodyImages.length} body image(s) into ${imagesDir}`)
+	const smallImages = graph.schaubilder.flatMap(({ id, scene }) =>
+		[...smallImageSizes(scene)].map(([src, size]) => ({
+			from: path.join(contentDir, id, src),
+			to: path.join(imagesDir, id, smallImageSrc(src)),
+			size,
+		})),
+	)
+	await Promise.all(smallImages.map(({ from, to, size }) => writeSmallImage(from, to, size)))
+
+	console.log(
+		`content:images: copied ${graph.bodyImages.length} body image(s) into ${imagesDir}, ${smallImages.length} with a small version`,
+	)
 } catch (error) {
 	if (error instanceof ContentValidationError) {
 		console.error(`content:images: ${error.message}`)

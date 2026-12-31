@@ -1,10 +1,9 @@
 import type { Scene, SceneNode } from '@/lib/content'
+import { STILL_WIDTH } from '@/lib/schaubild'
 
 import { labelSize } from './type-size'
 
-// About the width of a still picture on the overview, in pixels.
-const STILL_WIDTH = 400
-// The same in the strip of a group (gruppen-leiste.tsx).
+// About the width of a still picture in the strip of a group (gruppen-leiste.tsx), in pixels.
 const STRIP_WIDTH = 220
 // The longer side of the plan on the stage (blatt-plan.tsx).
 const PLAN_LENGTH = 160

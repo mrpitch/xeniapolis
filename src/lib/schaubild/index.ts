@@ -9,3 +9,4 @@ export {
 	wordsOf,
 } from './kartei-kind'
 export { labelKey } from './label-key'
+export { smallImageSizes, smallImageSrc, STILL_WIDTH, withSmallImages } from './standbild'

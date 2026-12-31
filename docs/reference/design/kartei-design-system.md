@@ -404,7 +404,7 @@ The Verweise (issue #367) are the labels that stand on another Schaubild too:
 Not drawn in Figma (issue #373, `src/components/schaubild/schaubild-uebersicht-detail.tsx`).
 
 - The Ortsleiste, a head in a 608px column with the title of the Werk as its eyebrow, then one list item (`Item`, `outline`) per Schaubild: a still picture above the title. One in a row, two from `sm`, three from `lg`.
-- The still picture is drawn by the same module as the page of the Schaubild, in a 16:9 box. It leaves out what would be smaller than 2px and words whose type would be under 5px in the Kartei faces, before they are fitted to their form (`still-scene.ts`).
+- The still picture is drawn by the same module as the page of the Schaubild, in a 16:9 box. It leaves out what would be smaller than 2px and words whose type would be under 5px in the Kartei faces, before they are fitted to their form (`still-scene.ts`). Its pictures are small versions (`src/lib/schaubild/standbild.ts`), also in the strip of a group.
 - The page of the Werk leads there with "Alle N Schaubilder ansehen". The entry stands above the table of contents, and from `xl` in the margin beside it, so that the table keeps its 896px.
 
 ### Footnotes of a Teil and of an Aufsatz

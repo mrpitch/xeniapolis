@@ -82,6 +82,7 @@
 		"playwright": "1.66.0-alpha-2026-11-18",
 		"prettier": "^3.10.1",
 		"prettier-plugin-tailwindcss": "^0.8.1",
+		"sharp": "0.35.5",
 		"tailwindcss": "4.3.3",
 		"typescript": "^5",
 		"vitest": "^5.1.1"
