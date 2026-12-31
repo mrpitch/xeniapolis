@@ -152,8 +152,10 @@ test('the strip of the Lesegang is one line that keeps the current one in view',
 	await page.addStyleTag({ content: '[data-slot="blickpunkt-leiste"] { width: 6rem }' })
 	await button(page, /^Verweise \(/).tap()
 	await expect(card(page)).toBeHidden()
-	await page.keyboard.press('ArrowRight')
-	await expect(page).toHaveURL(`${HAMMER}#blickpunkt-1`)
+	await page.evaluate(() => {
+		window.location.hash = '#blickpunkt-1'
+	})
+	await expect(card(page)).toBeHidden()
 	await button(page, /^Verweise \(/).tap()
 	await expect(stops.last()).toBeInViewport({ ratio: 1 })
 })

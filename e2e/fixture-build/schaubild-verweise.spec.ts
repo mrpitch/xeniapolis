@@ -344,6 +344,24 @@ test('in a narrow window the Verweise take the place of the Lesegang until they 
 	await expect(karte).toBeVisible()
 })
 
+test('in a narrow window the arrow keys move the sheet while the Verweise hide the Lesegang', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 })
+	await open(page, HAMMER)
+	await toggle(page).click()
+	await stage(page).focus()
+	for (let step = 0; step < 3; step++) await page.keyboard.press('+')
+	const zoomed = (await drawing(page).getAttribute('viewBox')) ?? ''
+	await page.keyboard.press('ArrowRight')
+	await expect(drawing(page)).not.toHaveAttribute('viewBox', zoomed)
+	await expect(page).toHaveURL(HAMMER)
+
+	await toggle(page).click()
+	await page.keyboard.press('ArrowRight')
+	await expect(page).toHaveURL(`${HAMMER}#blickpunkt-1`)
+})
+
 for (const colorScheme of ['light', 'dark'] as const) {
 	for (const width of [390, 1440]) {
 		test(`axe finds no violations with the Verweise, ${colorScheme}, ${width}px`, async ({

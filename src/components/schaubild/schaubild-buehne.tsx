@@ -348,11 +348,16 @@ function SchaubildBuehne({
 		handleBlickpunktChange(next)
 		areaRef.current?.focus({ preventScroll: true })
 	}
-	useStepKeys(isLed ? handleStep : undefined)
+	// A narrow window has no room for both cards and the stage. This one says where the chosen label
+	// is named.
+	const isKarteCovered = isVerweiseOn && !chosen
+	// Without the card in view a step would change what the reader can't see.
+	const hasStepKeys = isLed && (isWide || !isKarteCovered)
+	useStepKeys(hasStepKeys ? handleStep : undefined)
 
 	function handleKeyDown(event: React.KeyboardEvent) {
 		// These step through the Lesegang; with Shift they move the sheet.
-		if (isLed && stepOf(event) !== undefined) return
+		if (hasStepKeys && stepOf(event) !== undefined) return
 		pictureZoom.handleKeyDown(event)
 	}
 
@@ -403,7 +408,7 @@ function SchaubildBuehne({
 							ref={areaRef}
 							data-slot="buehne"
 							role="group"
-							aria-label={t(isLed ? 'schaubild.buehne.lesegang' : 'schaubild.buehne')}
+							aria-label={t(hasStepKeys ? 'schaubild.buehne.lesegang' : 'schaubild.buehne')}
 							className={cn(
 								'relative min-w-0 flex-1 touch-none overflow-hidden outline-none select-none',
 								// The focus ring lies over the sheet, which would cover one of the stage itself.
@@ -501,9 +506,7 @@ function SchaubildBuehne({
 							// Still mounted, so that it is as the reader left it when they come back from "Frei".
 							hidden={isFrei}
 							className={cn(
-								// A narrow window has no room for both cards and the stage. This one says where the
-								// chosen label is named.
-								isVerweiseOn && !chosen ? 'hidden' : 'contents',
+								isKarteCovered ? 'hidden' : 'contents',
 								'lg:pointer-events-none lg:absolute lg:inset-y-2 lg:right-1/2 lg:left-2 lg:flex lg:items-end lg:pr-2',
 							)}
 						>
